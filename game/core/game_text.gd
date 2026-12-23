@@ -10,3 +10,5 @@ const SANDBOX: String = "Pista de prueba"
 const LOAD_ERROR: String = "No se pudo abrir la pista."
 const SPEED_UNIT: String = "km/h"
 const DRIVE_CONTROLS: String = "WASD / flechas · R reiniciar · Esc menú"
+
+const MAP_ERROR: String = "No se pudo cargar el mapa."

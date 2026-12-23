@@ -40,9 +40,9 @@ mundo abierto en fase 0.
 
 ## Contrato del mapa para Muse
 
-Se detalla en la fase de pista ficticia y se valida con un recurso de manifiesto.
-La integración espera una escena Node3D independiente, con origen real declarado,
-escala explícita y marcadores estables. No se incluyen datos geográficos aquí.
+Contrato exacto v1: [MAP_CONTRACT.md](../game/world/MAP_CONTRACT.md). Verificamos manifiesto, estructura, colisiones y raíz sin escalado antes de integrar la escena.
+La integración espera una escena Node3D independiente, con origen real declarado (WGS84/EPSG:4326, latitud, longitud, cota y datum vertical),
+factor de compresión uniforme explícito (0 < factor <= 1; metros reales × factor = metros jugables), ejes X este / Y arriba / Z negativo norte y marcadores estables. Una unidad de Godot equivale a un metro jugable. La pista ficticia declara que carece de origen geográfico. No se incluyen datos geográficos aquí.
 Las capas físicas quedan reservadas desde el inicio:
 
 | Capa | Bit | Uso |
