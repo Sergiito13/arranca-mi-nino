@@ -56,3 +56,8 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
   no se atribuye CC0 ni licencia de reutilización no confirmada.
 - `assets/textures/ui/menu-brush.svg` y `menu-icons.svg`: vectores originales
   creados por el proyecto.
+- `assets/textures/ui/settings-landscape.png`: edición con IA de la referencia
+  aprobada por Sergio `docs/arte/Ajustes_de_v_deo_del_arcade_de_camiones-2.jpg`,
+  fondo sin controles incrustados. Uso autorizado en el proyecto, sin afirmar
+  CC0 ni licencia de reutilización no confirmada.
+- `assets/textures/ui/settings-icons.svg` y `slider-knob.svg`: vectores originales.

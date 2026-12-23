@@ -22,6 +22,7 @@ func _run() -> void:
 	_test_save()
 	_test_map()
 	await _test_title()
+	await _test_settings()
 	await _test_menu()
 	print("Phase 0: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures else 0)
@@ -75,6 +76,75 @@ func _test_title() -> void:
 	await process_frame
 	Input.parse_input_event(release)
 	_check(current_scene != null and current_scene.name == &"Main", "Actual keyboard press transitions to main menu")
+func _test_settings() -> void:
+	var baseline: Dictionary = VideoConfig.defaults()
+	_check(VideoConfig.validate(baseline) == baseline, "Video defaults are valid")
+	var invalid: Dictionary = baseline.duplicate()
+	invalid["brightness"] = -1
+	_check(VideoConfig.validate(invalid).is_empty(), "Reject invalid brightness")
+	invalid = baseline.duplicate()
+	invalid["fps"] = 999
+	_check(VideoConfig.validate(invalid).is_empty(), "Reject invalid FPS cap")
+	invalid = baseline.duplicate()
+	invalid["version"] = 2
+	_check(VideoConfig.validate(invalid).is_empty(), "Reject unknown video settings version")
+	var path: String = "user://video-test-%s.json" % Time.get_ticks_usec()
+	_check(VideoConfig.write(path, baseline) == OK and VideoConfig.read(path) == baseline, "Video config round trips independently of progress")
+	_check(VideoConfig.write(path, invalid) == ERR_INVALID_DATA and VideoConfig.read(path) == baseline, "Invalid config preserves previous record")
+	_check(change_scene_to_file("res://game/main.tscn") == OK, "Menu available before settings")
+	await process_frame
+	await process_frame
+	var button: Button = current_scene.get_node("%SettingsButton")
+	button.pressed.emit()
+	await process_frame
+	await process_frame
+	var screen: Control = current_scene as Control
+	_check(screen != null and screen.name == &"SettingsScreen", "Settings opens native screen from menu")
+	if screen == null or screen.name != &"SettingsScreen":
+		DirAccess.remove_absolute(path)
+		return
+	_check(screen.get("active_tab") == 1 and screen.get_node("%VideoPage").visible, "Video is the initial functional tab")
+	for tab_name: String in ["GameTab", "AudioTab", "ControlsTab", "AccessTab"]:
+		var tab: Button = screen.get_node("%" + tab_name)
+		tab.pressed.emit()
+		_check(screen.get_node("%PlaceholderPage").visible and not screen.get_node("%VideoPage").visible, "Honest placeholder: " + tab_name)
+	(screen.get_node("%VideoTab") as Button).pressed.emit()
+	var preferences: Node = root.get_node("VideoPreferences")
+	var previous: Dictionary = preferences.get("current").duplicate()
+	var mode: VideoStepper = screen.get_node("%Mode")
+	var resolution: VideoStepper = screen.get_node("%Resolution")
+	if mode.index == 0:
+		mode.step(1)
+	_check(resolution.focus_mode == Control.FOCUS_NONE, "Fullscreen uses native display resolution")
+	mode.step(1)
+	_check(resolution.focus_mode != Control.FOCUS_NONE, "Windowed resolution can be selected")
+	var fps: VideoStepper = screen.get_node("%Fps")
+	fps.step(1)
+	var slider: HSlider = screen.get_node("%Brightness")
+	slider.value = 70
+	_check(preferences.get("current") == previous, "Draft settings do not alter active preferences")
+	screen.set("save_path", path)
+	(screen.get_node("%ApplyButton") as Button).pressed.emit()
+	var saved: Dictionary = VideoConfig.read(path)
+	_check(saved.get("brightness") == 70 and saved.get("fps") == VideoConfig.FPS_LIMITS[fps.index], "Apply persists selected video values")
+	_check(Engine.max_fps == int(saved["fps"]), "FPS cap reaches engine")
+	var dimmer: ColorRect = preferences.get("_dimmer") as ColorRect
+	_check(is_equal_approx(dimmer.color.a, 0.3), "Brightness reaches actual persistent viewport overlay")
+	_check(root.msaa_3d == preferences.QUALITY_MODES[int(saved["quality"])], "Graphics preset reaches viewport MSAA")
+	(screen.get_node("%ResetButton") as Button).pressed.emit()
+	_check(VideoConfig.read(path) == saved and int(slider.value) == 100, "Reset changes draft only")
+	preferences.apply_runtime(previous)
+	DirAccess.remove_absolute(path)
+	var escape: InputEventKey = InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	Input.parse_input_event(escape)
+	await process_frame
+	await process_frame
+	var release: InputEventKey = InputEventKey.new()
+	release.keycode = KEY_ESCAPE
+	Input.parse_input_event(release)
+	_check(current_scene != null and current_scene.name == &"Main", "Esc returns to native main menu")
 func _test_menu() -> void:
 	_check(change_scene_to_file("res://game/main.tscn") == OK, "Open menu")
 	await process_frame
@@ -100,8 +170,6 @@ func _test_menu() -> void:
 	_check(status.text == (GameText.RESUME_PENDING if saved else GameText.NO_SAVE_LONG), "Continue is honest about save support")
 	load_game.pressed.emit()
 	_check(current_scene == menu and not status.text.is_empty(), "Load does not create a fake save or enter gameplay")
-	settings.pressed.emit()
-	_check(status.text == GameText.SETTINGS_PENDING, "Settings clearly indicates next UI block")
 	credits.pressed.emit()
 	var credits_dialog: AcceptDialog = menu.get_node("%CreditsDialog")
 	_check(credits_dialog.visible and credits_dialog.dialog_text.contains("OpenStreetMap"), "Credits opens actual source attribution")

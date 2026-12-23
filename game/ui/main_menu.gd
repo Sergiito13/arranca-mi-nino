@@ -60,7 +60,8 @@ func _on_resume() -> void:
 	_status.text = tr(GameText.RESUME_PENDING if _has_save else GameText.NO_SAVE_LONG)
 
 func _on_settings() -> void:
-	_status.text = tr(GameText.SETTINGS_PENDING)
+	if SceneLoader.open_settings() != OK:
+		_status.text = tr(GameText.SETTINGS_ERROR)
 
 func _on_credits() -> void:
 	_credits_dialog.popup_centered(Vector2i(530, 260))

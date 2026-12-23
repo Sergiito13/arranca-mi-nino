@@ -83,3 +83,14 @@ de velocidad por contacto. No calcula daños, combustible ni economía.
 Camioneta blanca genérica de primitivas generadas por código, con caja de
 madera y piñas estilizadas. Los futuros vehículos utilizarán su misma
 interfaz con configuraciones .tres propias. No se declaran jugables aún.
+
+## Preferencias de vídeo (UI-1.3)
+
+VideoConfig valida y guarda JSON v1 atómico en `user://video_settings_v1.json`,
+independiente de partidas. VideoPreferences aplica ventana/pantalla completa,
+resolución de ventana (nativa del monitor en pantalla completa), VSync, límite
+FPS, MSAA 3D (baja: desactivado; media: 2×; alta: 4×) y brillo dentro del juego.
+La UI mantiene un borrador: Aplicar guarda y activa; Restablecer solo modifica
+el borrador y Esc descarta cambios pendientes. Juego, Audio, Controles y
+Accesibilidad son secciones reservadas, sin controles ficticios. El ensayo
+`tests/video_display_smoke.gd` necesita una pantalla real y no escribe ajustes.

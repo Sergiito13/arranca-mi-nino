@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/ui/video_stepper.gd" id="1"]
+
+[sub_resource type="SystemFont" id="ValueFont"]
+font_names = PackedStringArray("DejaVu Sans Condensed", "Arial", "Noto Sans")
+font_italic = true
+font_weight = 700
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[node name="VideoStepper" type="Control"]
+custom_minimum_size = Vector2(365, 53)
+focus_mode = 2
+script = ExtResource("1")
+
+[node name="Previous" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_bottom = 1.0
+offset_right = 45.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.11, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.58, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.82, 0.11, 1)
+theme_override_colors/font_disabled_color = Color(0.65, 0.64, 0.56, 0.4)
+theme_override_font_sizes/font_size = 39
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/disabled = SubResource("Empty")
+text = "‹"
+
+[node name="Value" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 45.0
+offset_right = -45.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("ValueFont")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.11, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.58, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.82, 0.11, 1)
+theme_override_colors/font_disabled_color = Color(0.65, 0.64, 0.56, 0.4)
+theme_override_font_sizes/font_size = 39
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/disabled = SubResource("Empty")
+text = "›"

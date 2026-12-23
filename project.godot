@@ -12,6 +12,7 @@ GameState="*res://game/autoload/game_state.gd"
 SaveSystem="*res://game/autoload/save_system.gd"
 AudioManager="*res://game/autoload/audio_manager.gd"
 SceneLoader="*res://game/autoload/scene_loader.gd"
+VideoPreferences="*res://game/autoload/video_preferences.gd"
 
 [display]
 window/size/viewport_width=1280
