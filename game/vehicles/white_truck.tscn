@@ -4,8 +4,8 @@
 [ext_resource type="Resource" path="res://game/vehicles/white_truck.tres" id="2"]
 [ext_resource type="Script" path="res://game/vehicles/truck_visual.gd" id="3"]
 
-[sub_resource type="BoxShape3D" id="ChassisShape"]
-size = Vector3(1.86, 1.84, 4.16)
+[sub_resource type="ConvexPolygonShape3D" id="ChassisShape"]
+points = PackedVector3Array(-0.6, 0.02, -1.48, -0.6, 0.02, 1.48, 0.6, 0.02, -1.48, 0.6, 0.02, 1.48, -0.81, 0.22, -1.83, -0.81, 0.22, 1.83, 0.81, 0.22, -1.83, 0.81, 0.22, 1.83, -0.93, 0.46, -2.08, -0.93, 0.46, 2.08, 0.93, 0.46, -2.08, 0.93, 0.46, 2.08, -0.88, 1.84, -2.03, -0.88, 1.84, 2.03, 0.88, 1.84, -2.03, 0.88, 1.84, 2.03)
 
 [node name="WhiteTruck" type="Node3D" node_paths=PackedStringArray("body")]
 script = ExtResource("1")
@@ -15,10 +15,14 @@ body = NodePath("Chassis")
 [node name="Chassis" type="CharacterBody3D" parent="."]
 collision_layer = 16
 collision_mask = 31
-floor_snap_length = 0.25
+floor_snap_length = 0.65
+floor_constant_speed = true
+floor_block_on_wall = false
+max_slides = 8
+safe_margin = 0.002
 
 [node name="Collision" type="CollisionShape3D" parent="Chassis"]
-position = Vector3(0, 0.94, 0)
+position = Vector3(0, 0, 0)
 shape = SubResource("ChassisShape")
 
 [node name="Visual" type="Node3D" parent="Chassis"]

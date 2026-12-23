@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 	_chassis.move_and_slide()
 	var actual: Vector3 = _chassis.get_real_velocity()
 	var actual_mps: float = Vector2(actual.x, actual.z).length()
-	var wall: bool = _chassis.is_on_wall()
+	var wall: bool = _has_blocking_contact(forward * direction)
 	if wall:
 		# Lose commanded speed when contact obstructs motion, without scoring damage.
 		_desired_mps = clampf(Vector3(actual.x, 0.0, actual.z).dot(forward), -config.max_reverse_kmh / MPS_TO_KMH, config.max_forward_kmh / MPS_TO_KMH)
@@ -52,6 +52,19 @@ func _physics_process(delta: float) -> void:
 			contact_observed.emit(approach_speed)
 	_touching_wall = wall
 	_publish_speed(actual_mps)
+
+func _has_blocking_contact(direction: Vector3) -> bool:
+	# CharacterBody can report is_on_wall together with is_on_floor at a
+	# triangle seam. The actual collision normals are the authority.
+	var floor_limit: float = cos(_chassis.floor_max_angle)
+	for i: int in range(_chassis.get_slide_collision_count()):
+		var contact: KinematicCollision3D = _chassis.get_slide_collision(i)
+		var normal: Vector3 = contact.get_normal()
+		if normal.dot(Vector3.UP) >= floor_limit:
+			continue
+		if normal.dot(direction) < -0.12:
+			return true
+	return false
 
 func _update_target_speed(delta: float) -> void:
 	if _brake > 0.0:
