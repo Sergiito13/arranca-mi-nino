@@ -50,3 +50,9 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
 - `assets/textures/ui/title-brush.svg`: vector original creado por el proyecto.
 - Tipografía: SystemFont de Godot (fuentes disponibles en el sistema); no se
   redistribuyen archivos de tipografía de terceros.
+- `assets/textures/ui/menu-landscape.png`: edición con IA de la referencia
+  aprobada por Sergio `docs/arte/Men__de_carreras_en_La_Palma-1.jpg`, sin
+  texto de opciones ni controles incrustados. Uso autorizado en el proyecto;
+  no se atribuye CC0 ni licencia de reutilización no confirmada.
+- `assets/textures/ui/menu-brush.svg` y `menu-icons.svg`: vectores originales
+  creados por el proyecto.

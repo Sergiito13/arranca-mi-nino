@@ -82,9 +82,52 @@ func _test_menu() -> void:
 	_check(current_scene != null and current_scene.name == &"Main", "Menu active")
 	if current_scene == null:
 		return
-	var play: Button = current_scene.get_node("%PlayButton")
-	_check(play.text == GameText.PLAY, "Spanish play button")
-	play.pressed.emit()
+	var menu: Control = current_scene as Control
+	var continue_button: MenuOption = menu.get_node("%ContinueButton")
+	var new_game: MenuOption = menu.get_node("%NewGameButton")
+	var load_game: MenuOption = menu.get_node("%LoadGameButton")
+	var settings: MenuOption = menu.get_node("%SettingsButton")
+	var credits: MenuOption = menu.get_node("%CreditsButton")
+	var quit_button: MenuOption = menu.get_node("%QuitButton")
+	var options: Array[MenuOption] = [continue_button, new_game, load_game, settings, credits, quit_button]
+	var expected: Array[String] = [GameText.CONTINUE_GAME, GameText.NEW_GAME, GameText.LOAD_GAME, GameText.SETTINGS, GameText.CREDITS, GameText.EXIT_GAME]
+	for index: int in range(options.size()):
+		_check(options[index].text == expected[index] and options[index].icon != null, "Native menu option: " + expected[index])
+	_check(continue_button.has_focus() and continue_button.highlighted, "Initial focus owns the yellow selection")
+	var status: Label = menu.get_node("%Status")
+	var saved: bool = not root.get_node("SaveSystem").load_progress().is_empty()
+	continue_button.pressed.emit()
+	_check(status.text == (GameText.RESUME_PENDING if saved else GameText.NO_SAVE_LONG), "Continue is honest about save support")
+	load_game.pressed.emit()
+	_check(current_scene == menu and not status.text.is_empty(), "Load does not create a fake save or enter gameplay")
+	settings.pressed.emit()
+	_check(status.text == GameText.SETTINGS_PENDING, "Settings clearly indicates next UI block")
+	credits.pressed.emit()
+	var credits_dialog: AcceptDialog = menu.get_node("%CreditsDialog")
+	_check(credits_dialog.visible and credits_dialog.dialog_text.contains("OpenStreetMap"), "Credits opens actual source attribution")
+	credits_dialog.hide()
+	quit_button.pressed.emit()
+	var quit_dialog: ConfirmationDialog = menu.get_node("%QuitDialog")
+	_check(quit_dialog.visible, "Exit requests confirmation")
+	quit_dialog.hide()
+	continue_button.grab_focus()
+	await process_frame
+	var down: InputEventKey = InputEventKey.new()
+	down.keycode = KEY_DOWN
+	down.pressed = true
+	Input.parse_input_event(down)
+	await process_frame
+	down.pressed = false
+	Input.parse_input_event(down)
+	_check(new_game.has_focus() and new_game.highlighted and not continue_button.highlighted, "Arrow navigation moves the brush with focus")
+	var enter: InputEventKey = InputEventKey.new()
+	enter.keycode = KEY_ENTER
+	enter.pressed = true
+	Input.parse_input_event(enter)
+	await process_frame
+	var enter_release: InputEventKey = InputEventKey.new()
+	enter_release.keycode = KEY_ENTER
+	Input.parse_input_event(enter_release)
 	await process_frame
 	await process_frame
 	_check(current_scene != null and current_scene.name == &"DrivingSession", "Play opens driving session")
