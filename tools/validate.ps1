@@ -24,5 +24,6 @@ function Invoke-CheckedGodot([string[]]$arguments) {
 
 Invoke-CheckedGodot @('--headless', '--editor', '--import', '--path', $root)
 Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/test_runner.gd')
+Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/time_route_coverage.gd')
 Invoke-CheckedGodot @('--headless', '--path', $root, '--quit-after', '4')
 Write-Output 'All phase 0 validation steps passed.'

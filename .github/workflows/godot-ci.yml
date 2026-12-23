@@ -43,4 +43,5 @@ jobs:
           }
           checked_godot --headless --editor --import --path .
           checked_godot --headless --path . --script res://tests/test_runner.gd
+          checked_godot --headless --path . --script res://tests/time_route_coverage.gd
           checked_godot --headless --path . --quit-after 4

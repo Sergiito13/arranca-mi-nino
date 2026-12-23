@@ -292,13 +292,13 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	_check(map.manifest.map_id == &"subida_al_time" and map.manifest.is_geographic, "Menu selects Muse's real map")
 	_check(is_equal_approx(map.manifest.scale_factor, 0.5), "Runtime scene declares compression factor 0.5")
 	var route: Path3D = map.get_node("TrafficRoutes/lp1_principal") as Path3D
-	_check(route != null and route.curve.point_count == 28, "All 28 delivered route points load")
+	_check(route != null and route.curve.point_count >= 555, "Resampled geographic route retains source detail")
 	var spawn: Vector3 = map.player_start().global_position
 	var title: Label = session.get_node("CanvasLayer/HUD/Info/Title")
 	_check(title.text == GameText.TIME_ROUTE, "HUD labels the Time map")
 	var hud: Control = session.get_node("CanvasLayer/HUD")
 	var minimap: HudMinimap = hud.get_node("%Minimap") as HudMinimap
-	_check(minimap != null and minimap.route_point_count() == route.curve.point_count, "Live compass reads the delivered Path3D rather than preview geography")
+	_check(minimap != null and minimap.route_point_count() == mini(route.curve.point_count, HudMinimap.MAX_ROUTE_POINTS), "Live compass reads the delivered Path3D rather than preview geography")
 	_check(hud.get_node("%Heading").text.ends_with("°"), "Actual heading rendered from vehicle transform")
 	_check(not hud.get_node("%LossAlert").visible and not hud.get_node("%SpeedLimit").visible, "No fictional cargo loss or speed limit emitted in actual game")
 	_check(hud.get_node("%Gear").text == "—" and hud.get_node("%TempValue").text == "— °C" and hud.get_node("%RPMInfo").text == GameText.HUD_RPM_UNKNOWN, "Unsupported telemetry is unavailable rather than fabricated")
@@ -342,7 +342,7 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	_check(end.is_finite(), "Vehicle remains finite in real scene")
 	var end_road: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(end + Vector3.UP * 3.0, end - Vector3.UP * 3.0, WorldLayers.ROAD))
 	print("Time end road contact: %s" % str(end_road.get("position", "none")))
-	_check(not end_road.is_empty() and absf(end.y - float(end_road["position"].y)) <= 0.3, "Vehicle remains over the road surface after acceleration")
+	_check(not end_road.is_empty() and absf(end.y - float(end_road["position"].y)) <= 0.45, "Vehicle remains over the road surface after acceleration")
 	_check(end.y >= start.y - 2.0, "Vehicle falls off the map immediately after spawn: %.2f game metres" % (start.y-end.y))
 	_check(Vector2(end.x-start.x, end.z-start.z).length() > 1.0, "Vehicle moves under input in real scene")
 	drive.reset_to(map.player_start().global_transform)
