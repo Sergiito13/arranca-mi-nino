@@ -18,7 +18,7 @@ el trabajo diario son los protagonistas. Vehículos genéricos, sin marcas reale
 3. Pulsa **F5** (ejecutar proyecto, no la escena actual). En Windows también puedes usar `./tools/play.ps1`.
    Título → Menú → Nueva partida o Continuar (si existe guardado válido) → Carga real → Conducción con HUD.
 4. Usa W/S/A/D o flechas; S/flecha abajo frena y, al parar, da marcha atrás.
-   R vuelve al punto de inicio; Esc vuelve al menú. Ajusta velocidad, giro y agarre en `game/vehicles/white_truck.tres` desde el inspector.
+   R vuelve al punto de inicio; Esc vuelve al menú. Mantén Q/E/C para mirar izquierda/derecha/atrás; mantén el botón derecho y mueve el ratón (o el stick derecho) para orbitar. Al soltar, la cámara vuelve suavemente. Ajusta velocidad, giro y agarre en `game/vehicles/white_truck.tres` desde el inspector.
 
 En el PC de Sergio se instaló la edición portátil exacta en
 %USERPROFILE%/dev-tools/Godot-4.7.2-stable. Ejecuta las comprobaciones locales

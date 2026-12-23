@@ -10,7 +10,7 @@ const SANDBOX: String = "Pista de prueba"
 const TIME_ROUTE: String = "Subida al Time"
 const LOAD_ERROR: String = "No se pudo abrir la pista."
 const SPEED_UNIT: String = "km/h"
-const DRIVE_CONTROLS: String = "WASD / flechas · R reiniciar · Esc menú"
+const DRIVE_CONTROLS: String = "WASD / flechas · R reiniciar · Esc menú\nQ/E/C mirar · Ratón derecho / stick derecho"
 
 const MAP_ERROR: String = "No se pudo cargar el mapa."
 const PRESS_ANY_BUTTON: String = "PULSA CUALQUIER BOTÓN"

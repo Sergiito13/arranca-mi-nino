@@ -109,8 +109,8 @@ func _update_pose() -> void:
 	_minimap.update_pose(pose)
 	var heading_deg: float = HudGeometry.heading_deg(pose)
 	_heading.text = "%s %03d°" % [HudGeometry.cardinal(heading_deg), posmod(roundi(heading_deg), 360)]
-	_tilt_bar.value = HudGeometry.tilt_deg(pose)
-	_tilt.text = "%d°" % roundi(HudGeometry.tilt_deg(pose))
+	_tilt_bar.value = _drive.inclination_degrees()
+	_tilt.text = "%d°" % roundi(_drive.inclination_degrees())
 
 func _update_speed(kmh: float) -> void:
 	_speed.text = str(roundi(kmh))

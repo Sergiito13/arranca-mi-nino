@@ -36,7 +36,7 @@ mallas generadas.
   muros, afloramientos y troncos. Hojas y marcas son decorativas. Las
   colisiones se derivan de las mismas mallas y admiten contacto en ambas
   caras. El punto de salida pertenece al carril derecho del punto
-  geográfico 225, dirigido hacia la subida.
+  geográfico 234, dirigido hacia la subida.
 - `tests/time_route_coverage.gd`: consulta física de centro y carriles
   en todas las muestras y puntos medios (15.147 rayos), además de
   2.524 consultas volumétricas del chasis real contra obstáculos.
@@ -47,5 +47,24 @@ mallas generadas.
   seguida de cámara independiente del valle y plano cenital. Las
   capturas van a `.godot/ui-review/` (no se versionan).
 
-La entrega no implementa misiones ni altera el HUD aprobado. El recorte
+La entrega no implementa misiones. El HUD conserva su distribución; la inclinación refleja la normal de suelo y los avisos muestran los controles de cámara. El recorte
 del mapa sigue siendo un tramo de prueba; no representa la isla completa.
+
+## Pulido de conducción y arte
+
+- El casco convexo biselado evita engancharse en las aristas de las facetas.
+  Los contactos de suelo no se clasifican como impactos de pared; los
+  obstáculos reales conservan sus colisiones y señales. Interpolación física
+  y visual de suspensión, sin desplazar el cuerpo físico artificialmente.
+- Colores, asfalto, roca, agua y cielo son materiales procedurales sin
+  texturas descargadas. La vegetación se divide en celdas de 150 m para
+  que el motor descarte las fuera del encuadre. Los muros se ajustan a
+  la altura local; las terrazas decorativas permanecen fuera del corredor.
+- Conducción fija de extremo a extremo: `./tools/validate.ps1 -FullRoute`.
+  La CI añade esta prueba; el modo local normal comprueba cobertura y cámara.
+- La cámara usa SpringArm3D con esfera de colisión, órbita temporal y recenter
+  suave. Q/E/C: vistas izquierda/derecha/atrás manteniendo la tecla. Botón
+  derecho del ratón + arrastre o stick derecho: órbita y vuelta al soltar.
+- `tools/capture_truck.gd` fotografía el modelo real en una horquilla de
+  inspección, y `tools/capture_drive_camera.gd` captura las vistas durante
+  la conducción con medición de fotogramas. No son escenas de previsualización.

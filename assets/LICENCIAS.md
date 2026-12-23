@@ -77,3 +77,13 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
 ## Reconstrucción procedimental del Time (23/12/2026)
 
 - `game/world/subida_al_time/generated/*.res` y la escena generada: geometría original del proyecto derivada del manifiesto ya atribuido de OpenStreetMap (ODbL 1.0) y Open-Meteo (CC BY 4.0). Se conserva el manifiesto sin alterar. El terreno interpolado no aumenta la precisión del DEM; el fondo fuera de cobertura, materiales y vegetación son artísticos. No se han descargado nuevos datos ni modelos.
+
+## Camioneta y arte procedimental (23/12/2026)
+
+- Modelo genérico original en `game/vehicles/truck_visual.gd` y
+  `truck_mesh_builder.gd`: proporciones basadas en las dimensiones y fotografías
+  aportadas por Sergio (referencia visual del vehículo cab-over 2008). No se
+  copian ni distribuyen fotografías, texturas, matrícula, logotipos o marcas.
+- Materiales de pintura, cielo, terreno, carretera y mar: shaders originales
+  del proyecto (`cab_paint.gdshader`, `diorama_*.gdshader`). Vegetación y
+  mampostería generadas por código; mismos datos geográficos atribuidos.

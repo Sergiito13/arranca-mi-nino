@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://game/driving_session.gd" id="1"]
 [ext_resource type="PackedScene" path="res://game/ui/driving_hud.tscn" id="2"]
@@ -25,6 +25,9 @@ fog_light_energy = 0.85
 fog_density = 0.00072
 fog_sky_affect = 0.0
 
+[sub_resource type="SphereShape3D" id="CameraVolume"]
+radius = 0.34
+
 [node name="DrivingSession" type="Node3D"]
 script = ExtResource("1")
 
@@ -42,18 +45,21 @@ shadow_blur = 2.2
 directional_shadow_max_distance = 185.0
 
 [node name="ChaseRig" type="Node3D" parent="."]
+physics_interpolation_mode = 2
 script = ExtResource("3")
 
 [node name="SpringArm" type="SpringArm3D" parent="ChaseRig"]
 position = Vector3(0, 2.0, 0)
 rotation_degrees = Vector3(-16, 0, 0)
-spring_length = 7.0
+spring_length = 7.35
+shape = SubResource("CameraVolume")
 collision_mask = 15
-margin = 0.2
+margin = 0.24
 
 [node name="Camera3D" type="Camera3D" parent="ChaseRig/SpringArm"]
 current = true
 fov = 63.0
+near = 0.09
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

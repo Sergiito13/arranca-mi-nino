@@ -2,6 +2,7 @@ extends SceneTree
 ## Capture the actual vehicle in the gameplay world with a temporary
 ## presentation camera. No game state, model, map or save is modified.
 var _output: String="user://"
+var _rear_only: bool=false
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -9,12 +10,24 @@ func _initialize() -> void:
 func _run() -> void:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--output="):_output=argument.trim_prefix("--output=")
+		elif argument=="--rear-only":_rear_only=true
 	if change_scene_to_file("res://game/driving_session.tscn")!=OK:quit(1);return
 	await process_frame
 	await process_frame
 	var session: Node3D=current_scene as Node3D
 	var truck: VehicleDrive=session.get("vehicle")
 	if truck==null:push_error("Vehicle unavailable");quit(1);return
+	# Inspection-only position on the real sunlit hairpin, not a gameplay spawn.
+	var map: MapRoot=session.get("active_map")
+	var route: Path3D=map.get_node("TrafficRoutes/lp1_principal")
+	var curve: Curve3D=route.curve
+	var point: int=920
+	var at: Vector3=curve.get_point_position(point)
+	var before: Vector3=curve.get_point_position(point-2)
+	var after: Vector3=curve.get_point_position(point+2)
+	var forward_at: Vector3=Vector3(after.x-before.x,0,after.z-before.z).normalized()
+	var lane: Vector3=at+Vector3(-forward_at.z,0,forward_at.x)*1.9+Vector3.UP*0.25
+	truck.reset_to(Transform3D(Basis.looking_at(forward_at,Vector3.UP),lane))
 	for tick: int in range(24):await physics_frame
 	(session.get_node("CanvasLayer") as CanvasLayer).visible=false
 	var camera:=Camera3D.new()
@@ -26,10 +39,11 @@ func _run() -> void:
 	var forward: Vector3=-pose.basis.z
 	var right: Vector3=pose.basis.x
 	var target: Vector3=pose.origin+Vector3.UP*1.07
-	var angles: Array[Vector3]=[forward*6.7-right*0.35+Vector3.UP*2.65,-right*6.2+Vector3.UP*2.25,-forward*6.7-right*0.35+Vector3.UP*2.60]
+	var angles: Array[Vector3]=[forward*6.7-right*0.35+Vector3.UP*2.65,right*6.2+Vector3.UP*2.25,-forward*6.7-right*0.35+Vector3.UP*2.60]
 	var names: Array[String]=["truck-front","truck-side","truck-rear"]
 	var space: PhysicsDirectSpaceState3D=truck.get_world_3d().direct_space_state
-	for i: int in range(angles.size()):
+	for i: int in [2] if _rear_only else range(angles.size()):
+		camera.fov=52.0 if i==2 else 43.0
 		var p: Vector3=pose.origin+angles[i]
 		var floor: Dictionary=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*30,p-Vector3.UP*20,WorldLayers.STATIC_MASK))
 		if not floor.is_empty():p.y=maxf(p.y,float(floor["position"].y)+1.4)

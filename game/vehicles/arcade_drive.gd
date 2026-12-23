@@ -53,6 +53,11 @@ func _physics_process(delta: float) -> void:
 	_touching_wall = wall
 	_publish_speed(actual_mps)
 
+func inclination_degrees() -> float:
+	if _chassis != null and _chassis.is_on_floor():
+		return rad_to_deg(acos(clampf(_chassis.get_floor_normal().dot(Vector3.UP),-1.0,1.0)))
+	return super.inclination_degrees()
+
 func _has_blocking_contact(direction: Vector3) -> bool:
 	# CharacterBody can report is_on_wall together with is_on_floor at a
 	# triangle seam. The actual collision normals are the authority.

@@ -30,12 +30,19 @@ func vehicle_transform() -> Transform3D:
 func steering_input() -> float:
 	return _steering
 
+func display_transform() -> Transform3D:
+	return body.get_global_transform_interpolated() if is_instance_valid(body) else global_transform
+
+func inclination_degrees() -> float:
+	return rad_to_deg(acos(clampf(vehicle_transform().basis.y.normalized().dot(Vector3.UP),-1.0,1.0)))
+
 func speed_kmh() -> float:
 	return _speed_kmh
 
 func reset_to(spawn: Transform3D) -> void:
 	if is_instance_valid(body):
 		body.global_transform = spawn
+		body.reset_physics_interpolation()
 	set_controls(0.0, 0.0, 0.0)
 	_speed_kmh = 0.0
 	speed_changed.emit(0.0)
