@@ -27,6 +27,9 @@ func set_controls(throttle: float, brake: float, steering: float) -> void:
 func vehicle_transform() -> Transform3D:
 	return body.global_transform if is_instance_valid(body) else global_transform
 
+func steering_input() -> float:
+	return _steering
+
 func speed_kmh() -> float:
 	return _speed_kmh
 

@@ -20,7 +20,7 @@ func _run() -> void:
 	var clearance_fail: int = 0
 	var clearance_checked: int = 0
 	var truck_shape := BoxShape3D.new()
-	truck_shape.size=Vector3(1.86,1.84,4.16)
+	truck_shape.size=Vector3(1.86,2.06,4.43)
 	var max_error: float = 0.0
 	for i: int in range(curve.point_count-1):
 		var a: Vector3 = curve.get_point_position(i)
@@ -57,7 +57,7 @@ func _run() -> void:
 				var p: Vector3=a+side_a*lane
 				var query := PhysicsShapeQueryParameters3D.new()
 				query.shape=truck_shape
-				query.transform=Transform3D(Basis.looking_at(da,Vector3.UP),p+Vector3.UP*1.05)
+				query.transform=Transform3D(Basis.looking_at(da,Vector3.UP),p+Vector3.UP*1.15)
 				query.collision_mask=WorldLayers.PROPS|WorldLayers.BUILDINGS
 				clearance_checked+=1
 				var hits: Array[Dictionary]=space.intersect_shape(query,4)
