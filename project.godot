@@ -7,6 +7,12 @@ config/name="¡Arranca, mi niño!"
 run/main_scene="res://game/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+GameState="*res://game/autoload/game_state.gd"
+SaveSystem="*res://game/autoload/save_system.gd"
+AudioManager="*res://game/autoload/audio_manager.gd"
+SceneLoader="*res://game/autoload/scene_loader.gd"
+
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720

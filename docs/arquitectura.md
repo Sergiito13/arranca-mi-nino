@@ -57,3 +57,13 @@ Las capas físicas quedan reservadas desde el inicio:
 La geometría de terreno y carretera no debe crear superficies colisionables
 superpuestas y coplanares. La máscara del vehículo incluirá 1–5, excluye
 los disparadores. La máscara de cámara incluye sólo obstáculos estáticos.
+
+## Arranque y guardado v1
+
+GameState sólo marca la sesión de conducción. SceneLoader resuelve escenas y
+transiciones sin que el menú gestione estado del juego. AudioManager mantiene
+el volumen maestro; no hay audio descargado. SaveSystem delega en SaveStore y
+SaveCodec, con formato JSON v1, contadores no negativos y límite de 4 KiB.
+El prototipo no guarda automáticamente; se verifica escritura/reemplazo con
+ficheros aislados en user://. Registros inválidos o versiones desconocidas
+no se usan ni se sobrescriben automáticamente. Todavía no hay economía.
