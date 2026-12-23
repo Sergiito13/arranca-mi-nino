@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://diohcd14thlj7"
+path="res://.godot/imported/terreno_alto.obj-7fbad0d7825666f2b67700a5db25ad36.mesh"
+
+[deps]
+
+files=["res://.godot/imported/terreno_alto.obj-7fbad0d7825666f2b67700a5db25ad36.mesh"]
+
+source_file="res://game/world/subida_al_time/terreno_alto.obj"
+dest_files=["res://.godot/imported/terreno_alto.obj-7fbad0d7825666f2b67700a5db25ad36.mesh", "res://.godot/imported/terreno_alto.obj-7fbad0d7825666f2b67700a5db25ad36.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

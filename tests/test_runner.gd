@@ -316,9 +316,15 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	var road_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(ray_from, ray_to, WorldLayers.ROAD))
 	var terrain_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(ray_from, ray_to, WorldLayers.TERRAIN))
 	var road_mesh: CollisionShape3D = map.get_node("Geometry/Roads/LP1/Collision")
-	var terrain_mesh: CollisionShape3D = map.get_node("Geometry/Terrain/Terreno/Collision")
+	var terrain_meshes: int = 0
+	var terrain_valid: bool = true
+	for child: Node in map.get_node("Geometry/Terrain").get_children():
+		if child is StaticBody3D:
+			terrain_meshes += 1
+			var collider: CollisionShape3D = child.get_node_or_null("Collision") as CollisionShape3D
+			terrain_valid = terrain_valid and collider != null and not collider.disabled and collider.shape is ConcavePolygonShape3D and (collider.shape as ConcavePolygonShape3D).get_faces().size() > 0
 	_check(road_mesh.shape is ConcavePolygonShape3D and (road_mesh.shape as ConcavePolygonShape3D).get_faces().size() > 0, "Road is supplied as a continuous triangle collider")
-	_check(terrain_mesh.shape is ConcavePolygonShape3D and (terrain_mesh.shape as ConcavePolygonShape3D).get_faces().size() > 0, "Terrain is supplied as a continuous triangle collider")
+	_check(terrain_meshes > 0 and terrain_valid, "Terrain bands have continuous triangle colliders")
 	print("Time spawn physical query: road=%s terrain=%s" % [str(road_hit.get("position", "none")), str(terrain_hit.get("position", "none"))])
 	_check(not road_hit.is_empty(), "Road collider exists below spawn")
 	if not road_hit.is_empty():
