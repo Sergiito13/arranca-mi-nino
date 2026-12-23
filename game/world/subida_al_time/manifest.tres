@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MapManifest" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/core/map_manifest.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+map_id = &"subida_al_time"
+is_geographic = true
+origin_declared = true
+origin_label = "Centro de la zona de la subida al Time, La Palma"
+origin_latitude_deg = 28.6625
+origin_longitude_deg = -17.9375
+origin_elevation_m = 276.0
+origin_elevation_datum = "Open-Meteo elevation model, metres above sea level"
+scale_factor = 0.5
+source_credits = PackedStringArray("OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright, LP-1 road geometry and building footprints downloaded 2026-12-23, transformed to local metric frame and compressed x0.5", "Open-Meteo elevation API, https://open-meteo.com, terrain and road elevations sampled 2026-12-23")
