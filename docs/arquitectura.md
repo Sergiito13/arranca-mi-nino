@@ -94,3 +94,15 @@ La UI mantiene un borrador: Aplicar guarda y activa; Restablecer solo modifica
 el borrador y Esc descarta cambios pendientes. Juego, Audio, Controles y
 Accesibilidad son secciones reservadas, sin controles ficticios. El ensayo
 `tests/video_display_smoke.gd` necesita una pantalla real y no escribe ajustes.
+
+## Pantallas de carga (UI-1.4)
+
+LoadingCatalog selecciona cuatro LoadingCard (.tres) de forma rotativa; las
+ilustraciones son decorativas y el destino real permanece indicado por separado.
+SceneLoader no precarga el mapa al iniciar la app. La pantalla mide dos etapas:
+sesión pequeña (hilo principal) y mapa (ResourceLoader en segundo plano); la
+barra no mide bytes ni ETA. Solo llega a 100% al tener ambos recursos listos.
+Se evitó una retención de RefCounted reproducida en Godot 4.7.2 al cargar los
+scripts de la sesión en un worker; la carga del mapa aislada no la reproduce.
+Las capturas de las cuatro variantes usan valores de ejemplo únicamente en el
+modo explícito de vista previa, no en la ejecución del juego.

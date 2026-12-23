@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoadingCard" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/core/loading_card.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/loading-time.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+card_id = &"time"
+artwork = ExtResource("2")
+area = "LP-1  /  LA PALMA"
+headline = "SUBIDA AL TIME"
+tip = "Frena antes de la curva para proteger la carga."

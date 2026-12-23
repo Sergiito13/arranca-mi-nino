@@ -61,3 +61,10 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
   fondo sin controles incrustados. Uso autorizado en el proyecto, sin afirmar
   CC0 ni licencia de reutilización no confirmada.
 - `assets/textures/ui/settings-icons.svg` y `slider-knob.svg`: vectores originales.
+- `assets/textures/ui/loading-time.png`, `loading-clouds.png`,
+  `loading-fajana.png` y `loading-tajogaite.png`: ediciones con IA de las
+  correspondientes referencias visuales aprobadas por Sergio en `docs/arte/`
+  (Subida al Time, mar de nubes, lava negra y Tajogaite histórico 2021).
+  Solo ilustraciones, sin textos ni controles. Uso autorizado para el juego;
+  no se atribuye CC0 ni licencia de reutilización no confirmada.
+- `assets/textures/ui/loading-truck.svg` y `location-pin.svg`: vectores originales.

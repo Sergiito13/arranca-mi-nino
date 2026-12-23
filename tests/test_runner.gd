@@ -23,6 +23,7 @@ func _run() -> void:
 	_test_map()
 	await _test_title()
 	await _test_settings()
+	await _test_loading_previews()
 	await _test_menu()
 	print("Phase 0: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures else 0)
@@ -145,6 +146,37 @@ func _test_settings() -> void:
 	release.keycode = KEY_ESCAPE
 	Input.parse_input_event(release)
 	_check(current_scene != null and current_scene.name == &"Main", "Esc returns to native main menu")
+func _test_loading_previews() -> void:
+	_check(LoadingCatalog.count() == 4, "Four approved loading landscapes")
+	var ids: Array[StringName] = []
+	for index: int in range(LoadingCatalog.count()):
+		var card: LoadingCard = LoadingCatalog.card(index)
+		_check(card != null and card.artwork != null and not card.headline.is_empty() and not card.tip.is_empty(), "Loading card has actual art, location and tip")
+		if card != null:
+			ids.append(card.card_id)
+	var unique_ids: Dictionary = {}
+	for id: StringName in ids:
+		unique_ids[id] = true
+	_check(unique_ids.size() == 4, "Loading card IDs are unique")
+	var invalid_job: ResourceLoadJob = ResourceLoadJob.new()
+	_check(invalid_job.begin(["res://game/not_a_real_scene.tscn"]) == ERR_FILE_NOT_FOUND and not invalid_job.complete, "Invalid scene rejects before threaded loading")
+	invalid_job = null
+	_check(change_scene_to_file("res://game/ui/loading_screen.tscn") == OK, "Loading layout can be inspected without entering gameplay")
+	await process_frame
+	await process_frame
+	var view: Control = current_scene as Control
+	_check(view != null and view.name == &"LoadingScreen", "Native loading scene is active")
+	if view == null or view.name != &"LoadingScreen":
+		return
+	view.call("present_preview", 0, 0.0)
+	var bar: ProgressBar = view.get_node("%Progress")
+	var truck: TextureRect = view.get_node("%Truck")
+	var before: float = truck.position.x
+	view.call("present_preview", 2, 0.65)
+	_check((view.get("active_card") as LoadingCard).card_id == &"fajana" and is_equal_approx(bar.value, 65.0), "Preview swaps real art and reports selected sample")
+	_check(truck.position.x > before and view.get_node("%Percent").text == "65 %", "Truck follows displayed progress")
+	view.call("present_preview", 3, 1.5)
+	_check(is_equal_approx(bar.value, 100.0) and view.get_node("%Destination").text == GameText.LOADING_PREVIEW, "Preview clamps progress and is explicitly labelled")
 func _test_menu() -> void:
 	_check(change_scene_to_file("res://game/main.tscn") == OK, "Open menu")
 	await process_frame
@@ -198,6 +230,18 @@ func _test_menu() -> void:
 	Input.parse_input_event(enter_release)
 	await process_frame
 	await process_frame
+	_check(current_scene != null and current_scene.name == &"LoadingScreen", "New game enters native loading scene before driving")
+	var saw_loading: bool = current_scene != null and current_scene.name == &"LoadingScreen"
+	var max_progress: float = 0.0
+	for tick: int in range(360):
+		if current_scene != null and current_scene.name == &"DrivingSession":
+			break
+		if current_scene != null and current_scene.name == &"LoadingScreen":
+			saw_loading = true
+			var loaded_bar: ProgressBar = current_scene.get_node("%Progress")
+			max_progress = maxf(max_progress, loaded_bar.value)
+		await process_frame
+	_check(saw_loading and max_progress >= 100.0, "Real threaded load reaches complete before changing scenes")
 	_check(current_scene != null and current_scene.name == &"DrivingSession", "Play opens driving session")
 	if current_scene == null or current_scene.name != &"DrivingSession":
 		return

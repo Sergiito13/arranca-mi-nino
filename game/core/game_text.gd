@@ -61,3 +61,8 @@ const UNSAVED_SETTINGS: String = "Cambios sin aplicar."
 const SETTINGS_ERROR: String = "No se pudieron guardar los ajustes."
 const SETTINGS_APPLIED: String = "Ajustes aplicados y guardados."
 const SETTINGS_RESET_DRAFT: String = "Valores restablecidos; pulsa Aplicar para guardarlos."
+
+const LOADING_DESTINATION: String = "CARGANDO: SUBIDA AL TIME"
+const LOADING_READY: String = "PREPARANDO LA SALIDA…"
+const LOADING_FAILED: String = "NO SE PUDO CARGAR LA ESCENA."
+const LOADING_PREVIEW: String = "VISTA PREVIA · DESTINO: SUBIDA AL TIME"
