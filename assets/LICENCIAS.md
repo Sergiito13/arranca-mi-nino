@@ -40,3 +40,13 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
 - Archivos derivados: `game/world/subida_al_time/subida_al_time.tscn`,
   `game/world/subida_al_time/manifest.tres`,
   `game/world/subida_al_time/manifiesto-mapa.json`.
+
+## UI-1 — pantalla de título
+
+- `assets/textures/ui/title-warehouse.png`: edición con IA de la referencia
+  aprobada por Sergio `docs/arte/Amanecer_en_la_plantaci_n_bananera-1.jpg`.
+  Solo ilustración y marca del juego, sin instrucciones UI incrustadas. Uso en
+  este proyecto autorizado; no se atribuye CC0 ni licencia de reutilización no confirmada.
+- `assets/textures/ui/title-brush.svg`: vector original creado por el proyecto.
+- Tipografía: SystemFont de Godot (fuentes disponibles en el sistema); no se
+  redistribuyen archivos de tipografía de terceros.

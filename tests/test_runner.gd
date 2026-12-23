@@ -21,6 +21,7 @@ func _run() -> void:
 	_check(main_scene != null, "Main scene must load")
 	_test_save()
 	_test_map()
+	await _test_title()
 	await _test_menu()
 	print("Phase 0: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures else 0)
@@ -41,6 +42,39 @@ func _test_save() -> void:
 	_check(SaveStore.read(path) == record, "Invalid write must preserve old save")
 	DirAccess.remove_absolute(path)
 
+func _test_title() -> void:
+	var title_path: String = ProjectSettings.get_setting("application/run/main_scene")
+	_check(title_path == "res://game/ui/title_screen.tscn", "Game boots into the title scene")
+	_check(change_scene_to_file(title_path) == OK, "Title scene opens")
+	await process_frame
+	await process_frame
+	var title: Control = current_scene as Control
+	_check(title != null and title.name == &"TitleScreen", "Title scene is active")
+	if title == null or title.name != &"TitleScreen":
+		return
+	var prompt: Button = title.get_node("%ContinuePrompt")
+	_check(prompt.text == GameText.PRESS_ANY_BUTTON, "Title has native Spanish prompt")
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	_check(not bool(title.call("_is_continue_input", motion)), "Pointer motion never skips title")
+	var release: InputEventKey = InputEventKey.new()
+	release.keycode = KEY_ENTER
+	_check(not bool(title.call("_is_continue_input", release)), "Key release never skips title")
+	var click: InputEventMouseButton = InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	_check(bool(title.call("_is_continue_input", click)), "Mouse click opens title gate")
+	var joy: InputEventJoypadButton = InputEventJoypadButton.new()
+	joy.button_index = JOY_BUTTON_A
+	joy.pressed = true
+	_check(bool(title.call("_is_continue_input", joy)), "Joypad button opens title gate")
+	var key: InputEventKey = InputEventKey.new()
+	key.keycode = KEY_ENTER
+	key.pressed = true
+	Input.parse_input_event(key)
+	await process_frame
+	await process_frame
+	Input.parse_input_event(release)
+	_check(current_scene != null and current_scene.name == &"Main", "Actual keyboard press transitions to main menu")
 func _test_menu() -> void:
 	_check(change_scene_to_file("res://game/main.tscn") == OK, "Open menu")
 	await process_frame
