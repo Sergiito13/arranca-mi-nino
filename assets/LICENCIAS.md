@@ -35,7 +35,8 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
   Transformación: marco métrico local, compresión uniforme x0.5, casas low poly
   generadas por código sobre cada huella.
 - Open-Meteo elevation API: elevaciones de terreno y carretera muestreadas el
-  2026-12-23. https://open-meteo.com
+  2026-12-23. Datos bajo CC BY 4.0 según https://open-meteo.com/en/terms ;
+  atribución: «Elevation data by Open-Meteo.com».
 - Archivos derivados: `game/world/subida_al_time/subida_al_time.tscn`,
   `game/world/subida_al_time/manifest.tres`,
   `game/world/subida_al_time/manifiesto-mapa.json`.
