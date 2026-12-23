@@ -648,10 +648,11 @@ anchor_left = 1
 anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
-offset_left = -523.0
-offset_top = -214.0
-offset_right = -181.0
-offset_bottom = -22.0
+offset_left = -400.24
+offset_top = -162.31
+offset_right = -58.24
+offset_bottom = 29.69
+scale = Vector2(0.77, 0.77)
 mouse_filter = 2
 
 [node name="Panel" type="Panel" parent="Metrics"]
@@ -810,10 +811,11 @@ anchor_left = 1
 anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
-offset_left = -250.0
-offset_top = -250.0
-offset_right = -11.0
-offset_bottom = -11.0
+offset_left = -190.03
+offset_top = -190.03
+offset_right = 48.97
+offset_bottom = 48.97
+scale = Vector2(0.77, 0.77)
 mouse_filter = 2
 
 [node name="Dial" type="Control" parent="SpeedPanel"]
@@ -897,10 +899,11 @@ anchor_left = 1
 anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
-offset_left = -282.0
-offset_top = -283.0
-offset_right = -224.0
-offset_bottom = -225.0
+offset_left = -214.67
+offset_top = -215.44
+offset_right = -156.67
+offset_bottom = -157.44
+scale = Vector2(0.77, 0.77)
 mouse_filter = 2
 
 [node name="Panel" type="Panel" parent="SpeedLimit"]
