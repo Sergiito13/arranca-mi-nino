@@ -10375,12 +10375,12 @@ mesh = SubResource("BoxBuilding")
 shape = SubResource("UnitShape")
 
 [node name="PlayerStart" type="Marker3D" parent="."]
-transform = Transform3D(-0.0062, 0, -1.0000, 0, 1, 0, 1.0000, 0, -0.0062, -20.55, -43.90, 521.51)
+transform = Transform3D(0.1607, 0, 0.9870, 0, 1, 0, -0.9870, 0, 0.1607, -23.98, -43.90, 522.07)
 
 [node name="PickupMarkers" type="Node3D" parent="."]
 
 [node name="finca_platanos" type="Marker3D" parent="PickupMarkers"]
-position = Vector3(-20.55, -43.90, 521.51)
+position = Vector3(-23.98, -43.90, 522.07)
 
 [node name="DeliveryMarkers" type="Node3D" parent="."]
 
