@@ -106,3 +106,16 @@ Se evitó una retención de RefCounted reproducida en Godot 4.7.2 al cargar los
 scripts de la sesión en un worker; la carga del mapa aislada no la reproduce.
 Las capturas de las cuatro variantes usan valores de ejemplo únicamente en el
 modo explícito de vista previa, no en la ejecución del juego.
+
+## HUD de conducción (UI-1.5)
+
+DrivingHUD es una escena independiente. Lee velocidad y pose de VehicleDrive,
+la brújula usa X este / -Z norte y dibuja un esquema recortado de los Path3D
+entregados por MapRoot (no constituye navegación GPS). El origen del mapa y la
+física son los mismos. HudExample (.tres) contiene exclusivamente datos de
+presentación de misión, temporizador, pago, daños y carga; se marcan como
+EJEMPLO, no se escriben en partidas ni se contabilizan. RPM, marcha y temperatura
+no existen todavía en el adaptador y se muestran como no disponibles en vivo.
+La escena de revisión hud_preview.tscn usa una ilustración distinta del mapa
+real y permite evaluar ruedas, inclinación, aviso de pérdida y límite ficticios
+sin implementar mecánicas. En el HUD real no se disparan avisos de pérdida falsos.

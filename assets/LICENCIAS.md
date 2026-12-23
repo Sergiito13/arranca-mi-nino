@@ -68,3 +68,8 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
   Solo ilustraciones, sin textos ni controles. Uso autorizado para el juego;
   no se atribuye CC0 ni licencia de reutilización no confirmada.
 - `assets/textures/ui/loading-truck.svg` y `location-pin.svg`: vectores originales.
+- `assets/textures/ui/hud-preview-art.png`: edición con IA de la referencia
+  aprobada por Sergio `docs/arte/Br_jula_y_tablero_del_cami_n_bananero.jpg`.
+  Fondo artístico de revisión visual, exclusivamente en la escena de prueba
+  `hud_preview.tscn`; no se usa en la conducción ni representa el mapa real.
+- `assets/textures/ui/hud-icons.svg`: vectores originales creados por el proyecto.

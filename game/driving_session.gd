@@ -3,7 +3,7 @@ extends Node3D
 @export var vehicle_scene: PackedScene = preload("res://game/vehicles/white_truck.tscn")
 
 @onready var _map_slot: Node3D = $MapSlot
-@onready var _map_error: Label = %MapError
+@onready var _map_error: Label = $CanvasLayer/HUD.get_node("%MapError") as Label
 @onready var _camera: ChaseCamera = $ChaseRig
 @onready var _hud: DrivingHUD = $CanvasLayer/HUD
 
@@ -31,6 +31,7 @@ func _ready() -> void:
 		return
 	_map_slot.add_child(active_map)
 	_hud.set_map_title(GameText.TIME_ROUTE if active_map.manifest.map_id == &"subida_al_time" else GameText.SANDBOX)
+	_hud.bind_map(active_map)
 	if vehicle_scene == null:
 		_map_error.text = tr(GameText.LOAD_ERROR)
 		return

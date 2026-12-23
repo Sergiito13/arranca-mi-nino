@@ -24,6 +24,7 @@ func _run() -> void:
 	await _test_title()
 	await _test_settings()
 	await _test_loading_previews()
+	await _test_hud_preview()
 	await _test_menu()
 	print("Phase 0: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures else 0)
@@ -177,6 +178,27 @@ func _test_loading_previews() -> void:
 	_check(truck.position.x > before and view.get_node("%Percent").text == "65 %", "Truck follows displayed progress")
 	view.call("present_preview", 3, 1.5)
 	_check(is_equal_approx(bar.value, 100.0) and view.get_node("%Destination").text == GameText.LOADING_PREVIEW, "Preview clamps progress and is explicitly labelled")
+func _test_hud_preview() -> void:
+	_check(is_zero_approx(HudGeometry.heading_deg(Transform3D.IDENTITY)), "Identity points geographically north")
+	_check(is_equal_approx(HudGeometry.heading_deg(Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3.ZERO)), 90.0), "East is 90 degrees")
+	_check(is_equal_approx(HudGeometry.heading_deg(Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3.ZERO)), 270.0), "West is 270 degrees")
+	var intersection: PackedVector2Array = HudGeometry.clip_segment(Vector2(-20, 0), Vector2(20, 0), 10)
+	_check(intersection.size() == 2 and intersection[0].is_equal_approx(Vector2(-10, 0)) and intersection[1].is_equal_approx(Vector2(10, 0)), "Map clips road crossing disk with both endpoints outside")
+	_check(HudGeometry.clip_segment(Vector2(-20, 20), Vector2(20, 20), 10).is_empty(), "Map does not draw a remote segment")
+	_check(HudGeometry.cardinal(279.0) == "O" and HudGeometry.cardinal(359.0) == "N", "Spanish cardinal heading wraps correctly")
+	_check(HudGeometry.clip_segment(Vector2.ZERO, Vector2.ONE, 0).is_empty(), "Invalid map radius is rejected")
+	_check(change_scene_to_file("res://game/ui/hud_preview.tscn") == OK, "HUD artwork review uses independent scene")
+	await process_frame
+	await process_frame
+	var view: Control = current_scene as Control
+	if view == null or view.name != &"HudPreview":
+		_check(false, "HUD preview scene is missing")
+		return
+	var hud: Control = view.get_node("HUD")
+	_check(bool(hud.get("preview_mode")) and hud.get_node("%Hint").text == GameText.HUD_PREVIEW, "Fixture data explicitly labeled preview")
+	_check(hud.get_node("%Speed").text == "48" and hud.get_node("%Gear").text == "3", "Preview shows example speed and gear")
+	_check(hud.get_node("%VehicleBar").value == 86.0 and hud.get_node("%CargoBar").value == 72.0, "Example status bars native and bounded")
+	_check(hud.get_node("%LossAlert").visible and hud.get_node("%SpeedLimit").visible, "Example cargo loss and speed limit only displayed in review")
 func _test_menu() -> void:
 	_check(change_scene_to_file("res://game/main.tscn") == OK, "Open menu")
 	await process_frame
@@ -274,6 +296,13 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	var spawn: Vector3 = map.player_start().global_position
 	var title: Label = session.get_node("CanvasLayer/HUD/Info/Title")
 	_check(title.text == GameText.TIME_ROUTE, "HUD labels the Time map")
+	var hud: Control = session.get_node("CanvasLayer/HUD")
+	var minimap: HudMinimap = hud.get_node("%Minimap") as HudMinimap
+	_check(minimap != null and minimap.route_point_count() == route.curve.point_count, "Live compass reads the delivered Path3D rather than preview geography")
+	_check(hud.get_node("%Heading").text.ends_with("°"), "Actual heading rendered from vehicle transform")
+	_check(not hud.get_node("%LossAlert").visible and not hud.get_node("%SpeedLimit").visible, "No fictional cargo loss or speed limit emitted in actual game")
+	_check(hud.get_node("%Gear").text == "—" and hud.get_node("%TempValue").text == "— °C" and hud.get_node("%RPMInfo").text == GameText.HUD_RPM_UNKNOWN, "Unsupported telemetry is unavailable rather than fabricated")
+	_check(hud.get_node("%MissionExample").text == GameText.HUD_MISSION_EXAMPLE and hud.get_node("%StatusExample").text == GameText.HUD_STATUS_EXAMPLE, "Sample mission and damage data labelled")
 	var drive: VehicleDrive = session.get_node_or_null("WhiteTruck") as VehicleDrive
 	_check(drive != null and drive.is_configured(), "Real map spawns the existing vehicle")
 	if drive == null:

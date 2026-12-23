@@ -8,6 +8,7 @@ func _capture() -> void:
 	var scene_path: String = "res://game/ui/title_screen.tscn"
 	var output_path: String = "user://ui-preview.png"
 	var loading_previews: bool = false
+	var drive_sample: bool = false
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--scene="):
 			scene_path = argument.trim_prefix("--scene=")
@@ -15,6 +16,8 @@ func _capture() -> void:
 			output_path = argument.trim_prefix("--output=")
 		elif argument == "--loading-previews":
 			loading_previews = true
+		elif argument == "--drive-sample":
+			drive_sample = true
 	if not scene_path.begins_with("res://game/") or change_scene_to_file(scene_path) != OK:
 		push_error("Unable to load requested UI scene")
 		quit(1)
@@ -41,6 +44,15 @@ func _capture() -> void:
 			print("Saved Godot viewport %s to %s" % [preview.get_size(), path])
 		quit()
 		return
+	if drive_sample:
+		if current_scene == null or current_scene.name != &"DrivingSession":
+			push_error("Drive sample requires the real driving session")
+			quit(1)
+			return
+		Input.action_press(&"accelerate")
+		for tick: int in range(75):
+			await physics_frame
+		Input.action_release(&"accelerate")
 	await RenderingServer.frame_post_draw
 	var frame: Image = root.get_texture().get_image()
 	if frame == null or frame.is_empty() or frame.save_png(output_path) != OK:

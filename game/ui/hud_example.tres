@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="HudExample" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/core/hud_example.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+mission = "Entrega los plátanos"
+distance_km = 1.4
+reward_eur = 180
+remaining_seconds = 168
+vehicle_percent = 86
+cargo_percent = 72
+weight_kg = 72
+capacity_kg = 100
+preview_speed_kmh = 48
+preview_rpm = 3.2
+preview_gear = 3
+preview_tilt_deg = 18
+preview_temperature_c = 88
+preview_next_turn_m = 80
+preview_speed_limit = 40
+preview_lost_kg = 3

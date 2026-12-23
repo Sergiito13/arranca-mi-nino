@@ -1,7 +1,7 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://game/driving_session.gd" id="1"]
-[ext_resource type="Script" path="res://game/ui/driving_hud.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/ui/driving_hud.tscn" id="2"]
 [ext_resource type="Script" path="res://game/vehicles/chase_camera.gd" id="3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
@@ -19,22 +19,6 @@ sky = SubResource("Sky")
 ambient_light_source = 3
 ambient_light_color = Color(0.9, 0.78, 0.63, 1)
 ambient_light_energy = 0.7
-
-[sub_resource type="StyleBoxFlat" id="HUDPanel"]
-bg_color = Color(0.05, 0.11, 0.09, 0.87)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.96, 0.76, 0.22, 0.9)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
-content_margin_left = 22.0
-content_margin_top = 12.0
-content_margin_right = 22.0
-content_margin_bottom = 12.0
 
 [node name="DrivingSession" type="Node3D"]
 script = ExtResource("1")
@@ -66,102 +50,4 @@ fov = 63.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="HUD" type="Control" parent="CanvasLayer"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("2")
-
-[node name="Info" type="VBoxContainer" parent="CanvasLayer/HUD"]
-layout_mode = 1
-offset_left = 24.0
-offset_top = 16.0
-offset_right = 240.0
-offset_bottom = 126.0
-theme_override_constants/separation = 5
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="CanvasLayer/HUD/Info"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.08, 0.12, 0.10, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 25
-
-[node name="BackButton" type="Button" parent="CanvasLayer/HUD/Info"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(180, 36)
-layout_mode = 2
-focus_mode = 0
-
-[node name="SpeedPanel" type="PanelContainer" parent="CanvasLayer/HUD"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -192.0
-offset_top = -126.0
-offset_right = -24.0
-offset_bottom = -18.0
-grow_horizontal = 0
-grow_vertical = 0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("HUDPanel")
-
-[node name="SpeedStack" type="VBoxContainer" parent="CanvasLayer/HUD/SpeedPanel"]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Speed" type="Label" parent="CanvasLayer/HUD/SpeedPanel/SpeedStack"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.81, 0.24, 1)
-theme_override_font_sizes/font_size = 42
-horizontal_alignment = 1
-
-[node name="Unit" type="Label" parent="CanvasLayer/HUD/SpeedPanel/SpeedStack"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 17
-horizontal_alignment = 1
-
-[node name="Hint" type="Label" parent="CanvasLayer/HUD"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -350.0
-offset_top = -42.0
-offset_right = 350.0
-offset_bottom = -12.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_outline_color = Color(0.08, 0.12, 0.10, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 17
-horizontal_alignment = 1
-
-[node name="MapError" type="Label" parent="CanvasLayer/HUD"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -36.0
-offset_right = 280.0
-offset_bottom = 36.0
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 28
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("2")]
