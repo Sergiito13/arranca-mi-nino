@@ -1,15 +1,17 @@
-# Godot 4
+# Generated Godot caches, imported binaries and local export credentials.
 .godot/
-*.import
-export.cfg
-export_presets.cfg
+.export/
+build/
+*.tmp
+*.log
 
-# Mono / .NET (si se usa)
-.mono/
-data_*/
-mono_crash.*.json
+# Keep source .import options, script .uid files and export presets versioned.
+# Credentials must remain outside source control.
+export_credentials.cfg
+.env
+.env.*
 
-# Sistema operativo y editores
+# IDE and OS
 .DS_Store
 Thumbs.db
 .vscode/

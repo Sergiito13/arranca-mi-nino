@@ -1,0 +1,19 @@
+* text=auto
+*.gd text eol=lf
+*.gdshader text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.uid text eol=lf
+*.godot text eol=lf
+*.import text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.webp -text
+*.ogg -text
+*.wav -text
+*.glb -text
+*.ttf -text
+*.otf -text
