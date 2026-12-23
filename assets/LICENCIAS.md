@@ -87,3 +87,7 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
 - Materiales de pintura, cielo, terreno, carretera y mar: shaders originales
   del proyecto (`cab_paint.gdshader`, `diorama_*.gdshader`). Vegetación y
   mampostería generadas por código; mismos datos geográficos atribuidos.
+- Los paneles de curva, reflectores, puertas, contraventanas, matorral,
+  aves del paraíso, piñas independientes y acabado de la camioneta son
+  geometría y materiales originales generados por código. No se añaden
+  archivos de terceros ni se modifican las atribuciones del mapa.

@@ -26,11 +26,12 @@ mallas generadas.
   (417 × 593; 492.544 triángulos). Esto añade densidad visual, no precisión
   topográfica. Fuera de la cobertura norte se mezcla terreno artístico,
   no datos geográficos medidos. Colores por altura, pendiente y ruido
-  determinista; envolvente de altura continua cerca del asfalto.
+  determinista, con una franja de suelo seco junto a la vía. Las alturas y
+  la superficie física de los dos carriles se conservan.
 - 771 de 795 huellas de edificio originales: se omiten 24 que interfieren
   con la calzada ampliada. Las demás conservan la huella y posición XY;
-  altura, fachadas y tejados se infieren artísticamente. Las plataneras,
-  pinos y muros también son decoración procedimental, no inventarios
+  altura, puertas, contraventanas y cubiertas se infieren artísticamente.
+  Las plataneras, pinos y muros también son decoración procedimental, no inventarios
   georreferenciados. No se incorporan assets descargados.
 - Capa 1 terreno, 2 calzada y arcenes, 3 edificios, 4 parapetos,
   muros, afloramientos y troncos. Hojas y marcas son decorativas. Las
@@ -57,9 +58,15 @@ del mapa sigue siendo un tramo de prueba; no representa la isla completa.
   obstáculos reales conservan sus colisiones y señales. Interpolación física
   y visual de suspensión, sin desplazar el cuerpo físico artificialmente.
 - Colores, asfalto, roca, agua y cielo son materiales procedurales sin
-  texturas descargadas. La vegetación se divide en celdas de 150 m para
-  que el motor descarte las fuera del encuadre. Los muros se ajustan a
+  texturas descargadas. La vegetación se divide en celdas de 150 m
+  para descartar las que quedan fuera del encuadre. Los muros se ajustan a
   la altura local; las terrazas decorativas permanecen fuera del corredor.
+- Los 69 paneles de curva se apoyan en el terreno o sobre el parapeto.
+  Las marcas y la fábrica de piedra usan la distancia a lo largo de la LP-1.
+  Los arbustos y aves del paraíso se almacenan en 57 celdas que crean sus
+  MultiMesh al cargar. El modo sin pantalla de Godot descarta los datos
+  de instancia si se escriben directamente en el búfer durante el horneado.
+  La prueba de cobertura verifica el apoyo de las 5.117 plantas.
 - Conducción fija de extremo a extremo: `./tools/validate.ps1 -FullRoute`.
   La CI añade esta prueba; el modo local normal comprueba cobertura y cámara.
 - La cámara usa SpringArm3D con esfera de colisión, órbita temporal y recenter
@@ -68,3 +75,7 @@ del mapa sigue siendo un tramo de prueba; no representa la isla completa.
 - `tools/capture_truck.gd` fotografía el modelo real en una horquilla de
   inspección, y `tools/capture_drive_camera.gd` captura las vistas durante
   la conducción con medición de fotogramas. No son escenas de previsualización.
+- Para las fotos de inspección de la costa y el valle, ejecutar
+  `tools/capture_time_diorama.gd` con `-- --landmarks --output=<carpeta>`.
+  Ese modo aparca el vehículo en muestras concretas. La prueba de conducción
+  normal sigue saliendo de PlayerStart.

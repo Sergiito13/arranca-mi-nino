@@ -39,7 +39,7 @@ func frustum(base: Vector3, bottom: float, top: float, height: float, count: int
 		quad(lower[i],lower[k],upper[k],upper[i],color.lightened(float(i%3)*0.035),outward)
 		triangle(upper[i],upper[k],base+Vector3.UP*height,color,Vector3.UP)
 
-func mesh() -> ArrayMesh:
+func mesh(uv_by_position: Dictionary[Vector3,Vector2] = {}) -> ArrayMesh:
 	var result := ArrayMesh.new()
 	if vertices.is_empty():
 		return result
@@ -48,6 +48,11 @@ func mesh() -> ArrayMesh:
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_COLOR] = colors
+	if not uv_by_position.is_empty():
+		var uv := PackedVector2Array()
+		for position: Vector3 in vertices:
+			uv.append(uv_by_position[position])
+		arrays[Mesh.ARRAY_TEX_UV] = uv
 	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return result
 

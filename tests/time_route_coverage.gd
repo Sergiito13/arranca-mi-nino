@@ -66,6 +66,34 @@ func _run() -> void:
 					if clearance_fail<=12: print("CLEARANCE sample=%d lane=%.1f p=%s node=%s" % [i,lane,p,hits[0]["collider"].name])
 	print("Truck clearance: %d box queries, %d overlaps" % [clearance_checked,clearance_fail])
 	print("ROUTE coverage: %d checks; road failures %d; terrain intrusions %d; obstacle intrusions %d; max road-height error %.3f m" % [checked,cover_fail,terrain_fail,obstacle_fail,max_error])
+	var dressing_fail: int = _check_plant_batches(map, space)
 	map.queue_free()
 	await process_frame
-	quit(0 if cover_fail+terrain_fail+obstacle_fail+clearance_fail==0 else 1)
+	quit(0 if cover_fail+terrain_fail+obstacle_fail+clearance_fail+dressing_fail==0 else 1)
+
+func _check_plant_batches(map: MapRoot, space: PhysicsDirectSpaceState3D) -> int:
+	# A headless bake must retain real placement data, including the transforms
+	# that a dummy rendering backend cannot read back from a MultiMesh.
+	var failures: int = 0
+	var total: int = 0
+	for group: String in ["Shrubs", "Strelitzia"]:
+		var plants: Node = map.get_node("Geometry/Props/" + group)
+		if plants == null or plants.get_child_count() == 0:
+			failures += 1
+			continue
+		for patch: MultiMeshInstance3D in plants.get_children():
+			var poses: Array[Transform3D] = patch.get("placements")
+			if poses.is_empty() or patch.multimesh == null or patch.multimesh.instance_count != poses.size():
+				failures += 1
+				continue
+			for pose: Transform3D in poses:
+				total += 1
+				var p: Vector3 = pose.origin
+				var ray := PhysicsRayQueryParameters3D.create(p + Vector3.UP, p - Vector3.UP, WorldLayers.TERRAIN)
+				var hit: Dictionary = space.intersect_ray(ray)
+				if hit.is_empty() or absf(hit.position.y - p.y) > 0.02 or not patch.custom_aabb.has_point(p):
+					failures += 1
+					if failures <= 3:
+						print("Plant placement mismatch ", p, " in ", patch.name)
+	print("Roadside plants: %d instances checked, %d placement errors" % [total, failures])
+	return failures

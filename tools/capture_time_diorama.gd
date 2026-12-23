@@ -19,6 +19,10 @@ func _run() -> void:
 	_drive=session.get("vehicle") as VehicleDrive
 	if map==null or _drive==null: push_error("Map did not initialise");quit(1);return
 	_curve=(map.get_node("TrafficRoutes/lp1_principal") as Path3D).curve
+	if "--landmarks" in OS.get_cmdline_user_args():
+		await _landmarks(session)
+		quit(0)
+		return
 	for tick: int in range(18): await physics_frame
 	await _save("departure")
 	var pose: Vector3=_drive.vehicle_transform().origin
@@ -121,3 +125,37 @@ func _save(name: String) -> void:
 	var path: String=_output.path_join(name+".png")
 	if frame==null or frame.is_empty() or frame.save_png(path)!=OK: push_error("Capture failed: "+path)
 	else: print("Captured "+path)
+
+# Optional inspection photographs. The driving trial above always starts at
+# PlayerStart. These separate frames park the real truck at named samples.
+func _landmarks(session: Node3D) -> void:
+	session.get_node("CanvasLayer").visible = false
+	var camera := Camera3D.new()
+	session.add_child(camera)
+	camera.far = 6000.0
+	camera.current = true
+	var west := Vector3(-0.93358, 0.0, -0.35837)
+	var shots: Dictionary[int, String] = {
+		40: "barranco", 110: "atardecer", 550: "plataneras",
+		1090: "serpentina", 2000: "caserio", 2250: "atlantico", 2370: "pinares"
+	}
+	for i: int in shots:
+		var forward: Vector3 = (_lane(i + 2) - _lane(i - 2)).slide(Vector3.UP).normalized()
+		_drive.reset_to(Transform3D(Basis.looking_at(forward), _lane(i) + Vector3.UP * 0.25))
+		for tick: int in range(25):
+			await physics_frame
+		var p: Vector3 = _drive.vehicle_transform().origin
+		camera.fov = 64.0
+		camera.position = p - west * 7.7 + Vector3.UP * 2.85
+		camera.look_at(p + Vector3.UP * 2.36)
+		if i == 550 or i == 1090:
+			var outward: Vector3 = _drive.vehicle_transform().basis.x
+			if outward.x > 0.0:
+				outward = -outward
+			camera.position = p - outward * 15.0 + forward * 9.0 + Vector3.UP * 12.5
+			camera.look_at(p + outward * 5.0)
+			camera.fov = 59.0
+		camera.reset_physics_interpolation()
+		await process_frame
+		await process_frame
+		await _save(shots[i])
