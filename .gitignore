@@ -1,0 +1,16 @@
+# Godot 4
+.godot/
+*.import
+export.cfg
+export_presets.cfg
+
+# Mono / .NET (si se usa)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
