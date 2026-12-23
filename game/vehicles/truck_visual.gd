@@ -28,6 +28,14 @@ var _trim=Builder.new()
 var _glazing=Builder.new()
 var _metal=Builder.new()
 var _load=Builder.new()
+var _sprung := Node3D.new()
+var _bunches: Array[MeshInstance3D] = []
+var _straps: Array[MeshInstance3D] = []
+var _fallen: Array[RigidBody3D] = []
+var _lean := Vector2.ZERO
+var _lean_velocity := Vector2.ZERO
+const MAX_FALLEN: int = 3
+const FALLEN_LIFETIME: float = 6.0
 var _wheels: Array[Node3D]=[]
 var _steering_pivots: Array[Node3D]=[]
 var _rng:=RandomNumberGenerator.new()
@@ -38,20 +46,25 @@ func _ready() -> void:
 	_rng.seed=10008
 	_body=get_parent() as CharacterBody3D
 	_drive=_body.get_parent() as VehicleDrive if _body!=null else null
+	_sprung.name = "Suspension"
+	add_child(_sprung)
+	if _drive != null:
+		_drive.cargo.lost.connect(_drop_bunch)
+		_drive.cargo.restored.connect(_reset_suspension)
 	_build_chassis()
 	_build_cab()
 	_build_front()
 	_build_sides()
 	_build_bed()
 	_build_bananas()
-	var paint_mesh: MeshInstance3D=_emit(_paint,"CabAndPaint",self,0.79)
+	var paint_mesh: MeshInstance3D=_emit(_paint,"CabAndPaint",_sprung,0.79)
 	var weathered:=ShaderMaterial.new()
 	weathered.shader=preload("res://game/vehicles/cab_paint.gdshader")
 	paint_mesh.material_override=weathered
-	_emit(_trim,"RubberAndTrim",self,0.94)
-	_emit(_glazing,"GlazingAndLenses",self,0.28)
-	_emit(_metal,"SteelAndRims",self,0.52,0.15)
-	_emit(_load,"WoodAndCargo",self,0.88)
+	_emit(_trim,"RubberAndTrim",_sprung,0.94)
+	_emit(_glazing,"GlazingAndLenses",_sprung,0.28)
+	_emit(_metal,"SteelAndRims",_sprung,0.52,0.15)
+	_emit(_load,"WoodBed",_sprung,0.88)
 	_build_wheels()
 
 func _material(roughness: float,metallic: float=0.0) -> StandardMaterial3D:
@@ -269,38 +282,46 @@ func _build_bed() -> void:
 func _build_bananas() -> void:
 	# Six complete banana bunches, each built from dozens of tapered,
 	# curved fingers around a natural upright stem.
-	for i: int in range(6):
+	for i: int in range(_drive.cargo.CAPACITY):
 		var center:=Vector3(-0.41 if i%2==0 else 0.41,0.86,0.02+floorf(float(i)/2.0)*0.81)
 		var gold: bool=i in [2,5]
-		_bunch(center,gold,float(i)*0.81)
+		var builder := Builder.new()
+		_bunch(builder, Vector3.ZERO, gold, float(i) * 0.81)
+		var fruit := _emit(builder, "Bunch%d" % i, _sprung, 0.83)
+		fruit.position = center
+		_bunches.append(fruit)
 	# Two transverse ropes and a longitudinal lashing wrap the actual
 	# visible cargo; the endpoints sit on the bed's securing hardware.
 	for z: float in [0.34,1.43]:
-		var path:=PackedVector3Array([Vector3(-0.9,1.10,z),Vector3(-0.80,1.35,z),Vector3(-0.53,1.55,z),Vector3(-0.22,1.73,z),Vector3(0.22,1.73,z),Vector3(0.55,1.56,z),Vector3(0.82,1.35,z),Vector3(0.9,1.10,z)])
+		var strap := Builder.new()
+		var path:=PackedVector3Array([Vector3(-0.9,1.10,z),Vector3(-0.80,1.35,z),Vector3(-0.53,1.64,z),Vector3(-0.22,1.89,z),Vector3(0.22,1.89,z),Vector3(0.55,1.65,z),Vector3(0.82,1.35,z),Vector3(0.9,1.10,z)])
 		var rs:=PackedFloat32Array();rs.resize(path.size());rs.fill(0.027)
-		_load.tube(path,rs,ROPE,7)
-		_load.rod(Vector3(-0.89,1.10,z),Vector3(-0.79,1.20,z+0.08),0.022,ROPE,6)
-		_load.rod(Vector3(0.89,1.10,z),Vector3(0.8,1.20,z+0.08),0.022,ROPE,6)
-	var lengthwise:=PackedVector3Array([Vector3(-0.16,1.30,-0.48),Vector3(-0.16,1.65,-0.20),Vector3(-0.16,1.75,0.40),Vector3(-0.16,1.74,1.35),Vector3(-0.16,1.58,1.98),Vector3(-0.16,1.22,2.15)])
+		strap.tube(path,rs,ROPE,7)
+		strap.rod(Vector3(-0.89,1.10,z),Vector3(-0.79,1.20,z+0.08),0.022,ROPE,6)
+		strap.rod(Vector3(0.89,1.10,z),Vector3(0.8,1.20,z+0.08),0.022,ROPE,6)
+		_straps.append(_emit(strap, "Strap%d" % _straps.size(), _sprung, 0.92))
+	var lashing := Builder.new()
+	var lengthwise:=PackedVector3Array([Vector3(-0.16,1.30,-0.48),Vector3(-0.16,1.75,-0.20),Vector3(-0.16,1.90,0.40),Vector3(-0.16,1.89,1.35),Vector3(-0.16,1.68,1.98),Vector3(-0.16,1.22,2.15)])
 	var rope_radii:=PackedFloat32Array();rope_radii.resize(lengthwise.size());rope_radii.fill(0.022)
-	_load.tube(lengthwise,rope_radii,ROPE.darkened(0.06),7)
+	lashing.tube(lengthwise,rope_radii,ROPE.darkened(0.06),7)
+	_straps.append(_emit(lashing, "Lashing", _sprung, 0.92))
 
-func _bunch(center: Vector3,gold: bool,offset: float) -> void:
-	var stem_top: Vector3=center+Vector3(0.035,0.79,0.02)
-	_load.tube(PackedVector3Array([center,center+Vector3(0,0.68,0),stem_top]),PackedFloat32Array([0.048,0.043,0.030]),Color("#727b3c"),7)
-	for layer: int in range(5):
-		var y: float=0.13+float(layer)*0.126
-		var length: float=0.32-0.023*float(absi(layer-2))
-		var count: int=8-layer%2
+func _bunch(fruit: RefCounted, center: Vector3,gold: bool,offset: float) -> void:
+	var stem_top: Vector3=center+Vector3(0.045,1.01,0.02)
+	fruit.tube(PackedVector3Array([center,center+Vector3(0,0.87,0),stem_top]),PackedFloat32Array([0.048,0.043,0.030]),Color("#727b3c"),7)
+	for layer: int in range(6):
+		var y: float=0.13+float(layer)*0.144
+		var length: float=0.352-0.022*absf(layer-2.5)
+		var count: int=9-layer%2
 		for j: int in range(count):
 			var angle: float=offset+TAU*float(j)/float(count)+float(layer)*0.28
 			var dir:=Vector3(cos(angle),0,sin(angle))
 			var origin: Vector3=center+Vector3.UP*y
-			var points:=PackedVector3Array([origin+dir*0.05,origin+dir*0.125-Vector3.UP*0.026,origin+dir*(length*0.72),origin+dir*length+Vector3.UP*0.086])
-			var color: Color=Color("#96ac28").lerp(Color("#486f28"),_rng.randf_range(0.0,0.65))
-			if gold:color=Color("#e4bf39").lerp(Color("#c09c23"),_rng.randf_range(0.0,0.5))
-			_load.tube(points,PackedFloat32Array([0.018,0.051,0.046,0.018]),color,6)
-			_load.rod(points[-1],points[-1]+Vector3.UP*0.013,0.017,Color("#5c5131"),5)
+			var points:=PackedVector3Array([origin+dir*0.05,origin+dir*0.125-Vector3.UP*0.039,origin+dir*(length*0.72),origin+dir*length+Vector3.UP*0.105])
+			var color: Color=Color("#aacc34").lerp(Color("#388430"),_rng.randf_range(0.0,0.65))
+			if gold:color=Color("#f6c837").lerp(Color("#db9621"),_rng.randf_range(0.0,0.5))
+			fruit.tube(points,PackedFloat32Array([0.021,0.060,0.054,0.020]),color,6)
+			fruit.rod(points[-1],points[-1]+Vector3.UP*0.013,0.017,Color("#5c5131"),5)
 
 func _build_wheels() -> void:
 	for axle: float in [FRONT_AXLE,REAR_AXLE]:
@@ -336,6 +357,7 @@ func _physics_process(delta: float) -> void:
 	# Wheel roll follows actual signed movement rather than commanded speed.
 	var forward: Vector3=-_body.global_basis.z
 	var signed_speed: float=_body.get_real_velocity().dot(forward)
+	_update_suspension(delta)
 	for wheel: Node3D in _wheels:wheel.rotate_x(-signed_speed/TYRE_RADIUS*delta)
 	for pivot: Node3D in _steering_pivots:
 		pivot.rotation.y=lerp_angle(pivot.rotation.y,-_drive.steering_input()*0.43,1.0-exp(-12.0*delta))
@@ -356,3 +378,96 @@ func _physics_process(delta: float) -> void:
 	var weight: float=1.0-exp(-13.0*delta)
 	basis=basis.orthonormalized().slerp(target_basis,weight)
 	position.y=lerpf(position.y,y_offset,weight)
+
+func _update_suspension(delta: float) -> void:
+	var cfg: VehicleConfig = _drive.config
+	var fill: float = float(_drive.cargo.count()) / _drive.cargo.CAPACITY
+	var target := Vector2(_drive.longitudinal_accel_mps2, _drive.lateral_accel_mps2) / 9.81
+	target *= lerpf(0.72, 1.0, fill)
+	# Exact critically damped spring for a constant target over this tick.
+	var omega: float = cfg.suspension_rate
+	var decay: float = exp(-omega * delta)
+	var offset: Vector2 = _lean - target
+	var step: Vector2 = (_lean_velocity + omega * offset) * delta
+	_lean = target + (offset + step) * decay
+	_lean_velocity = (_lean_velocity - omega * step) * decay
+	_sprung.rotation = Vector3(deg_to_rad(cfg.pitch_degrees) * _lean.x, 0, deg_to_rad(cfg.roll_degrees) * _lean.y)
+	# Unsprung wheels stay planted. Rotate the cab and bed about axle height.
+	var pivot := Vector3.UP * 0.43
+	_sprung.position = pivot - _sprung.basis * pivot - Vector3.UP * (0.014 * fill)
+	for i: int in range(_bunches.size()):
+		var bunch: MeshInstance3D = _bunches[i]
+		if not bunch.visible:
+			continue
+		var sway: float = 0.11 + 0.017 * float(i % 3)
+		var rest: float = -0.07 if i % 2 == 0 else 0.07
+		bunch.rotation.x = lerpf(bunch.rotation.x, _lean.x * sway, 1.0 - exp(-(7.0 + i) * delta))
+		bunch.rotation.z = lerpf(bunch.rotation.z, rest + _lean.y * sway, 1.0 - exp(-(6.0 + i) * delta))
+	for i: int in range(_fallen.size() - 1, -1, -1):
+		var fallen: RigidBody3D = _fallen[i]
+		var ttl: float = float(fallen.get_meta(&"ttl")) - delta
+		if ttl <= 0.0:
+			_remove_fallen(i)
+		else:
+			fallen.set_meta(&"ttl", ttl)
+
+func _drop_bunch(slot: int, side: float) -> void:
+	var fruit: MeshInstance3D = _bunches[slot]
+	fruit.hide()
+	# Slack ropes settle on the wood once the adjacent rows are empty.
+	for i: int in range(_straps.size()):
+		var supported: bool = false
+		for j: int in range(_bunches.size()):
+			if _bunches[j].visible and (i == 2 or (i == 0 and j < 4) or (i == 1 and j >= 2)):
+				supported = true
+		var stretch: float = 1.0 if supported else 0.12
+		_straps[i].scale.y = stretch
+		_straps[i].position.y = 1.27 * (1.0 - stretch)
+	if _fallen.size() >= MAX_FALLEN:
+		_remove_fallen(0)
+	var loose := RigidBody3D.new()
+	loose.name = "Fallen%d" % slot
+	loose.top_level = true
+	loose.mass = _drive.config.bunch_mass_kg
+	loose.collision_layer = 0
+	loose.collision_mask = WorldLayers.STATIC_MASK
+	loose.continuous_cd = true
+	loose.set_meta(&"ttl", FALLEN_LIFETIME)
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.38
+	var shape := CollisionShape3D.new()
+	shape.shape = sphere
+	loose.add_child(shape)
+	var mesh := MeshInstance3D.new()
+	mesh.mesh = fruit.mesh
+	mesh.material_override = fruit.material_override
+	mesh.position = Vector3.DOWN * 0.46
+	loose.add_child(mesh)
+	_drive.add_child(loose)
+	loose.global_transform = fruit.global_transform.translated_local(Vector3.UP * 0.46)
+	loose.reset_physics_interpolation()
+	loose.linear_velocity = _body.velocity * 0.72 + _body.global_basis.x * side * 3.7 + Vector3.UP * 3.35
+	loose.angular_velocity = Vector3(1.7, side, -side * 4.0)
+	_fallen.append(loose)
+
+func _remove_fallen(index: int) -> void:
+	_fallen[index].queue_free()
+	_fallen.remove_at(index)
+
+func _reset_suspension() -> void:
+	while not _fallen.is_empty():
+		_remove_fallen(_fallen.size() - 1)
+	_lean = Vector2.ZERO
+	_lean_velocity = Vector2.ZERO
+	transform = Transform3D.IDENTITY
+	_sprung.transform = Transform3D.IDENTITY
+	for fruit: MeshInstance3D in _bunches:
+		fruit.rotation = Vector3.ZERO
+		fruit.show()
+	for strap: MeshInstance3D in _straps:
+		strap.transform = Transform3D.IDENTITY
+	for pivot: Node3D in _steering_pivots:
+		pivot.rotation.y = 0.0
+	for wheel: Node3D in _wheels:
+		wheel.rotation.x = 0.0
+	reset_physics_interpolation()

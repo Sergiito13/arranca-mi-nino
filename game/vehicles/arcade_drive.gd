@@ -1,10 +1,12 @@
 extends VehicleDrive
 
-const STOP_EPSILON_MPS: float = 0.15
 const MAX_GRAVITY_FALL_MPS: float = 30.0
+const CONTACT_EPSILON_MPS: float = 0.15
 
 var _chassis: CharacterBody3D
-var _desired_mps: float = 0.0
+var _speed: float = 0.0
+var _wheel: float = 0.0
+var _reverse_wait: float = 0.0
 var _touching_wall: bool = false
 
 func is_configured() -> bool:
@@ -16,68 +18,107 @@ func _ready() -> void:
 
 func reset_to(spawn: Transform3D) -> void:
 	super.reset_to(spawn)
-	_desired_mps = 0.0
+	_speed = 0.0
+	_wheel = 0.0
+	_reverse_wait = 0.0
 	_touching_wall = false
 	if _chassis != null:
 		_chassis.velocity = Vector3.ZERO
 
+func steering_input() -> float:
+	return _wheel
+
 func _physics_process(delta: float) -> void:
-	if _chassis == null or config == null:
-		return
-	_update_target_speed(delta)
-	var steer_factor: float = clampf(absf(_desired_mps) / config.steering_reference_mps, 0.0, 1.0)
-	var speed_ratio: float = clampf(absf(_desired_mps) * MPS_TO_KMH / config.max_forward_kmh, 0.0, 1.0)
-	steer_factor *= lerpf(1.0, config.high_speed_steering_factor, speed_ratio)
-	var direction: float = signf(_desired_mps)
-	_chassis.rotate_y(-_steering * direction * steer_factor * deg_to_rad(config.steering_degrees_per_second) * delta)
-	var forward: Vector3 = -_chassis.global_basis.z.normalized()
-	var target: Vector3 = forward * _desired_mps
-	var horizontal: Vector3 = Vector3(_chassis.velocity.x, 0.0, _chassis.velocity.z)
-	horizontal = horizontal.lerp(target, clampf(config.grip_per_second * delta, 0.0, 1.0))
-	_chassis.velocity.x = horizontal.x
-	_chassis.velocity.z = horizontal.z
-	if _chassis.is_on_floor():
+	var grounded: bool = _chassis.is_on_floor()
+	var mass_ratio: float = config.empty_mass_kg / mass_kg()
+	var previous_speed: float = _speed
+	var previous: Vector3 = _chassis.velocity.slide(Vector3.UP)
+	_wheel = lerpf(_wheel, _steering, 1.0 - exp(-config.steering_response * delta))
+	if grounded:
+		_integrate_speed(delta, mass_ratio)
+		_steer(delta, mass_ratio)
+	var forward: Vector3 = -_chassis.global_basis.z
+	var right: Vector3 = _chassis.global_basis.x
+	# Carry lateral momentum through each heading change. Grip only damps
+	# the sideways component, so the brakes control the stopping distance.
+	var horizontal: Vector3 = previous
+	if grounded:
+		var slip: float = previous.dot(right) * exp(-config.grip_per_second * mass_ratio * delta)
+		horizontal = forward * _speed + right * slip
 		_chassis.velocity.y = 0.0
 	else:
-		_chassis.velocity.y = maxf(_chassis.velocity.y - config.gravity_mps2 * delta, -MAX_GRAVITY_FALL_MPS)
-	var approach_speed: float = horizontal.length()
+		_chassis.velocity.y = clampf(_chassis.velocity.y - config.gravity_mps2 * delta, -MAX_GRAVITY_FALL_MPS, 0.0)
+	_chassis.velocity.x = horizontal.x
+	_chassis.velocity.z = horizontal.z
 	_chassis.move_and_slide()
-	var actual: Vector3 = _chassis.get_real_velocity()
-	var actual_mps: float = Vector2(actual.x, actual.z).length()
-	var wall: bool = _has_blocking_contact(forward * direction)
+	var actual: Vector3 = _chassis.get_real_velocity().slide(Vector3.UP)
+	var impact: float = _blocking_speed(horizontal)
+	var wall: bool = impact > 0.0
 	if wall:
-		# Lose commanded speed when contact obstructs motion, without scoring damage.
-		_desired_mps = clampf(Vector3(actual.x, 0.0, actual.z).dot(forward), -config.max_reverse_kmh / MPS_TO_KMH, config.max_forward_kmh / MPS_TO_KMH)
-		if not _touching_wall and approach_speed > STOP_EPSILON_MPS:
-			contact_observed.emit(approach_speed)
+		# Use the remaining slide velocity, not the pre-contact displacement.
+		_speed = clampf(_chassis.velocity.dot(forward), -config.max_reverse_kmh / MPS_TO_KMH, config.max_forward_kmh / MPS_TO_KMH)
+		if not _touching_wall and impact > CONTACT_EPSILON_MPS:
+			contact_observed.emit(impact)
+	longitudinal_accel_mps2 = clampf((_speed - previous_speed) / delta, -14.0, 14.0)
+	# Measure the tyre force before collision resolution. Road facet seams
+	# and the impulse already handled as an impact must not dislodge cargo.
+	lateral_accel_mps2 = (horizontal - previous).dot(right) / delta if grounded and not wall else 0.0
+	cargo.advance(delta, config, lateral_accel_mps2, impact if not _touching_wall else 0.0)
 	_touching_wall = wall
-	_publish_speed(actual_mps)
+	_publish_speed(actual.length())
+
+func _integrate_speed(delta: float, ratio: float) -> void:
+	var brake_force: float = config.braking_mps2 * ratio
+	if _brake > 0.0:
+		if _speed > 0.0:
+			_speed = move_toward(_speed, 0.0, brake_force * _brake * delta)
+			_reverse_wait = config.reverse_delay_s
+		elif _reverse_wait > 0.0:
+			_reverse_wait = maxf(0.0, _reverse_wait - delta)
+		else:
+			var reverse: float = -config.max_reverse_kmh * _brake / MPS_TO_KMH
+			_speed = move_toward(_speed, reverse, config.reverse_acceleration_mps2 * ratio * delta)
+		return
+	_reverse_wait = 0.0
+	if _throttle <= 0.0:
+		_speed = move_toward(_speed, 0.0, config.coast_mps2 * ratio * delta)
+	elif _speed < 0.0:
+		_speed = move_toward(_speed, 0.0, brake_force * _throttle * delta)
+	else:
+		var top: float = config.max_forward_kmh / MPS_TO_KMH
+		var goal: float = top * _throttle
+		var grade: float = _chassis.get_floor_normal().dot(_chassis.global_basis.z)
+		var engine: float = config.acceleration_mps2 * ratio * (1.0 - 0.30 * _speed / top)
+		var rate: float = maxf(0.5, engine - 3.0 * grade) if goal > _speed else config.coast_mps2 * ratio
+		_speed = move_toward(_speed, goal, rate * delta)
+
+func _steer(delta: float, ratio: float) -> void:
+	var speed: float = absf(_speed)
+	var relative: float = clampf(speed * MPS_TO_KMH / config.max_forward_kmh, 0.0, 1.0)
+	var authority: float = minf(1.0, speed / config.steering_reference_mps)
+	authority *= lerpf(1.0, config.high_speed_steering_factor, relative)
+	var request: float = _wheel * authority * deg_to_rad(config.steering_degrees_per_second)
+	# The front tyres saturate first. At full lock the turning radius
+	# increases with speed and load, but parking manoeuvres stay agile.
+	var max_rate: float = config.lateral_limit_mps2 * ratio / maxf(speed, 0.1)
+	var rate: float = clampf(request, -max_rate, max_rate)
+	_chassis.rotate_y(-rate * signf(_speed) * delta)
 
 func inclination_degrees() -> float:
 	if _chassis != null and _chassis.is_on_floor():
-		return rad_to_deg(acos(clampf(_chassis.get_floor_normal().dot(Vector3.UP),-1.0,1.0)))
+		return rad_to_deg(acos(clampf(_chassis.get_floor_normal().dot(Vector3.UP), -1.0, 1.0)))
 	return super.inclination_degrees()
 
-func _has_blocking_contact(direction: Vector3) -> bool:
-	# CharacterBody can report is_on_wall together with is_on_floor at a
-	# triangle seam. The actual collision normals are the authority.
+func _blocking_speed(horizontal: Vector3) -> float:
 	var floor_limit: float = cos(_chassis.floor_max_angle)
+	var strongest: float = 0.0
 	for i: int in range(_chassis.get_slide_collision_count()):
 		var contact: KinematicCollision3D = _chassis.get_slide_collision(i)
-		var normal: Vector3 = contact.get_normal()
-		if normal.dot(Vector3.UP) >= floor_limit:
-			continue
-		if normal.dot(direction) < -0.12:
-			return true
-	return false
-
-func _update_target_speed(delta: float) -> void:
-	if _brake > 0.0:
-		if _desired_mps > STOP_EPSILON_MPS:
-			_desired_mps = move_toward(_desired_mps, 0.0, config.braking_mps2 * _brake * delta)
-		else:
-			_desired_mps = move_toward(_desired_mps, -config.max_reverse_kmh / MPS_TO_KMH * _brake, config.acceleration_mps2 * delta)
-	elif _throttle > 0.0:
-		_desired_mps = move_toward(_desired_mps, config.max_forward_kmh / MPS_TO_KMH * _throttle, config.acceleration_mps2 * delta)
-	else:
-		_desired_mps = move_toward(_desired_mps, 0.0, config.coast_mps2 * delta)
+		for j: int in range(contact.get_collision_count()):
+			var normal: Vector3 = contact.get_normal(j)
+			if normal.y >= floor_limit:
+				continue
+			# Only the component into a wall counts. A fast scrape along it
+			# cannot be scored like a head-on impact.
+			strongest = maxf(strongest, -normal.dot(horizontal))
+	return strongest

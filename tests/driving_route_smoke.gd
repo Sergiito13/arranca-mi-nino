@@ -78,7 +78,9 @@ func _run() -> void:
 		last_speed=speed
 		if furthest>=target-1:
 			print("COMPLETED start=%d end=%d ticks=%d distance=%.1fm dips=%d wall_ticks=%d road_wall_ticks=%d airborne_ticks=%d max_lane_offset=%.2fm wall_clock=%dms" % [initial,furthest,tick,distance_travelled,dips,wall_ticks,road_wall_ticks,airborne_ticks,max_lateral,Time.get_ticks_msec()-elapsed_start])
-			quit(0 if dips==0 and road_wall_ticks==0 else 1)
+			var intact: bool = _truck.cargo.count() == _truck.cargo.CAPACITY
+			print("Bunches retained on normal route: ", _truck.cargo.count())
+			quit(0 if dips == 0 and wall_ticks == 0 and airborne_ticks == 0 and intact else 1)
 			return
 		if stagnant>300 or p.y<_curve.get_point_position(index).y-3.0 or sqrt(distance)>7.0:
 			_log_contact("BLOCKED",index,tick,speed)
