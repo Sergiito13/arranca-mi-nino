@@ -1,0 +1,28 @@
+param(
+    [string]$Godot = "$env:USERPROFILE\dev-tools\Godot-4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe"
+)
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$expected = '4.7.2.stable.official.ed1daf0bf'
+if (-not (Test-Path -LiteralPath $Godot -PathType Leaf)) {
+    throw "Godot portable executable not found: $Godot"
+}
+$version = (& $Godot --version).Trim()
+if ($LASTEXITCODE -ne 0 -or $version -ne $expected) {
+    throw "Expected $expected, found $version"
+}
+
+function Invoke-CheckedGodot([string[]]$arguments) {
+    $result = & $Godot @arguments 2>&1
+    $code = $LASTEXITCODE
+    $result | ForEach-Object { Write-Output $_ }
+    if ($code -ne 0 -or ($result | Select-String -Pattern 'SCRIPT ERROR:|Parse Error:|^ERROR:')) {
+        throw "Godot validation failed (exit $code): $($arguments -join ' ')"
+    }
+}
+
+Invoke-CheckedGodot @('--headless', '--editor', '--import', '--path', $root)
+Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/test_runner.gd')
+Invoke-CheckedGodot @('--headless', '--path', $root, '--quit-after', '4')
+Write-Output 'All phase 0 validation steps passed.'

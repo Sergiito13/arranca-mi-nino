@@ -17,7 +17,19 @@ el trabajo diario son los protagonistas. Vehículos genéricos, sin marcas reale
    Usa la versión estándar, no .NET.
 2. En el gestor de proyectos, selecciona **Importar**, apunta a `project.godot`
    y abre el proyecto.
-3. Pulsa **F5** para ejecutar la escena principal.
+3. Pulsa **F5**, elige **Jugar** y conduce en la pista de prácticas.
+4. Usa W/S/A/D o flechas; S/flecha abajo frena y, al parar, da marcha atrás.
+   R vuelve al punto de inicio; Esc vuelve al menú. Prueba eslalon entre conos
+   y una frenada. Ajusta velocidad, giro y agarre en game/vehicles/white_truck.tres
+   desde el inspector y vuelve a ejecutar; no hace falta editar el código.
+
+En el PC de Sergio se instaló la edición portátil exacta en
+%USERPROFILE%/dev-tools/Godot-4.7.2-stable. Ejecuta las comprobaciones locales
+con PowerShell desde la raíz: `./tools/validate.ps1`.
+
+La pista y la camioneta son primitivas generadas por código, no el mapa real.
+No hay tráfico, economía, misiones, diálogos ni consumo de combustible todavía.
+El objetivo de esta primera entrega es probar y ajustar la sensación al conducir.
 
 ## Desarrollo
 

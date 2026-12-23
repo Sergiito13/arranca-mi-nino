@@ -34,6 +34,13 @@ jobs:
         run: |
           set -euo pipefail
           test "$(godot --version)" = "4.7.2.stable.official.ed1daf0bf"
-          godot --headless --editor --import --path .
-          godot --headless --path . --script res://tests/test_runner.gd
-          godot --headless --path . --quit-after 4
+          checked_godot() {
+            godot "$@" 2>&1 | tee "$RUNNER_TEMP/godot-validation.log"
+            if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/godot-validation.log"; then
+              echo "Godot reported an error"
+              exit 1
+            fi
+          }
+          checked_godot --headless --editor --import --path .
+          checked_godot --headless --path . --script res://tests/test_runner.gd
+          checked_godot --headless --path . --quit-after 4

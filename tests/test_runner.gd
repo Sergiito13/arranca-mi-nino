@@ -1,11 +1,13 @@
 extends SceneTree
 
 var _failures: int = 0
+var _checks: int = 0
 
 func _initialize() -> void:
 	call_deferred("_run")
 
 func _check(condition: bool, message: String) -> void:
+	_checks += 1
 	if not condition:
 		_failures += 1
 		push_error(message)
@@ -20,7 +22,7 @@ func _run() -> void:
 	_test_save()
 	_test_map()
 	await _test_menu()
-	print("Foundation, menu, map and driving tests: %d failures" % _failures)
+	print("Phase 0: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures else 0)
 
 func _test_save() -> void:
@@ -56,12 +58,14 @@ func _test_menu() -> void:
 		return
 	var map: MapRoot = current_scene.get_node("MapSlot").get_child(0) as MapRoot
 	_check(map != null and map.validation_errors().is_empty(), "Session attaches a compatible map")
+	_check(root.get_node("GameState").get("is_driving") == true, "Session state becomes active")
 	await _test_drive(current_scene, map)
 	var back: Button = current_scene.get_node("CanvasLayer/HUD/Info/BackButton")
 	back.pressed.emit()
 	await process_frame
 	await process_frame
 	_check(current_scene != null and current_scene.name == &"Main", "Back returns to menu")
+	_check(root.get_node("GameState").get("is_driving") == false, "Session state ends")
 func _test_map() -> void:
 	var scene: PackedScene = preload("res://game/world/test_track.tscn")
 	var map: MapRoot = scene.instantiate() as MapRoot
