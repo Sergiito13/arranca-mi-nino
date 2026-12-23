@@ -20,7 +20,7 @@ func _run() -> void:
 	_test_save()
 	_test_map()
 	await _test_menu()
-	print("Foundation, menu and map tests: %d failures" % _failures)
+	print("Foundation, menu, map and driving tests: %d failures" % _failures)
 	quit(1 if _failures else 0)
 
 func _test_save() -> void:
@@ -56,7 +56,8 @@ func _test_menu() -> void:
 		return
 	var map: MapRoot = current_scene.get_node("MapSlot").get_child(0) as MapRoot
 	_check(map != null and map.validation_errors().is_empty(), "Session attaches a compatible map")
-	var back: Button = current_scene.get_node("CanvasLayer/Placeholder/Center/Actions/BackButton")
+	await _test_drive(current_scene, map)
+	var back: Button = current_scene.get_node("CanvasLayer/HUD/Info/BackButton")
 	back.pressed.emit()
 	await process_frame
 	await process_frame
@@ -92,3 +93,45 @@ func _test_map() -> void:
 	road.collision_layer = WorldLayers.PROPS
 	_check(not map.validation_errors().is_empty(), "Reject incorrect collision layer")
 	map.free()
+func _test_drive(session: Node, map: MapRoot) -> void:
+	var drive: VehicleDrive = session.get_node("WhiteTruck") as VehicleDrive
+	_check(drive != null and drive.is_configured(), "Vehicle exposes configured drive port")
+	if drive == null or map == null:
+		return
+	var start: Vector3 = drive.vehicle_transform().origin
+	Input.action_press(&"accelerate")
+	for tick: int in range(75):
+		await physics_frame
+	_check(drive.speed_kmh() > 5.0 and drive.vehicle_transform().origin.z < start.z - 1.0, "Accelerating moves actual physics body forward")
+	var initial_heading: float = drive.vehicle_transform().basis.get_euler().y
+	Input.action_press(&"steer_right")
+	for tick: int in range(30):
+		await physics_frame
+	Input.action_release(&"steer_right")
+	Input.action_release(&"accelerate")
+	_check(absf(angle_difference(initial_heading, drive.vehicle_transform().basis.get_euler().y)) > 0.15, "Steering changes heading")
+	var hud_speed: Label = session.get_node("CanvasLayer/HUD/SpeedPanel/SpeedStack/Speed")
+	_check(absf(float(hud_speed.text) - drive.speed_kmh()) <= 1.0, "HUD displays speed signal")
+	Input.action_press(&"brake")
+	for tick: int in range(100):
+		await physics_frame
+	var reverse_start: Vector3 = drive.vehicle_transform().origin
+	var reverse_forward: Vector3 = -drive.vehicle_transform().basis.z
+	for tick: int in range(10):
+		await physics_frame
+	Input.action_release(&"brake")
+	_check((drive.vehicle_transform().origin - reverse_start).dot(reverse_forward) < -0.02, "Brake at rest moves in reverse")
+	var spawn: Transform3D = map.player_start().global_transform
+	drive.reset_to(spawn)
+	_check(drive.vehicle_transform().origin.is_equal_approx(spawn.origin) and is_zero_approx(drive.speed_kmh()), "Reset returns vehicle to its map marker")
+	# Contact with the real shed collider in the synthetic world.
+	var before_wall: Transform3D = Transform3D(Basis.IDENTITY, Vector3(33.0, 0.15, -16.0))
+	drive.reset_to(before_wall)
+	var contacts: Array[int] = [0]
+	drive.contact_observed.connect(func(_speed: float) -> void: contacts[0] += 1)
+	Input.action_press(&"accelerate")
+	for tick: int in range(135):
+		await physics_frame
+	Input.action_release(&"accelerate")
+	_check(drive.vehicle_transform().origin.z < -17.0 and drive.vehicle_transform().origin.z > -21.0 and contacts[0] > 0, "Solid buildings stop the actual moving chassis and report contact")
+	drive.reset_to(spawn)

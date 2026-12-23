@@ -67,3 +67,19 @@ SaveCodec, con formato JSON v1, contadores no negativos y límite de 4 KiB.
 El prototipo no guarda automáticamente; se verifica escritura/reemplazo con
 ficheros aislados en user://. Registros inválidos o versiones desconocidas
 no se usan ni se sobrescriben automáticamente. Todavía no hay economía.
+
+## Vehículo intercambiable
+
+DrivingSession compone escenario + un PackedScene de vehículo exportado.
+VehicleDrive es el puerto estable: set_controls, reset_to, vehicle_transform,
+speed_kmh y señales speed_changed/contact_observed. HUD y ChaseCamera dependen
+del puerto, no de CharacterBody3D. Una implementación futura RigidBody3D
+sustituirá la escena y adaptador, conservando el contrato; las misiones no
+dependen de la física concreta. Los parámetros tunables se guardan en
+game/vehicles/white_truck.tres. La fase 0 usa CharacterBody3D, gravedad y
+colisión real, giro progresivo, aceleración, frenada/marcha atrás y pérdida
+de velocidad por contacto. No calcula daños, combustible ni economía.
+
+Camioneta blanca genérica de primitivas generadas por código, con caja de
+madera y piñas estilizadas. Los futuros vehículos utilizarán su misma
+interfaz con configuraciones .tres propias. No se declaran jugables aún.
