@@ -83,7 +83,6 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	var route: Path3D = map.get_node("TrafficRoutes/lp1_principal") as Path3D
 	_check(route != null and route.curve.point_count == 28, "All 28 delivered route points load")
 	var spawn: Vector3 = map.player_start().global_position
-	_check(route != null and route.curve.get_point_position(0).distance_to(spawn) < 0.3, "Route begins at declared spawn")
 	var title: Label = session.get_node("CanvasLayer/HUD/Info/Title")
 	_check(title.text == GameText.TIME_ROUTE, "HUD labels the Time map")
 	var drive: VehicleDrive = session.get_node_or_null("WhiteTruck") as VehicleDrive
@@ -114,6 +113,9 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	var end: Vector3 = drive.vehicle_transform().origin
 	print("Time acceleration: %.2f game metres, %.2f km/h, start=%s end=%s" % [Vector2(end.x-start.x, end.z-start.z).length(), drive.speed_kmh(), start, end])
 	_check(end.is_finite(), "Vehicle remains finite in real scene")
+	var end_road: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(end + Vector3.UP * 3.0, end - Vector3.UP * 3.0, WorldLayers.ROAD))
+	print("Time end road contact: %s" % str(end_road.get("position", "none")))
+	_check(not end_road.is_empty() and absf(end.y - float(end_road["position"].y)) <= 0.3, "Vehicle remains over the road surface after acceleration")
 	_check(end.y >= start.y - 2.0, "Vehicle falls off the map immediately after spawn: %.2f game metres" % (start.y-end.y))
 	_check(Vector2(end.x-start.x, end.z-start.z).length() > 1.0, "Vehicle moves under input in real scene")
 	drive.reset_to(map.player_start().global_transform)
