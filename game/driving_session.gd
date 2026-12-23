@@ -30,6 +30,7 @@ func _ready() -> void:
 		_map_error.text = tr(GameText.MAP_ERROR)
 		return
 	_map_slot.add_child(active_map)
+	_hud.set_map_title(GameText.TIME_ROUTE if active_map.manifest.map_id == &"subida_al_time" else GameText.SANDBOX)
 	if vehicle_scene == null:
 		_map_error.text = tr(GameText.LOAD_ERROR)
 		return

@@ -17,6 +17,9 @@ func _ready() -> void:
 	_back.pressed.connect(func() -> void: SceneLoader.return_to_menu())
 	_update_speed(0.0)
 
+func set_map_title(title: String) -> void:
+	_title.text = tr(title)
+
 func bind_drive(drive: VehicleDrive) -> void:
 	if is_instance_valid(_drive):
 		_drive.speed_changed.disconnect(_update_speed)

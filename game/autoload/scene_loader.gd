@@ -2,7 +2,7 @@ extends Node
 
 const MENU_PATH: String = "res://game/main.tscn"
 const SESSION_PATH: String = "res://game/driving_session.tscn"
-const DEFAULT_MAP: PackedScene = preload("res://game/world/test_track.tscn")
+const DEFAULT_MAP: PackedScene = preload("res://game/world/subida_al_time/subida_al_time.tscn")
 
 var selected_map: PackedScene = DEFAULT_MAP
 

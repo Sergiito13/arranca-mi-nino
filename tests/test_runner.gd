@@ -53,19 +53,71 @@ func _test_menu() -> void:
 	play.pressed.emit()
 	await process_frame
 	await process_frame
-	_check(current_scene != null and current_scene.name == &"DrivingSession", "Play opens test track")
+	_check(current_scene != null and current_scene.name == &"DrivingSession", "Play opens driving session")
 	if current_scene == null or current_scene.name != &"DrivingSession":
 		return
 	var map: MapRoot = current_scene.get_node("MapSlot").get_child(0) as MapRoot
 	_check(map != null and map.validation_errors().is_empty(), "Session attaches a compatible map")
 	_check(root.get_node("GameState").get("is_driving") == true, "Session state becomes active")
-	await _test_drive(current_scene, map)
+	if map != null:
+		await _test_time_map(current_scene, map)
 	var back: Button = current_scene.get_node("CanvasLayer/HUD/Info/BackButton")
 	back.pressed.emit()
 	await process_frame
 	await process_frame
 	_check(current_scene != null and current_scene.name == &"Main", "Back returns to menu")
 	_check(root.get_node("GameState").get("is_driving") == false, "Session state ends")
+	# Keep the synthetic fixture independent of real map geometry.
+	_check(root.get_node("SceneLoader").start_driving(preload("res://game/world/test_track.tscn")) == OK, "Synthetic test track can still be selected")
+	await process_frame
+	await process_frame
+	if current_scene == null or current_scene.name != &"DrivingSession":
+		_check(false, "Synthetic driving session is missing")
+		return
+	map = current_scene.get_node("MapSlot").get_child(0) as MapRoot
+	await _test_drive(current_scene, map)
+
+func _test_time_map(session: Node, map: MapRoot) -> void:
+	_check(map.manifest.map_id == &"subida_al_time" and map.manifest.is_geographic, "Menu selects Muse's real map")
+	_check(is_equal_approx(map.manifest.scale_factor, 0.5), "Runtime scene declares compression factor 0.5")
+	var route: Path3D = map.get_node("TrafficRoutes/lp1_principal") as Path3D
+	_check(route != null and route.curve.point_count == 28, "All 28 delivered route points load")
+	var spawn: Vector3 = map.player_start().global_position
+	_check(route != null and route.curve.get_point_position(0).distance_to(spawn) < 0.3, "Route begins at declared spawn")
+	var title: Label = session.get_node("CanvasLayer/HUD/Info/Title")
+	_check(title.text == GameText.TIME_ROUTE, "HUD labels the Time map")
+	var drive: VehicleDrive = session.get_node_or_null("WhiteTruck") as VehicleDrive
+	_check(drive != null and drive.is_configured(), "Real map spawns the existing vehicle")
+	if drive == null:
+		return
+	await physics_frame
+	# Query delivered colliders, not just visual meshes or manifest values.
+	var space: PhysicsDirectSpaceState3D = map.get_world_3d().direct_space_state
+	var ray_from: Vector3 = spawn + Vector3.UP * 30.0
+	var ray_to: Vector3 = spawn - Vector3.UP * 30.0
+	var road_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(ray_from, ray_to, WorldLayers.ROAD))
+	var terrain_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(ray_from, ray_to, WorldLayers.TERRAIN))
+	var road_center: Vector3 = map.get_node("Geometry/Roads/R0").global_position
+	var center_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(road_center + Vector3.UP * 30.0, road_center - Vector3.UP * 30.0, WorldLayers.ROAD))
+	print("Time spawn physical query: road=%s terrain=%s center=%s" % [str(road_hit.get("position", "none")), str(terrain_hit.get("position", "none")), str(center_hit.get("position", "none"))])
+	_check(not road_hit.is_empty(), "Road collider exists below spawn")
+	if not road_hit.is_empty():
+		var road_y: float = road_hit["position"].y
+		var terrain_y: float = terrain_hit["position"].y if not terrain_hit.is_empty() else -INF
+		print("Time spawn y=%.2f road y=%.2f terrain y=%.2f" % [spawn.y, road_y, terrain_y])
+		_check(terrain_y <= road_y + 0.05, "Real road at spawn is buried under terrain: road=%.2f terrain=%.2f" % [road_y, terrain_y])
+	var start: Vector3 = drive.vehicle_transform().origin
+	Input.action_press(&"accelerate")
+	for tick: int in range(75):
+		await physics_frame
+	Input.action_release(&"accelerate")
+	var end: Vector3 = drive.vehicle_transform().origin
+	print("Time acceleration: %.2f game metres, %.2f km/h, start=%s end=%s" % [Vector2(end.x-start.x, end.z-start.z).length(), drive.speed_kmh(), start, end])
+	_check(end.is_finite(), "Vehicle remains finite in real scene")
+	_check(end.y >= start.y - 2.0, "Vehicle falls off the map immediately after spawn: %.2f game metres" % (start.y-end.y))
+	_check(Vector2(end.x-start.x, end.z-start.z).length() > 1.0, "Vehicle moves under input in real scene")
+	drive.reset_to(map.player_start().global_transform)
+	_check(drive.vehicle_transform().origin.is_equal_approx(spawn), "Real map reset uses declared spawn")
 func _test_map() -> void:
 	var scene: PackedScene = preload("res://game/world/test_track.tscn")
 	var map: MapRoot = scene.instantiate() as MapRoot
