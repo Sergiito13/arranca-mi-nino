@@ -1,9 +1,9 @@
-# Documento de diseño — Simulador de reparto en La Palma
+# Documento de diseño — ¡Arranca, mi niño!
 
 **Autor de la visión:** Sergio Leal Priere
 **Fecha:** 23 de diciembre de 2026
 **Estado:** borrador v0.2 — dirección decidida el 23-12-2026: **arcade low poly diorama** (sustituye la v0.1 de simulador realista, descartada por alcance)
-**Nombre provisional:** *Reparto en La Palma* (por decidir)
+**Nombre:** *¡Arranca, mi niño!* (decidido por Sergio el 23-12-2026)
 
 ---
 
@@ -223,7 +223,7 @@ isla entera antes de que conducir se sienta bien.
    atardecer fijo.
 8. **Sin combustible.** Al comprar tu taller, gestionas encargos y negocio
    desde ahí (hub de gestión).
-9. **Nombre:** por pensar con calma.
+9. **Nombre:** *¡Arranca, mi niño!* Repo: Sergiito13/arranca-mi-nino.
 10. **Idioma:** español con canarismos.
 11. **La Palma literal:** replicar la isla y sus pueblos reales, no una isla
     ficticia.
