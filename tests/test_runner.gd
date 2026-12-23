@@ -17,6 +17,7 @@ func _run() -> void:
 	_check(version["major"] == 4 and version["minor"] == 7 and version["patch"] == 2 and version["status"] == "stable" and version["build"] == "official" and String(version["hash"]).begins_with("ed1daf0bf"), "Godot version differs from the project pin: %s" % str(version))
 	for action: StringName in [&"accelerate", &"brake", &"steer_left", &"steer_right", &"reset_vehicle", &"return_to_menu"]:
 		_check(InputMap.has_action(action), "Missing InputMap action: %s" % action)
+	_check(String(ProjectSettings.get_setting("application/run/main_scene")) == "res://game/ui/title_screen.tscn", "Application starts at title")
 	var main_scene: PackedScene = load("res://game/main.tscn")
 	_check(main_scene != null, "Main scene must load")
 	_test_save()
@@ -217,13 +218,15 @@ func _test_menu() -> void:
 	var expected: Array[String] = [GameText.CONTINUE_GAME, GameText.NEW_GAME, GameText.LOAD_GAME, GameText.SETTINGS, GameText.CREDITS, GameText.EXIT_GAME]
 	for index: int in range(options.size()):
 		_check(options[index].text == expected[index] and options[index].icon != null, "Native menu option: " + expected[index])
-	_check(continue_button.has_focus() and continue_button.highlighted, "Initial focus owns the yellow selection")
-	var status: Label = menu.get_node("%Status")
 	var saved: bool = not root.get_node("SaveSystem").load_progress().is_empty()
-	continue_button.pressed.emit()
-	_check(status.text == (GameText.RESUME_PENDING if saved else GameText.NO_SAVE_LONG), "Continue is honest about save support")
-	load_game.pressed.emit()
-	_check(current_scene == menu and not status.text.is_empty(), "Load does not create a fake save or enter gameplay")
+	var initial: MenuOption = continue_button if saved else new_game
+	_check(initial.has_focus() and initial.highlighted, "Initial focus selects a playable option")
+	var status: Label = menu.get_node("%Status")
+	if not saved:
+		continue_button.pressed.emit()
+		_check(status.text == GameText.NO_SAVE_LONG, "Continue refuses a missing save")
+		load_game.pressed.emit()
+		_check(current_scene == menu and not status.text.is_empty(), "Load does not create a fake save or enter gameplay")
 	credits.pressed.emit()
 	var credits_dialog: AcceptDialog = menu.get_node("%CreditsDialog")
 	_check(credits_dialog.visible and credits_dialog.dialog_text.contains("OpenStreetMap"), "Credits opens actual source attribution")
@@ -278,6 +281,26 @@ func _test_menu() -> void:
 	await process_frame
 	_check(current_scene != null and current_scene.name == &"Main", "Back returns to menu")
 	_check(root.get_node("GameState").get("is_driving") == false, "Session state ends")
+	# Verify a real validated V1 record in memory without touching the user's save.
+	var loader: Node = root.get_node("SceneLoader")
+	_check(loader.resume_driving({}) == ERR_INVALID_DATA and not loader.has_pending_load(), "Invalid resume cannot launch")
+	var record: Dictionary = SaveCodec.defaults()
+	record["money"] = 25
+	_check(loader.resume_driving(record) == OK, "Valid resume requests the common loading path")
+	await process_frame
+	await process_frame
+	_check(current_scene != null and current_scene.name == &"LoadingScreen", "Continue renders loading before gameplay")
+	var resume_max: float = 0.0
+	for tick: int in range(360):
+		if current_scene != null and current_scene.name == &"DrivingSession": break
+		if current_scene != null and current_scene.name == &"LoadingScreen":
+			resume_max = maxf(resume_max,float(current_scene.get_node("%Progress").value))
+		await process_frame
+	_check(current_scene != null and current_scene.name == &"DrivingSession" and resume_max >= 100.0, "Resume enters driving only after resources finish")
+	_check(root.get_node("GameState").session_progress() == record, "Continue restores the saved counters")
+	loader.return_to_menu()
+	await process_frame
+	await process_frame
 	# Keep the synthetic fixture independent of real map geometry.
 	_check(root.get_node("SceneLoader").start_driving(preload("res://game/world/test_track.tscn")) == OK, "Synthetic test track can still be selected")
 	await process_frame

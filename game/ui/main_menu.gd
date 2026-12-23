@@ -38,8 +38,9 @@ func _ready() -> void:
 	_quit_dialog.confirmed.connect(func() -> void: get_tree().quit())
 	_credits_dialog.title = tr(GameText.CREDITS)
 	_credits_dialog.dialog_text = tr(GameText.CREDITS_BODY)
-	_continue.grab_focus()
-	_on_focus(_continue)
+	var initial: MenuOption = _continue if _has_save else _new_game
+	initial.grab_focus()
+	_on_focus(initial)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel") and not _quit_dialog.visible and not _credits_dialog.visible:
@@ -56,8 +57,16 @@ func _on_new_game() -> void:
 		_status.text = tr(GameText.LOAD_ERROR)
 
 func _on_resume() -> void:
-	# Phase 0 only has a versioned save codec, not resumable missions or slots.
-	_status.text = tr(GameText.RESUME_PENDING if _has_save else GameText.NO_SAVE_LONG)
+	var record: Dictionary = SaveSystem.load_progress()
+	if record.is_empty():
+		_has_save = false
+		_save_hint.text = tr(GameText.NO_SAVE)
+		_status.text = tr(GameText.NO_SAVE_LONG)
+		return
+	# V1 preserves counters; in phase 0 the only playable checkpoint is
+	# the declared start of the Time. No mission/position is fabricated.
+	if SceneLoader.resume_driving(record) != OK:
+		_status.text = tr(GameText.LOAD_ERROR)
 
 func _on_settings() -> void:
 	if SceneLoader.open_settings() != OK:

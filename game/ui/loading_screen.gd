@@ -10,7 +10,7 @@ extends Control
 @onready var _percent: Label = %Percent
 @onready var _back: Button = %BackButton
 
-enum Stage {IDLE, REQUEST, POLL, FINISH}
+enum Stage {IDLE, PRESENT, REQUEST, POLL, FINISH}
 
 var _stage: Stage = Stage.IDLE
 var _job: ResourceLoadJob
@@ -26,7 +26,7 @@ func _ready() -> void:
 	_set_progress(0.0)
 	if SceneLoader.has_pending_load():
 		_destination.text = tr(GameText.LOADING_DESTINATION)
-		_stage = Stage.REQUEST
+		_stage = Stage.PRESENT
 		set_process(true)
 	else:
 		_destination.text = tr(GameText.LOADING_PREVIEW)
@@ -42,6 +42,10 @@ func _show_card(index: int) -> void:
 
 func _process(_delta: float) -> void:
 	match _stage:
+		Stage.PRESENT:
+			# Let the native illustration and zero-progress frame render
+			# before doing any potentially expensive resource work.
+			_stage = Stage.REQUEST
 		Stage.REQUEST:
 			# Godot 4.7.2 leaks an internal RefCounted if the script-heavy
 			# driving session itself is loaded on a worker; the map does not.
