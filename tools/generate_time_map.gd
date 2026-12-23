@@ -12,12 +12,12 @@ const BUCKET: float = 48.0
 const ROAD_MARGIN: float = 12.0
 const BLEND_DISTANCE: float = 40.0
 const MAX_GRADE: float = 0.18
-const SOURCE_SPAWN_INDEX: int = 225
+const SOURCE_SPAWN_INDEX: int = 234
 const SEA_COLOR := Color("#176b99")
-const ROAD_COLOR := Color("#50515a")
-const SHOULDER_COLOR := Color("#b5a58b")
-const ROAD_MARK := Color("#f0c64c")
-const ROAD_EDGE := Color("#fff5d5")
+const ROAD_COLOR := Color("#45505a")
+const SHOULDER_COLOR := Color("#75695b")
+const ROAD_MARK := Color("#dfb545")
+const ROAD_EDGE := Color("#e9e3ce")
 var _root: MapRoot
 var _manifest: MapManifest
 var _data: Dictionary
@@ -263,6 +263,23 @@ func _build_height_grid() -> void:
 	for z: int in range(_grid_depth):
 		for x: int in range(_grid_width):
 			_heights[z*_grid_width+x] = _grade_height(_grid_min.x+x*GRID_STEP,_grid_min.y+z*GRID_STEP)
+	# Stylised cultivation steps outside the cleared roadway corridor.
+	var original: PackedFloat32Array=_heights.duplicate()
+	for z: int in range(1,_grid_depth-1):
+		for x: int in range(1,_grid_width-1):
+			var i: int=z*_grid_width+x
+			var height: float=original[i]
+			var elevation: float=height/_manifest.scale_factor+_manifest.origin_elevation_m
+			if elevation<18 or elevation>275:continue
+			var slope: float=Vector2(original[i+1]-original[i-1],original[i+_grid_width]-original[i-_grid_width]).length()/(2.0*GRID_STEP)
+			if slope<0.12 or slope>0.53:continue
+			var px: float=_grid_min.x+x*GRID_STEP
+			var pz: float=_grid_min.y+z*GRID_STEP
+			var distance: float=_nearest(px,pz).x
+			if distance<16 or distance>44:continue
+			var field: float=_noise.get_noise_2d(px*0.25+200,pz*0.25)
+			var strength: float=smoothstep(16,21,distance)*(1.0-smoothstep(35,44,distance))*smoothstep(-0.15,0.15,field)
+			_heights[i]=lerpf(height,roundf(height/1.15)*1.15,strength*0.75)
 	print("Terrain heightfield ready: %d samples" % _heights.size())
 
 func _height(x: float,z: float) -> float:
@@ -295,7 +312,17 @@ func _save_resource(resource: Resource, file: String) -> void:
 
 func _add_mesh(parent: Node3D,label: String,mesh: ArrayMesh,layer: int = 0) -> void:
 	if mesh.get_surface_count()==0: return
-	mesh.surface_set_material(0,_material)
+	var material: Material = _material
+	var shader_path: String = ""
+	match label:
+		"TerrainSurface": shader_path = "res://game/world/diorama_terrain.gdshader"
+		"LP1": shader_path = "res://game/world/diorama_asphalt.gdshader"
+		"Atlantic": shader_path = "res://game/world/diorama_ocean.gdshader"
+	if not shader_path.is_empty():
+		var shaded := ShaderMaterial.new()
+		shaded.shader = load(shader_path) as Shader
+		material = shaded
+	mesh.surface_set_material(0,material)
 	_save_resource(mesh,label.to_snake_case())
 	var group: Node3D = parent
 	if layer != 0:
@@ -319,8 +346,8 @@ func _add_mesh(parent: Node3D,label: String,mesh: ArrayMesh,layer: int = 0) -> v
 func _terrain_color(height: float,slope: float,x: float,z: float) -> Color:
 	var elevation: float = height/_manifest.scale_factor+_manifest.origin_elevation_m
 	var variation: float = _noise.get_noise_2d(x*0.7+100,z*0.7)
-	var low: Color = Color("#81aa42").lerp(Color("#4b852f"),clampf(0.5+variation*0.45,0,1))
-	var mid: Color = Color("#6a8c43").lerp(Color("#335d40"),clampf(0.4+variation*0.45,0,1))
+	var low: Color = Color("#6f9638").lerp(Color("#3c6b31"),clampf(0.5+variation*0.45,0,1))
+	var mid: Color = Color("#5c7935").lerp(Color("#335d40"),clampf(0.4+variation*0.45,0,1))
 	var high: Color = Color("#345b41").lerp(Color("#69814b"),clampf(0.5+variation*0.45,0,1))
 	var land: Color = low.lerp(mid,smoothstep(170,340,elevation)).lerp(high,smoothstep(370,570,elevation))
 	var rock: Color = Color("#665b54").lerp(Color("#a18a70"),clampf(0.5+variation*0.45,0,1))
@@ -424,7 +451,7 @@ func _parapet(builder: RefCounted,p: Vector3,q: Vector3,side: Vector3) -> void:
 	var b: Vector3 = q-offset
 	var c: Vector3 = q+offset
 	var d: Vector3 = p+offset
-	var stone := Color("#d0c2a8")
+	var stone := Color("#a39b8e")
 	builder.quad(a,b,b+up,a+up,stone,-side)
 	builder.quad(c,d,d+up,c+up,stone.darkened(0.08),side)
 	builder.quad(a+up,b+up,c+up,d+up,stone.lightened(0.13),Vector3.UP)
@@ -477,8 +504,8 @@ func _build_houses() -> void:
 				if conflict:break
 		if conflict: skipped+=1; continue
 		var top: float = ground_max+_rng.randf_range(2.2,3.8)
-		var plaster: Color = Color("#fff1d2").lerp(Color("#e1dac6"),_rng.randf_range(0,0.4))
-		var roof: Color = Color("#b55b38").lerp(Color("#e58d55"),_rng.randf_range(0,0.55))
+		var plaster: Color = Color("#e8dfc9").lerp(Color("#e1dac6"),_rng.randf_range(0,0.4))
+		var roof: Color = Color("#b55b38").lerp(Color("#cc744a"),_rng.randf_range(0,0.55))
 		var direction := Vector2.RIGHT
 		var longest: float = 0
 		for i: int in range(polygon.size()):
@@ -495,7 +522,10 @@ func _build_houses() -> void:
 			var edge: Vector2=b-a
 			var normal2: Vector2=Vector2(-edge.y,edge.x).normalized() * (1.0 if clockwise else -1.0)
 			var normal := Vector3(normal2.x,0,normal2.y)
-			var low_a := Vector3(a.x,base-0.18,a.y); var low_b:=Vector3(b.x,base-0.18,b.y)
+			var low_a := Vector3(a.x,ground_max-0.12,a.y); var low_b:=Vector3(b.x,ground_max-0.12,b.y)
+			var foundation_a:=Vector3(a.x,_height(a.x,a.y)-0.25,a.y)
+			var foundation_b:=Vector3(b.x,_height(b.x,b.y)-0.25,b.y)
+			house.quad(foundation_a,foundation_b,low_b,low_a,Color("#756e61"),normal)
 			var high_a := Vector3(a.x,top,a.y); var high_b:=Vector3(b.x,top,b.y)
 			house.quad(low_a,low_b,high_b,high_a,plaster,normal)
 			if edge.length()>1.9:
@@ -519,23 +549,48 @@ func _build_houses() -> void:
 	print("Houses: %d real footprints, %d omitted due to widened road overlap" % [count,skipped])
 
 func _banana(builder: RefCounted,p: Vector3,scale: float,rotation: float) -> void:
-	var height: float = 1.18*scale
-	builder.frustum(p,0.10*scale,0.07*scale,height,5,Color("#697a38"),rotation)
-	for i: int in range(9):
-		var angle: float = rotation+TAU*float(i)/9.0
+	var height: float = 1.07*scale
+	builder.frustum(p,0.11*scale,0.07*scale,height,6,Color("#68783b"),rotation)
+	for i: int in range(8):
+		var angle: float = rotation+TAU*float(i)/8.0
 		var direction := Vector3(cos(angle),0,sin(angle))
 		var across := Vector3(-direction.z,0,direction.x)
-		var start: Vector3 = p+Vector3.UP*height
-		var middle: Vector3 = start+direction*0.72*scale+Vector3.UP*(0.30+float(i%2)*0.20)*scale
-		var end: Vector3 = start+direction*1.55*scale-Vector3.UP*0.18*scale
-		var ridge: Vector3 = middle+Vector3.UP*0.13*scale
-		var left: Vector3 = middle+across*0.52*scale
-		var right: Vector3 = middle-across*0.52*scale
-		var green: Color = Color("#91b937").lerp(Color("#4b8c2f"),float(i%3)*0.28)
-		builder.triangle(start,left,ridge,green,Vector3.UP)
-		builder.triangle(left,end,ridge,green,Vector3.UP)
-		builder.triangle(start,ridge,right,green.darkened(0.16),Vector3.UP)
-		builder.triangle(ridge,end,right,green.darkened(0.16),Vector3.UP)
+		var origin: Vector3 = p+Vector3.UP*(height-0.11*scale*float(i%2))
+		var length: float = (1.33+float(i%3)*0.13)*scale
+		var green: Color = Color("#82a83b").lerp(Color("#386b34"),float(i%4)*0.19)
+		var previous_left:=origin;var previous_right:=origin;var previous_ridge:=origin
+		for j: int in range(1,6):
+			var t: float=float(j)/5.0
+			var arch: float=sin(PI*t)*(0.47+0.10*float(i%2))*scale-t*t*0.24*scale
+			var center: Vector3=origin+direction*(length*t)+Vector3.UP*arch
+			var width: float=sin(PI*t)*0.39*scale
+			var ridge: Vector3=center+Vector3.UP*(width*0.17)
+			var left: Vector3=center+across*width-Vector3.UP*(width*0.14)
+			var right: Vector3=center-across*width-Vector3.UP*(width*0.14)
+			builder.quad(previous_left,left,ridge,previous_ridge,green.lightened(float(j%2)*0.025),Vector3.UP)
+			builder.quad(previous_ridge,ridge,right,previous_right,green.darkened(0.12),Vector3.UP)
+			previous_left=left;previous_right=right;previous_ridge=ridge
+
+func _rock(builder: RefCounted,p: Vector3,size: float,rotation: float,color: Color) -> void:
+	# Irregular, grounded volcanic blocks, not uniform cones.
+	var lower:=PackedVector3Array()
+	var upper:=PackedVector3Array()
+	var tip: Vector3=p+Vector3(0.22*size,size*0.97,-0.13*size)
+	for i: int in range(6):
+		var angle: float=rotation+TAU*float(i)/6.0
+		var radius: float=size*_rng.randf_range(0.65,1.02)
+		var v:=Vector3(cos(angle)*radius,0,sin(angle)*radius)
+		var at: Vector3=p+v
+		at.y=_height(at.x,at.z)-size*0.18
+		lower.append(at)
+		upper.append(p+v*_rng.randf_range(0.42,0.76)+Vector3.UP*_rng.randf_range(0.22,0.77)*size)
+	for i: int in range(6):
+		var k: int=(i+1)%6
+		var normal: Vector3=(lower[i]+lower[k])*0.5-p
+		var shade: Color=color.lerp(Color("#a18a77"),_rng.randf_range(0,0.21))
+		builder.quad(lower[i],lower[k],upper[k],upper[i],shade,normal)
+		builder.triangle(upper[i],upper[k],tip,shade.lightened(0.09),Vector3.UP)
+
 
 func _pine(builder: RefCounted,p: Vector3,scale: float,rotation: float) -> void:
 	builder.frustum(p,0.18*scale,0.10*scale,2.7*scale,6,Color("#795d42"),rotation)
@@ -543,8 +598,35 @@ func _pine(builder: RefCounted,p: Vector3,scale: float,rotation: float) -> void:
 		var radius: float = (1.22-0.24*i)*scale
 		builder.frustum(p+Vector3.UP*((1.5+0.72*i)*scale),radius,0.12*scale,1.75*scale,7,Color("#285e42").lightened(float(i)*0.05),rotation+float(i)*0.23)
 
+func _terrace_wall(builder: RefCounted,p: Vector3,gradient: Vector2) -> void:
+	if gradient.length_squared()<0.001:return
+	var up_slope: Vector2=gradient.normalized()
+	var along:=Vector2(-up_slope.y,up_slope.x)
+	var outward:=Vector3(-up_slope.x,0,-up_slope.y)
+	for i: int in range(-3,4):
+		var a2:=Vector2(p.x,p.z)+along*(float(i)*0.96)-up_slope*2.9
+		var b2: Vector2=a2+along*0.94
+		if _nearest(a2.x,a2.y).x<10 or _nearest(b2.x,b2.y).x<10:continue
+		var a:=Vector3(a2.x,_height(a2.x,a2.y)-0.07,a2.y)
+		var b:=Vector3(b2.x,_height(b2.x,b2.y)-0.07,b2.y)
+		var h: float=maxf(a.y,b.y)+0.48
+		var c:=Vector3(b.x,h,b.z)
+		var d:=Vector3(a.x,h,a.z)
+		var inset: Vector3=-outward*0.34
+		var color: Color=Color("#696163").lerp(Color("#9b8872"),_rng.randf_range(0.15,0.55))
+		builder.quad(a,b,c,d,color,outward)
+		builder.quad(d,c,c+inset,d+inset,color.lightened(0.10),Vector3.UP)
+		builder.quad(c+inset,d+inset,a+inset,b+inset,color.darkened(0.08),-outward)
+		builder.quad(a,d,d+inset,a+inset,color.darkened(0.09),Vector3(-along.x,0,-along.y))
+		builder.quad(b,b+inset,c+inset,c,color,Vector3(along.x,0,along.y))
+		var mid_y: float=(a.y+d.y)*0.5
+		var joint_a:=Vector3(a.x,mid_y,a.z)+outward*0.012
+		var joint_b:=Vector3(b.x,mid_y,b.z)+outward*0.012
+		builder.quad(joint_a,joint_b,joint_b+Vector3.UP*0.023,joint_a+Vector3.UP*0.023,color.darkened(0.30),outward)
+
+
 func _build_vegetation() -> void:
-	var plants = MeshBuilder.new()
+	var plant_chunks: Dictionary = {}
 	var stone = MeshBuilder.new()
 	var solid_vegetation = MeshBuilder.new()
 	var rocks = MeshBuilder.new()
@@ -561,12 +643,15 @@ func _build_vegetation() -> void:
 			if elevation<12 or nearest.x<ROAD_HALF+SHOULDER+2.6: continue
 			var slope: float = Vector2(_height(px+3,pz)-_height(px-3,pz),_height(px,pz+3)-_height(px,pz-3)).length()/6
 			var field: float = _noise.get_noise_2d(px*0.25+200,pz*0.25)
+			var cell:=Vector2i(floori(px/150.0),floori(pz/150.0))
+			if not plant_chunks.has(cell): plant_chunks[cell]=MeshBuilder.new()
+			var plants: RefCounted=plant_chunks[cell]
 			if slope>0.62 and nearest.x<32 and nearest.x>8.9 and field>-0.44:
 				var p:=Vector3(px,h-0.18,pz)
 				var size: float = _rng.randf_range(0.55,1.45)
 				if nearest.x>ROAD_HALF+SHOULDER+size+1.5:
 					var hue: Color = Color("#74635b").lerp(Color("#4e4a4b"),_rng.randf_range(0.0,0.75))
-					rocks.frustum(p,size,size*0.27,size*1.5,5,hue,_rng.randf_range(0,TAU))
+					_rock(rocks,p,size,_rng.randf_range(0,TAU),hue)
 					rock_count+=1
 			if elevation<275 and nearest.x<36 and slope<0.58 and field>-0.24:
 				# Small inferred terraces: ordered groves on valley slopes.
@@ -577,13 +662,10 @@ func _build_vegetation() -> void:
 						_banana(plants,Vector3(u,_height(u,v),v),_rng.randf_range(0.75,1.1),_rng.randf_range(0,TAU))
 						solid_vegetation.frustum(Vector3(u,_height(u,v),v),0.10,0.07,1.35,5,Color("#697a38"))
 						bananas+=1
-				# A short low-poly retaining wall across each terrace's low side.
+				# Stone blocks follow the local contour and ground at each end.
 				if slope>0.17 and (x+z)%6==0:
-					var ax: float = px-3.6;var bx: float=px+3.6;var wz: float=pz+3.3
-					var a:=Vector3(ax,_height(ax,wz),wz);var b:=Vector3(bx,_height(bx,wz),wz)
-					if _nearest(a.x,a.z).x>9 and _nearest(b.x,b.z).x>9:
-						stone.quad(a,b,b+Vector3.UP*0.62,a+Vector3.UP*0.62,Color("#696363"),Vector3.BACK)
-						stone.quad(a+Vector3.UP*0.62,b+Vector3.UP*0.62,b+Vector3(0,0.62,-0.25),a+Vector3(0,0.62,-0.25),Color("#8b8072"),Vector3.UP)
+					var gradient:=Vector2(_height(px+3,pz)-_height(px-3,pz),_height(px,pz+3)-_height(px,pz-3))
+					_terrace_wall(stone,Vector3(px,h,pz),gradient)
 			elif elevation>235 and slope<0.75 and field>0.02 and _rng.randf()<0.45:
 				if nearest.x<72 or (x%6==0 and z%6==0):
 					var u: float=px+_rng.randf_range(-1.6,1.6);var v: float=pz+_rng.randf_range(-1.6,1.6)
@@ -591,7 +673,9 @@ func _build_vegetation() -> void:
 					_pine(plants,Vector3(u,_height(u,v),v),_rng.randf_range(0.85,1.55),_rng.randf_range(0,TAU))
 					solid_vegetation.frustum(Vector3(u,_height(u,v),v),0.22,0.14,2.4,6,Color("#795d42"))
 					pines+=1
-	_add_mesh(_prop_group,"Vegetation",plants.mesh())
+	for cell: Vector2i in plant_chunks:
+		var plants: RefCounted=plant_chunks[cell]
+		_add_mesh(_prop_group,"Vegetation_%d_%d" % [cell.x+1000,cell.y+1000],plants.mesh())
 	_add_mesh(_prop_group,"TerraceWalls",stone.mesh(),WorldLayers.PROPS)
 	_add_mesh(_prop_group,"BasaltOutcrops",rocks.mesh(),WorldLayers.PROPS)
 	# Invisible trunk-only collision keeps foliage decorative.

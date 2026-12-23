@@ -44,7 +44,10 @@ func _ready() -> void:
 	_build_sides()
 	_build_bed()
 	_build_bananas()
-	_emit(_paint,"CabAndPaint",self,0.79)
+	var paint_mesh: MeshInstance3D=_emit(_paint,"CabAndPaint",self,0.79)
+	var weathered:=ShaderMaterial.new()
+	weathered.shader=preload("res://game/vehicles/cab_paint.gdshader")
+	paint_mesh.material_override=weathered
 	_emit(_trim,"RubberAndTrim",self,0.94)
 	_emit(_glazing,"GlazingAndLenses",self,0.28)
 	_emit(_metal,"SteelAndRims",self,0.52,0.15)
@@ -206,12 +209,12 @@ func _build_sides() -> void:
 		_glazing.box(Vector3(side*1.12,1.69,-1.972),Vector3(0.155,0.28,0.015),Color("#8aa7aa"))
 		_glazing.box(Vector3(side*0.863,1.00,-2.042),Vector3(0.022,0.06,0.095),AMBER)
 		# Small irregular paint wear on lower door; independent of source photos.
-		for i: int in range(17):
+		for i: int in range(5):
 			var z: float=_rng.randf_range(-2.03,-0.68)
 			var y: float=_rng.randf_range(0.88,1.10)
 			var w: float=_rng.randf_range(0.015,0.07)
 			var h: float=_rng.randf_range(0.012,0.041)
-			var dust: Color=Color("#bba68d").lerp(Color("#947b58"),_rng.randf_range(0,0.32))
+			var dust: Color=Color("#c5bba4").lerp(Color("#a99b84"),_rng.randf_range(0,0.18))
 			_side_polygon(_paint,side,PackedVector2Array([Vector2(z-w,y),Vector2(z,y-h),Vector2(z+w,y+h*0.5),Vector2(z-w*0.3,y+h)]),dust,0.012)
 		# A subtle scuffed lower edge, no manufacturer emblems.
 		_side_polygon(_paint,side,PackedVector2Array([Vector2(-2.04,0.91),Vector2(-1.93,0.92),Vector2(-1.89,0.97),Vector2(-2.06,0.985)]),Color("#beb1a1"),0.014)

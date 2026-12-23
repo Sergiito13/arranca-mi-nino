@@ -1,15 +1,13 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://game/driving_session.gd" id="1"]
 [ext_resource type="PackedScene" path="res://game/ui/driving_hud.tscn" id="2"]
 [ext_resource type="Script" path="res://game/vehicles/chase_camera.gd" id="3"]
 
-[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
-sky_top_color = Color(0.18, 0.39, 0.67, 1)
-sky_horizon_color = Color(1, 0.58, 0.31, 1)
-ground_bottom_color = Color(0.18, 0.21, 0.13, 1)
-ground_horizon_color = Color(0.76, 0.44, 0.27, 1)
+[ext_resource type="Shader" path="res://game/world/diorama_sky.gdshader" id="4_sky"]
 
+[sub_resource type="ShaderMaterial" id="SkyMaterial"]
+shader = ExtResource("4_sky")
 [sub_resource type="Sky" id="Sky"]
 sky_material = SubResource("SkyMaterial")
 
@@ -17,8 +15,15 @@ sky_material = SubResource("SkyMaterial")
 background_mode = 2
 sky = SubResource("Sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.84, 0.88, 0.80, 1)
-ambient_light_energy = 0.58
+ambient_light_color = Color(0.77, 0.77, 0.73, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+tonemap_exposure = 1.03
+fog_enabled = true
+fog_light_color = Color(0.66, 0.70, 0.76, 1)
+fog_light_energy = 0.85
+fog_density = 0.00072
+fog_sky_affect = 0.0
 
 [node name="DrivingSession" type="Node3D"]
 script = ExtResource("1")
@@ -29,10 +34,12 @@ script = ExtResource("1")
 environment = SubResource("Environment")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-38, -115, 0)
-light_color = Color(1, 0.83, 0.59, 1)
-light_energy = 0.92
+rotation_degrees = Vector3(-34, -128, 0)
+light_color = Color(1, 0.77, 0.48, 1)
+light_energy = 0.85
 shadow_enabled = true
+shadow_blur = 2.2
+directional_shadow_max_distance = 185.0
 
 [node name="ChaseRig" type="Node3D" parent="."]
 script = ExtResource("3")
