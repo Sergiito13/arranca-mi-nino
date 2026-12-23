@@ -629,7 +629,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T52" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -37.00, 552.70)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -46.50, 552.70)
 collision_layer = 1
 collision_mask = 0
 
@@ -860,7 +860,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T73" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -42.00, 483.61)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -68.00, 483.61)
 collision_layer = 1
 collision_mask = 0
 
@@ -871,7 +871,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T74" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -31.50, 483.61)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -66.00, 483.61)
 collision_layer = 1
 collision_mask = 0
 
@@ -1102,7 +1102,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T95" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -68.50, 414.53)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -69.50, 414.53)
 collision_layer = 1
 collision_mask = 0
 
@@ -1113,7 +1113,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T96" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -44.00, 414.53)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -60.00, 414.53)
 collision_layer = 1
 collision_mask = 0
 
@@ -1322,7 +1322,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T115" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -94.00, 345.44)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -95.00, 345.44)
 collision_layer = 1
 collision_mask = 0
 
@@ -1333,7 +1333,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T116" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -85.00, 345.44)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -86.00, 345.44)
 collision_layer = 1
 collision_mask = 0
 
@@ -1344,7 +1344,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T117" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -63.00, 345.44)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -64.00, 345.44)
 collision_layer = 1
 collision_mask = 0
 
@@ -1355,7 +1355,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T118" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -40.50, 345.44)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -64.00, 345.44)
 collision_layer = 1
 collision_mask = 0
 
@@ -1509,7 +1509,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T132" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 46.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, -7.00, 276.35)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, -30.50, 276.35)
 collision_layer = 1
 collision_mask = 0
 
@@ -1520,7 +1520,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T133" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, -29.50, 276.35)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, -30.50, 276.35)
 collision_layer = 1
 collision_mask = 0
 
@@ -1575,7 +1575,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T138" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -77.50, 276.35)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -78.50, 276.35)
 collision_layer = 1
 collision_mask = 0
 
@@ -1586,7 +1586,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T139" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -63.00, 276.35)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -78.50, 276.35)
 collision_layer = 1
 collision_mask = 0
 
@@ -1740,7 +1740,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T153" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 64.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 2.00, 207.26)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 19.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, -20.50, 207.26)
 collision_layer = 1
 collision_mask = 0
 
@@ -1751,7 +1751,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T154" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 20.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, -20.00, 207.26)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 19.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, -20.50, 207.26)
 collision_layer = 1
 collision_mask = 0
 
@@ -1795,7 +1795,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T158" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -110.00, 207.26)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -111.00, 207.26)
 collision_layer = 1
 collision_mask = 0
 
@@ -1806,7 +1806,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T159" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -85.00, 207.26)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -101.00, 207.26)
 collision_layer = 1
 collision_mask = 0
 
@@ -1817,7 +1817,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T160" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -75.00, 207.26)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -76.00, 207.26)
 collision_layer = 1
 collision_mask = 0
 
@@ -1828,7 +1828,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T161" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 244.20, -36.50, 207.26)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 244.20, -76.00, 207.26)
 collision_layer = 1
 collision_mask = 0
 
@@ -1982,7 +1982,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T175" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 52.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, -3.75, 138.18)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 40.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, -10.00, 138.18)
 collision_layer = 1
 collision_mask = 0
 
@@ -1993,7 +1993,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T176" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 3.5000, 0.0000, 0.0000, -0.0000, 70.4693, -122.10, -28.25, 138.18)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, -122.10, -30.00, 138.18)
 collision_layer = 1
 collision_mask = 0
 
@@ -2004,7 +2004,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T177" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, -29.50, 138.18)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, -51.00, 138.18)
 collision_layer = 1
 collision_mask = 0
 
@@ -2026,7 +2026,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T179" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -93.50, 138.18)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -109.50, 138.18)
 collision_layer = 1
 collision_mask = 0
 
@@ -2048,7 +2048,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T181" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -97.50, 138.18)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -108.00, 138.18)
 collision_layer = 1
 collision_mask = 0
 
@@ -2213,7 +2213,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T196" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 74.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 7.00, 69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 12.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, -23.75, 69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2224,7 +2224,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T197" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 13.5000, 0.0000, 0.0000, -0.0000, 70.4693, -122.10, -23.25, 69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 12.5000, 0.0000, 0.0000, -0.0000, 70.4693, -122.10, -23.75, 69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2235,7 +2235,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T198" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 14.0000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, -23.00, 69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 13.0000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, -23.50, 69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2246,7 +2246,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T199" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -39.50, 69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -40.50, 69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2257,7 +2257,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T200" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -66.50, 69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -67.50, 69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2268,7 +2268,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T201" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -97.50, 69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -108.00, 69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2279,7 +2279,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T202" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -100.00, 69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -101.00, 69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2290,7 +2290,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T203" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 244.20, -78.00, 69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 244.20, -101.00, 69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2455,7 +2455,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T218" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 52.0000, 0.0000, 0.0000, -0.0000, 70.4693, -122.10, -4.00, -0.00)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 20.5000, 0.0000, 0.0000, -0.0000, 70.4693, -122.10, -19.75, -0.00)
 collision_layer = 1
 collision_mask = 0
 
@@ -2466,7 +2466,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T219" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 34.0000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, -13.00, -0.00)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 33.0000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, -13.50, -0.00)
 collision_layer = 1
 collision_mask = 0
 
@@ -2477,7 +2477,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T220" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 30.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -15.00, -0.00)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 29.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -15.50, -0.00)
 collision_layer = 1
 collision_mask = 0
 
@@ -2488,7 +2488,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T221" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 20.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -20.00, -0.00)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -38.00, -0.00)
 collision_layer = 1
 collision_mask = 0
 
@@ -2510,7 +2510,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T223" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -81.00, -0.00)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -92.50, -0.00)
 collision_layer = 1
 collision_mask = 0
 
@@ -2664,7 +2664,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T237" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 150.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 45.00, -69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 149.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 44.50, -69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2675,7 +2675,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T238" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 147.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 43.75, -69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 146.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 43.25, -69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2697,7 +2697,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T240" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 46.0000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, -7.00, -69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 33.0000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, -13.50, -69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2708,7 +2708,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T241" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 33.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -13.50, -69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 32.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -14.00, -69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2719,7 +2719,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T242" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 35.5000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -12.25, -69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 32.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -14.00, -69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2730,7 +2730,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T243" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -40.50, -69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -68.00, -69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2741,7 +2741,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T244" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -52.00, -69.09)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 2.0000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, -53.00, -69.09)
 collision_layer = 1
 collision_mask = 0
 
@@ -2895,7 +2895,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T258" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 162.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 51.00, -138.17)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 147.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 43.75, -138.17)
 collision_layer = 1
 collision_mask = 0
 
@@ -2906,7 +2906,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T259" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 174.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 57.25, -138.17)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 158.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 49.00, -138.17)
 collision_layer = 1
 collision_mask = 0
 
@@ -2939,7 +2939,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T262" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 47.5000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -6.25, -138.17)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 37.5000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, -11.25, -138.17)
 collision_layer = 1
 collision_mask = 0
 
@@ -2950,7 +2950,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T263" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 41.5000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -9.25, -138.17)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 37.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -11.50, -138.17)
 collision_layer = 1
 collision_mask = 0
 
@@ -2961,7 +2961,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T264" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 45.5000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -7.25, -138.17)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 42.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -9.00, -138.17)
 collision_layer = 1
 collision_mask = 0
 
@@ -3126,7 +3126,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T279" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 166.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 53.25, -207.26)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 145.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 42.75, -207.26)
 collision_layer = 1
 collision_mask = 0
 
@@ -3137,7 +3137,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T280" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 181.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 60.75, -207.26)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 152.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 46.25, -207.26)
 collision_layer = 1
 collision_mask = 0
 
@@ -3181,7 +3181,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T284" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 49.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -5.50, -207.26)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 45.5000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, -7.25, -207.26)
 collision_layer = 1
 collision_mask = 0
 
@@ -3192,7 +3192,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T285" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 48.5000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -5.75, -207.26)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 45.5000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -7.25, -207.26)
 collision_layer = 1
 collision_mask = 0
 
@@ -3357,7 +3357,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T300" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 162.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 51.25, -276.35)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 142.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 41.25, -276.35)
 collision_layer = 1
 collision_mask = 0
 
@@ -3368,7 +3368,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T301" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 181.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 60.50, -276.35)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 167.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 53.75, -276.35)
 collision_layer = 1
 collision_mask = 0
 
@@ -3379,7 +3379,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T302" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 155.5000, 0.0000, 0.0000, -0.0000, 70.4693, -122.10, 47.75, -276.35)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 136.0000, 0.0000, 0.0000, -0.0000, 70.4693, -122.10, 38.00, -276.35)
 collision_layer = 1
 collision_mask = 0
 
@@ -3401,7 +3401,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T304" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 79.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, 9.50, -276.35)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 78.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, 9.00, -276.35)
 collision_layer = 1
 collision_mask = 0
 
@@ -3412,7 +3412,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T305" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 66.5000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, 3.25, -276.35)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 65.5000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, 2.75, -276.35)
 collision_layer = 1
 collision_mask = 0
 
@@ -3423,7 +3423,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T306" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 58.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -1.00, -276.35)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 50.5000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, -4.75, -276.35)
 collision_layer = 1
 collision_mask = 0
 
@@ -3588,7 +3588,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T321" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 158.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 49.25, -345.44)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 135.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 37.75, -345.44)
 collision_layer = 1
 collision_mask = 0
 
@@ -3599,7 +3599,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T322" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 180.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 60.25, -345.44)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 135.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 37.75, -345.44)
 collision_layer = 1
 collision_mask = 0
 
@@ -3610,7 +3610,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T323" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 170.5000, 0.0000, 0.0000, -0.0000, 70.4693, -122.10, 55.25, -345.44)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 133.5000, 0.0000, 0.0000, -0.0000, 70.4693, -122.10, 36.75, -345.44)
 collision_layer = 1
 collision_mask = 0
 
@@ -3621,7 +3621,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T324" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 134.5000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, 37.25, -345.44)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 133.5000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, 36.75, -345.44)
 collision_layer = 1
 collision_mask = 0
 
@@ -3632,7 +3632,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T325" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 93.5000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, 16.75, -345.44)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 78.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, 9.00, -345.44)
 collision_layer = 1
 collision_mask = 0
 
@@ -3643,7 +3643,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T326" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 80.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, 10.00, -345.44)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 69.5000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, 4.75, -345.44)
 collision_layer = 1
 collision_mask = 0
 
@@ -3819,7 +3819,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T342" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 156.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 48.00, -414.53)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 155.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 47.50, -414.53)
 collision_layer = 1
 collision_mask = 0
 
@@ -3830,7 +3830,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T343" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 176.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 58.00, -414.53)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 155.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 47.50, -414.53)
 collision_layer = 1
 collision_mask = 0
 
@@ -3852,7 +3852,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T345" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 186.0000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, 63.00, -414.53)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 131.5000, 0.0000, 0.0000, -0.0000, 70.4693, -61.05, 35.75, -414.53)
 collision_layer = 1
 collision_mask = 0
 
@@ -3863,7 +3863,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T346" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 134.5000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, 37.25, -414.53)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 131.5000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, 35.75, -414.53)
 collision_layer = 1
 collision_mask = 0
 
@@ -3885,7 +3885,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T348" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 87.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, 13.50, -414.53)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 86.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, 13.00, -414.53)
 collision_layer = 1
 collision_mask = 0
 
@@ -4050,7 +4050,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T363" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 163.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 51.75, -483.61)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 149.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 44.50, -483.61)
 collision_layer = 1
 collision_mask = 0
 
@@ -4061,7 +4061,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T364" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 179.5000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 59.75, -483.61)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 155.0000, 0.0000, 0.0000, -0.0000, 70.4693, -183.15, 47.50, -483.61)
 collision_layer = 1
 collision_mask = 0
 
@@ -4094,7 +4094,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T367" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 167.0000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, 53.50, -483.61)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 133.5000, 0.0000, 0.0000, -0.0000, 70.4693, 0.00, 36.75, -483.61)
 collision_layer = 1
 collision_mask = 0
 
@@ -4105,7 +4105,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T368" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 144.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, 42.00, -483.61)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 143.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, 41.50, -483.61)
 collision_layer = 1
 collision_mask = 0
 
@@ -4127,7 +4127,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T370" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 88.5000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, 14.25, -483.61)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 87.5000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, 13.75, -483.61)
 collision_layer = 1
 collision_mask = 0
 
@@ -4281,7 +4281,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T384" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 169.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 54.50, -552.70)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 155.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 47.75, -552.70)
 collision_layer = 1
 collision_mask = 0
 
@@ -4336,7 +4336,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T389" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 208.0000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, 74.00, -552.70)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 117.5000, 0.0000, 0.0000, -0.0000, 70.4693, 61.05, 28.75, -552.70)
 collision_layer = 1
 collision_mask = 0
 
@@ -4347,7 +4347,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T390" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 156.0000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, 48.00, -552.70)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 124.5000, 0.0000, 0.0000, -0.0000, 70.4693, 122.10, 32.25, -552.70)
 collision_layer = 1
 collision_mask = 0
 
@@ -4358,7 +4358,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T391" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 123.5000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, 31.75, -552.70)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 122.5000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, 31.25, -552.70)
 collision_layer = 1
 collision_mask = 0
 
@@ -4369,7 +4369,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T392" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 95.5000, 0.0000, 0.0000, -0.0000, 70.4693, 244.20, 17.75, -552.70)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 84.5000, 0.0000, 0.0000, -0.0000, 70.4693, 244.20, 12.25, -552.70)
 collision_layer = 1
 collision_mask = 0
 
@@ -4380,7 +4380,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T393" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 90.0000, 0.0000, 0.0000, -0.0000, 70.4693, 305.25, 15.00, -552.70)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 83.0000, 0.0000, 0.0000, -0.0000, 70.4693, 305.25, 11.50, -552.70)
 collision_layer = 1
 collision_mask = 0
 
@@ -4501,7 +4501,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T404" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 154.0000, 0.0000, 0.0000, -0.0000, 70.4693, -305.25, 47.00, -621.79)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 153.0000, 0.0000, 0.0000, -0.0000, 70.4693, -305.25, 46.50, -621.79)
 collision_layer = 1
 collision_mask = 0
 
@@ -4512,7 +4512,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T405" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 172.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 56.25, -621.79)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 150.0000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 45.00, -621.79)
 collision_layer = 1
 collision_mask = 0
 
@@ -4589,7 +4589,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T412" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 141.5000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, 40.75, -621.79)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 122.5000, 0.0000, 0.0000, -0.0000, 70.4693, 183.15, 31.25, -621.79)
 collision_layer = 1
 collision_mask = 0
 
@@ -4600,7 +4600,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T413" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 105.0000, 0.0000, 0.0000, -0.0000, 70.4693, 244.20, 22.50, -621.79)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 104.0000, 0.0000, 0.0000, -0.0000, 70.4693, 244.20, 22.00, -621.79)
 collision_layer = 1
 collision_mask = 0
 
@@ -4611,7 +4611,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T414" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 98.0000, 0.0000, 0.0000, -0.0000, 70.4693, 305.25, 19.00, -621.79)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 97.0000, 0.0000, 0.0000, -0.0000, 70.4693, 305.25, 18.50, -621.79)
 collision_layer = 1
 collision_mask = 0
 
@@ -4732,7 +4732,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T425" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 154.5000, 0.0000, 0.0000, -0.0000, 70.4693, -305.25, 47.25, -690.87)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 153.5000, 0.0000, 0.0000, -0.0000, 70.4693, -305.25, 46.75, -690.87)
 collision_layer = 1
 collision_mask = 0
 
@@ -4743,7 +4743,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="T426" type="StaticBody3D" parent="Geometry/Terrain"]
-transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 168.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 54.25, -690.87)
+transform = Transform3D(62.2703, 0.0000, -0.0000, 0.0000, 153.5000, 0.0000, 0.0000, -0.0000, 70.4693, -244.20, 46.75, -690.87)
 collision_layer = 1
 collision_mask = 0
 
@@ -4908,7 +4908,7 @@ mesh = SubResource("BoxTerrain")
 shape = SubResource("UnitShape")
 
 [node name="R0" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(0.4678, 0.0000, 3.5695, 0.0000, 0.2500, -0.0000, -8.6449, 0.0000, 1.1330, -24.57, -44.30, 522.04)
+transform = Transform3D(0.6106, 0.0000, 3.7506, 0.0000, 0.5000, -0.0000, -8.2618, 0.0000, 1.3449, -23.98, -44.30, 522.07)
 collision_layer = 2
 collision_mask = 0
 
@@ -4919,7 +4919,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R1" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-0.7109, 0.0000, 3.5291, 0.0000, 0.2500, 0.0000, -5.4282, 0.0000, -1.0935, -31.02, -44.30, 522.08)
+transform = Transform3D(-0.4560, 0.0000, 3.7725, 0.0000, 0.5000, 0.0000, -4.4099, 0.0000, -0.5330, -28.94, -44.30, 522.45)
 collision_layer = 2
 collision_mask = 0
 
@@ -4930,7 +4930,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R2" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.1599, 0.0000, 1.7249, 0.0000, 0.2500, 0.0000, -3.9475, 0.0000, -7.2316, -35.27, -44.30, 518.24)
+transform = Transform3D(-0.8368, 0.0000, 3.7067, 0.0000, 0.5000, 0.0000, -4.3556, 0.0000, -0.9833, -31.94, -44.30, 521.93)
 collision_layer = 2
 collision_mask = 0
 
@@ -4941,7 +4941,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R3" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.4817, 0.0000, -0.9152, -0.0000, 0.2500, 0.0000, 1.5825, 0.0000, -6.0203, -36.38, -44.30, 512.16)
+transform = Transform3D(-3.0528, 0.0000, 2.2628, 0.0000, 0.5000, 0.0000, -4.0987, 0.0000, -5.5297, -35.07, -44.30, 519.39)
 collision_layer = 2
 collision_mask = 0
 
@@ -4952,7 +4952,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R4" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.7505, 0.0000, -2.3227, 0.1312, 0.1453, -0.1554, 5.9857, -12.9862, -7.0880, -30.71, -55.05, 503.58)
+transform = Transform3D(-3.7768, 0.0000, 0.4196, 0.0000, 0.5000, 0.0000, -0.5996, 0.0000, -5.3964, -36.92, -44.30, 515.18)
 collision_layer = 2
 collision_mask = 0
 
@@ -4963,7 +4963,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R5" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.0744, 0.0000, -1.8731, -0.0000, 0.2500, 0.0000, 17.1672, 0.0000, -28.1774, -17.33, -65.80, 483.88)
+transform = Transform3D(-3.5328, 0.0000, -1.3999, -0.0000, 0.5000, 0.0000, 1.9957, 0.0000, -5.0365, -36.41, -44.30, 511.31)
 collision_layer = 2
 collision_mask = 0
 
@@ -4974,7 +4974,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R6" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.8357, 0.0000, -2.2179, -0.0070, 0.2497, 0.0089, 27.4813, 2.0252, -35.1364, 4.67, -64.80, 452.70)
+transform = Transform3D(-2.8647, 0.0000, -2.4967, 0.3105, 0.1634, -0.3562, 1.8972, -8.3498, -2.1768, -33.22, -55.05, 506.64)
 collision_layer = 2
 collision_mask = 0
 
@@ -4985,7 +4985,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R7" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.7695, 0.0000, -2.3000, 0.0109, 0.2494, -0.0131, 33.0564, -3.5327, -39.8039, 34.62, -65.55, 415.63)
+transform = Transform3D(-3.0191, 0.0000, -2.3076, -0.0000, 0.5000, 0.0000, 7.1902, 0.0000, -9.4073, -27.61, -65.80, 499.69)
 collision_layer = 2
 collision_mask = 0
 
@@ -4996,7 +4996,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R8" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.5081, 0.0000, -3.2689, -0.0000, 0.2500, 0.0000, 23.5748, 0.0000, -10.8764, 62.50, -67.30, 390.60)
+transform = Transform3D(-3.2449, 0.0000, -1.9775, -0.0000, 0.5000, 0.0000, 16.2686, 0.0000, -26.6955, -16.67, -65.80, 482.80)
 collision_layer = 2
 collision_mask = 0
 
@@ -5007,7 +5007,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R9" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.8274, 0.0000, -3.1017, 0.0326, 0.2471, -0.0192, 36.6748, -6.5159, -21.6079, 92.31, -70.55, 374.51)
+transform = Transform3D(-3.0379, 0.0000, -2.2828, -0.0239, 0.4984, 0.0318, 15.8456, 2.1050, -21.0872, -1.37, -64.80, 460.03)
 collision_layer = 2
 collision_mask = 0
 
@@ -5018,7 +5018,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R10" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.8385, 0.0000, -2.2143, -0.0478, 0.2376, 0.0613, 21.7924, 11.5917, -27.9360, 121.88, -67.80, 349.27)
+transform = Transform3D(-2.9357, 0.0000, -2.4129, -0.0000, 0.5000, 0.0000, 22.7189, 0.0000, -27.6416, 17.07, -63.80, 436.73)
 collision_layer = 2
 collision_mask = 0
 
@@ -5029,7 +5029,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R11" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.4629, 0.0000, -0.9841, 0.0136, 0.2450, -0.0479, 10.0385, -7.4691, -35.3239, 138.20, -65.55, 317.07)
+transform = Transform3D(-2.9164, 0.0000, -2.4361, 0.0311, 0.4976, -0.0373, 23.7896, -3.6194, -28.4793, 39.49, -65.55, 409.68)
 collision_layer = 2
 collision_mask = 0
 
@@ -5040,7 +5040,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R12" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5395, 0.0000, -0.6574, 0.0095, 0.2445, -0.0512, 5.9806, -6.9715, -32.1984, 146.25, -72.80, 283.17)
+transform = Transform3D(-2.1491, 0.0000, -3.1339, -0.0000, 0.5000, 0.0000, 7.7896, 0.0000, -5.3418, 54.31, -67.30, 393.63)
 collision_layer = 2
 collision_mask = 0
 
@@ -5051,7 +5051,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R13" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3175, 0.0000, -1.3980, -0.0361, 0.2321, 0.0856, 13.2844, 13.6855, -31.5238, 156.29, -69.05, 250.31)
+transform = Transform3D(-1.3637, 0.0000, -3.5469, -0.1432, 0.4759, 0.0551, 27.4220, 9.4713, -10.5431, 71.38, -62.55, 386.07)
 collision_layer = 2
 collision_mask = 0
 
@@ -5062,7 +5062,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R14" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2716, 0.0000, -1.5022, 0.0440, 0.2267, -0.0958, 9.9931, -11.1343, -21.7630, 168.71, -67.80, 221.88)
+transform = Transform3D(-2.1140, 0.0000, -3.1577, 0.1922, 0.4433, -0.1287, 23.6156, -14.8321, -15.8101, 97.87, -65.80, 372.26)
 collision_layer = 2
 collision_mask = 0
 
@@ -5073,7 +5073,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R15" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.6108, 0.0000, 3.2195, 0.0000, 0.2500, 0.0000, -7.8816, 0.0000, -3.9435, 170.42, -73.80, 208.32)
+transform = Transform3D(-2.8801, 0.0000, -2.4789, -0.1234, 0.4628, 0.1434, 18.5769, 11.6378, -21.5833, 120.18, -67.80, 352.60)
 collision_layer = 2
 collision_mask = 0
 
@@ -5084,7 +5084,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R16" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.9247, 0.0000, 2.0991, -0.0774, 0.2118, 0.1078, -8.1813, -8.7924, 11.3993, 162.10, -78.80, 212.96)
+transform = Transform3D(-3.5422, 0.0000, -1.3759, -0.0000, 0.5000, 0.0000, 5.9119, 0.0000, -15.2200, 132.46, -61.80, 334.52)
 collision_layer = 2
 collision_mask = 0
 
@@ -5095,7 +5095,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R17" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(3.0220, 0.0000, 1.9565, 0.0061, 0.2497, -0.0095, -48.4768, 4.0230, 74.8775, 133.34, -81.80, 256.67)
+transform = Transform3D(-3.6532, 0.0000, -1.0460, 0.0341, 0.4844, -0.1190, 8.2019, -7.6131, -28.6457, 139.20, -65.55, 313.45)
 collision_layer = 2
 collision_mask = 0
 
@@ -5106,7 +5106,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R18" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(3.1292, 0.0000, 1.7799, 0.0000, 0.2500, -0.0000, -9.7417, 0.0000, 17.1265, 104.52, -79.80, 302.20)
+transform = Transform3D(-3.7547, 0.0000, -0.5850, 0.0225, 0.4782, -0.1444, 3.5771, -7.1035, -22.9594, 145.01, -72.80, 288.03)
 collision_layer = 2
 collision_mask = 0
 
@@ -5117,7 +5117,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R19" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.8162, 0.0000, 2.2426, 0.0426, 0.2405, -0.0534, -13.0137, 5.9356, 16.3425, 93.22, -76.80, 318.76)
+transform = Transform3D(-3.6620, 0.0000, -1.0146, -0.0000, 0.5000, 0.0000, 5.9138, 0.0000, -21.3442, 149.54, -76.30, 266.72)
 collision_layer = 2
 collision_mask = 0
 
@@ -5128,7 +5128,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R20" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.1214, 0.0000, 2.9085, -0.1071, 0.2119, 0.0781, -11.3601, -8.7960, 8.2858, 80.19, -78.80, 331.73)
+transform = Transform3D(-3.4303, 0.0000, -1.6350, -0.1060, 0.4351, 0.2224, 10.1086, 13.3068, -21.2083, 157.82, -69.05, 245.17)
 collision_layer = 2
 collision_mask = 0
 
@@ -5139,7 +5139,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R21" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.5243, 0.0000, 3.2614, -0.0397, 0.2461, 0.0185, -45.6770, -8.9660, 21.3491, 50.80, -88.30, 347.15)
+transform = Transform3D(-3.3520, 0.0000, -1.7901, 0.1081, 0.4442, -0.2024, 10.3105, -11.3044, -19.3069, 168.80, -67.80, 223.36)
 collision_layer = 2
 collision_mask = 0
 
@@ -5150,7 +5150,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R22" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.7956, 0.0000, 2.2682, 0.0000, 0.2500, -0.0000, -7.7530, 0.0000, 9.5559, 24.19, -92.80, 362.41)
+transform = Transform3D(-3.6478, 0.0000, 1.0648, 0.0000, 0.5000, 0.0000, -1.9423, 0.0000, -6.6539, 173.50, -73.80, 210.46)
 collision_layer = 2
 collision_mask = 0
 
@@ -5161,7 +5161,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R23" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(0.1703, 0.0000, 3.5960, 0.0000, 0.2500, -0.0000, -6.0893, 0.0000, 0.2884, 17.76, -92.80, 367.09)
+transform = Transform3D(-0.8233, 0.0000, 3.7097, 0.0000, 0.5000, 0.0000, -7.3367, 0.0000, -1.6283, 169.74, -73.80, 207.14)
 collision_layer = 2
 collision_mask = 0
 
@@ -5172,7 +5172,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R24" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.5982, 0.0000, 2.4918, 0.0000, 0.2500, 0.0000, -3.8103, 0.0000, -3.9730, 13.32, -92.80, 365.45)
+transform = Transform3D(2.3734, 0.0000, 2.9677, -0.3485, 0.2254, 0.2787, -2.2717, -5.7584, 1.8168, 164.78, -78.80, 208.06)
 collision_layer = 2
 collision_mask = 0
 
@@ -5183,7 +5183,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R25" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5920, 0.0000, -0.2397, -0.0000, 0.2500, 0.0000, 0.3600, 0.0000, -5.3937, 11.78, -92.80, 361.28)
+transform = Transform3D(3.1931, 0.0000, 2.0601, 0.0491, 0.4917, -0.0762, -22.4359, 7.6295, 34.7754, 151.78, -80.05, 226.73)
 collision_layer = 2
 collision_mask = 0
 
@@ -5194,7 +5194,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R26" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.5359, 0.0000, -2.5553, -0.0000, 0.2500, 0.0000, 12.9309, 0.0000, -12.8326, 18.19, -92.80, 352.68)
+transform = Transform3D(3.2164, 0.0000, 2.0236, -0.0157, 0.4991, 0.0250, -32.1942, -3.5766, 51.1705, 125.00, -78.05, 268.86)
 collision_layer = 2
 collision_mask = 0
 
@@ -5205,7 +5205,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R27" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.4122, 0.0000, -2.6723, -0.0663, 0.2335, 0.0598, 16.7336, 8.6206, -15.1052, 33.18, -88.30, 338.59)
+transform = Transform3D(3.3509, 0.0000, 1.7921, 0.0000, 0.5000, -0.0000, -8.0703, 0.0000, 15.0895, 105.54, -79.80, 300.82)
 collision_layer = 2
 collision_mask = 0
 
@@ -5216,7 +5216,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R28" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5465, 0.0000, -0.6185, 0.0129, 0.2385, -0.0738, 1.9254, -3.5190, -11.0396, 42.87, -85.55, 325.22)
+transform = Transform3D(3.0569, 0.0000, 2.2573, 0.0000, 0.5000, -0.0000, -6.8166, 0.0000, 9.2312, 98.84, -79.80, 311.80)
 collision_layer = 2
 collision_mask = 0
 
@@ -5227,7 +5227,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R29" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5973, 0.0000, -0.1405, 0.0008, 0.2491, -0.0217, 2.6932, -6.0295, -68.9418, 45.17, -90.30, 285.42)
+transform = Transform3D(2.9320, 0.0000, 2.4173, 0.1218, 0.4619, -0.1478, -9.3257, 6.0787, 11.3114, 91.25, -76.80, 321.44)
 collision_layer = 2
 collision_mask = 0
 
@@ -5238,7 +5238,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R30" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2586, 0.0000, -1.5302, -0.0000, 0.2500, 0.0000, 2.8400, 0.0000, -6.0481, 47.80, -93.30, 248.37)
+transform = Transform3D(2.4972, 0.0000, 2.8642, -0.2618, 0.3597, 0.2283, -6.3734, -8.1658, 5.5568, 82.74, -78.80, 330.42)
 collision_layer = 2
 collision_mask = 0
 
@@ -5249,7 +5249,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R31" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.5323, 0.0000, -2.5588, 0.0716, 0.2288, -0.0709, 23.2886, -14.4274, -23.0466, 61.60, -101.05, 233.24)
+transform = Transform3D(1.4703, 0.0000, 3.5040, -0.0826, 0.4919, 0.0346, -46.1230, -9.1052, 19.3537, 56.05, -88.30, 343.39)
 collision_layer = 2
 collision_mask = 0
 
@@ -5260,7 +5260,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R32" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.7586, 0.0000, -3.1412, -0.1477, 0.1840, 0.0827, 7.3658, 7.7657, -4.1236, 78.86, -103.80, 218.20)
+transform = Transform3D(2.5656, 0.0000, 2.8031, 0.0000, 0.5000, -0.0000, -6.4027, 0.0000, 5.8602, 30.56, -92.80, 355.41)
 collision_layer = 2
 collision_mask = 0
 
@@ -5271,7 +5271,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R33" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.0934, 0.0000, -1.8415, -0.0000, 0.2500, 0.0000, 3.2119, 0.0000, -5.3956, 85.05, -98.80, 213.10)
+transform = Transform3D(3.1065, 0.0000, 2.1885, 0.0000, 0.5000, -0.0000, -6.2063, 0.0000, 8.8095, 25.18, -92.80, 361.70)
 collision_layer = 2
 collision_mask = 0
 
@@ -5282,7 +5282,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R34" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3542, 0.0000, -1.3075, -0.0000, 0.2500, 0.0000, 8.9379, 0.0000, -22.9290, 90.86, -98.80, 199.48)
+transform = Transform3D(1.8833, 0.0000, 3.3005, 0.0000, 0.5000, -0.0000, -4.7560, 0.0000, 2.7139, 20.71, -92.80, 366.55)
 collision_layer = 2
 collision_mask = 0
 
@@ -5293,7 +5293,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R35" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.1850, 0.0000, -1.6780, 0.0352, 0.2383, -0.0668, 12.1928, -8.2845, -23.1429, 101.48, -103.05, 176.42)
+transform = Transform3D(-0.3232, 0.0000, 3.7862, 0.0000, 0.5000, 0.0000, -5.3199, 0.0000, -0.4541, 16.98, -92.80, 367.39)
 collision_layer = 2
 collision_mask = 0
 
@@ -5304,7 +5304,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R36" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2524, 0.0000, -1.5434, -0.0000, 0.2500, 0.0000, 6.9722, 0.0000, -14.6921, 111.09, -107.30, 157.48)
+transform = Transform3D(-2.3667, 0.0000, 2.9730, 0.0000, 0.5000, 0.0000, -3.6203, 0.0000, -2.8819, 13.75, -92.80, 366.22)
 collision_layer = 2
 collision_mask = 0
 
@@ -5315,7 +5315,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R37" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.8333, 0.0000, -3.0982, -0.1538, 0.1748, 0.0910, 8.3083, 9.8691, -4.9163, 120.13, -100.55, 147.04)
+transform = Transform3D(-3.5169, 0.0000, 1.4393, 0.0000, 0.5000, 0.0000, -1.7253, 0.0000, -4.2157, 11.89, -92.80, 363.75)
 collision_layer = 2
 collision_mask = 0
 
@@ -5326,7 +5326,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R38" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.1033, 0.0000, -1.8247, 0.0865, 0.1827, -0.1471, 4.9845, -9.1809, -8.4771, 129.07, -99.80, 138.13)
+transform = Transform3D(-3.7336, 0.0000, -0.7072, -0.0000, 0.5000, 0.0000, 0.9056, 0.0000, -4.7805, 11.62, -92.80, 360.59)
 collision_layer = 2
 collision_mask = 0
 
@@ -5337,7 +5337,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R39" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2553, 0.0000, -1.5372, -0.0000, 0.2500, 0.0000, 7.2712, 0.0000, -15.3975, 135.84, -105.80, 125.17)
+transform = Transform3D(-2.9934, 0.0000, -2.3409, -0.0000, 0.5000, 0.0000, 5.3824, 0.0000, -6.8828, 14.20, -92.80, 356.00)
 collision_layer = 2
 collision_mask = 0
 
@@ -5348,7 +5348,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R40" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.7629, 0.0000, -2.3079, -0.0000, 0.2500, 0.0000, 12.3546, 0.0000, -14.7905, 145.33, -105.80, 110.57)
+transform = Transform3D(-2.3436, 0.0000, -2.9913, -0.0000, 0.5000, 0.0000, 22.6920, 0.0000, -17.7784, 27.25, -92.80, 344.65)
 collision_layer = 2
 collision_mask = 0
 
@@ -5359,7 +5359,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R41" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.1738, 0.0000, -2.8696, -0.0000, 0.2500, 0.0000, 11.9433, 0.0000, -9.0473, 157.05, -105.80, 99.07)
+transform = Transform3D(-3.1063, 0.0000, -2.1888, -0.2309, 0.2989, 0.3277, 2.7922, 6.5018, -3.9625, 39.98, -88.30, 333.45)
 collision_layer = 2
 collision_mask = 0
 
@@ -5370,7 +5370,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R42" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.4594, 0.0000, -3.2909, -0.0630, 0.2403, 0.0279, 21.9881, 6.8944, -9.7506, 173.94, -102.30, 89.78)
+transform = Transform3D(-3.6984, 0.0000, -0.8729, -0.0000, 0.5000, 0.0000, 1.7566, 0.0000, -7.4426, 42.63, -83.80, 327.66)
 collision_layer = 2
 collision_mask = 0
 
@@ -5381,7 +5381,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R43" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.5144, 0.0000, -2.5764, -0.0000, 0.2500, 0.0000, 35.9294, 0.0000, -35.0641, 202.85, -98.80, 67.50)
+transform = Transform3D(-3.7958, 0.0000, -0.1794, 0.0021, 0.4979, -0.0454, 1.8683, -3.6128, -39.5291, 44.25, -85.55, 305.48)
 collision_layer = 2
 collision_mask = 0
 
@@ -5392,7 +5392,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R44" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2982, 0.0000, -1.4429, -0.0357, 0.2336, 0.0817, 3.1676, 3.0167, -7.2401, 222.18, -97.30, 46.58)
+transform = Transform3D(-3.7972, 0.0000, -0.1456, 0.0032, 0.4929, -0.0839, 1.3837, -6.1499, -36.0895, 45.83, -90.30, 268.73)
 collision_layer = 2
 collision_mask = 0
 
@@ -5403,7 +5403,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R45" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2597, 0.0000, 1.5278, 0.0000, 0.2500, 0.0000, -3.1346, 0.0000, -6.6883, 222.31, -95.80, 39.91)
+transform = Transform3D(-3.5303, 0.0000, -1.4060, -0.0000, 0.5000, 0.0000, 2.1230, 0.0000, -5.3306, 47.31, -93.30, 249.11)
 collision_layer = 2
 collision_mask = 0
 
@@ -5414,7 +5414,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R46" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.2811, 0.0000, 2.7851, 0.0000, 0.2500, 0.0000, -11.2392, 0.0000, -9.2052, 215.49, -95.80, 32.42)
+transform = Transform3D(-2.8835, 0.0000, -2.4750, 0.1902, 0.4058, -0.2216, 12.1229, -13.3978, -14.1239, 55.13, -101.05, 238.92)
 collision_layer = 2
 collision_mask = 0
 
@@ -5425,7 +5425,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R47" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.4798, 0.0000, 2.6098, 0.0470, 0.2415, 0.0446, -14.7673, 5.4675, -14.0317, 202.67, -93.05, 20.95)
+transform = Transform3D(-2.4205, 0.0000, -2.9293, -0.0000, 0.5000, 0.0000, 13.0542, 0.0000, -10.7868, 68.13, -108.80, 225.80)
 collision_layer = 2
 collision_mask = 0
 
@@ -5436,7 +5436,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R48" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5554, 0.0000, 0.5648, 0.0000, 0.2500, 0.0000, -1.1291, 0.0000, -7.1076, 194.73, -90.30, 10.64)
+transform = Transform3D(-1.7562, 0.0000, -3.3698, -0.3329, 0.3302, 0.1735, 5.9714, 7.6557, -3.1120, 78.02, -103.80, 218.82)
 collision_layer = 2
 collision_mask = 0
 
@@ -5447,7 +5447,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R49" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2727, 0.0000, -1.4998, -0.0574, 0.2086, 0.1253, 5.7316, 9.0909, -12.5065, 197.52, -85.05, 0.16)
+transform = Transform3D(-2.6890, 0.0000, -2.6850, -0.0000, 0.5000, 0.0000, 4.3792, 0.0000, -4.3857, 83.61, -98.80, 215.09)
 collision_layer = 2
 collision_mask = 0
 
@@ -5458,7 +5458,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R50" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.1794, 0.0000, -1.6886, 0.0494, 0.2267, -0.0930, 8.0362, -7.9613, -15.1311, 205.12, -84.05, -15.14)
+transform = Transform3D(-3.4788, 0.0000, -1.5291, -0.0000, 0.5000, 0.0000, 1.7634, 0.0000, -4.0116, 85.91, -98.80, 212.03)
 collision_layer = 2
 collision_mask = 0
 
@@ -5469,7 +5469,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R51" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2563, 0.0000, 1.5351, 0.0000, 0.2500, 0.0000, -3.0609, 0.0000, -6.4927, 208.01, -88.30, -26.20)
+transform = Transform3D(-3.6200, 0.0000, -1.1558, -0.0000, 0.5000, 0.0000, 5.7258, 0.0000, -17.9337, 89.16, -98.80, 202.37)
 collision_layer = 2
 collision_mask = 0
 
@@ -5480,7 +5480,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R52" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.7476, 0.0000, 3.1474, 0.1760, 0.1483, 0.0977, -3.5586, 5.5248, -1.9759, 203.87, -84.05, -30.69)
+transform = Transform3D(-3.2631, 0.0000, -1.9474, 0.0933, 0.4657, -0.1563, 11.0485, -8.4264, -18.5134, 97.38, -103.05, 184.73)
 collision_layer = 2
 collision_mask = 0
 
@@ -5491,7 +5491,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R53" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(0.9480, 0.0000, 3.4729, 0.0000, 0.2500, -0.0000, -6.0738, 0.0000, 1.6580, 198.38, -79.80, -31.46)
+transform = Transform3D(-3.4764, 0.0000, -1.5345, -0.0000, 0.5000, 0.0000, 5.3504, 0.0000, -12.1208, 105.34, -107.30, 169.97)
 collision_layer = 2
 collision_mask = 0
 
@@ -5502,7 +5502,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R54" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.4686, 0.0000, 2.6203, 0.0000, 0.2500, -0.0000, -8.2967, 0.0000, 7.8164, 191.70, -79.80, -27.01)
+transform = Transform3D(-3.5440, 0.0000, -1.3712, -0.0000, 0.5000, 0.0000, 5.3552, 0.0000, -13.8407, 110.16, -107.30, 158.28)
 collision_layer = 2
 collision_mask = 0
 
@@ -5513,7 +5513,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R55" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.4145, 0.0000, 3.3105, 0.0782, 0.2351, -0.0334, -34.0075, 13.3700, 14.5303, 169.97, -72.80, -15.70)
+transform = Transform3D(-2.1815, 0.0000, -3.1114, -0.0000, 0.5000, 0.0000, 5.5963, 0.0000, -3.9237, 114.81, -107.30, 150.45)
 collision_layer = 2
 collision_mask = 0
 
@@ -5524,7 +5524,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R56" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.8536, 0.0000, 3.0861, -0.1062, 0.2171, 0.0638, -25.2396, -16.7999, 15.1597, 137.89, -75.30, 0.48)
+transform = Transform3D(-1.9419, 0.0000, -3.2663, -0.3427, 0.3017, 0.2038, 6.0238, 9.2621, -3.5813, 121.42, -100.55, 146.29)
 collision_layer = 2
 collision_mask = 0
 
@@ -5535,7 +5535,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R57" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.0247, 0.0000, 3.4511, 0.2191, 0.1013, 0.0651, -3.5901, 8.4498, -1.0660, 119.48, -75.05, 7.82)
+transform = Transform3D(-3.0790, 0.0000, -2.2271, -0.0000, 0.5000, 0.0000, 4.2455, 0.0000, -5.8694, 127.53, -93.80, 141.31)
 collision_layer = 2
 collision_mask = 0
 
@@ -5546,7 +5546,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R58" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.4705, 0.0000, 0.9570, 0.0627, 0.0833, 0.2272, -0.7262, 7.7299, -2.6336, 114.32, -54.55, 2.93)
+transform = Transform3D(-3.5016, 0.0000, -1.4762, 0.1142, 0.4044, -0.2710, 5.6239, -10.5284, -13.3404, 132.44, -99.80, 131.34)
 collision_layer = 2
 collision_mask = 0
 
@@ -5557,7 +5557,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R59" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.4752, 0.0000, -2.6141, 0.0838, 0.2218, -0.0794, 27.6093, -19.7916, -26.1430, 128.66, -54.80, -15.26)
+transform = Transform3D(-3.2349, 0.0000, -1.9938, -0.0000, 0.5000, 0.0000, 4.4296, 0.0000, -7.1868, 137.50, -105.80, 120.74)
 collision_layer = 2
 collision_mask = 0
 
@@ -5568,7 +5568,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R60" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.2294, 0.0000, -2.8267, -0.0861, 0.2247, 0.0679, 22.1135, 13.7437, -17.4407, 156.07, -58.30, -39.31)
+transform = Transform3D(-2.9141, 0.0000, -2.4389, -0.0000, 0.5000, 0.0000, 10.1635, 0.0000, -12.1436, 143.98, -105.80, 112.20)
 collision_layer = 2
 collision_mask = 0
 
@@ -5579,7 +5579,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R61" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.4786, 0.0000, -0.9269, -0.0000, 0.2500, 0.0000, 1.8945, 0.0000, -7.1098, 169.01, -50.80, -52.09)
+transform = Transform3D(-2.7289, 0.0000, -2.6445, -0.0000, 0.5000, 0.0000, 6.9243, 0.0000, -7.1454, 151.59, -105.80, 103.60)
 collision_layer = 2
 collision_mask = 0
 
@@ -5590,7 +5590,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R62" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.0032, 0.0000, 1.9851, 0.0000, 0.2500, 0.0000, -3.0408, 0.0000, -4.6005, 168.52, -50.80, -57.41)
+transform = Transform3D(-2.1921, 0.0000, -3.1040, -0.0000, 0.5000, 0.0000, 9.3636, 0.0000, -6.6126, 158.67, -105.80, 97.63)
 collision_layer = 2
 collision_mask = 0
 
@@ -5601,7 +5601,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R63" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-0.8877, 0.0000, 3.4888, 0.2072, 0.1297, 0.0527, -3.8074, 6.4770, -0.9687, 163.79, -45.05, -60.31)
+transform = Transform3D(-1.5014, 0.0000, -3.4908, -0.1815, 0.4593, 0.0781, 14.9149, 6.9836, -6.4149, 170.25, -102.30, 91.51)
 collision_layer = 2
 collision_mask = 0
 
@@ -5612,7 +5612,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R64" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.3653, 0.0000, 2.7139, -0.0889, 0.2205, 0.0774, -33.3499, -23.6524, 29.0656, 141.73, -52.55, -44.89)
+transform = Transform3D(-1.9229, 0.0000, -3.2775, -0.0000, 0.5000, 0.0000, 12.7125, 0.0000, -7.4585, 183.48, -98.80, 84.92)
 collision_layer = 2
 collision_mask = 0
 
@@ -5623,7 +5623,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R65" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.5597, 0.0000, 3.2446, 0.1886, 0.1368, -0.0907, -7.3865, 12.5388, 3.5508, 116.56, -54.80, -25.49)
+transform = Transform3D(-2.6868, 0.0000, -2.6872, -0.0000, 0.5000, 0.0000, 32.3600, 0.0000, -32.3549, 204.92, -98.80, 65.86)
 collision_layer = 2
 collision_mask = 0
 
@@ -5634,7 +5634,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R66" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.5938, 0.0000, 2.4965, 0.0000, 0.2500, -0.0000, -7.2161, 0.0000, 7.4973, 106.69, -43.80, -18.85)
+transform = Transform3D(-3.3144, 0.0000, -1.8586, -0.1095, 0.4471, 0.1953, 3.2321, 3.3093, -5.7637, 222.07, -97.30, 47.57)
 collision_layer = 2
 collision_mask = 0
 
@@ -5645,7 +5645,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R67" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(3.1321, 0.0000, 1.7748, -0.0805, 0.1893, 0.1421, -9.5254, -16.6703, 16.8099, 97.14, -54.55, -4.47)
+transform = Transform3D(-3.7943, 0.0000, 0.2078, 0.0000, 0.5000, 0.0000, -0.3266, 0.0000, -5.9629, 223.41, -95.80, 42.67)
 collision_layer = 2
 collision_mask = 0
 
@@ -5656,7 +5656,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R68" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.0461, 0.0000, 2.9620, 0.1549, 0.1645, -0.1070, -14.2865, 19.8657, 9.8689, 80.39, -50.55, 13.69)
+transform = Transform3D(-3.1454, 0.0000, 2.1323, 0.0000, 0.5000, 0.0000, -3.1956, 0.0000, -4.7138, 222.08, -95.80, 38.61)
 collision_layer = 2
 collision_mask = 0
 
@@ -5667,7 +5667,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R69" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.4861, 0.0000, 2.6037, -0.1113, 0.1970, 0.1063, -21.8792, -23.6207, 20.8903, 56.12, -50.55, 34.06)
+transform = Transform3D(-2.6366, 0.0000, 2.7365, 0.0000, 0.5000, 0.0000, -2.7882, 0.0000, -2.6864, 219.99, -95.80, 35.98)
 collision_layer = 2
 collision_mask = 0
 
@@ -5678,7 +5678,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R70" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.2959, 0.0000, 2.7729, 0.1097, 0.2055, -0.0908, -45.1252, 40.6122, 37.3633, 15.24, -40.80, 69.65)
+transform = Transform3D(-2.3549, 0.0000, 2.9823, 0.0000, 0.5000, 0.0000, -10.7487, 0.0000, -8.4876, 214.27, -95.80, 31.31)
 collision_layer = 2
 collision_mask = 0
 
@@ -5689,7 +5689,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R71" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.5886, 0.0000, 2.5018, -0.1034, 0.2009, 0.1070, -21.0831, -22.4593, 21.8141, -24.89, -30.05, 105.55)
+transform = Transform3D(-2.6289, 0.0000, 2.7439, 0.0972, 0.4815, 0.0932, -14.6488, 5.6738, -14.0350, 202.34, -93.05, 20.70)
 collision_layer = 2
 collision_mask = 0
 
@@ -5700,7 +5700,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R72" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.0655, 0.0000, 2.9485, -0.0156, 0.2493, 0.0110, -53.7587, -5.0312, 37.6588, -64.51, -46.30, 137.61)
+transform = Transform3D(-3.6779, 0.0000, 0.9554, 0.0000, 0.5000, 0.0000, -1.4820, 0.0000, -5.7050, 194.68, -90.30, 11.72)
 collision_layer = 2
 collision_mask = 0
 
@@ -5711,7 +5711,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R73" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(0.0734, 0.0000, 3.5993, 0.0000, 0.2500, -0.0000, -7.9599, 0.0000, 0.1622, -94.91, -48.80, 156.40)
+transform = Transform3D(-3.7376, 0.0000, -0.6860, -0.0000, 0.5000, 0.0000, 1.2677, 0.0000, -6.9070, 194.62, -90.30, 6.78)
 collision_layer = 2
 collision_mask = 0
 
@@ -5722,7 +5722,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R74" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.5071, 0.0000, 3.2694, 0.0000, 0.2500, 0.0000, -20.5249, 0.0000, -9.4612, -108.57, -48.80, 151.87)
+transform = Transform3D(-3.3791, 0.0000, -1.7383, -0.1474, 0.3823, 0.2865, 4.8485, 8.9314, -9.4248, 197.98, -85.05, -1.53)
 collision_layer = 2
 collision_mask = 0
 
@@ -5733,7 +5733,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R75" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-0.8949, 0.0000, 3.4870, 0.2359, 0.0565, 0.0605, -1.1959, 5.3266, -0.3069, -120.92, -38.30, 146.66)
+transform = Transform3D(-3.2871, 0.0000, -1.9065, 0.1193, 0.4398, -0.2058, 7.5534, -8.1426, -13.0233, 204.77, -84.05, -13.86)
 collision_layer = 2
 collision_mask = 0
 
@@ -5744,7 +5744,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R76" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.0244, 0.0000, 3.4512, 0.0000, 0.2500, -0.0000, -6.2352, 0.0000, 1.8507, -126.11, -27.80, 146.90)
+transform = Transform3D(-3.7736, 0.0000, -0.4476, -0.0000, 0.5000, 0.0000, 0.6749, 0.0000, -5.6903, 208.97, -88.30, -22.81)
 collision_layer = 2
 collision_mask = 0
 
@@ -5755,7 +5755,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R77" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.6151, 0.0000, 2.4741, 0.0000, 0.2500, -0.0000, -25.3424, 0.0000, 26.7858, -141.41, -27.80, 160.91)
+transform = Transform3D(-3.2263, 0.0000, 2.0078, 0.0000, 0.5000, 0.0000, -3.3597, 0.0000, -5.3986, 207.91, -88.30, -27.07)
 collision_layer = 2
 collision_mask = 0
 
@@ -5766,7 +5766,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R78" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(3.4857, 0.0000, 0.8999, -0.0005, 0.2500, 0.0018, -17.0695, -0.5044, 66.1191, -162.33, -28.05, 206.86)
+transform = Transform3D(-2.2946, 0.0000, 3.0290, 0.0000, 0.5000, 0.0000, -3.9410, 0.0000, -2.9854, 205.19, -88.30, -30.24)
 collision_layer = 2
 collision_mask = 0
 
@@ -5777,7 +5777,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R79" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.2886, 0.0000, 3.3615, 0.0000, 0.2500, -0.0000, -12.8202, 0.0000, 4.9148, -176.92, -28.30, 241.97)
+transform = Transform3D(-0.8127, 0.0000, 3.7121, 0.4319, 0.2335, 0.0946, -2.6864, 5.2073, -0.5881, 201.59, -84.05, -31.79)
 collision_layer = 2
 collision_mask = 0
 
@@ -5788,7 +5788,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R80" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.0025, 0.0000, 1.9863, 0.0000, 0.2500, 0.0000, -6.5760, 0.0000, -9.9404, -186.17, -28.30, 239.60)
+transform = Transform3D(1.4562, 0.0000, 3.5099, 0.0000, 0.5000, -0.0000, -5.0531, 0.0000, 2.0965, 197.51, -79.80, -31.49)
 collision_layer = 2
 collision_mask = 0
 
@@ -5799,7 +5799,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R81" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3461, 0.0000, -1.3279, -0.0540, 0.2027, 0.1361, 16.5296, 32.3709, -41.6519, -179.21, -8.55, 209.47)
+transform = Transform3D(2.6396, 0.0000, 2.7336, 0.0000, 0.5000, -0.0000, -6.9721, 0.0000, 6.7325, 192.65, -79.80, -27.83)
 collision_layer = 2
 collision_mask = 0
 
@@ -5810,7 +5810,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R82" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5235, 0.0000, -0.7382, -0.0000, 0.2500, 0.0000, 5.6130, 0.0000, -26.7923, -166.38, 11.20, 170.96)
+transform = Transform3D(2.1772, 0.0000, 3.1144, 0.0000, 0.5000, -0.0000, -5.4674, 0.0000, 3.8221, 187.51, -79.80, -23.44)
 collision_layer = 2
 collision_mask = 0
 
@@ -5821,7 +5821,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R83" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.8847, 0.0000, -2.1538, 0.0973, 0.1899, -0.1303, 13.2774, -19.0010, -17.7834, -155.07, -1.05, 146.39)
+transform = Transform3D(1.4627, 0.0000, 3.5072, 0.1674, 0.4659, -0.0698, -32.1276, 13.5539, 13.3990, 168.76, -72.80, -15.01)
 collision_layer = 2
 collision_mask = 0
 
@@ -5832,7 +5832,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R84" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.0061, 0.0000, -1.9807, -0.0000, 0.2500, 0.0000, 13.4551, 0.0000, -20.4210, -139.95, -13.30, 124.97)
+transform = Transform3D(2.0628, 0.0000, 3.1914, -0.2248, 0.4223, 0.1453, -22.2620, -16.7982, 14.3890, 139.57, -75.30, 0.05)
 collision_layer = 2
 collision_mask = 0
 
@@ -5843,7 +5843,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R85" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3725, 0.0000, -1.2596, 0.0060, 0.2494, -0.0161, 15.3633, -3.0342, -41.1340, -125.79, -14.80, 94.67)
+transform = Transform3D(0.6540, 0.0000, 3.7433, 0.4687, 0.1538, -0.0819, -2.3345, 7.3305, 0.4079, 123.88, -75.05, 8.73)
 collision_layer = 2
 collision_mask = 0
 
@@ -5854,7 +5854,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R86" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.8482, 0.0000, -3.0894, -0.0000, 0.2500, 0.0000, 5.6549, 0.0000, -3.3830, -115.63, -16.30, 72.80)
+transform = Transform3D(-1.6768, 0.0000, 3.4100, 0.0000, 0.5000, 0.0000, -6.6963, 0.0000, -3.2928, 118.06, -65.30, 7.93)
 collision_layer = 2
 collision_mask = 0
 
@@ -5865,7 +5865,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R87" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(0.5126, 0.0000, -3.5633, -0.0000, 0.2500, -0.0000, 14.9139, 0.0000, 2.1454, -105.90, -16.30, 72.29)
+transform = Transform3D(-3.4851, 0.0000, 1.5146, 0.0000, 0.5000, 0.0000, -2.5180, 0.0000, -5.7940, 114.35, -65.30, 4.34)
 collision_layer = 2
 collision_mask = 0
 
@@ -5876,7 +5876,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R88" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(0.6055, 0.0000, -3.5487, -0.0058, 0.2499, -0.0010, 21.6855, 0.5139, 3.6999, -88.19, -16.05, 75.12)
+transform = Transform3D(-3.7891, 0.0000, -0.2872, -0.0367, 0.1167, 0.4848, 0.1157, 6.3786, -1.5264, 113.57, -54.55, -0.49)
 collision_layer = 2
 collision_mask = 0
 
@@ -5887,7 +5887,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R89" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.0290, 0.0000, -3.4498, -0.0000, 0.2500, 0.0000, 13.5500, 0.0000, -4.0415, -71.15, -15.80, 74.98)
+transform = Transform3D(-2.5167, 0.0000, -2.8472, 0.1793, 0.4390, -0.1585, 27.4726, -19.9867, -24.2838, 128.88, -54.80, -16.43)
 collision_layer = 2
 collision_mask = 0
 
@@ -5898,7 +5898,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R90" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.5948, 0.0000, -3.2275, 0.0029, 0.2500, -0.0014, 35.0900, -0.5077, -17.3393, -47.39, -16.05, 64.51)
+transform = Transform3D(-2.2733, 0.0000, -3.0450, -0.1900, 0.4402, 0.1419, 20.6339, 13.8700, -15.4050, 155.16, -58.30, -38.12)
 collision_layer = 2
 collision_mask = 0
 
@@ -5909,7 +5909,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R91" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.7404, 0.0000, -2.3346, -0.0000, 0.2500, 0.0000, 6.5441, 0.0000, -7.6817, -27.03, -16.30, 52.36)
+transform = Transform3D(-3.1723, 0.0000, -2.0920, -0.0000, 0.5000, 0.0000, 3.8207, 0.0000, -5.7937, 167.84, -50.80, -48.76)
 collision_layer = 2
 collision_mask = 0
 
@@ -5920,7 +5920,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R92" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3850, 0.0000, 1.2255, 0.0646, 0.1629, 0.1783, -2.1334, 7.2966, -5.8929, -25.49, -11.05, 44.51)
+transform = Transform3D(-3.7733, 0.0000, -0.4496, -0.0000, 0.5000, 0.0000, 0.6757, 0.0000, -5.6702, 169.62, -50.80, -53.22)
 collision_layer = 2
 collision_mask = 0
 
@@ -5931,7 +5931,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R93" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(0.5226, 0.0000, 3.5619, 0.0000, 0.2500, -0.0000, -12.0786, 0.0000, 1.7721, -32.77, -5.80, 41.11)
+transform = Transform3D(-3.4554, 0.0000, 1.5812, 0.0000, 0.5000, 0.0000, -1.6075, 0.0000, -3.5130, 169.37, -50.80, -56.47)
 collision_layer = 2
 collision_mask = 0
 
@@ -5942,7 +5942,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R94" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.9492, 0.0000, 3.0267, -0.0591, 0.2399, 0.0381, -28.0059, -9.7650, 18.0359, -52.85, -10.80, 51.19)
+transform = Transform3D(-2.2568, 0.0000, 3.0572, 0.0000, 0.5000, 0.0000, -5.9964, 0.0000, -4.4265, 166.42, -50.80, -59.39)
 collision_layer = 2
 collision_mask = 0
 
@@ -5953,7 +5953,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R95" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.9617, 0.0000, 3.0185, 0.0000, 0.2500, 0.0000, -9.8431, 0.0000, -6.3970, -71.86, -15.80, 57.39)
+transform = Transform3D(0.0159, 0.0000, 3.8000, 0.4775, 0.1484, -0.0020, -1.4769, 4.7508, 0.0062, 162.20, -45.05, -61.18)
 collision_layer = 2
 collision_mask = 0
 
@@ -5964,7 +5964,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R96" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5828, 0.0000, 0.3512, 0.0136, 0.2073, 0.1391, -0.9481, 6.5539, -9.6735, -77.07, -12.05, 48.82)
+transform = Transform3D(2.4877, 0.0000, 2.8725, -0.2200, 0.4066, 0.1905, -23.6219, -22.3644, 20.4571, 146.41, -52.55, -49.05)
 collision_layer = 2
 collision_mask = 0
 
@@ -5975,7 +5975,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R97" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3904, 0.0000, -1.2105, -0.0000, 0.2500, 0.0000, 11.2918, 0.0000, -31.6251, -72.07, -8.30, 27.75)
+transform = Transform3D(2.4860, 0.0000, 2.8740, 0.3122, 0.2821, -0.2701, -7.0123, 13.5681, 6.0656, 126.73, -54.80, -32.02)
 collision_layer = 2
 collision_mask = 0
 
@@ -5986,7 +5986,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R98" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3456, 0.0000, -1.3293, -0.0565, 0.1977, 0.1423, 4.8873, 10.2502, -12.3003, -63.55, -2.05, 4.72)
+transform = Transform3D(1.5025, 0.0000, 3.4904, 0.0000, 0.5000, -0.0000, -12.2509, 0.0000, 5.2735, 115.57, -43.80, -24.74)
 collision_layer = 2
 collision_mask = 0
 
@@ -5997,7 +5997,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R99" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.6846, 0.0000, -2.3986, -0.0000, 0.2500, 0.0000, 5.0548, 0.0000, -5.6574, -58.24, 4.20, -5.38)
+transform = Transform3D(2.2829, 0.0000, 3.0378, 0.0000, 0.5000, -0.0000, -5.3042, 0.0000, 3.9861, 107.99, -43.80, -20.81)
 collision_layer = 2
 collision_mask = 0
 
@@ -6008,7 +6008,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R100" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.3118, 0.0000, -3.3525, 0.0134, 0.2496, -0.0052, 65.2210, -4.0279, -25.5215, -23.52, 2.20, -20.66)
+transform = Transform3D(3.3552, 0.0000, 1.7839, 0.0000, 0.5000, -0.0000, -11.1022, 0.0000, 20.8811, 100.68, -43.80, -9.41)
 collision_layer = 2
 collision_mask = 0
 
@@ -6019,7 +6019,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R101" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5405, 0.0000, -0.6519, -0.0101, 0.2437, 0.0550, 2.4109, 3.0582, -13.0941, 10.04, 1.70, -39.75)
+transform = Transform3D(3.0428, 0.0000, 2.2763, -0.2831, 0.1635, 0.3784, -1.7305, -8.3515, 2.3132, 93.23, -54.55, 3.39)
 collision_layer = 2
 collision_mask = 0
 
@@ -6030,7 +6030,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R102" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.4880, 0.0000, 0.8911, 0.0000, 0.2500, 0.0000, -6.3735, 0.0000, -24.9463, 8.11, 3.20, -58.36)
+transform = Transform3D(1.9864, 0.0000, 3.2394, 0.3558, 0.2753, -0.2182, -9.7878, 17.4098, 6.0019, 82.71, -50.55, 11.45)
 collision_layer = 2
 collision_mask = 0
 
@@ -6041,7 +6041,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R103" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5886, 0.0000, -0.2858, -0.0000, 0.2500, 0.0000, 1.4276, 0.0000, -17.9231, 5.69, 3.20, -79.20)
+transform = Transform3D(2.8191, 0.0000, 2.5481, 0.0000, 0.5000, -0.0000, -15.1388, 0.0000, 16.7486, 67.31, -35.80, 24.39)
 collision_layer = 2
 collision_mask = 0
 
@@ -6052,7 +6052,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R104" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3719, 0.0000, -1.2612, -0.0375, 0.2259, 0.1004, 3.8578, 5.2261, -10.3144, 8.41, 5.95, -93.29)
+transform = Transform3D(2.4394, 0.0000, 2.9137, -0.3016, 0.3087, 0.2525, -11.6257, -19.3161, 9.7333, 51.34, -50.55, 39.68)
 collision_layer = 2
 collision_mask = 0
 
@@ -6063,7 +6063,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R105" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.1013, 0.0000, -1.8282, -0.0000, 0.2500, 0.0000, 6.9247, 0.0000, -11.7469, 13.75, 8.70, -104.34)
+transform = Transform3D(2.2839, 0.0000, 3.0371, 0.1915, 0.4388, -0.1440, -35.6626, 24.3677, 26.8180, 22.70, -51.80, 61.97)
 collision_layer = 2
 collision_mask = 0
 
@@ -6074,7 +6074,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R106" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.8861, 0.0000, -2.1518, -0.0000, 0.2500, 0.0000, 11.9786, 0.0000, -16.0660, 22.87, 8.70, -117.74)
+transform = Transform3D(2.7294, 0.0000, 2.6439, -0.0715, 0.4893, 0.0738, -18.7945, -5.6703, 19.4027, -6.17, -41.05, 86.23)
 collision_layer = 2
 collision_mask = 0
 
@@ -6085,7 +6085,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R107" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.1223, 0.0000, -3.4206, -0.0000, 0.2500, 0.0000, 12.3651, 0.0000, -4.0571, 34.58, 8.70, -127.47)
+transform = Transform3D(2.7301, 0.0000, 2.6432, 0.0000, 0.5000, -0.0000, -23.4888, 0.0000, 24.2608, -26.54, -43.80, 107.27)
 collision_layer = 2
 collision_mask = 0
 
@@ -6096,7 +6096,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R108" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(0.5003, 0.0000, -3.5651, 0.0031, 0.2500, 0.0004, 39.8210, -0.5075, 5.5879, 60.09, 8.45, -126.65)
+transform = Transform3D(2.2129, 0.0000, 3.0892, -0.0324, 0.4984, 0.0232, -51.8629, -5.0956, 37.1520, -63.24, -46.30, 137.13)
 collision_layer = 2
 collision_mask = 0
 
@@ -6107,7 +6107,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R109" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.7006, 0.0000, -2.3805, -0.0254, 0.2470, 0.0288, 21.4147, 5.0328, -24.2935, 90.34, 10.70, -135.97)
+transform = Transform3D(0.9459, 0.0000, 3.6804, 0.0000, 0.5000, -0.0000, -6.5309, 0.0000, 1.6785, -91.28, -48.80, 156.02)
 collision_layer = 2
 collision_mask = 0
 
@@ -6118,7 +6118,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R110" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5670, 0.0000, -0.4864, -0.0000, 0.2500, 0.0000, 3.1011, 0.0000, -22.7395, 102.49, 13.20, -159.11)
+transform = Transform3D(-0.1689, 0.0000, 3.7962, 0.0000, 0.5000, 0.0000, -6.1186, 0.0000, -0.2722, -96.22, -48.80, 156.58)
 collision_layer = 2
 collision_mask = 0
 
@@ -6129,7 +6129,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R111" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5961, 0.0000, -0.1679, -0.0007, 0.2495, 0.0157, 2.6078, 3.5308, -55.8681, 105.29, 14.95, -197.87)
+transform = Transform3D(-1.5165, 0.0000, 3.4843, 0.0000, 0.5000, 0.0000, -12.8287, 0.0000, -5.5837, -104.36, -48.80, 153.96)
 collision_layer = 2
 collision_mask = 0
 
@@ -6140,7 +6140,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R112" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.1474, 0.0000, -1.7476, -0.0343, 0.2398, 0.0618, 10.5424, 6.4043, -18.9862, 111.94, 19.95, -235.19)
+transform = Transform3D(-1.6666, 0.0000, 3.4150, 0.0000, 0.5000, 0.0000, -11.4932, 0.0000, -5.6090, -115.25, -48.80, 148.95)
 collision_layer = 2
 collision_mask = 0
 
@@ -6151,7 +6151,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R113" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.0146, 0.0000, -1.9677, 0.0115, 0.2491, -0.0177, 9.9723, -1.5453, -15.2777, 122.12, 22.45, -252.25)
+transform = Transform3D(-0.5166, 0.0000, 3.7647, 0.4906, 0.0694, 0.0673, -0.5969, 4.3003, -0.0819, -121.82, -38.30, 146.25)
 collision_layer = 2
 collision_mask = 0
 
@@ -6162,7 +6162,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R114" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.0156, 0.0000, -1.9663, -0.0000, 0.2500, 0.0000, 9.3327, 0.0000, -14.3126, 131.47, 21.70, -266.57)
+transform = Transform3D(0.6029, 0.0000, 3.7519, 0.0000, 0.5000, -0.0000, -5.1473, 0.0000, 0.8271, -125.16, -27.80, 146.36)
 collision_layer = 2
 collision_mask = 0
 
@@ -6173,7 +6173,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R115" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5628, 0.0000, -0.5162, -0.0222, 0.1962, 0.1533, 0.9935, 5.4728, -6.8579, 136.56, 24.95, -277.54)
+transform = Transform3D(2.2193, 0.0000, 3.0846, 0.0000, 0.5000, -0.0000, -4.8614, 0.0000, 3.4976, -128.91, -27.80, 148.00)
 collision_layer = 2
 collision_mask = 0
 
@@ -6184,7 +6184,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R116" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2692, 0.0000, 1.5075, 0.0000, 0.2500, 0.0000, -4.6113, 0.0000, -9.9999, 134.97, 28.20, -286.34)
+transform = Transform3D(2.7777, 0.0000, 2.5931, 0.0000, 0.5000, -0.0000, -24.0553, 0.0000, 25.7684, -142.32, -27.80, 161.71)
 collision_layer = 2
 collision_mask = 0
 
@@ -6195,7 +6195,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R117" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.7620, 0.0000, 3.1393, 0.0000, 0.2500, 0.0000, -10.7232, 0.0000, -6.0187, 127.69, 28.20, -293.93)
+transform = Transform3D(3.6877, 0.0000, 0.9169, -0.0010, 0.5000, 0.0039, -15.2473, -0.5113, 61.3216, -161.32, -28.05, 204.07)
 collision_layer = 2
 collision_mask = 0
 
@@ -6206,7 +6206,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R118" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-0.3830, 0.0000, 3.5796, 0.0990, 0.2293, 0.0106, -6.8488, 2.9908, -0.7327, 119.16, 29.70, -297.16)
+transform = Transform3D(3.3828, 0.0000, 1.7311, 0.0000, 0.5000, -0.0000, -5.4278, 0.0000, 10.6063, -171.18, -28.30, 238.73)
 collision_layer = 2
 collision_mask = 0
 
@@ -6217,7 +6217,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R119" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(0.9395, 0.0000, 3.4752, 0.0000, 0.2500, -0.0000, -16.1892, 0.0000, 4.3766, 107.91, 31.20, -295.42)
+transform = Transform3D(0.3651, 0.0000, 3.7824, 0.0000, 0.5000, -0.0000, -10.8735, 0.0000, 1.0495, -178.31, -28.30, 243.87)
 collision_layer = 2
 collision_mask = 0
 
@@ -6228,7 +6228,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R120" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(0.9639, 0.0000, 3.4685, 0.0225, 0.2489, -0.0062, -56.8940, 5.5320, 15.8114, 71.83, 33.95, -285.45)
+transform = Transform3D(-2.7764, 0.0000, 2.5945, 0.0000, 0.5000, 0.0000, -6.3759, 0.0000, -6.8229, -185.76, -28.30, 241.43)
 collision_layer = 2
 collision_mask = 0
 
@@ -6239,7 +6239,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R121" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.6401, 0.0000, 3.2047, 0.1883, 0.1332, 0.0964, -4.0165, 7.1671, -2.0555, 40.04, 42.95, -279.38)
+transform = Transform3D(-3.7980, 0.0000, -0.1220, -0.0146, 0.2101, 0.4535, 0.1344, 9.0425, -4.1840, -188.33, -19.05, 234.25)
 collision_layer = 2
 collision_mask = 0
 
@@ -6250,7 +6250,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R122" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.4271, 0.0000, 1.1024, 0.0000, 0.2500, 0.0000, -2.8487, 0.0000, -8.8562, 35.21, 49.20, -285.32)
+transform = Transform3D(-3.5092, 0.0000, -1.4578, -0.0746, 0.4606, 0.1797, 18.0615, 19.8894, -43.4773, -178.66, 0.70, 207.01)
 collision_layer = 2
 collision_mask = 0
 
@@ -6261,7 +6261,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R123" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2868, 0.0000, -1.4688, -0.0000, 0.2500, 0.0000, 3.9248, 0.0000, -8.7828, 35.72, 49.20, -293.58)
+transform = Transform3D(-3.7390, 0.0000, -0.6782, -0.0000, 0.5000, 0.0000, 4.3899, 0.0000, -24.2025, -167.06, 11.20, 172.65)
 collision_layer = 2
 collision_mask = 0
 
@@ -6272,7 +6272,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R124" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.5108, 0.0000, -2.5799, 0.0152, 0.2491, -0.0148, 71.8008, -8.5203, -69.8762, 73.37, 44.95, -332.55)
+transform = Transform3D(-3.1969, 0.0000, -2.0542, 0.2614, 0.1274, -0.4068, 1.6082, -11.2906, -2.5027, -162.21, -8.30, 156.91)
 collision_layer = 2
 collision_mask = 0
 
@@ -6283,7 +6283,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R125" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.9202, 0.0000, -2.1053, -0.0186, 0.2480, 0.0258, 81.7058, 17.9300, -113.3323, 150.20, 49.70, -424.29)
+transform = Transform3D(-3.0676, 0.0000, -2.2427, -0.1630, 0.4168, 0.2230, 11.4547, 12.8605, -15.6677, -152.97, -20.55, 143.76)
 collision_layer = 2
 collision_mask = 0
 
@@ -6294,7 +6294,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R126" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.5062, 0.0000, -2.5844, 0.0416, 0.2432, -0.0404, 25.3162, -8.4074, -24.5496, 204.01, 54.45, -493.59)
+transform = Transform3D(-3.1368, 0.0000, -2.1448, -0.0000, 0.5000, 0.0000, 11.4602, 0.0000, -16.7607, -141.18, -13.30, 127.12)
 collision_layer = 2
 collision_mask = 0
 
@@ -6305,7 +6305,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R127" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.4686, 0.0000, -2.6203, -0.0670, 0.2324, 0.0631, 23.4622, 12.7718, -22.1046, 229.20, 56.95, -517.68)
+transform = Transform3D(-3.3947, 0.0000, -1.7076, -0.0000, 0.5000, 0.0000, 7.3391, 0.0000, -14.5907, -132.49, -13.30, 112.65)
 collision_layer = 2
 collision_mask = 0
 
@@ -6316,7 +6316,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R128" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.0780, 0.0000, -2.9397, 0.0921, 0.2231, -0.0651, 11.9780, -7.4110, -8.4670, 248.07, 59.70, -533.93)
+transform = Transform3D(-3.5916, 0.0000, -1.2411, 0.0146, 0.4980, -0.0422, 11.3468, -3.1130, -32.8367, -123.67, -14.80, 90.16)
 collision_layer = 2
 collision_mask = 0
 
@@ -6327,7 +6327,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R129" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-0.8101, 0.0000, -3.5077, -0.0000, 0.2500, 0.0000, 16.2596, 0.0000, -3.7550, 262.37, 55.70, -540.32)
+transform = Transform3D(-2.3389, 0.0000, -2.9949, -0.0000, 0.5000, 0.0000, 3.8884, 0.0000, -3.0367, -116.81, -16.30, 73.25)
 collision_layer = 2
 collision_mask = 0
 
@@ -6338,7 +6338,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R130" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-0.7210, 0.0000, -3.5271, 0.0233, 0.2489, -0.0048, 15.9256, -1.5502, -3.2554, 277.91, 54.95, -543.70)
+transform = Transform3D(-0.8247, 0.0000, -3.7094, -0.0000, 0.5000, 0.0000, 6.2916, 0.0000, -1.3988, -112.95, -16.30, 71.61)
 collision_layer = 2
 collision_mask = 0
 
@@ -6349,7 +6349,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R131" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-1.9523, 0.0000, -3.0247, -0.0358, 0.2463, 0.0231, 29.2052, 6.0144, -18.8503, 300.19, 57.20, -554.68)
+transform = Transform3D(0.7162, 0.0000, -3.7319, -0.0000, 0.5000, -0.0000, 13.1249, 0.0000, 2.5189, -104.61, -16.30, 72.19)
 collision_layer = 2
 collision_mask = 0
 
@@ -6360,7 +6360,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R132" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.9824, 0.0000, -2.0162, 0.0096, 0.2494, -0.0143, 12.4713, -1.5378, -18.4481, 320.84, 59.45, -573.08)
+transform = Transform3D(0.7868, 0.0000, -3.7177, -0.0000, 0.5000, -0.0000, 17.0097, 0.0000, 3.5999, -90.92, -16.30, 74.97)
 collision_layer = 2
 collision_mask = 0
 
@@ -6371,7 +6371,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R133" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5012, 0.0000, 0.8376, 0.0052, 0.2490, 0.0219, -3.9834, 1.5479, -16.6506, 324.99, 59.45, -590.14)
+transform = Transform3D(-0.1383, 0.0000, -3.7975, -0.0263, 0.4993, 0.0010, 10.8590, 0.5730, -0.3954, -78.36, -16.05, 76.46)
 collision_layer = 2
 collision_mask = 0
 
@@ -6382,7 +6382,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R134" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.0033, 0.0000, 1.9850, 0.0838, 0.1985, 0.1268, -4.8357, 6.7163, -7.3166, 320.18, 64.20, -602.57)
+transform = Transform3D(-1.2905, 0.0000, -3.5742, -0.0000, 0.5000, 0.0000, 10.2768, 0.0000, -3.7104, -69.15, -15.80, 74.67)
 collision_layer = 2
 collision_mask = 0
 
@@ -6393,7 +6393,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R135" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-0.9129, 0.0000, 3.4823, 0.0000, 0.2500, 0.0000, -21.7904, 0.0000, -5.7121, 306.69, 68.20, -609.70)
+transform = Transform3D(-1.6818, 0.0000, -3.4076, 0.0080, 0.4999, -0.0039, 26.3962, -0.5249, -13.0275, -52.09, -16.05, 66.84)
 collision_layer = 2
 collision_mask = 0
 
@@ -6404,7 +6404,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R136" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-0.0273, 0.0000, 3.5999, 0.0586, 0.2430, 0.0004, -28.8147, 6.9457, -0.2183, 281.57, 71.70, -612.60)
+transform = Transform3D(-1.9325, 0.0000, -3.2719, -0.0000, 0.5000, 0.0000, 14.1154, 0.0000, -8.3370, -33.06, -16.30, 56.83)
 collision_layer = 2
 collision_mask = 0
 
@@ -6415,7 +6415,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R137" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.9611, 0.0000, 3.0189, 0.0120, 0.2496, -0.0078, -29.6793, 2.0311, 19.2801, 252.44, 76.20, -603.21)
+transform = Transform3D(-3.2260, 0.0000, -2.0082, -0.0000, 0.5000, 0.0000, 3.3949, 0.0000, -5.4535, -25.28, -16.30, 50.88)
 collision_layer = 2
 collision_mask = 0
 
@@ -6426,7 +6426,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R138" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.8467, 0.0000, 3.0903, 0.0368, 0.2463, -0.0220, -90.2642, 18.3282, 53.9395, 192.27, 86.45, -566.50)
+transform = Transform3D(-3.7850, 0.0000, 0.3370, 0.0391, 0.2365, 0.4388, -0.2952, 6.2002, -3.3156, -24.20, -11.05, 45.94)
 collision_layer = 2
 collision_mask = 0
 
@@ -6437,7 +6437,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R139" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.6826, 0.0000, 2.4007, -0.0233, 0.2475, 0.0261, -33.1113, -7.0151, 36.9996, 130.19, 92.20, -520.82)
+transform = Transform3D(-2.0510, 0.0000, 3.1990, 0.0000, 0.5000, 0.0000, -7.1836, 0.0000, -4.6056, -27.46, -5.80, 41.21)
 collision_layer = 2
 collision_mask = 0
 
@@ -6448,7 +6448,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R140" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.7632, 0.0000, 3.1386, 0.0373, 0.2463, -0.0210, -79.6204, 15.8666, 44.7288, 73.53, 96.70, -479.80)
+transform = Transform3D(1.1963, 0.0000, 3.6068, 0.0000, 0.5000, -0.0000, -9.3788, 0.0000, 3.1107, -34.48, -5.80, 40.62)
 collision_layer = 2
 collision_mask = 0
 
@@ -6459,7 +6459,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R141" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.5471, 0.0000, 2.5441, 0.0000, 0.2500, -0.0000, -98.1840, 0.0000, 98.2995, -15.50, 104.70, -408.31)
+transform = Transform3D(2.2183, 0.0000, 3.0853, -0.1260, 0.4753, 0.0906, -24.7278, -9.9408, 17.7792, -50.95, -10.80, 50.90)
 collision_layer = 2
 collision_mask = 0
 
@@ -6470,7 +6470,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R142" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(3.1015, 0.0000, 1.8277, 0.0326, 0.2416, -0.0552, -63.1632, 33.0163, 107.1817, -96.90, 121.70, -304.19)
+transform = Transform3D(-0.2426, 0.0000, 3.7923, 0.0000, 0.5000, 0.0000, -9.5271, 0.0000, -0.6094, -67.45, -15.80, 59.58)
 collision_layer = 2
 collision_mask = 0
 
@@ -6481,7 +6481,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R143" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.8153, 0.0000, 2.2437, -0.0729, 0.2209, 0.0915, -15.9222, -13.5355, 19.9783, -138.24, 131.20, -237.93)
+transform = Transform3D(-2.6735, 0.0000, 2.7004, 0.0000, 0.5000, 0.0000, -6.0099, 0.0000, -5.9500, -74.02, -15.80, 56.84)
 collision_layer = 2
 collision_mask = 0
 
@@ -6492,7 +6492,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R144" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(3.5430, 0.0000, -0.6383, -0.0000, 0.2500, -0.0000, 5.6414, 0.0000, 31.3155, -144.30, 123.70, -211.50)
+transform = Transform3D(-3.7291, 0.0000, 0.7305, 0.0000, 0.5000, 0.0000, -1.7441, 0.0000, -8.9039, -77.27, -15.80, 50.59)
 collision_layer = 2
 collision_mask = 0
 
@@ -6503,7 +6503,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R145" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(3.4078, 0.0000, 1.1606, -0.0183, 0.2435, 0.0537, -8.2718, -5.9796, 24.2871, -145.68, 120.70, -183.95)
+transform = Transform3D(-3.7390, 0.0000, -0.6784, -0.0688, 0.3183, 0.3794, 0.8624, 5.8535, -4.7531, -77.45, -12.05, 43.78)
 collision_layer = 2
 collision_mask = 0
 
@@ -6514,7 +6514,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R146" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(3.2514, 0.0000, 1.5454, 0.0252, 0.2430, -0.0531, -20.0729, 11.3184, 42.2323, -160.03, 123.45, -150.31)
+transform = Transform3D(-3.5709, 0.0000, -1.2995, -0.0000, 0.5000, 0.0000, 10.8538, 0.0000, -29.8256, -71.71, -8.30, 26.48)
 collision_layer = 2
 collision_mask = 0
 
@@ -6525,7 +6525,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R147" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(3.4957, 0.0000, 0.8603, 0.0000, 0.2500, -0.0000, -5.6784, 0.0000, 23.0726, -172.99, 129.20, -117.61)
+transform = Transform3D(-3.5620, 0.0000, -1.3238, -0.1145, 0.3769, 0.3080, 4.1327, 10.3421, -11.1199, -64.03, -2.05, 5.50)
 collision_layer = 2
 collision_mask = 0
 
@@ -6536,7 +6536,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R148" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(3.1365, 0.0000, 1.7670, 0.0000, 0.2500, -0.0000, -8.2295, 0.0000, 14.6078, -179.73, 129.20, -99.32)
+transform = Transform3D(-3.2289, 0.0000, -2.0036, -0.0000, 0.5000, 0.0000, 2.6432, 0.0000, -4.2596, -60.58, 4.20, -2.75)
 collision_layer = 2
 collision_mask = 0
 
@@ -6547,7 +6547,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R149" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.5066, 0.0000, 3.2696, -0.1447, 0.1927, 0.0667, -10.1530, -9.2447, 4.6786, -190.01, 123.45, -89.37)
+transform = Transform3D(-2.6816, 0.0000, -2.6924, -0.0000, 0.5000, 0.0000, 4.7070, 0.0000, -4.6879, -57.77, 4.20, -6.13)
 collision_layer = 2
 collision_mask = 0
 
@@ -6558,7 +6558,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R150" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(2.4587, 0.0000, 2.6296, 0.0210, 0.2483, -0.0196, -16.1107, 2.5524, 15.0643, -204.21, 118.95, -79.08)
+transform = Transform3D(-1.3016, 0.0000, -3.5701, 0.0292, 0.4990, -0.0106, 61.6212, -4.0792, -22.4661, -25.70, 2.20, -19.00)
 collision_layer = 2
 collision_mask = 0
 
@@ -6569,7 +6569,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R151" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(1.5410, 0.0000, 3.2535, 0.0000, 0.2500, -0.0000, -18.0022, 0.0000, 8.5268, -220.83, 120.20, -67.57)
+transform = Transform3D(-2.7901, 0.0000, -2.5798, -0.0000, 0.5000, 0.0000, 6.9604, 0.0000, -7.5279, 7.52, 0.20, -33.27)
 collision_layer = 2
 collision_mask = 0
 
@@ -6580,7 +6580,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R152" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-0.9284, 0.0000, 3.4782, 0.0000, 0.2500, 0.0000, -9.0097, 0.0000, -2.4047, -233.78, 120.20, -64.56)
+transform = Transform3D(-3.7901, 0.0000, -0.2746, -0.0107, 0.4776, 0.1476, 0.7653, 3.2799, -10.5613, 10.88, 1.70, -41.34)
 collision_layer = 2
 collision_mask = 0
 
@@ -6591,7 +6591,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R153" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-2.5636, 0.0000, 2.5275, 0.0000, 0.2500, 0.0000, -5.3212, 0.0000, -5.3973, -240.44, 120.20, -68.17)
+transform = Transform3D(-3.6789, 0.0000, 0.9516, 0.0000, 0.5000, 0.0000, -4.6456, 0.0000, -17.9604, 9.08, 3.20, -54.48)
 collision_layer = 2
 collision_mask = 0
 
@@ -6602,7 +6602,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R154" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.4915, 0.0000, 0.8771, 0.0000, 0.2500, 0.0000, -1.1912, 0.0000, -4.7419, -243.42, 120.20, -72.73)
+transform = Transform3D(-3.7271, 0.0000, 0.7405, 0.0000, 0.5000, 0.0000, -2.8478, 0.0000, -14.3332, 5.64, 3.20, -69.26)
 collision_layer = 2
 collision_mask = 0
 
@@ -6613,7 +6613,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R155" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5429, 0.0000, -0.6388, -0.0000, 0.2500, 0.0000, 1.9365, 0.0000, -10.7405, -243.03, 120.20, -79.89)
+transform = Transform3D(-3.7481, 0.0000, -0.6260, -0.0000, 0.5000, 0.0000, 2.2556, 0.0000, -13.5059, 5.37, 3.20, -81.80)
 collision_layer = 2
 collision_mask = 0
 
@@ -6624,7 +6624,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R156" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5903, 0.0000, -0.2640, -0.0000, 0.2500, 0.0000, 0.5090, 0.0000, -6.9234, -241.88, 120.20, -88.13)
+transform = Transform3D(-3.5616, 0.0000, -1.3249, -0.0775, 0.4479, 0.2083, 3.8995, 5.5492, -10.4829, 8.31, 5.95, -93.06)
 collision_layer = 2
 collision_mask = 0
 
@@ -6635,7 +6635,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R157" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5566, 0.0000, 0.5576, 0.0186, 0.2193, 0.1186, -0.9499, 3.3581, -6.0590, -242.14, 121.95, -94.45)
+transform = Transform3D(-3.3340, 0.0000, -1.8232, -0.0000, 0.5000, 0.0000, 2.4517, 0.0000, -4.4833, 11.13, 8.70, -99.88)
 collision_layer = 2
 collision_mask = 0
 
@@ -6646,7 +6646,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R158" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3056, 0.0000, 1.4258, -0.0383, 0.2306, -0.0887, -9.8062, -10.3770, -22.7350, -247.83, 118.20, -109.66)
+transform = Transform3D(-3.2634, 0.0000, -1.9468, -0.0000, 0.5000, 0.0000, 5.7523, 0.0000, -9.6423, 14.54, 8.70, -105.73)
 collision_layer = 2
 collision_mask = 0
 
@@ -6657,7 +6657,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R159" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2703, 0.0000, 1.5050, 0.0239, 0.2434, 0.0520, -10.6310, 5.9781, -23.1003, -258.37, 115.70, -133.30)
+transform = Transform3D(-3.0739, 0.0000, -2.2341, -0.0000, 0.5000, 0.0000, 10.4131, 0.0000, -14.3275, 21.85, 8.70, -116.55)
 collision_layer = 2
 collision_mask = 0
 
@@ -6668,7 +6668,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R160" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3378, 0.0000, 1.3487, 0.0000, 0.2500, 0.0000, -13.1898, 0.0000, -32.6413, -270.18, 118.70, -160.93)
+transform = Transform3D(-2.5947, 0.0000, -2.7762, -0.0000, 0.5000, 0.0000, 6.9128, 0.0000, -6.4610, 29.59, 8.70, -125.90)
 collision_layer = 2
 collision_mask = 0
 
@@ -6679,7 +6679,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R161" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5652, 0.0000, 0.4996, -0.0029, 0.2491, -0.0207, -3.3714, -2.0432, -24.0593, -278.31, 117.70, -188.75)
+transform = Transform3D(-0.3599, 0.0000, -3.7829, -0.0000, 0.5000, 0.0000, 9.3287, 0.0000, -0.8876, 36.51, 8.70, -129.03)
 collision_layer = 2
 collision_mask = 0
 
@@ -6690,7 +6690,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R162" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.6000, 0.0000, 0.0093, 0.0000, 0.2500, 0.0000, -0.0315, 0.0000, -12.2250, -279.98, 116.70, -206.34)
+transform = Transform3D(0.6698, 0.0000, -3.7405, 0.0070, 0.4999, 0.0013, 35.9144, -0.5199, 6.4311, 57.75, 8.45, -126.31)
 collision_layer = 2
 collision_mask = 0
 
@@ -6701,7 +6701,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R163" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.4388, 0.0000, -1.0653, 0.0037, 0.2497, -0.0119, 14.9338, -2.5269, -48.2077, -272.61, 115.45, -236.00)
+transform = Transform3D(-1.0457, 0.0000, -3.6533, -0.0702, 0.4946, 0.0201, 10.9917, 1.6884, -3.1461, 79.90, 8.95, -124.62)
 collision_layer = 2
 collision_mask = 0
 
@@ -6712,7 +6712,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R164" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5804, 0.0000, -0.3755, -0.0000, 0.2500, 0.0000, 1.2326, 0.0000, -11.7517, -264.63, 114.20, -265.42)
+transform = Transform3D(-3.0609, 0.0000, -2.2519, -0.0376, 0.4960, 0.0511, 16.8918, 3.6495, -22.9603, 92.88, 11.45, -137.03)
 collision_layer = 2
 collision_mask = 0
 
@@ -6723,7 +6723,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R165" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5489, 0.0000, 0.6043, -0.0006, 0.2500, -0.0035, -6.0351, -0.5084, -35.4429, -267.02, 113.95, -288.43)
+transform = Transform3D(-3.5370, 0.0000, -1.3890, -0.0000, 0.5000, 0.0000, 3.3117, 0.0000, -8.4331, 102.38, 13.20, -151.60)
 collision_layer = 2
 collision_mask = 0
 
@@ -6734,7 +6734,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R166" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5573, 0.0000, -0.5527, -0.0000, 0.2500, 0.0000, 0.8021, 0.0000, -5.1629, -269.63, 113.70, -308.14)
+transform = Transform3D(-3.7996, 0.0000, -0.0551, -0.0000, 0.5000, 0.0000, 0.2903, 0.0000, -20.0299, 103.91, 13.20, -164.48)
 collision_layer = 2
 collision_mask = 0
 
@@ -6745,7 +6745,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R167" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2568, 0.0000, -1.5341, -0.0000, 0.2500, 0.0000, 2.7357, 0.0000, -5.8078, -268.03, 113.70, -313.06)
+transform = Transform3D(-3.7955, 0.0000, -0.1859, -0.0016, 0.4989, 0.0336, 2.5976, 3.5864, -53.0425, 105.32, 14.95, -199.68)
 collision_layer = 2
 collision_mask = 0
 
@@ -6756,7 +6756,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R168" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.1879, 0.0000, -1.6726, 0.0245, 0.2444, -0.0466, 15.0289, -6.9693, -28.6440, -259.25, 110.20, -330.07)
+transform = Transform3D(-3.5155, 0.0000, -1.4428, -0.1245, 0.3774, 0.3034, 2.5449, 5.8247, -6.2010, 108.00, 19.95, -229.02)
 collision_layer = 2
 collision_mask = 0
 
@@ -6767,7 +6767,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R169" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5230, 0.0000, -0.7405, -0.0106, 0.2446, 0.0504, 18.7774, 19.2058, -89.3365, -242.17, 116.45, -389.81)
+transform = Transform3D(-3.1962, 0.0000, -2.0553, -0.0000, 0.5000, 0.0000, 13.0072, 0.0000, -20.2275, 115.55, 23.20, -242.00)
 collision_layer = 2
 collision_mask = 0
 
@@ -6778,7 +6778,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R170" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3818, 0.0000, 1.2343, -0.0097, 0.2484, -0.0267, -18.0779, -6.0293, -49.5309, -241.63, 123.20, -459.81)
+transform = Transform3D(-3.1851, 0.0000, -2.0725, 0.0417, 0.4941, -0.0640, 5.9824, -1.6963, -9.1942, 124.32, 22.45, -255.60)
 collision_layer = 2
 collision_mask = 0
 
@@ -6789,7 +6789,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R171" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2855, 0.0000, 1.4715, 0.0128, 0.2480, 0.0287, -32.2474, 9.9961, -72.0019, -266.75, 125.20, -520.47)
+transform = Transform3D(-3.1742, 0.0000, -2.0892, -0.0000, 0.5000, 0.0000, 7.3647, 0.0000, -11.1894, 130.26, 21.70, -264.67)
 collision_layer = 2
 collision_mask = 0
 
@@ -6800,7 +6800,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R172" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5873, 0.0000, 0.3019, -0.0064, 0.2379, -0.0766, -2.2697, -8.7484, -26.9742, -284.05, 125.70, -570.36)
+transform = Transform3D(-3.4354, 0.0000, -1.6243, -0.1375, 0.3827, 0.2909, 2.9879, 5.8763, -6.3193, 135.21, 24.95, -273.18)
 collision_layer = 2
 collision_mask = 0
 
@@ -6811,7 +6811,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R173" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.2823, 0.0000, 1.4786, 0.0173, 0.2464, 0.0384, -7.3499, 3.0582, -16.3155, -288.83, 122.70, -592.24)
+transform = Transform3D(-3.7937, 0.0000, -0.2186, -0.0000, 0.5000, 0.0000, 0.3656, 0.0000, -6.3427, 137.01, 28.20, -279.14)
 collision_layer = 2
 collision_mask = 0
 
@@ -6822,7 +6822,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R174" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3619, 0.0000, 1.2874, 0.0000, 0.2500, 0.0000, -15.9596, 0.0000, -41.6753, -300.30, 124.20, -620.80)
+transform = Transform3D(-3.5863, 0.0000, 1.2565, 0.0000, 0.5000, 0.0000, -2.6579, 0.0000, -7.5863, 136.05, 28.20, -284.75)
 collision_layer = 2
 collision_mask = 0
 
@@ -6833,7 +6833,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R175" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5619, 0.0000, 0.5224, 0.0016, 0.2497, 0.0111, -6.5405, 2.0249, -44.5987, -311.40, 125.20, -663.38)
+transform = Transform3D(-2.7866, 0.0000, 2.5835, 0.0000, 0.5000, 0.0000, -6.1668, 0.0000, -6.6517, 132.35, 28.20, -290.69)
 collision_layer = 2
 collision_mask = 0
 
@@ -6844,7 +6844,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R176" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.4279, 0.0000, -1.0996, 0.0025, 0.2499, -0.0077, 14.4008, -1.5185, -44.8930, -307.52, 125.45, -707.58)
+transform = Transform3D(-1.5884, 0.0000, 3.4521, 0.0000, 0.5000, 0.0000, -8.4218, 0.0000, -3.8752, 126.17, 28.20, -295.15)
 collision_layer = 2
 collision_mask = 0
 
@@ -6855,7 +6855,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R177" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.4877, 0.0000, -0.8922, -0.0000, 0.2500, 0.0000, 4.9287, 0.0000, -19.2663, -298.02, 124.70, -739.09)
+transform = Transform3D(-0.5456, 0.0000, 3.7606, 0.2477, 0.4329, 0.0359, -5.6449, 3.2979, -0.8190, 120.02, 29.70, -297.17)
 collision_layer = 2
 collision_mask = 0
 
@@ -6866,7 +6866,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R178" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5993, 0.0000, 0.0728, 0.0000, 0.2500, 0.0000, -0.2671, 0.0000, -13.1999, -295.76, 124.70, -754.73)
+transform = Transform3D(0.5583, 0.0000, 3.7588, 0.0000, 0.5000, -0.0000, -7.6798, 0.0000, 1.1407, 114.31, 31.20, -297.07)
 collision_layer = 2
 collision_mask = 0
 
@@ -6877,7 +6877,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R179" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5871, 0.0000, 0.3042, 0.0031, 0.2473, 0.0365, -2.5874, 4.5393, -30.5144, -297.17, 126.95, -776.16)
+transform = Transform3D(1.0859, 0.0000, 3.6415, 0.0000, 0.5000, -0.0000, -12.3916, 0.0000, 3.6951, 105.63, 31.20, -294.96)
 collision_layer = 2
 collision_mask = 0
 
@@ -6888,7 +6888,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R180" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3452, 0.0000, 1.3302, 0.0066, 0.2494, 0.0166, -18.2200, 3.5339, -45.8200, -307.47, 130.95, -813.97)
+transform = Transform3D(1.0587, 0.0000, 3.6496, 0.0480, 0.4975, -0.0139, -53.6294, 5.6124, 15.5567, 73.83, 33.95, -285.69)
 collision_layer = 2
 collision_mask = 0
 
@@ -6899,7 +6899,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R181" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3404, 0.0000, 1.3423, 0.0000, 0.2500, 0.0000, -20.9087, 0.0000, -52.0317, -326.84, 132.70, -862.40)
+transform = Transform3D(-0.0455, 0.0000, 3.7997, 0.4346, 0.2471, 0.0052, -4.2029, 7.3943, -0.0503, 44.00, 42.95, -278.11)
 collision_layer = 2
 collision_mask = 0
 
@@ -6910,7 +6910,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R182" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.3608, 0.0000, 1.2904, -0.0007, 0.2500, -0.0017, -24.3944, -0.5044, -63.5334, -349.27, 132.45, -919.63)
+transform = Transform3D(-2.3253, 0.0000, 3.0055, 0.0000, 0.5000, 0.0000, -5.0173, 0.0000, -3.8817, 38.50, 49.20, -279.66)
 collision_layer = 2
 collision_mask = 0
 
@@ -6921,7 +6921,7 @@ mesh = SubResource("BoxRoad")
 shape = SubResource("UnitShape")
 
 [node name="R183" type="StaticBody3D" parent="Geometry/Roads"]
-transform = Transform3D(-3.5942, 0.0000, -0.2048, -0.0000, 0.2500, 0.0000, 0.6641, 0.0000, -11.6540, -361.05, 132.20, -956.64)
+transform = Transform3D(-3.4879, 0.0000, 1.5083, 0.0000, 0.5000, 0.0000, -2.3957, 0.0000, -5.5400, 35.62, 49.20, -283.30)
 collision_layer = 2
 collision_mask = 0
 
@@ -6929,6 +6929,1029 @@ collision_mask = 0
 mesh = SubResource("BoxRoad")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R183"]
+shape = SubResource("UnitShape")
+
+[node name="R184" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7979, 0.0000, 0.1260, 0.0000, 0.5000, 0.0000, -0.2814, 0.0000, -8.4842, 34.58, 49.20, -288.97)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R184"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R184"]
+shape = SubResource("UnitShape")
+
+[node name="R185" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.2635, 0.0000, -1.9467, -0.0000, 0.5000, 0.0000, 3.8072, 0.0000, -6.3823, 36.01, 49.20, -295.11)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R185"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R185"]
+shape = SubResource("UnitShape")
+
+[node name="R186" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-2.6190, 0.0000, -2.7534, 0.0328, 0.4980, -0.0312, 68.5573, -8.5918, -65.2116, 71.47, 44.95, -329.95)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R186"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R186"]
+shape = SubResource("UnitShape")
+
+[node name="R187" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.0747, 0.0000, -2.2329, -0.1301, 0.4483, 0.1791, 12.4747, 10.4829, -17.1777, 111.92, 46.20, -371.22)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R187"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R187"]
+shape = SubResource("UnitShape")
+
+[node name="R188" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.0830, 0.0000, -2.2216, -0.0164, 0.4992, 0.0228, 73.4423, 7.0676, -101.9197, 154.84, 55.20, -430.71)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R188"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R188"]
+shape = SubResource("UnitShape")
+
+[node name="R189" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-2.6737, 0.0000, -2.7002, 0.1304, 0.4651, -0.1291, 15.1672, -8.4207, -15.0186, 198.87, 54.45, -488.76)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R189"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R189"]
+shape = SubResource("UnitShape")
+
+[node name="R190" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-2.6045, 0.0000, -2.7671, -0.1044, 0.4790, 0.0983, 32.4425, 13.3346, -30.5362, 222.94, 56.95, -511.80)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R190"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R190"]
+shape = SubResource("UnitShape")
+
+[node name="R191" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-2.6055, 0.0000, -2.7661, -0.0000, 0.5000, 0.0000, 3.2591, 0.0000, -3.0699, 240.49, 63.70, -528.31)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R191"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R191"]
+shape = SubResource("UnitShape")
+
+[node name="R192" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-2.4113, 0.0000, -2.9369, 0.2255, 0.4060, -0.1851, 7.8668, -7.3137, -6.4589, 245.91, 59.70, -532.90)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R192"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R192"]
+shape = SubResource("UnitShape")
+
+[node name="R193" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-1.4641, 0.0000, -3.5066, -0.0000, 0.5000, 0.0000, 7.6269, 0.0000, -3.1844, 253.38, 55.70, -537.75)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R193"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R193"]
+shape = SubResource("UnitShape")
+
+[node name="R194" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-0.8278, 0.0000, -3.7087, -0.0000, 0.5000, 0.0000, 15.0314, 0.0000, -3.3550, 263.38, 55.70, -540.60)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R194"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R194"]
+shape = SubResource("UnitShape")
+
+[node name="R195" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-0.7035, 0.0000, -3.7343, -0.0000, 0.5000, 0.0000, 10.0808, 0.0000, -1.8992, 274.56, 55.70, -542.94)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R195"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R195"]
+shape = SubResource("UnitShape")
+
+[node name="R196" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-0.7807, 0.0000, -3.7189, 0.0452, 0.4979, -0.0095, 17.1367, -1.6228, -3.5972, 286.84, 54.95, -545.43)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R196"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R196"]
+shape = SubResource("UnitShape")
+
+[node name="R197" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-2.4602, 0.0000, -2.8961, -0.0849, 0.4874, 0.0722, 20.5370, 6.1611, -17.4462, 304.75, 57.20, -555.59)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R197"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R197"]
+shape = SubResource("UnitShape")
+
+[node name="R198" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-2.8263, 0.0000, -2.5401, 0.0298, 0.4980, -0.0332, 12.0724, -1.6190, -13.4324, 320.35, 59.45, -570.30)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R198"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R198"]
+shape = SubResource("UnitShape")
+
+[node name="R199" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7923, 0.0000, -0.2423, -0.0000, 0.5000, 0.0000, 0.6593, 0.0000, -10.3172, 326.23, 58.70, -580.99)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R199"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R199"]
+shape = SubResource("UnitShape")
+
+[node name="R200" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.6684, 0.0000, 0.9915, 0.0147, 0.4968, 0.0544, -3.7910, 1.6482, -14.0265, 324.78, 59.45, -591.83)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R200"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R200"]
+shape = SubResource("UnitShape")
+
+[node name="R201" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.3609, 0.0000, 1.7732, 0.1816, 0.3138, 0.3443, -2.2994, 6.1113, -4.3581, 321.56, 64.20, -601.06)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R201"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R201"]
+shape = SubResource("UnitShape")
+
+[node name="R202" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-2.4598, 0.0000, 2.8965, 0.0000, 0.5000, 0.0000, -7.9321, 0.0000, -6.7362, 316.62, 68.20, -606.83)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R202"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R202"]
+shape = SubResource("UnitShape")
+
+[node name="R203" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-0.6014, 0.0000, 3.7521, 0.0000, 0.5000, 0.0000, -18.4774, 0.0000, -2.9616, 304.64, 68.20, -611.12)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R203"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R203"]
+shape = SubResource("UnitShape")
+
+[node name="R204" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-0.1953, 0.0000, 3.7950, 0.1473, 0.4777, 0.0076, -22.9681, 7.1015, -1.1819, 284.77, 71.70, -613.07)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R204"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R204"]
+shape = SubResource("UnitShape")
+
+[node name="R205" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(0.7952, 0.0000, 3.7159, 0.0000, 0.5000, -0.0000, -13.3790, 0.0000, 2.8630, 267.44, 75.20, -612.37)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R205"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R205"]
+shape = SubResource("UnitShape")
+
+[node name="R206" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(2.2507, 0.0000, 3.0617, 0.0274, 0.4988, -0.0202, -24.6856, 2.0907, 18.1470, 249.63, 76.20, -602.40)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R206"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R206"]
+shape = SubResource("UnitShape")
+
+[node name="R207" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(2.0370, 0.0000, 3.2079, 0.0887, 0.4888, -0.0563, -64.5186, 16.4258, 40.9700, 205.42, 85.45, -573.14)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R207"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R207"]
+shape = SubResource("UnitShape")
+
+[node name="R208" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(2.2745, 0.0000, 3.0441, 0.0155, 0.4996, -0.0116, -42.3846, 2.0528, 31.6692, 152.37, 94.70, -537.14)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R208"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R208"]
+shape = SubResource("UnitShape")
+
+[node name="R209" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(2.7794, 0.0000, 2.5913, -0.0872, 0.4834, 0.0935, -18.3679, -7.1253, 19.7013, 122.70, 92.20, -512.03)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R209"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R209"]
+shape = SubResource("UnitShape")
+
+[node name="R210" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(1.8767, 0.0000, 3.3042, 0.1862, 0.4518, -0.1058, -43.3719, 23.6423, 24.6343, 90.28, 101.45, -489.07)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R210"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R210"]
+shape = SubResource("UnitShape")
+
+[node name="R211" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(1.9152, 0.0000, 3.2821, -0.0786, 0.4916, 0.0459, -44.7735, -9.5961, 26.1267, 44.73, 109.45, -462.85)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R211"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R211"]
+shape = SubResource("UnitShape")
+
+[node name="R212" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(2.7409, 0.0000, 2.6320, 0.0000, 0.5000, -0.0000, -87.9147, 0.0000, 91.5548, -20.90, 104.70, -404.65)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R212"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R212"]
+shape = SubResource("UnitShape")
+
+[node name="R213" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(3.3324, 0.0000, 1.8262, 0.0053, 0.4999, -0.0097, -54.9544, 2.5304, 100.2782, -91.52, 105.95, -309.84)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R213"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R213"]
+shape = SubResource("UnitShape")
+
+[node name="R214" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(2.7332, 0.0000, 2.6400, 0.2821, 0.2918, -0.2920, -9.7485, 19.5218, 10.0924, -126.53, 122.95, -252.16)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R214"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R214"]
+shape = SubResource("UnitShape")
+
+[node name="R215" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(3.0571, 0.0000, 2.2570, -0.1709, 0.4090, 0.2314, -11.0389, -13.0741, 14.9524, -140.73, 131.20, -235.44)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R215"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R215"]
+shape = SubResource("UnitShape")
+
+[node name="R216" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(3.7959, 0.0000, 0.1769, 0.0000, 0.5000, -0.0000, -0.5852, 0.0000, 12.5585, -147.32, 123.70, -221.28)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R216"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R216"]
+shape = SubResource("UnitShape")
+
+[node name="R217" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(3.6964, 0.0000, -0.8812, -0.0000, 0.5000, -0.0000, 6.3796, 0.0000, 26.7618, -144.56, 123.70, -203.00)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R217"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R217"]
+shape = SubResource("UnitShape")
+
+[node name="R218" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(3.4681, 0.0000, 1.5530, -0.0579, 0.4795, 0.1293, -8.5086, -6.1508, 19.0008, -145.68, 120.70, -181.03)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R218"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R218"]
+shape = SubResource("UnitShape")
+
+[node name="R219" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(3.5363, 0.0000, 1.3908, 0.0000, 0.5000, -0.0000, -13.2574, 0.0000, 33.7079, -156.20, 117.70, -155.56)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R219"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R219"]
+shape = SubResource("UnitShape")
+
+[node name="R220" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(3.1355, 0.0000, 2.1468, 0.1538, 0.4194, -0.2246, -9.0599, 10.4085, 13.2324, -167.58, 123.45, -132.05)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R220"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R220"]
+shape = SubResource("UnitShape")
+
+[node name="R221" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(3.7445, 0.0000, 0.6470, 0.0000, 0.5000, -0.0000, -3.4134, 0.0000, 19.7546, -174.17, 129.20, -115.55)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R221"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R221"]
+shape = SubResource("UnitShape")
+
+[node name="R222" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(3.4361, 0.0000, 1.6226, 0.0000, 0.5000, -0.0000, -5.7828, 0.0000, 12.2459, -178.35, 129.20, -100.88)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R222"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R222"]
+shape = SubResource("UnitShape")
+
+[node name="R223" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(2.6046, 0.0000, 2.7669, -0.2865, 0.3085, 0.2697, -4.6795, -8.1972, 4.4051, -184.23, 123.45, -92.30)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R223"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R223"]
+shape = SubResource("UnitShape")
+
+[node name="R224" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(1.1298, 0.0000, 3.6282, 0.0000, 0.5000, -0.0000, -10.1517, 0.0000, 3.1612, -191.92, 117.70, -87.83)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R224"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R224"]
+shape = SubResource("UnitShape")
+
+[node name="R225" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(2.1422, 0.0000, 3.1386, 0.0997, 0.4852, -0.0680, -9.1766, 2.7640, 6.2633, -200.47, 118.95, -83.63)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R225"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R225"]
+shape = SubResource("UnitShape")
+
+[node name="R226" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(2.6840, 0.0000, 2.6900, 0.0000, 0.5000, -0.0000, -16.5411, 0.0000, 16.5038, -212.40, 120.20, -73.04)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R226"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R226"]
+shape = SubResource("UnitShape")
+
+[node name="R227" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(0.7326, 0.0000, 3.7287, 0.0000, 0.5000, -0.0000, -10.7637, 0.0000, 2.1149, -224.87, 120.20, -64.36)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R227"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R227"]
+shape = SubResource("UnitShape")
+
+[node name="R228" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-0.7555, 0.0000, 3.7241, 0.0000, 0.5000, 0.0000, -7.6320, 0.0000, -1.5484, -232.69, 120.20, -64.07)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R228"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R228"]
+shape = SubResource("UnitShape")
+
+[node name="R229" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-1.8961, 0.0000, 3.2932, 0.0000, 0.5000, 0.0000, -5.1733, 0.0000, -2.9786, -237.81, 120.20, -65.84)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R229"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R229"]
+shape = SubResource("UnitShape")
+
+[node name="R230" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-2.8991, 0.0000, 2.4567, 0.0000, 0.5000, 0.0000, -4.0151, 0.0000, -4.7381, -241.34, 120.20, -68.82)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R230"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R230"]
+shape = SubResource("UnitShape")
+
+[node name="R231" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.6498, 0.0000, 1.0580, 0.0000, 0.5000, 0.0000, -1.4348, 0.0000, -4.9496, -243.42, 120.20, -72.46)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R231"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R231"]
+shape = SubResource("UnitShape")
+
+[node name="R232" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.8000, 0.0000, -0.0072, -0.0000, 0.5000, 0.0000, 0.0077, 0.0000, -4.0300, -243.94, 120.20, -75.58)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R232"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R232"]
+shape = SubResource("UnitShape")
+
+[node name="R233" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7065, 0.0000, -0.8377, -0.0000, 0.5000, 0.0000, 2.1336, 0.0000, -9.4406, -243.02, 120.20, -80.93)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R233"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R233"]
+shape = SubResource("UnitShape")
+
+[node name="R234" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7711, 0.0000, -0.4678, -0.0000, 0.5000, 0.0000, 0.7423, 0.0000, -5.9844, -241.82, 120.20, -87.26)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R234"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R234"]
+shape = SubResource("UnitShape")
+
+[node name="R235" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7828, 0.0000, 0.3607, 0.0393, 0.2804, 0.4121, -0.2007, 3.1219, -2.1051, -241.65, 121.95, -90.74)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R235"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R235"]
+shape = SubResource("UnitShape")
+
+[node name="R236" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7563, 0.0000, 0.5748, 0.0000, 0.5000, 0.0000, -1.0818, 0.0000, -7.0689, -242.20, 123.70, -94.76)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R236"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R236"]
+shape = SubResource("UnitShape")
+
+[node name="R237" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.5330, 0.0000, 1.3993, -0.1273, 0.3611, -0.3215, -3.4275, -8.9131, -8.6538, -244.75, 118.20, -102.94)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R237"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R237"]
+shape = SubResource("UnitShape")
+
+[node name="R238" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.4554, 0.0000, 1.5812, 0.0346, 0.4931, 0.0755, -15.1885, 6.1492, -33.1903, -254.28, 115.70, -124.48)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R238"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R238"]
+shape = SubResource("UnitShape")
+
+[node name="R239" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.4291, 0.0000, 1.6374, 0.0000, 0.5000, 0.0000, -2.6182, 0.0000, -5.4834, -262.69, 118.70, -142.78)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R239"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R239"]
+shape = SubResource("UnitShape")
+
+[node name="R240" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.5030, 0.0000, 1.4728, 0.0000, 0.5000, 0.0000, -11.5876, 0.0000, -27.5606, -269.22, 118.70, -158.02)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R240"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R240"]
+shape = SubResource("UnitShape")
+
+[node name="R241" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.6600, 0.0000, 1.0218, 0.0000, 0.5000, 0.0000, -3.1865, 0.0000, -11.4134, -276.15, 118.70, -176.19)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R241"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R241"]
+shape = SubResource("UnitShape")
+
+[node name="R242" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7707, 0.0000, 0.4709, -0.0063, 0.4974, -0.0508, -2.5699, -2.1327, -20.5807, -278.76, 117.70, -190.88)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R242"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R242"]
+shape = SubResource("UnitShape")
+
+[node name="R243" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7996, 0.0000, 0.0564, 0.0000, 0.5000, 0.0000, -0.1508, 0.0000, -10.1548, -280.03, 116.70, -204.90)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R243"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R243"]
+shape = SubResource("UnitShape")
+
+[node name="R244" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7796, 0.0000, -0.3932, -0.0000, 0.5000, 0.0000, 0.7649, 0.0000, -7.3525, -279.79, 116.70, -212.26)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R244"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R244"]
+shape = SubResource("UnitShape")
+
+[node name="R245" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.6196, 0.0000, -1.1568, 0.0081, 0.4993, -0.0254, 14.6603, -2.5711, -45.8732, -272.35, 115.45, -237.54)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R245"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R245"]
+shape = SubResource("UnitShape")
+
+[node name="R246" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7514, 0.0000, -0.6058, -0.0000, 0.5000, 0.0000, 1.4932, 0.0000, -9.2471, -264.59, 114.20, -263.78)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R246"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R246"]
+shape = SubResource("UnitShape")
+
+[node name="R247" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7882, 0.0000, 0.2993, -0.0024, 0.4991, -0.0304, -0.7538, -0.5844, -9.5429, -264.27, 113.95, -271.79)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R247"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R247"]
+shape = SubResource("UnitShape")
+
+[node name="R248" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7400, 0.0000, 0.6724, 0.0000, 0.5000, 0.0000, -5.6377, 0.0000, -31.3579, -267.29, 113.70, -290.87)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R248"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R248"]
+shape = SubResource("UnitShape")
+
+[node name="R249" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7668, 0.0000, -0.5009, -0.0000, 0.5000, 0.0000, 0.6946, 0.0000, -5.2228, -269.73, 113.70, -307.77)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R249"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R249"]
+shape = SubResource("UnitShape")
+
+[node name="R250" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.6455, 0.0000, -1.0727, -0.0000, 0.5000, 0.0000, 1.0352, 0.0000, -3.5181, -269.15, 113.70, -310.78)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R250"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R250"]
+shape = SubResource("UnitShape")
+
+[node name="R251" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.3529, 0.0000, -1.7882, -0.0000, 0.5000, 0.0000, 2.6988, 0.0000, -5.0603, -267.81, 113.70, -313.78)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R251"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R251"]
+shape = SubResource("UnitShape")
+
+[node name="R252" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.2344, 0.0000, -1.9947, 0.0667, 0.4836, -0.1082, 14.2264, -7.1259, -23.0676, -259.81, 110.20, -327.02)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R252"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R252"]
+shape = SubResource("UnitShape")
+
+[node name="R253" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7707, 0.0000, -0.4712, -0.0149, 0.4853, 0.1194, 9.6318, 19.2636, -77.0691, -247.94, 116.45, -377.36)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R253"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R253"]
+shape = SubResource("UnitShape")
+
+[node name="R254" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.3225, 0.0000, -1.8442, -0.0000, 0.5000, 0.0000, 11.1144, 0.0000, -20.0241, -237.85, 126.20, -425.76)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R254"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R254"]
+shape = SubResource("UnitShape")
+
+[node name="R255" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7500, 0.0000, 0.6147, 0.0000, 0.5000, 0.0000, -2.0115, 0.0000, -12.2716, -233.53, 126.20, -440.61)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R255"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R255"]
+shape = SubResource("UnitShape")
+
+[node name="R256" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.4957, 0.0000, 1.4900, 0.0013, 0.5000, 0.0031, -29.7383, 0.5094, -69.7713, -249.01, 126.45, -480.30)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R256"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R256"]
+shape = SubResource("UnitShape")
+
+[node name="R257" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.4529, 0.0000, 1.5867, 0.0158, 0.4986, 0.0343, -19.8027, 3.5958, -43.0934, -273.25, 128.45, -535.51)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R257"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R257"]
+shape = SubResource("UnitShape")
+
+[node name="R258" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7734, 0.0000, 0.4484, 0.0000, 0.5000, 0.0000, -1.9602, 0.0000, -16.4952, -283.78, 130.20, -564.04)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R258"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R258"]
+shape = SubResource("UnitShape")
+
+[node name="R259" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7670, 0.0000, 0.4998, -0.0259, 0.4595, -0.1954, -2.7058, -8.8231, -20.3912, -286.06, 125.70, -581.99)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R259"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R259"]
+shape = SubResource("UnitShape")
+
+[node name="R260" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.2069, 0.0000, 2.0385, 0.0823, 0.4759, 0.1295, -5.4639, 3.2849, -8.5955, -289.94, 122.70, -596.32)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R260"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R260"]
+shape = SubResource("UnitShape")
+
+[node name="R261" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.2726, 0.0000, 1.9314, 0.0000, 0.5000, 0.0000, -13.3116, 0.0000, -22.5557, -298.73, 124.20, -610.91)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R261"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R261"]
+shape = SubResource("UnitShape")
+
+[node name="R262" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7566, 0.0000, 0.5724, 0.0035, 0.4995, 0.0228, -6.7187, 2.0625, -44.0969, -308.29, 125.20, -642.97)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R262"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R262"]
+shape = SubResource("UnitShape")
+
+[node name="R263" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7597, 0.0000, 0.5518, 0.0000, 0.5000, 0.0000, -3.2933, 0.0000, -22.4402, -313.09, 126.20, -674.88)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R263"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R263"]
+shape = SubResource("UnitShape")
+
+[node name="R264" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.6714, 0.0000, -0.9803, 0.0097, 0.4986, -0.0364, 5.4656, -1.6012, -20.4692, -312.07, 125.45, -694.99)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R264"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R264"]
+shape = SubResource("UnitShape")
+
+[node name="R265" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.5850, 0.0000, -1.2600, -0.0000, 0.5000, 0.0000, 13.3242, 0.0000, -37.9108, -303.08, 124.70, -722.88)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R265"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R265"]
+shape = SubResource("UnitShape")
+
+[node name="R266" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7627, 0.0000, -0.5309, -0.0000, 0.5000, 0.0000, 1.2206, 0.0000, -8.6513, -296.14, 124.70, -744.80)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R266"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R266"]
+shape = SubResource("UnitShape")
+
+[node name="R267" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7992, 0.0000, 0.0756, 0.0000, 0.5000, 0.0000, -0.2528, 0.0000, -12.7097, -295.74, 124.70, -754.09)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R267"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R267"]
+shape = SubResource("UnitShape")
+
+[node name="R268" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.8000, 0.0000, 0.0160, 0.0000, 0.5000, 0.0000, -0.0159, 0.0000, -3.7800, -295.86, 124.70, -760.93)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R268"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R268"]
+shape = SubResource("UnitShape")
+
+[node name="R269" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7852, 0.0000, 0.3355, 0.0067, 0.4942, 0.0757, -2.6772, 4.6605, -30.1998, -297.16, 126.95, -776.70)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R269"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R269"]
+shape = SubResource("UnitShape")
+
+[node name="R270" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.5322, 0.0000, 1.4012, 0.0159, 0.4981, 0.0402, -15.3387, 3.6079, -38.6662, -305.89, 130.95, -810.04)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R270"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R270"]
+shape = SubResource("UnitShape")
+
+[node name="R271" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.5257, 0.0000, 1.4174, 0.0000, 0.5000, 0.0000, -4.6972, 0.0000, -11.6840, -315.42, 132.70, -833.99)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R271"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R271"]
+shape = SubResource("UnitShape")
+
+[node name="R272" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.5259, 0.0000, 1.4169, 0.0000, 0.5000, 0.0000, -20.1970, 0.0000, -50.2590, -327.34, 132.70, -863.66)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R272"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R272"]
+shape = SubResource("UnitShape")
+
+[node name="R273" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.5431, 0.0000, 1.3735, -0.0014, 0.5000, -0.0036, -24.2303, -0.5106, -62.5035, -349.04, 132.45, -918.74)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R273"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R273"]
+shape = SubResource("UnitShape")
+
+[node name="R274" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7618, 0.0000, 0.5374, 0.0000, 0.5000, 0.0000, -1.1430, 0.0000, -8.0009, -361.38, 132.20, -952.65)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R274"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R274"]
+shape = SubResource("UnitShape")
+
+[node name="R275" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.7398, 0.0000, -0.6739, -0.0000, 0.5000, 0.0000, 1.3683, 0.0000, -7.5928, -361.29, 132.20, -959.06)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R275"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R275"]
+shape = SubResource("UnitShape")
+
+[node name="R276" type="StaticBody3D" parent="Geometry/Roads"]
+transform = Transform3D(-3.4704, 0.0000, -1.5480, -0.0298, 0.4946, 0.0669, 3.2845, 1.1944, -7.3632, -359.36, 132.70, -965.25)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/R276"]
+mesh = SubResource("BoxRoad")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/R276"]
 shape = SubResource("UnitShape")
 
 [node name="B0" type="StaticBody3D" parent="Geometry/Buildings"]
@@ -9352,20 +10375,19 @@ mesh = SubResource("BoxBuilding")
 shape = SubResource("UnitShape")
 
 [node name="PlayerStart" type="Marker3D" parent="."]
-position = Vector3(-20.55, -44.00, 521.51)
+transform = Transform3D(-0.0062, 0, -1.0000, 0, 1, 0, 1.0000, 0, -0.0062, -20.55, -43.90, 521.51)
 
 [node name="PickupMarkers" type="Node3D" parent="."]
 
 [node name="finca_platanos" type="Marker3D" parent="PickupMarkers"]
-position = Vector3(-20.55, -44.00, 521.51)
+position = Vector3(-20.55, -43.90, 521.51)
 
 [node name="DeliveryMarkers" type="Node3D" parent="."]
 
 [node name="mirador_del_time" type="Marker3D" parent="DeliveryMarkers"]
-position = Vector3(-357.98, 133.50, -968.34)
+position = Vector3(-357.98, 133.60, -968.34)
 
 [node name="TrafficRoutes" type="Node3D" parent="."]
-
 
 [node name="lp1_principal" type="Path3D" parent="TrafficRoutes"]
 curve = SubResource("RouteCurve")
