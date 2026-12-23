@@ -17,3 +17,5 @@
 *.glb -text
 *.ttf -text
 *.otf -text
+
+*.res binary

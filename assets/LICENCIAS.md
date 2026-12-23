@@ -73,3 +73,7 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
   Fondo artístico de revisión visual, exclusivamente en la escena de prueba
   `hud_preview.tscn`; no se usa en la conducción ni representa el mapa real.
 - `assets/textures/ui/hud-icons.svg`: vectores originales creados por el proyecto.
+
+## Reconstrucción procedimental del Time (23/12/2026)
+
+- `game/world/subida_al_time/generated/*.res` y la escena generada: geometría original del proyecto derivada del manifiesto ya atribuido de OpenStreetMap (ODbL 1.0) y Open-Meteo (CC BY 4.0). Se conserva el manifiesto sin alterar. El terreno interpolado no aumenta la precisión del DEM; el fondo fuera de cobertura, materiales y vegetación son artísticos. No se han descargado nuevos datos ni modelos.
