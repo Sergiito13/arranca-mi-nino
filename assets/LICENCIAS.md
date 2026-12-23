@@ -28,4 +28,14 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
   No asumir CC0. Mostrar las atribuciones que correspondan en los créditos
   del juego y con los datos/mapas distribuidos.
 
-Ningún dato geográfico se descarga ni genera durante la fase 0.
+## Mapa subida_al_time (entregado por Muse, 2026-12-23)
+
+- OpenStreetMap: geometría de la LP-1 y huellas de edificios, descargados el
+  2026-12-23 vía Overpass. © OpenStreetMap contributors, ODbL 1.0.
+  Transformación: marco métrico local, compresión uniforme x0.5, casas low poly
+  generadas por código sobre cada huella.
+- Open-Meteo elevation API: elevaciones de terreno y carretera muestreadas el
+  2026-12-23. https://open-meteo.com
+- Archivos derivados: `game/world/subida_al_time/subida_al_time.tscn`,
+  `game/world/subida_al_time/manifest.tres`,
+  `game/world/subida_al_time/manifiesto-mapa.json`.
