@@ -303,6 +303,7 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	_check(not hud.get_node("%LossAlert").visible and not hud.get_node("%SpeedLimit").visible, "No fictional cargo loss or speed limit emitted in actual game")
 	_check(hud.get_node("%Gear").text == "—" and hud.get_node("%TempValue").text == "— °C" and hud.get_node("%RPMInfo").text == GameText.HUD_RPM_UNKNOWN, "Unsupported telemetry is unavailable rather than fabricated")
 	_check(hud.get_node("%MissionExample").text == GameText.HUD_MISSION_EXAMPLE and hud.get_node("%StatusExample").text == GameText.HUD_STATUS_EXAMPLE, "Sample mission and damage data labelled")
+	_check(hud.get_node("Metrics").scale.is_equal_approx(Vector2(0.77, 0.77)) and hud.get_node("SpeedPanel").scale.is_equal_approx(Vector2(0.77, 0.77)), "Only lower-right dashboard is compacted by 23 percent")
 	var drive: VehicleDrive = session.get_node_or_null("WhiteTruck") as VehicleDrive
 	_check(drive != null and drive.is_configured(), "Real map spawns the existing vehicle")
 	if drive == null:
@@ -314,9 +315,11 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	var ray_to: Vector3 = spawn - Vector3.UP * 30.0
 	var road_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(ray_from, ray_to, WorldLayers.ROAD))
 	var terrain_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(ray_from, ray_to, WorldLayers.TERRAIN))
-	var road_center: Vector3 = map.get_node("Geometry/Roads/R0").global_position
-	var center_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(road_center + Vector3.UP * 30.0, road_center - Vector3.UP * 30.0, WorldLayers.ROAD))
-	print("Time spawn physical query: road=%s terrain=%s center=%s" % [str(road_hit.get("position", "none")), str(terrain_hit.get("position", "none")), str(center_hit.get("position", "none"))])
+	var road_mesh: CollisionShape3D = map.get_node("Geometry/Roads/LP1/Collision")
+	var terrain_mesh: CollisionShape3D = map.get_node("Geometry/Terrain/Terreno/Collision")
+	_check(road_mesh.shape is ConcavePolygonShape3D and (road_mesh.shape as ConcavePolygonShape3D).get_faces().size() > 0, "Road is supplied as a continuous triangle collider")
+	_check(terrain_mesh.shape is ConcavePolygonShape3D and (terrain_mesh.shape as ConcavePolygonShape3D).get_faces().size() > 0, "Terrain is supplied as a continuous triangle collider")
+	print("Time spawn physical query: road=%s terrain=%s" % [str(road_hit.get("position", "none")), str(terrain_hit.get("position", "none"))])
 	_check(not road_hit.is_empty(), "Road collider exists below spawn")
 	if not road_hit.is_empty():
 		var road_y: float = road_hit["position"].y

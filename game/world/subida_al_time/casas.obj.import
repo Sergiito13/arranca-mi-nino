@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cd3gm1okrcl6g"
+path="res://.godot/imported/casas.obj-66e139f18ae22b6746b4c6b6ef49201f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/casas.obj-66e139f18ae22b6746b4c6b6ef49201f.mesh"]
+
+source_file="res://game/world/subida_al_time/casas.obj"
+dest_files=["res://.godot/imported/casas.obj-66e139f18ae22b6746b4c6b6ef49201f.mesh", "res://.godot/imported/casas.obj-66e139f18ae22b6746b4c6b6ef49201f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
