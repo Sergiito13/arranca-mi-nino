@@ -55,9 +55,13 @@ func _run() -> void:
 	sprung = chassis.get_node("Visual/Suspension")
 	truck.cargo.lost.connect(func(slot: int, _side: float) -> void: losses.append(slot))
 	await _reset()
+	var stop_lamp: StandardMaterial3D = sprung.get_node("BrakeLamps").material_override
+	var reverse_lamp: StandardMaterial3D = sprung.get_node("ReverseLamps").material_override
+	var wheel: Node3D = chassis.get_node("Visual/FrontLeft/Wheel")
 	var full: float = truck.mass_kg()
 	_check(truck.cargo.count() == 6 and full > truck.config.empty_mass_kg, "Six bunches have physical mass")
 	await _drive(2.0, 1, 0)
+	_check(absf(wheel.rotation.x) > 0.03 and stop_lamp.emission_energy_multiplier == 0.0, "Wheel turns with travel and brake lamps stay off")
 	var two_seconds: float = truck.signed_speed_mps()
 	_check(sprung.rotation.x > 0.003, "Acceleration transfers load rearwards")
 	await _drive(3.0, 1, 0)
@@ -70,16 +74,19 @@ func _run() -> void:
 			break
 	var braking: float = start - chassis.position.z
 	_check(braking > 14.5 and braking < 16.3, "Full load braking distance from 61 km/h")
+	_check(stop_lamp.emission_energy_multiplier > 0.0 and reverse_lamp.emission_energy_multiplier == 0.0, "Only the brake lamps light up while stopping")
 	_check(sprung.rotation.x < -0.005, "Brake dive")
 	await _drive(0.10, 0, 1)
 	_check(absf(truck.signed_speed_mps()) < 0.01, "Brake to a stop before reverse")
 	await _drive(2.5, 0, 1)
 	_check(absf(truck.signed_speed_mps() * 3.6 + truck.config.max_reverse_kmh) < 0.12, "Reverse speed is bounded")
+	_check(stop_lamp.emission_energy_multiplier == 0.0 and reverse_lamp.emission_energy_multiplier > 0.0, "The reverse lamps follow signed motion")
 	_check(losses.is_empty(), "A normal stop or reverse should keep all fruit")
 
 	await _reset()
 	await _drive(5.0, 1, 0)
 	await _drive(0.3, 1, 0, 1)
+	_check(wheel.get_parent().rotation.y < -0.25 and absf(chassis.get_node("Visual/RearLeft").rotation.y) < 0.01, "Only front wheels steer")
 	_check(losses.is_empty(), "A short correction is safe")
 	_check(sprung.rotation.z > 0.009 and chassis.is_on_floor(), "Body lean is visual only")
 	var yaw: float = chassis.rotation.y

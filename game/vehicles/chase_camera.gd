@@ -10,6 +10,11 @@ const BASE_PITCH: float = -0.27925268
 const MIN_PITCH: float = -0.95
 const MAX_PITCH: float = 0.06
 @onready var _arm: SpringArm3D = $SpringArm
+@onready var _camera: Camera3D = $SpringArm/Camera3D
+@onready var _rest_fov: float = _camera.fov
+@onready var _rest_length: float = _arm.spring_length
+var _sweep := PhysicsShapeQueryParameters3D.new()
+var _orbiting: bool = false
 var _target: VehicleDrive
 var _heading: float = 0.0
 var _look_yaw: float = 0.0
@@ -27,6 +32,12 @@ func snap_to_target() -> void:
 	if not is_instance_valid(_target): return
 	_end_drag()
 	var pose: Transform3D = _target.vehicle_transform()
+	_orbiting = false
+	_arm.spring_length = _rest_length
+	_sweep.shape = _arm.shape
+	_sweep.collision_mask = _arm.collision_mask
+	_sweep.margin = 0.045
+	_camera.fov = _rest_fov
 	_heading = pose.basis.get_euler().y
 	_look_yaw = 0.0
 	_look_pitch = 0.0
@@ -47,6 +58,7 @@ func _input(event: InputEvent) -> void:
 	if not is_instance_valid(_target):return
 	if event.is_action_pressed(&"camera_orbit_mouse"):
 		if not _dragging:
+			_begin_orbit()
 			_previous_mouse_mode=Input.mouse_mode
 			_dragging=true
 			Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
@@ -60,6 +72,13 @@ func _input(event: InputEvent) -> void:
 		_orbit_pitch=clampf(_orbit_pitch+motion.y*mouse_sensitivity,MIN_PITCH-BASE_PITCH,MAX_PITCH-BASE_PITCH)
 		get_viewport().set_input_as_handled()
 
+func _begin_orbit() -> void:
+	# Pick up a partially recentered camera without jumping back to zero.
+	if not _orbiting:
+		_orbit_yaw = _look_yaw
+		_orbit_pitch = _look_pitch
+		_orbiting = true
+
 func _end_drag() -> void:
 	if _dragging:
 		_dragging=false
@@ -68,7 +87,7 @@ func _end_drag() -> void:
 func _notification(what: int) -> void:
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:
 		_end_drag()
-		_orbit_yaw=0.0;_orbit_pitch=0.0
+		_orbiting = false
 
 func _exit_tree() -> void:
 	_end_drag()
@@ -83,26 +102,47 @@ func _process(delta: float) -> void:
 	global_position=pose.origin
 	var yaw_target: float=0.0
 	var pitch_target: float=0.0
-	var stick_x: float=Input.get_axis(&"camera_orbit_left",&"camera_orbit_right")
-	var stick_y: float=Input.get_axis(&"camera_orbit_up",&"camera_orbit_down")
+	var stick := Input.get_vector(&"camera_orbit_left", &"camera_orbit_right", &"camera_orbit_up", &"camera_orbit_down")
 	if Input.is_action_pressed(&"camera_look_back"):
-		yaw_target=PI
-		_orbit_yaw=0.0;_orbit_pitch=0.0
+		yaw_target = PI
+		_orbiting = false
 	elif Input.is_action_pressed(&"camera_look_left"):
-		yaw_target=-PI/2.0
-		_orbit_yaw=0.0;_orbit_pitch=0.0
+		yaw_target = -PI/2.0
+		_orbiting = false
 	elif Input.is_action_pressed(&"camera_look_right"):
-		yaw_target=PI/2.0
-		_orbit_yaw=0.0;_orbit_pitch=0.0
-	elif _dragging or Vector2(stick_x,stick_y).length()>0.05:
-		_orbit_yaw=wrapf(_orbit_yaw+stick_x*stick_speed*delta,-PI,PI)
-		_orbit_pitch=clampf(_orbit_pitch+stick_y*stick_speed*0.52*delta,MIN_PITCH-BASE_PITCH,MAX_PITCH-BASE_PITCH)
-		yaw_target=_orbit_yaw
-		pitch_target=_orbit_pitch
+		yaw_target = PI/2.0
+		_orbiting = false
+	elif _dragging or not stick.is_zero_approx():
+		_begin_orbit()
+		_orbit_yaw = wrapf(_orbit_yaw + stick.x * stick_speed * delta, -PI, PI)
+		_orbit_pitch = clampf(_orbit_pitch + stick.y * stick_speed * 0.52 * delta, MIN_PITCH - BASE_PITCH, MAX_PITCH - BASE_PITCH)
+		yaw_target = _orbit_yaw
+		pitch_target = _orbit_pitch
 	else:
-		_orbit_yaw=0.0;_orbit_pitch=0.0
-	var ease: float=1.0-exp(-look_rate*delta)
+		_orbiting = false
+	# Allow a slightly longer return from the rear view at low frame rates.
+	var recenter: bool = not _orbiting and is_zero_approx(yaw_target)
+	var response: float = look_rate * (0.78 if recenter else 1.0)
+	var ease: float = 1.0 - exp(-response * delta)
 	_look_yaw=wrapf(lerp_angle(_look_yaw,yaw_target,ease),-PI,PI)
 	_look_pitch=lerpf(_look_pitch,pitch_target,ease)
 	global_rotation=Vector3(0,_heading+_look_yaw,0)
 	_arm.rotation.x=clampf(BASE_PITCH+_look_pitch,MIN_PITCH,MAX_PITCH)
+	_place_camera(delta)
+	var speed_bias: float = smoothstep(18.0, 61.0, _target.speed_kmh()) * 3.5
+	_camera.fov = lerpf(_camera.fov, _rest_fov + speed_bias, 1.0 - exp(-4.0 * delta))
+
+func _place_camera(delta: float) -> void:
+	# The native arm sweeps on physics ticks. Orbit input and interpolated
+	# poses arrive later, so also sweep the actual view before rendering it.
+	_sweep.transform = _arm.global_transform
+	_sweep.motion = _arm.global_basis.z * _rest_length
+	var fraction: float = get_world_3d().direct_space_state.cast_motion(_sweep)[0]
+	var clear: float = _rest_length
+	if fraction < 1.0:
+		clear = maxf(0.0, _rest_length * fraction - _arm.margin)
+	# Retract immediately. Ease only the extension so the next native sweep
+	# cannot put the camera all the way back in a single frame.
+	var length: float = lerpf(_arm.spring_length, clear, 1.0 - exp(-10.0 * delta))
+	_arm.spring_length = minf(clear, length)
+	_camera.position.z = _arm.spring_length

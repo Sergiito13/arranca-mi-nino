@@ -7,15 +7,15 @@ const PAINT_SHADE := Color("#d2d0c3")
 const RUBBER := Color("#25292b")
 const DARK := Color("#343c41")
 const SEAL := Color("#2d373b")
-const GLASS := Color("#426b7b")
-const GLASS_LIGHT := Color("#7dabb4")
+const GLASS := Color("#334e68")
+const GLASS_LIGHT := Color("#7799ad")
 const METAL := Color("#a9b0ad")
 const CHROME := Color("#d0d5d0")
 const AMBER := Color("#e6a13f")
 const CLEAR := Color("#dce7dc")
 const RED := Color("#a7262c")
-const WOOD := Color("#866041")
-const WOOD_LIGHT := Color("#bd9064")
+const WOOD := Color("#79432a")
+const WOOD_LIGHT := Color("#b86f3e")
 const ROPE := Color("#cebc83")
 const FRONT_Z: float = -2.215
 const REAR_Z: float = 2.215
@@ -23,9 +23,15 @@ const CAB_BACK: float = -0.55
 const FRONT_AXLE: float = -1.32
 const REAR_AXLE: float = 1.18
 const TYRE_RADIUS: float = 0.335
+const HALF_TRACK: float = 0.755
+const MAX_FALLEN: int = 3
+const FALLEN_LIFETIME: float = 6.0
+const CargoLoad = preload("res://game/vehicles/cargo_load.gd")
 var _paint=Builder.new()
 var _trim=Builder.new()
 var _glazing=Builder.new()
+var _brake_light: StandardMaterial3D
+var _reverse_light: StandardMaterial3D
 var _metal=Builder.new()
 var _load=Builder.new()
 var _sprung := Node3D.new()
@@ -34,8 +40,9 @@ var _straps: Array[MeshInstance3D] = []
 var _fallen: Array[RigidBody3D] = []
 var _lean := Vector2.ZERO
 var _lean_velocity := Vector2.ZERO
-const MAX_FALLEN: int = 3
-const FALLEN_LIFETIME: float = 6.0
+var _hubs: Array[Node3D] = []
+var _heights := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
+var _probe := PhysicsRayQueryParameters3D.new()
 var _wheels: Array[Node3D]=[]
 var _steering_pivots: Array[Node3D]=[]
 var _rng:=RandomNumberGenerator.new()
@@ -46,6 +53,7 @@ func _ready() -> void:
 	_rng.seed=10008
 	_body=get_parent() as CharacterBody3D
 	_drive=_body.get_parent() as VehicleDrive if _body!=null else null
+	_probe.collision_mask = WorldLayers.ROAD | WorldLayers.TERRAIN
 	_sprung.name = "Suspension"
 	add_child(_sprung)
 	if _drive != null:
@@ -111,7 +119,7 @@ func _build_cab() -> void:
 		_cab_ring(1.22,0.85,-2.21,CAB_BACK,0.085),
 		_cab_ring(1.39,0.84,-2.16,CAB_BACK,0.09),
 		_cab_ring(1.94,0.80,-1.89,-0.59,0.095),
-		_cab_ring(2.06,0.735,-1.82,-0.65,0.12)]
+		_cab_ring(2.05,0.735,-1.82,-0.65,0.12)]
 	for i: int in range(rows.size()-1):
 		for j: int in range(8):
 			var k: int=(j+1)%8
@@ -127,7 +135,24 @@ func _build_cab() -> void:
 	# Rear window (rubber surround and cold glass).
 	_trim.quad(Vector3(-0.62,1.42,CAB_BACK+0.012),Vector3(0.62,1.42,CAB_BACK+0.012),Vector3(0.58,1.83,-0.582),Vector3(-0.58,1.83,-0.582),SEAL,Vector3.BACK)
 	_glazing.quad(Vector3(-0.56,1.46,CAB_BACK+0.019),Vector3(0.56,1.46,CAB_BACK+0.019),Vector3(0.53,1.79,-0.573),Vector3(-0.53,1.79,-0.573),GLASS.darkened(0.10),Vector3.BACK)
+	# Shaded backrests and a sky reflection behind the rear glass.
 	for side: int in [-1,1]:
+		var x: float = side * 0.34
+		_glazing.quad(Vector3(x-0.125,1.46,-0.526),Vector3(x+0.125,1.46,-0.526),
+				Vector3(x+0.09,1.63,-0.547),Vector3(x-0.09,1.63,-0.547),
+				GLASS.darkened(0.30),Vector3.BACK)
+	_glazing.quad(Vector3(-0.54,1.67,-0.549),Vector3(0.53,1.75,-0.561),
+			Vector3(0.53,1.79,-0.567),Vector3(-0.53,1.79,-0.567),
+			GLASS.lerp(GLASS_LIGHT,0.42),Vector3.BACK)
+	# Shallow stamped ribs along the roof, with the original gutter line.
+	for x: float in [-0.46,-0.23,0.0,0.23,0.46]:
+		_paint.rod(Vector3(x,2.039,-1.68),Vector3(x,2.039,-0.76),0.021,PAINT_SHADE,8)
+	for side: int in [-1,1]:
+		# The lower corner wraps the front panel back to the door skin.
+		var outward := Vector3(side,0,-1)
+		_paint.quad(Vector3(side*0.74,0.50,-2.19),Vector3(side*0.845,0.50,-2.10),
+				Vector3(side*0.85,0.88,-2.105),Vector3(side*0.765,0.88,-2.19),
+				PAINT,outward)
 		# Rain gutters.
 		_metal.rod(Vector3(side*0.77,1.98,-1.77),Vector3(side*0.77,1.98,-0.70),0.018,PAINT_SHADE)
 
@@ -136,7 +161,42 @@ func _front_poly(builder: RefCounted,points: Array[Vector2],z: float,color: Colo
 	for p: Vector2 in points:poly.append(Vector3(p.x,p.y,z))
 	builder.face(poly,color,Vector3.FORWARD)
 
+func _lamp_material(builder: RefCounted, label: String, tint: Color, strength: float) -> StandardMaterial3D:
+	var lamp := _emit(builder, label, _sprung, 0.32)
+	lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var material := lamp.material_override as StandardMaterial3D
+	material.emission_enabled = true
+	material.emission = tint
+	material.emission_energy_multiplier = strength
+	return material
+
+func _build_lamps() -> void:
+	# Two lamps per material. The lenses glow without adding lights or shadow maps.
+	var headlamps := Builder.new()
+	var brakes := Builder.new()
+	var reversing := Builder.new()
+	for side: int in [-1,1]:
+		_front_poly(headlamps,[Vector2(side*0.507,0.784),Vector2(side*0.673,0.78),
+				Vector2(side*0.673,0.91),Vector2(side*0.60,0.91)],-2.245,Color("#ffe6ae"))
+		brakes.box(Vector3(side*0.611,0.633,2.244),Vector3(0.152,0.053,0.010),RED)
+		reversing.box(Vector3(side*0.57,0.57,2.244),Vector3(0.067,0.056,0.012),CLEAR)
+	# High stop light stays visible over a full load in the chase view.
+	_trim.box(Vector3(0,1.897,-0.58),Vector3(0.36,0.077,0.042),SEAL)
+	brakes.box(Vector3(0,1.897,-0.554),Vector3(0.307,0.047,0.016),RED)
+	_lamp_material(headlamps,"Headlamps",Color("#ffb347"),0.54)
+	_brake_light = _lamp_material(brakes,"BrakeLamps",Color("#ff2e13"),0.0)
+	_reverse_light = _lamp_material(reversing,"ReverseLamps",Color("#fff5d8"),0.0)
+
+func _update_lamps() -> void:
+	var reversing: bool = _drive.signed_speed_mps() < -0.10
+	var braking: bool = _drive.brake_input() > 0.04 and not reversing
+	if braking != (_brake_light.emission_energy_multiplier > 0.0):
+		_brake_light.emission_energy_multiplier = 1.65 if braking else 0.0
+	if reversing != (_reverse_light.emission_energy_multiplier > 0.0):
+		_reverse_light.emission_energy_multiplier = 1.25 if reversing else 0.0
+
 func _build_front() -> void:
+	_build_lamps()
 	# Wide sloped windscreen and dark seal, with tapered rounded corners.
 	var frame:=PackedVector3Array([
 		Vector3(-0.704,1.397,-2.173),Vector3(0.704,1.397,-2.173),
@@ -150,27 +210,39 @@ func _build_front() -> void:
 		Vector3(0.553,1.923,-1.907),Vector3(-0.553,1.923,-1.907),
 		Vector3(-0.618,1.900,-1.926),Vector3(-0.693,1.466,-2.153)])
 	_glazing.face(pane,GLASS,Vector3.FORWARD)
-	# Stylised sky reflection; not a photo texture.
-	_glazing.quad(Vector3(-0.63,1.72,-2.041),Vector3(0.58,1.90,-1.949),Vector3(0.55,1.93,-1.929),Vector3(-0.60,1.85,-1.972),GLASS_LIGHT.darkened(0.13),Vector3.FORWARD)
+	# Broad tinted reflections shaped to the raked glass.
+	_glazing.quad(Vector3(-0.62,1.72,-2.034),Vector3(0.60,1.84,-1.971),
+			Vector3(0.56,1.90,-1.940),Vector3(-0.60,1.90,-1.940),
+			GLASS.lerp(GLASS_LIGHT,0.46),Vector3.FORWARD)
+	_glazing.quad(Vector3(-0.63,1.47,-2.162),Vector3(-0.46,1.47,-2.162),
+			Vector3(-0.11,1.90,-1.946),Vector3(-0.32,1.90,-1.946),
+			GLASS_LIGHT.darkened(0.21),Vector3.FORWARD)
+	_glazing.quad(Vector3(-0.40,1.47,-2.162),Vector3(-0.36,1.47,-2.162),
+			Vector3(-0.01,1.90,-1.946),Vector3(-0.05,1.90,-1.946),
+			Color("#8d8494"),Vector3.FORWARD)
 	for side: int in [-1,1]:
 		_trim.rod(Vector3(side*0.32,1.395,-2.198),Vector3(side*0.42,1.457,-2.174),0.016,RUBBER)
-		_trim.rod(Vector3(side*0.42,1.457,-2.174),Vector3(side*0.06,1.463,-2.157),0.018,RUBBER)
+		_trim.rod(Vector3(side*0.42,1.457,-2.174),Vector3(side*0.06,1.463,-2.176),0.018,RUBBER)
+		_trim.rod(Vector3(side*0.32,1.395,-2.198),Vector3(side*0.32,1.395,-2.218),0.029,DARK,8)
 	# Signature broad black horizontal trim below the windscreen.
 	_trim.quad(Vector3(-0.765,1.20,-2.224),Vector3(0.765,1.20,-2.224),Vector3(0.765,1.285,-2.207),Vector3(-0.765,1.285,-2.207),SEAL,Vector3.FORWARD)
 	# Two wide recessed radiator slots and a plain lower white bumper.
 	_front_poly(_trim,[Vector2(-0.47,0.96),Vector2(0.47,0.96),Vector2(0.38,0.78),Vector2(-0.38,0.78)],-2.214,RUBBER)
+	for x: float in [-0.28,0.0,0.28]:
+		_trim.box(Vector3(x,0.87,-2.217),Vector3(0.022,0.18,0.004),Color("#586062"))
 	_front_poly(_metal,[Vector2(-0.445,0.895),Vector2(0.445,0.895),Vector2(0.432,0.922),Vector2(-0.432,0.922)],-2.221,CHROME)
 	_front_poly(_metal,[Vector2(-0.41,0.818),Vector2(0.41,0.818),Vector2(0.395,0.844),Vector2(-0.395,0.844)],-2.222,METAL)
+	_metal.box(Vector3(0,0.985,-2.219),Vector3(1.56,0.026,0.018),METAL)
+	_trim.box(Vector3(0,0.676,-2.194),Vector3(1.54,0.041,0.030),SEAL)
 	_paint.box(Vector3(0,0.53,-2.15),Vector3(1.68,0.25,0.13),PAINT_SHADE)
 	for side: int in [-1,1]:
+		_paint.box(Vector3(side*0.785,0.53,-2.011),Vector3(0.139,0.25,0.176),PAINT_SHADE)
 		var head: Array[Vector2]=[Vector2(side*0.43,0.73),Vector2(side*0.78,0.72),Vector2(side*0.78,0.97),Vector2(side*0.58,0.97)]
 		_front_poly(_trim,head,-2.233,RUBBER)
-		_front_poly(_glazing,[Vector2(side*0.47,0.765),Vector2(side*0.755,0.755),Vector2(side*0.755,0.934),Vector2(side*0.59,0.934)],-2.239,CLEAR)
+		_front_poly(_glazing,[Vector2(side*0.47,0.765),Vector2(side*0.755,0.755),Vector2(side*0.755,0.934),Vector2(side*0.59,0.934)],-2.239,Color("#dca465"))
 		_front_poly(_glazing,[Vector2(side*0.693,0.758),Vector2(side*0.77,0.75),Vector2(side*0.77,0.93),Vector2(side*0.695,0.93)],-2.242,AMBER)
-		for i: int in range(3):
-			var x: float=side*(0.515+i*0.05)
-			_trim.box(Vector3(x,0.84,-2.244),Vector3(0.007,0.125,0.004),Color("#8da4a1"))
 		_front_poly(_trim,[Vector2(side*0.52,0.48),Vector2(side*0.71,0.48),Vector2(side*0.73,0.56),Vector2(side*0.51,0.56)],-2.225,RUBBER)
+		_metal.box(Vector3(side*0.62,0.52,-2.229),Vector3(0.136,0.018,0.009),METAL)
 	# Blank plate holder, no real registration and no manufacturer emblem.
 	_trim.box(Vector3(0,0.54,-2.228),Vector3(0.43,0.13,0.025),RUBBER)
 	_metal.box(Vector3(0,0.54,-2.244),Vector3(0.37,0.092,0.012),Color("#d3ccba"))
@@ -209,6 +281,11 @@ func _build_sides() -> void:
 		_side_polygon(_trim,side,PackedVector2Array([Vector2(-2.04,1.33),Vector2(-1.81,1.91),Vector2(-0.78,1.91),Vector2(-0.66,1.81),Vector2(-0.66,1.48)]),SEAL,0.018)
 		_side_polygon(_glazing,side,PackedVector2Array([Vector2(-1.98,1.385),Vector2(-1.78,1.87),Vector2(-0.82,1.87),Vector2(-0.705,1.79),Vector2(-0.705,1.51)]),GLASS,0.026)
 		_side_polygon(_glazing,side,PackedVector2Array([Vector2(-1.86,1.53),Vector2(-1.71,1.86),Vector2(-1.56,1.86),Vector2(-1.68,1.58)]),GLASS_LIGHT.darkened(0.10),0.034)
+		# A pressed door crease and the front closing seam.
+		_side_polygon(_paint,side,PackedVector2Array([Vector2(-1.986,1.066),Vector2(-0.672,1.066),
+				Vector2(-0.672,1.098),Vector2(-1.99,1.098)]),PAINT_SHADE.darkened(0.12),0.018)
+		_trim.rod(Vector3(side*0.856,0.80,-1.966),Vector3(side*0.856,1.36,-2.045),0.007,Color("#77756d"))
+		_trim.rod(Vector3(side*0.856,0.80,-1.966),Vector3(side*0.856,0.71,-1.60),0.007,Color("#77756d"))
 		# Seams, recessed handle and mirror stalks.
 		_trim.rod(Vector3(side*0.856,0.94,-0.63),Vector3(side*0.856,1.42,-0.63),0.007,Color("#8d9189"))
 		_trim.rod(Vector3(side*0.831,1.42,-0.63),Vector3(side*0.81,1.86,-0.63),0.007,Color("#8d9189"))
@@ -220,6 +297,9 @@ func _build_sides() -> void:
 		_trim.tube(PackedVector3Array([a,b,c]),PackedFloat32Array([0.027,0.027,0.027]),RUBBER,7)
 		_trim.box(Vector3(side*1.12,1.69,-2.05),Vector3(0.19,0.34,0.14),RUBBER)
 		_glazing.box(Vector3(side*1.12,1.69,-1.972),Vector3(0.155,0.28,0.015),Color("#8aa7aa"))
+		_glazing.quad(Vector3(side*1.05,1.708,-1.959),Vector3(side*1.19,1.765,-1.959),
+				Vector3(side*1.19,1.82,-1.959),Vector3(side*1.05,1.82,-1.959),
+				Color("#c5d3cf"),Vector3.BACK)
 		_glazing.box(Vector3(side*0.863,1.00,-2.042),Vector3(0.022,0.06,0.095),AMBER)
 		# Small irregular paint wear on lower door; independent of source photos.
 		for i: int in range(5):
@@ -231,6 +311,15 @@ func _build_sides() -> void:
 			_side_polygon(_paint,side,PackedVector2Array([Vector2(z-w,y),Vector2(z,y-h),Vector2(z+w,y+h*0.5),Vector2(z-w*0.3,y+h)]),dust,0.012)
 		# A subtle scuffed lower edge, no manufacturer emblems.
 		_side_polygon(_paint,side,PackedVector2Array([Vector2(-2.04,0.91),Vector2(-1.93,0.92),Vector2(-1.89,0.97),Vector2(-2.06,0.985)]),Color("#beb1a1"),0.014)
+
+func _wood_grain(origin: Vector3, along: Vector3, normal: Vector3, plank: int) -> void:
+	# Broken, tapered strokes. Independent of the random sequence for the fruit.
+	for mark: int in range(5):
+		var phase: float = float(9*plank + mark)
+		var center: Vector3 = origin + along * (0.18 * float(mark-2)) + Vector3.UP * sin(phase*3.7) * 0.039
+		var span: Vector3 = along * (0.062 + cos(phase*2.7)*0.036)
+		var shade: Color = WOOD.darkened(0.18) if mark%3 != 0 else WOOD_LIGHT.lightened(0.21)
+		_load.tri(center-span,center+span,center+Vector3.UP*0.012,shade,normal)
 
 func _build_bed() -> void:
 	# The original vehicle's cargo platform is longer than its cab. A
@@ -245,7 +334,11 @@ func _build_bed() -> void:
 		for i: int in range(3):
 			var y: float=0.91+float(i)*0.153
 			_load.box(Vector3(x,y,center_z),Vector3(0.10,0.143,2.72),WOOD_LIGHT.lerp(WOOD,float(i)*0.20))
+			_wood_grain(Vector3(side*0.868,y,center_z),Vector3.BACK*2.7,Vector3.RIGHT*side,i)
 			_load.rod(Vector3(side*0.876,y-0.05,-0.45),Vector3(side*0.876,y-0.05,2.14),0.007,WOOD.darkened(0.14),5)
+		for marker_z: float in [-0.28,1.92]:
+			_trim.box(Vector3(side*0.88,0.756,marker_z),Vector3(0.025,0.079,0.137),DARK)
+			_glazing.box(Vector3(side*0.896,0.756,marker_z),Vector3(0.018,0.050,0.099),AMBER)
 		_metal.box(Vector3(x,0.791,center_z),Vector3(0.12,0.10,2.77),PAINT_SHADE)
 		_load.box(Vector3(x,1.30,center_z),Vector3(0.125,0.075,2.77),WOOD_LIGHT)
 		for z: float in [-0.48,0.38,1.32,2.15]:
@@ -268,21 +361,31 @@ func _build_bed() -> void:
 		_load.box(Vector3(0,1.30,z),Vector3(1.68,0.075,0.12),WOOD_LIGHT)
 		for x: float in [-0.73,0.73]:
 			_metal.box(Vector3(x,1.04,z+0.065),Vector3(0.07,0.55,0.04),METAL)
-	_metal.box(Vector3(0,0.71,2.17),Vector3(1.72,0.13,0.09),PAINT_SHADE)
+	for plank: int in range(3):
+		var y: float = 0.91+float(plank)*0.153
+		_wood_grain(Vector3(0,y,2.205),Vector3.RIGHT*1.52,Vector3.BACK,plank)
+		_load.box(Vector3(0,y-0.064,2.205),Vector3(1.59,0.012,0.012),WOOD.darkened(0.20))
+		for side: int in [-1,1]:
+			var bolt := Vector3(side*0.73,y,2.239)
+			_metal.rod(bolt,bolt+Vector3.BACK*0.012,0.016,DARK,6)
+	_paint.box(Vector3(0,0.71,2.17),Vector3(1.72,0.13,0.09),PAINT_SHADE)
 	_trim.box(Vector3(0,0.49,2.12),Vector3(1.66,0.18,0.15),DARK)
 	for side: int in [-1,1]:
 		_trim.box(Vector3(side*0.65,0.59,2.214),Vector3(0.29,0.17,0.025),RUBBER)
 		_glazing.box(Vector3(side*0.65,0.60,2.232),Vector3(0.25,0.135,0.018),RED)
 		_glazing.box(Vector3(side*0.735,0.60,2.244),Vector3(0.08,0.13,0.012),AMBER)
-		_glazing.box(Vector3(side*0.575,0.57,2.244),Vector3(0.055,0.065,0.012),CLEAR)
-		_metal.box(Vector3(side*0.5,0.93,2.219),Vector3(0.10,0.045,0.025),METAL)
+		# Tailgate hinge straps and rolled pins.
+		var hinge := Vector3(side*0.50,0.81,2.215)
+		_metal.box(hinge+Vector3.UP*0.063,Vector3(0.083,0.157,0.025),METAL.darkened(0.16))
+		_metal.rod(hinge-Vector3.RIGHT*0.082,hinge+Vector3.RIGHT*0.082,0.028,METAL,8)
+		_trim.box(hinge+Vector3(0,0.103,0.016),Vector3(0.028,0.028,0.012),DARK)
 	_trim.box(Vector3(0,0.49,2.207),Vector3(0.43,0.13,0.035),RUBBER)
 	_metal.box(Vector3(0,0.49,2.229),Vector3(0.37,0.085,0.01),Color("#d3ccba"))
 
 func _build_bananas() -> void:
 	# Six complete banana bunches, each built from dozens of tapered,
 	# curved fingers around a natural upright stem.
-	for i: int in range(_drive.cargo.CAPACITY):
+	for i: int in range(CargoLoad.CAPACITY):
 		var center:=Vector3(-0.41 if i%2==0 else 0.41,0.86,0.02+floorf(float(i)/2.0)*0.81)
 		var gold: bool=i in [2,5]
 		var builder := Builder.new()
@@ -323,26 +426,53 @@ func _bunch(fruit: RefCounted, center: Vector3,gold: bool,offset: float) -> void
 			fruit.tube(points,PackedFloat32Array([0.021,0.060,0.054,0.020]),color,6)
 			fruit.rod(points[-1],points[-1]+Vector3.UP*0.013,0.017,Color("#5c5131"),5)
 
+func _tyre_details(rubber: RefCounted, side: int) -> void:
+	# Keep the chevrons close to the contact radius used for wheel rotation.
+	var normal := Vector3.RIGHT * side
+	var center := normal * 0.122
+	for i: int in range(18):
+		var angle: float = TAU * float(i) / 18.0
+		var radial := Vector3(0,-sin(angle),cos(angle))
+		var tangent := Vector3(0,-cos(angle),-sin(angle))
+		var start := radial * (TYRE_RADIUS+0.003)
+		for edge: int in [-1,1]:
+			var shoulder := start + Vector3.RIGHT * (edge*0.077)
+			rubber.quad(shoulder,shoulder+tangent*0.024,start+tangent*0.046,
+					start+tangent*0.022,RUBBER.darkened(0.39),radial)
+		var next := radial.rotated(Vector3.RIGHT,TAU/18.0)
+		var sidewall: Color = Color("#54473c") if i == 2 else Color("#373436")
+		rubber.quad(center+radial*0.254,center+next*0.254,
+				center+next*0.276,center+radial*0.276,sidewall,normal)
+		rubber.quad(center+radial*0.215,center+next*0.215,
+				center+next*0.232,center+radial*0.232,RUBBER.darkened(0.54),normal)
+
 func _build_wheels() -> void:
+	# Reuse one mesh pair per side. Each wheel retains its own transform.
+	var templates: Dictionary[int, Node3D] = {}
 	for axle: float in [FRONT_AXLE,REAR_AXLE]:
 		for side: int in [-1,1]:
 			var pivot:=Node3D.new()
-			pivot.position=Vector3(side*0.755,TYRE_RADIUS,axle)
+			pivot.name = ("Front" if axle == FRONT_AXLE else "Rear") + ("Left" if side < 0 else "Right")
+			pivot.position = Vector3(side * HALF_TRACK, TYRE_RADIUS, axle)
+			_hubs.append(pivot)
 			add_child(pivot)
-			var wheel:=Node3D.new()
+			var wheel: Node3D = (templates[side].duplicate() as Node3D) if templates.has(side) else Node3D.new()
+			wheel.name = "Wheel"
 			pivot.add_child(wheel)
 			_wheels.append(wheel)
 			if axle==FRONT_AXLE:_steering_pivots.append(pivot)
+			if templates.has(side):
+				continue
+			templates[side] = wheel
 			var rubber=Builder.new()
 			rubber.tube(PackedVector3Array([Vector3(-0.12,0,0),Vector3(-0.10,0,0),Vector3(-0.077,0,0),Vector3(0.077,0,0),Vector3(0.10,0,0),Vector3(0.12,0,0)]),PackedFloat32Array([0.29,0.32,TYRE_RADIUS,TYRE_RADIUS,0.32,0.29]),RUBBER,18)
-			for i: int in range(18):
-				var angle: float=TAU*float(i)/18.0
-				var a:=Vector3(0.0,cos(angle)*0.337,sin(angle)*0.337)
-				rubber.rod(a-Vector3(0.075,0,0),a+Vector3(0.075,0,0),0.012,RUBBER.darkened(0.06),5)
+			_tyre_details(rubber,side)
 			_emit(rubber,"Tyre",wheel,0.98)
 			var rim=Builder.new()
-			rim.tube(PackedVector3Array([Vector3(side*0.121,0,0),Vector3(side*0.142,0,0),Vector3(side*0.150,0,0)]),PackedFloat32Array([0.214,0.214,0.186]),CHROME,18)
-			rim.rod(Vector3(side*0.150,0,0),Vector3(side*0.162,0,0),0.145,METAL.darkened(0.24),16)
+			rim.tube(PackedVector3Array([Vector3(side*0.121,0,0),Vector3(side*0.142,0,0),Vector3(side*0.150,0,0)]),PackedFloat32Array([0.214,0.214,0.188]),METAL,18)
+			rim.rod(Vector3(side*0.150,0,0),Vector3(side*0.155,0,0),0.166,DARK,18)
+			rim.rod(Vector3(side*0.155,0,0),Vector3(side*0.162,0,0),0.147,METAL.darkened(0.16),18)
+			rim.rod(Vector3(side*0.150,0.171,0),Vector3(side*0.177,0.171,0),0.012,RUBBER,6)
 			for i: int in range(6):
 				var angle: float=TAU*float(i)/6.0
 				var p:=Vector3(side*0.166,cos(angle)*0.12,sin(angle)*0.12)
@@ -354,6 +484,7 @@ func _build_wheels() -> void:
 
 func _physics_process(delta: float) -> void:
 	if _body==null or _drive==null:return
+	_update_lamps()
 	# Wheel roll follows actual signed movement rather than commanded speed.
 	var forward: Vector3=-_body.global_basis.z
 	var signed_speed: float=_body.get_real_velocity().dot(forward)
@@ -361,27 +492,51 @@ func _physics_process(delta: float) -> void:
 	for wheel: Node3D in _wheels:wheel.rotate_x(-signed_speed/TYRE_RADIUS*delta)
 	for pivot: Node3D in _steering_pivots:
 		pivot.rotation.y=lerp_angle(pivot.rotation.y,-_drive.steering_input()*0.43,1.0-exp(-12.0*delta))
-	# Smooth visual suspension along the measured road normal. The upright
-	# chamfered physical collider remains the collision authority.
-	var target_basis: Basis=Basis.IDENTITY
-	var y_offset: float=0.0
-	if _body.is_on_floor():
-		var normal: Vector3=_body.global_basis.inverse()*_body.get_floor_normal()
-		var tangent: Vector3=Vector3.FORWARD.slide(normal).normalized()
-		target_basis=Basis.looking_at(tangent,normal)
-		var p: Vector3=_body.global_position
-		var query:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*0.8,p-Vector3.UP*1.6,WorldLayers.ROAD|WorldLayers.TERRAIN)
-		query.exclude=[_body.get_rid()]
-		var hit: Dictionary=_body.get_world_3d().direct_space_state.intersect_ray(query)
-		if not hit.is_empty():
-			y_offset=clampf(float(hit["position"].y)-p.y+0.025,-0.50,0.13)
-	var weight: float=1.0-exp(-13.0*delta)
-	basis=basis.orthonormalized().slerp(target_basis,weight)
-	position.y=lerpf(position.y,y_offset,weight)
+	_align_to_road(delta)
+
+func _align_to_road(delta: float) -> void:
+	# Solve a support plane across both axles instead of following whichever
+	# triangle happens to touch the collider. The chassis itself stays upright.
+	var target: Basis = Basis.IDENTITY
+	var offset: float = 0.0
+	var complete: bool = _body.is_on_floor()
+	if complete:
+		var space := _body.get_world_3d().direct_space_state
+		for i: int in range(_hubs.size()):
+			var hub: Vector3 = _hubs[i].position
+			var sample: Vector3 = _body.to_global(Vector3(hub.x, 0, hub.z))
+			_probe.from = sample + Vector3.UP * 0.86
+			_probe.to = sample - Vector3.UP * 1.6
+			var hit: Dictionary = space.intersect_ray(_probe)
+			if hit.is_empty():
+				complete = false
+				break
+			_heights[i] = hit.position.y - sample.y + 0.008
+	if complete:
+		var front: float = (_heights[0] + _heights[1]) * 0.5
+		var rear: float = (_heights[2] + _heights[3]) * 0.5
+		var dx: float = (_heights[1] + _heights[3] - _heights[0] - _heights[2]) / (4.0 * HALF_TRACK)
+		var dz: float = (rear - front) / (REAR_AXLE - FRONT_AXLE)
+		var up := Vector3(-clampf(dx, -0.4, 0.4), 1.0, -clampf(dz, -0.6, 0.6)).normalized()
+		target = Basis.looking_at(Vector3.FORWARD.slide(up).normalized(), up)
+		offset = clampf(front - FRONT_AXLE * dz, -0.52, 0.12)
+	elif _body.is_on_floor():
+		var normal: Vector3 = _body.global_basis.inverse() * _body.get_floor_normal()
+		target = Basis.looking_at(Vector3.FORWARD.slide(normal).normalized(), normal)
+	# Follow the surface immediately enough to keep tyre travel small.
+	basis = basis.orthonormalized().slerp(target, 1.0 - exp(-18.0 * delta))
+	position.y = lerpf(position.y, offset, 1.0 - exp(-26.0 * delta))
+	for i: int in range(_hubs.size()):
+		var hub: Node3D = _hubs[i]
+		var travel: float = 0.0
+		if complete:
+			var foot: Vector3 = transform * Vector3(hub.position.x, 0, hub.position.z)
+			travel = clampf((_heights[i] - foot.y) / basis.y.y, -0.095, 0.06)
+		hub.position.y = lerpf(hub.position.y, TYRE_RADIUS + travel, 1.0 - exp(-32.0 * delta))
 
 func _update_suspension(delta: float) -> void:
 	var cfg: VehicleConfig = _drive.config
-	var fill: float = float(_drive.cargo.count()) / _drive.cargo.CAPACITY
+	var fill: float = float(_drive.cargo.count()) / CargoLoad.CAPACITY
 	var target := Vector2(_drive.longitudinal_accel_mps2, _drive.lateral_accel_mps2) / 9.81
 	target *= lerpf(0.72, 1.0, fill)
 	# Exact critically damped spring for a constant target over this tick.
@@ -466,7 +621,8 @@ func _reset_suspension() -> void:
 		fruit.show()
 	for strap: MeshInstance3D in _straps:
 		strap.transform = Transform3D.IDENTITY
-	for pivot: Node3D in _steering_pivots:
+	for pivot: Node3D in _hubs:
+		pivot.position.y = TYRE_RADIUS
 		pivot.rotation.y = 0.0
 	for wheel: Node3D in _wheels:
 		wheel.rotation.x = 0.0

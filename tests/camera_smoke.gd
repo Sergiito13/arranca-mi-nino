@@ -28,7 +28,7 @@ func _run() -> void:
 	_rig=current_scene.get_node("ChaseRig") as ChaseCamera
 	_arm=_rig.get_node("SpringArm") as SpringArm3D
 	_camera=_arm.get_node("Camera3D") as Camera3D
-	_sphere.radius=0.20
+	_sphere.radius = (_arm.shape as SphereShape3D).radius
 	_check(_arm.shape is SphereShape3D and _arm.collision_mask==WorldLayers.STATIC_MASK,"Arm sweeps a volume against all world geometry")
 	await _advance(20)
 	for item: Array in [[&"camera_look_left",-PI/2.0],[&"camera_look_right",PI/2.0],[&"camera_look_back",PI]]:
@@ -48,12 +48,26 @@ func _run() -> void:
 	for tick: int in range(150):
 		await _advance(1)
 		var now: float=_rig.look_yaw()
-		total+=absf(angle_difference(last,now))
+		total += angle_difference(last, now)
 		last=now
 	Input.action_release(&"camera_orbit_right")
 	_check(total>TAU,"Stick makes a full revolution")
+	await _advance(4)
+	var partial: float = _rig.look_yaw()
+	Input.action_press(&"camera_orbit_right", 1.0)
+	await _advance(2)
+	_check(angle_difference(partial, _rig.look_yaw()) > 0.0, "Picking up the stick resumes from the visible angle")
+	Input.action_release(&"camera_orbit_right")
 	await _advance(65)
 	_check(absf(_rig.look_yaw())<0.05,"Orbit recenters after stick release")
+	for item: Array in [[&"camera_orbit_up", ChaseCamera.MIN_PITCH], [&"camera_orbit_down", ChaseCamera.MAX_PITCH]]:
+		Input.action_press(item[0])
+		await _advance(62)
+		_check(absf(_arm.rotation.x - float(item[1])) < 0.01, "Pitch is bounded during vertical orbit")
+		Input.action_release(item[0])
+		await _advance(56)
+		_check(absf(_rig.look_pitch()) < 0.01, "Vertical view recenters")
+	await _obstruction()
 	_check(_overlaps==0,"Camera volume does not enter static geometry")
 	print("Camera checks %d/%d; orbit %.1f degrees; clearance queries %d, penetrations %d" % [_checks-_fails,_checks,rad_to_deg(total),_clearance_queries,_overlaps])
 	quit(0 if _fails==0 else 1)
@@ -72,3 +86,23 @@ func _advance(frames: int) -> void:
 			if not hits.is_empty():
 				_overlaps+=1
 				if _overlaps<=5: print("CAMERA OVERLAP at ",_camera.global_position," arm length ",_arm.get_hit_length()," node ",hits[0]["collider"].name)
+
+func _obstruction() -> void:
+	var rest: float = _arm.spring_length
+	var wall := StaticBody3D.new()
+	wall.collision_layer = WorldLayers.PROPS
+	var box := BoxShape3D.new()
+	box.size = Vector3(3.0, 3.0, 0.35)
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	wall.add_child(shape)
+	root.add_child(wall)
+	wall.global_transform = _arm.global_transform.translated_local(Vector3.BACK * 4.0)
+	await _advance(10)
+	var short: float = _camera.position.z
+	_check(short < 3.7 and short > 2.8 and short <= _arm.get_hit_length() + 0.01, "A real prop retracts the spring arm")
+	wall.queue_free()
+	await _advance(3)
+	_check(_camera.position.z > short and _camera.position.z < rest - 0.1, "The camera extends gradually after an obstruction")
+	await _advance(55)
+	_check(absf(_camera.position.z - rest) < 0.02, "The chase distance fully recovers")

@@ -12,6 +12,10 @@ var _last_frame: int=0
 var _initial: int
 var _last_speed: float=0
 var _dips: int=0
+var _camera: Camera3D
+var _volume := PhysicsShapeQueryParameters3D.new()
+var _clearance_queries: int = 0
+var _penetrations: int = 0
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -42,6 +46,10 @@ func _run() -> void:
 		var turn: float=incoming.angle_to(outgoing)
 		if turn>max_turn:max_turn=turn;target=i
 	for tick: int in range(30):await physics_frame
+	_camera = _rig.get_node("SpringArm/Camera3D")
+	_volume.shape = _rig.get_node("SpringArm").shape
+	_volume.collision_mask = WorldLayers.STATIC_MASK
+	physics_frame.connect(_check_clearance)
 	process_frame.connect(_record_frame)
 	_measure=true
 	var highest: int=_index
@@ -88,7 +96,7 @@ func _run() -> void:
 		_controls(0.24)
 		await physics_frame
 		var now: float=_rig.look_yaw()
-		mouse_turn+=absf(angle_difference(last,now));last=now
+		mouse_turn -= angle_difference(last, now);last=now
 	var release:=InputEventMouseButton.new()
 	release.button_index=MOUSE_BUTTON_RIGHT
 	Input.parse_input_event(release)
@@ -97,7 +105,17 @@ func _run() -> void:
 		await physics_frame
 	_release_controls()
 	print("Mouse orbital travel ",rad_to_deg(mouse_turn)," degrees; released yaw ",rad_to_deg(_rig.look_yaw()))
-	quit(0 if mouse_turn>TAU and absf(_rig.look_yaw())<0.08 and _dips==0 else 1)
+	print("Moving camera: ", _clearance_queries, " volume checks, ", _penetrations, " penetrations, viewport ", root.size)
+	quit(0 if mouse_turn > TAU and absf(_rig.look_yaw()) < 0.08 and _dips == 0 and _penetrations == 0 else 1)
+
+func _check_clearance() -> void:
+	_volume.transform = _camera.global_transform
+	_clearance_queries += 1
+	var hits := _camera.get_world_3d().direct_space_state.intersect_shape(_volume, 1)
+	if not hits.is_empty():
+		_penetrations += 1
+		if _penetrations <= 3:
+			print("Camera intersects ", hits[0].collider.name, " at ", _camera.global_position)
 
 func _lane(i: int) -> Vector3:
 	var a: Vector3=_curve.get_point_position(maxi(i-1,0))

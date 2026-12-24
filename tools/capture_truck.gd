@@ -55,4 +55,23 @@ func _run() -> void:
 		if frame.save_png(_output.path_join(names[i]+".png"))!=OK:
 			push_error("Capture failed");quit(1);return
 		print("Actual gameplay model: ",names[i])
+	if "--lights" in OS.get_cmdline_user_args():
+		# Follow the truck through a short acceleration, stop and reversal.
+		Input.action_press(&"accelerate")
+		for tick: int in range(46):
+			await physics_frame
+		Input.action_release(&"accelerate")
+		Input.action_press(&"brake")
+		for tick: int in range(70):
+			await physics_frame
+			camera.position = truck.body.global_position + angles[2]
+			camera.look_at(truck.body.global_position + Vector3.UP * 1.07)
+			if tick in [10, 64]:
+				var label: String = "braking" if tick == 10 else "reversing"
+				await RenderingServer.frame_post_draw
+				if root.get_texture().get_image().save_png(_output.path_join(label + ".png")) != OK:
+					quit(1)
+					return
+				print(label, " signed speed ", truck.signed_speed_mps(), " m/s")
+		Input.action_release(&"brake")
 	quit(0)
