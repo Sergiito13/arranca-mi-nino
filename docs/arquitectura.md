@@ -119,3 +119,26 @@ no existen todavía en el adaptador y se muestran como no disponibles en vivo.
 La escena de revisión hud_preview.tscn usa una ilustración distinta del mapa
 real y permite evaluar ruedas, inclinación, aviso de pérdida y límite ficticios
 sin implementar mecánicas. En el HUD real no se disparan avisos de pérdida falsos.
+
+## Audio de camioneta
+
+`game/audio/vehicle_audio.gd` se crea exclusivamente al cargar una sesión de
+conducción y se destruye con la camioneta. Consume el estado observado:
+velocidad con signo, acelerador, freno, aceleración lateral y señal
+`contact_observed`, sin intervenir sobre físicas ni HUD. Motor espacial,
+capas de carga, arranque una vez por sesión, bocina (H/LB), derrape en curva
+fuerte y tres niveles de contacto con cinco variaciones.
+
+`dyna_engine_model.gd` estima el régimen para sonido con las relaciones
+Toyota Dyna 150 de la [ficha técnica Toyota, p. 7](https://toyotamendrisio.ch/schede/Dyna_Lisitno.pdf#page=7):
+4,313 / 2,330 / 1,436 / 1,000 / 0,838, marcha atrás 4,220 y diferencial 3,727;
+neumático de referencia 195/70 R15C. En una caja real las marchas las selecciona
+el conductor; aquí la estimación usa cambios automáticos con histéresis y
+acoplamiento simulado, exclusivamente para mezclar el sonido. No modifica
+las relaciones de aceleración ni el límite de velocidad jugable.
+
+Las pistas son grabaciones CC0 del lote autorizado, no grabaciones de una
+Dyna concreta. Registro en `assets/LICENCIAS.md`. El arranque usa solo un
+fragmento del archivo de encendido/apagado y la bocina se reproduce por
+demandas discretas. Las pruebas sin pantalla verifican la lógica y la carga
+de recursos y dejan la reproducción audible para la sesión normal.

@@ -16,3 +16,9 @@ export_credentials.cfg
 Thumbs.db
 .vscode/
 .idea/
+
+# Extracted reference collections: originals are the tracked archives.
+/docs/sonidos-dyna/
+/docs/referencias-mapillary-dia/
+/docs/referencias-mapillary/
+/.time-review/

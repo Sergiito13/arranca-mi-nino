@@ -51,6 +51,9 @@ func _record_impact(impact_mps: float) -> void:
 		_condition_percent = remaining
 		condition_changed.emit(_condition_percent)
 
+func throttle_input() -> float:
+	return _throttle
+
 func brake_input() -> float:
 	return _brake
 

@@ -91,3 +91,29 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
   aves del paraíso, piñas independientes y acabado de la camioneta son
   geometría y materiales originales generados por código. No se añaden
   archivos de terceros ni se modifican las atribuciones del mapa.
+
+## Referencias diurnas de la LP-1 (24/12/2026)
+
+- `docs/referencias-mapillary-dia.zip`: 132 fotografías diurnas de Mapillary,
+  diciembre de 2025, licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
+  según el `indice.json` de la colección. Solo referencia visual, sin incorporar
+  píxeles al juego ni exportar las imágenes como texturas. Atribución: autores
+  de las imágenes de Mapillary; los identificadores, secuencias y fechas del
+  índice identifican cada contribución (`https://www.mapillary.com/app/?pKey=<id>`).
+  La extracción local queda excluida de Git y de la importación de Godot.
+
+## Audio de camioneta (24/12/2026)
+
+Los siguientes archivos de `assets/audio/dyna/` son copias de la colección
+aportada por Sergio en `docs/sonidos-dyna.zip`:
+
+| Ficheros | Fuente y licencia |
+|---|---|
+| `motor_diesel_ralenti.mp3`, `motor_aceleraciones_suaves.mp3`, `motor_aceleraciones_fuertes.mp3` | Joseph Sardin / BigSoundBank, sonidos [1145](https://bigsoundbank.com/truck-engine-s1145.html), [1146](https://bigsoundbank.com/truck-engine-small-accelerations-s1146.html), [1147](https://bigsoundbank.com/truck-engine-big-accelerations-s1147.html), CC0 (Iveco Daily diésel 3.0 usado como aproximación sonora, no grabación de una Dyna). |
+| `arranque_y_parada_diesel.mp3`, `bocina_camion.mp3` | BigSoundBank, sonidos [0967](https://bigsoundbank.com/big-diesel-engine-s0967.html) y [2721](https://bigsoundbank.com/truck-horn-s2721.html), CC0; arranque de Kia Carnival diésel 2.9 (Joseph Sardin) y bocina de camión (Pierre Sibanarco). |
+| `derrapes_neumaticos.mp3` | Joseph Sardin / [BigSoundBank 0500](https://bigsoundbank.com/tire-squeal-s0500.html), CC0. SHA-256 comprobado idéntico al MP3 oficial: AF16113A4A279CA8A87B41727684AFBA2840A7FF00E8E7BA6B3291E8FEAD01FA. |
+| `impacts/impactMetal_{light,medium,heavy}_000...004.ogg` | Kenney, [Impact Sounds](https://kenney.nl/assets/impact-sounds), CC0-1.0; licencia confirmada en el sitio del autor. |
+
+No se incorporan los restantes efectos de impacto que no utiliza el juego.
+Se reproducen fragmentos y se ajustan volumen/tono/mezcla en tiempo de
+ejecución; las grabaciones fuente no se alteran.
