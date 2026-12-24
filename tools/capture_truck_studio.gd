@@ -26,8 +26,8 @@ func _run() -> void:
 	var floor_instance := MeshInstance3D.new()
 	floor_instance.mesh = floor_mesh
 	var floor_material := StandardMaterial3D.new()
-	floor_material.albedo_color = Color("#f1f0ee")
-	floor_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	floor_material.albedo_color = Color("#b4b4b4")
+	floor_material.metallic_specular = 0.0
 	floor_material.roughness = 0.95
 	floor_instance.material_override = floor_material
 	stage.add_child(floor_instance)
@@ -36,6 +36,9 @@ func _run() -> void:
 	key.light_color = Color("#fff9f0")
 	key.light_energy = 0.68
 	key.shadow_enabled = true
+	key.directional_shadow_max_distance = 15.0
+	key.shadow_blur = 3.0
+	key.shadow_opacity = 0.36
 	stage.add_child(key)
 	var fill := DirectionalLight3D.new()
 	fill.rotation_degrees = Vector3(-42, -38, 0)
@@ -52,12 +55,12 @@ func _run() -> void:
 	stage.add_child(camera)
 	camera.current = true
 	var target := Vector3(0, 1.36, 0)
-	var positions: Array[Vector3] = [Vector3(0,1.36,-5.7),Vector3(-6,1.36,0),Vector3(0,1.36,5.7),Vector3(-6.5,2.1,-5.3)]
+	var positions: Array[Vector3] = [Vector3(0,1.36,-5.7),Vector3(-6,1.36,0),Vector3(0,1.36,5.7),Vector3(-6.95,2.02,-4.75)]
 	var labels: Array[String] = ["truck-front", "truck-side", "truck-rear", "truck-three-quarter"]
 	for i: int in range(positions.size()):
 		camera.position = positions[i]
 		camera.look_at(target, Vector3.UP)
-		camera.set_orthogonal(720.0 * preload("res://game/vehicles/truck_dimensions.gd").METRES_PER_PIXEL, 0.1, 150.0)
+		camera.set_orthogonal((778.0 if i == 3 else 720.0) * preload("res://game/vehicles/truck_dimensions.gd").METRES_PER_PIXEL, 0.1, 150.0)
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var frame := root.get_texture().get_image()
@@ -67,9 +70,9 @@ func _run() -> void:
 		print("Studio inspection, actual game asset: ", labels[i])
 	if "--details" in OS.get_cmdline_user_args():
 		var detail_targets: Array[Vector3] = [Vector3(-0.57,0.72,-1.5),Vector3(-0.82,1.27,-0.75),Vector3(0.48,0.72,1.5)]
-		var detail_positions: Array[Vector3] = [Vector3(-0.66,0.83,-5.7),Vector3(-6,1.27,-0.75),Vector3(0.55,0.83,5.7)]
+		var detail_positions: Array[Vector3] = [Vector3(-2.32,1.22,-5.7),Vector3(-6,1.27,-0.75),Vector3(2.05,1.16,5.7)]
 		var detail_labels: Array[String] = ["detail-headlamp","detail-door","detail-rear-lamp"]
-		var detail_sizes: Array[float] = [0.69,2.14,0.72]
+		var detail_sizes: Array[float] = [0.77,2.13,0.83]
 		for i: int in range(detail_labels.size()):
 			camera.position = detail_positions[i]
 			camera.look_at(detail_targets[i],Vector3.UP)

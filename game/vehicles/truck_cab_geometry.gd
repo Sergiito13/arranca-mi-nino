@@ -17,7 +17,7 @@ const BELT := 1.035
 const HEADER := 2.044
 const FRONT := -1.55
 const BACK := 0.1
-const FENDER_Z := -0.51018
+const FENDER_Z := -0.48128
 const AXLE := 0.395
 var _paint := Builder.new()
 var _trim: Builder
@@ -67,7 +67,7 @@ func build(truck) -> void:
 	var lens: MeshInstance3D = truck._emit(_lens, "HeadlampGlass", truck._sprung, 0.18)
 	var clear_lens := lens.material_override as StandardMaterial3D
 	clear_lens.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	clear_lens.albedo_color = Color(1, 1, 1, 0.32)
+	clear_lens.albedo_color = Color(0.85, 0.87, 0.88, 0.32)
 	lens.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var tail: MeshInstance3D = truck._emit(_tail_lens, "RearLampGlass", truck._sprung, 0.20)
 	var tail_glass := tail.material_override as StandardMaterial3D
@@ -234,13 +234,18 @@ func _door(side: int) -> void:
 		_trim.box(Vector3((0.79+0.04*i)*side, 0.446, -0.085), Vector3(0.022, 0.014, 0.21), RUBBER)
 	_seam([Vector2(f+0.008, 0.621), Vector2(f+0.008, 1.087), Vector2(-1.145, 1.930),
 		Vector2(-1.107, 1.983), Vector2(-1.047, 2.026), Vector2(-0.104, 2.026),
-		Vector2(-0.050, 1.982), Vector2(-0.050, 0.916), Vector2(-0.085, 0.877),
-		Vector2(-0.30, 0.90), Vector2(-0.43, 0.946), Vector2(-0.55, 1.012), Vector2(-0.69, 1.057), Vector2(-0.82, 1.066),
-		Vector2(-0.96, 1.057), Vector2(-1.08, 1.023), Vector2(-1.20, 0.975), Vector2(-1.29, 0.907), Vector2(-1.370, 0.83), Vector2(f+0.008, 0.621)],
+		Vector2(-0.050, 1.982), Vector2(-0.050, 0.971), Vector2(-0.105, 0.924),
+		Vector2(-0.52, 0.924), Vector2(-0.685, 0.91), Vector2(-0.858, 0.846),
+		Vector2(-0.981, 0.740), Vector2(-1.064, 0.621), Vector2(f+0.008, 0.621)],
 		side, 0.0048, Color("#69685f"), 0.004)
 	_trim.bevel_box(Vector3(0.933*side, 1.056, -0.240), Vector3(0.034, 0.085, 0.227), 0.014, SEAL)
 	_trim.bevel_box(Vector3(0.951*side, 1.067, -0.240), Vector3(0.024, 0.036, 0.202), 0.009, SLATE)
 	_steel.rod(Vector3(0.93*side, 0.985, -0.158), Vector3(0.94*side, 0.985, -0.158), 0.014, FOLD, 8)
+	# Recessed ribbed tread below the leading edge of each door.
+	_trim.bevel_box(Vector3(0.931*side, 0.458, -1.225), Vector3(0.031, 0.151, 0.303), 0.01, Color("#403c35"))
+	_steel.bevel_box(Vector3(0.93*side, 0.388, -1.225), Vector3(0.13, 0.032, 0.31), 0.009, Color("#756e64"))
+	for rail: int in range(3):
+		_trim.box(Vector3((0.951+rail*0.017)*side, 0.406, -1.225), Vector3(0.009, 0.007, 0.295), RUBBER)
 	# Lock cylinder, recessed handle and the two small exposed hinge seams.
 	_steel.rod(Vector3(0.935*side, 0.985, -0.158), Vector3(0.946*side, 0.985, -0.158), 0.012, BRIGHT, 8)
 	_trim.rod(Vector3(0.947*side, 0.985, -0.163), Vector3(0.947*side, 0.985, -0.153), 0.002, SEAL, 4)
@@ -341,20 +346,19 @@ func _fascia() -> void:
 	for side: int in [-1, 1]:
 		_trim.rod(Vector3(side*0.769, 0.381, -1.583), Vector3(side*0.769, 0.547, -1.583), 0.003, FOLD)
 		_steel.rod(Vector3(side*0.215, 0.483, -1.599), Vector3(side*0.215, 0.483, -1.6005), 0.005, BRIGHT)
-		_recess(side*0.67, 0.450, 0.130, 0.054, 0.003, -1.586, SLATE, FOLD, _trim)
 
 func _corner_indicator(side: int) -> void:
 	# Follow the pressed cab corner, rather than putting a box on top of it.
 	var curve := PackedVector2Array([Vector2(0.790,-1.562),Vector2(0.837,-1.562),
-		Vector2(0.887,-1.518),Vector2(0.928,-1.437)])
+		Vector2(0.887,-1.518),Vector2(0.936,-1.424)])
 	var normal := Vector3.FORWARD + Vector3.RIGHT * side * 0.5
 	for i: int in range(curve.size()-1):
 		var a := curve[i]
 		var b := curve[i+1]
 		_trim.quad(Vector3(side*a.x,0.666,a.y),Vector3(side*b.x,0.666,b.y),
-			Vector3(side*b.x,0.795,b.y),Vector3(side*a.x,0.795,a.y),SEAL,normal)
-		var lower := 0.679
-		var upper := 0.782
+			Vector3(side*b.x,0.794,b.y),Vector3(side*a.x,0.794,a.y),FOLD,normal)
+		var lower := 0.683
+		var upper := 0.775
 		_indicators.quad(Vector3(side*a.x,lower,a.y-0.003),Vector3(side*b.x,lower,b.y-0.003),
 			Vector3(side*b.x,upper,b.y-0.003),Vector3(side*a.x,upper,a.y-0.003),
 			AMBER.lightened(0.035*float(i)),normal)
@@ -372,14 +376,14 @@ func _lighting(side: int) -> void:
 	var bowl := PackedVector3Array([Vector3(x-0.047,0.69,-1.560),Vector3(x+0.047,0.69,-1.560),Vector3(x+0.047,0.74,-1.560),Vector3(x-0.047,0.74,-1.560)])
 	_reflector.strip(rim, bowl, Vector3.FORWARD, Color("#b9b7a9"))
 	_reflector.face(bowl, Color("#8d9496"), Vector3.FORWARD)
-	_lamps.bevel_box(Vector3(x, 0.716, -1.574), Vector3(0.052, 0.045, 0.019), 0.010, Color("#e8e4cf"))
+	_lamps.bevel_box(Vector3(x, 0.716, -1.574), Vector3(0.035, 0.030, 0.016), 0.008, Color("#bab7a3"))
 	for i: int in range(13):
 		var rib_x := x+0.019*(i-6)
-		_lens.box(Vector3(rib_x, 0.715, -1.586), Vector3(0.003, 0.123, 0.003), Color("#e4e6df"))
+		_lens.box(Vector3(rib_x, 0.715, -1.589), Vector3(0.003, 0.123, 0.003), Color("#e4e6df"))
 	_lens.bevel_box(Vector3(x, 0.715, -1.585), Vector3(0.254, 0.140, 0.006), 0.003, Color("#d9e3df"))
 	_corner_indicator(side)
-	_steel.bevel_box(Vector3(side*0.932, 0.780, -1.330), Vector3(0.019, 0.058, 0.101), 0.007, SEAL)
-	_indicators.bevel_box(Vector3(side*0.945, 0.780, -1.330), Vector3(0.017, 0.041, 0.078), 0.007, AMBER)
+	_steel.bevel_box(Vector3(side*0.927, 0.731, -1.38), Vector3(0.019, 0.107, 0.118), 0.007, FOLD)
+	_indicators.bevel_box(Vector3(side*0.934, 0.729, -1.384), Vector3(0.015, 0.091, 0.096), 0.007, AMBER)
 	# Individual rear lamp housings hang below the wooden tailgate.
 	_trim.bevel_box(Vector3(side*0.728, 0.718, 1.546), Vector3(0.346, 0.190, 0.075), 0.015, SEAL)
 	_steel.bevel_box(Vector3(side*0.728, 0.622, 1.546), Vector3(0.363, 0.032, 0.101), 0.009, FOLD)
@@ -390,6 +394,13 @@ func _lighting(side: int) -> void:
 	_tail_lens.bevel_box(Vector3(side*0.609,0.720,1.604),Vector3(0.044,0.118,0.003),0.001,Color("#cfd8d7"))
 	_tail_lens.bevel_box(Vector3(side*0.846,0.720,1.606),Vector3(0.061,0.118,0.003),0.001,Color("#ec9a48"))
 	for i: int in range(4):
-		_stops.box(Vector3(side*0.722, 0.682+i*0.024, 1.599), Vector3(0.145, 0.006, 0.004), Color("#b5352c"))
-		_reverse.box(Vector3(side*0.609, 0.682+i*0.024, 1.592), Vector3(0.038, 0.005, 0.003), Color("#aebdbc"))
-		_indicators.box(Vector3(side*0.846, 0.682+i*0.024, 1.599), Vector3(0.050, 0.005, 0.003), Color("#e8a34c"))
+		_stops.box(Vector3(side*0.722, 0.682+i*0.024, 1.601), Vector3(0.145, 0.006, 0.004), Color("#b5352c"))
+		_reverse.box(Vector3(side*0.609, 0.682+i*0.024, 1.598), Vector3(0.038, 0.005, 0.003), Color("#aebdbc"))
+		_indicators.box(Vector3(side*0.846, 0.682+i*0.024, 1.600), Vector3(0.050, 0.005, 0.003), Color("#e8a34c"))
+
+	# Vertical prisms cross the horizontal ribs on the insides of the rear lenses.
+	for i: int in range(13):
+		var rib_x := 0.652 + 0.0115 * i
+		_tail_lens.box(Vector3(side * rib_x, 0.720, 1.608), Vector3(0.002, 0.097, 0.0015), Color("#ff8c76"))
+	for x_offset: float in [0.568, 0.889]:
+		_steel.rod(Vector3(side*x_offset, 0.72, 1.582), Vector3(side*x_offset, 0.72, 1.59), 0.007, FOLD, 6)

@@ -2,6 +2,7 @@ shader_type spatial;
 
 // All wear stays attached to the sheet metal, including during body roll.
 varying vec3 cab_position;
+varying float side_fill;
 
 float fleck(vec3 p) {
 	vec3 cell = fract(p * vec3(0.113, 0.097, 0.127));
@@ -21,6 +22,7 @@ float mottling(vec3 p) {
 
 void vertex() {
 	cab_position = VERTEX;
+	side_fill = abs(NORMAL.x);
 }
 
 void fragment() {
@@ -37,13 +39,13 @@ void fragment() {
 	// Resolve small flecks only when the projected surface supports them.
 	float resolution = 1.0 - smoothstep(0.005, 0.017, length(fwidth(p)));
 	float specks = smoothstep(0.68, 0.87, marks * 0.73 + grain * 0.27);
-	float stain = (low * 0.24 + exposed * 0.16) * (dust + 0.18);
+	float stain = (low * 0.11 + exposed * 0.12) * (dust + 0.18);
 	float mud = mottling(p * vec3(9.0, 3.0, 7.0));
-	stain += low * low * 0.23 * smoothstep(0.30, 0.78, mud);
-	stain += resolution * ((0.34*low + 0.24*exposed)*specks + 0.030*grain*low);
+	stain += low * low * 0.10 * smoothstep(0.30, 0.78, mud);
+	stain += resolution * ((0.19*low + 0.16*exposed)*specks + 0.030*grain*low);
 	vec3 finish = mix(COLOR.rgb, vec3(0.34, 0.29, 0.25), clamp(stain, 0.0, 0.8));
 	ALBEDO = finish * vec3(0.54, 0.55, 0.57);
-	EMISSION = finish * vec3(0.41, 0.40, 0.39);
+	EMISSION = finish * (vec3(0.41, 0.40, 0.39) + 0.18 * side_fill);
 	ROUGHNESS = 0.56 + 0.32*stain;
 	SPECULAR = 0.18;
 }

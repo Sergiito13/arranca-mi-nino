@@ -43,10 +43,10 @@ void fragment() {
 	float bands = variation(p * vec2(4.8, 77.0));
 	float pores = variation(p * vec2(13.0, 292.0));
 	float aa = 1.0 - smoothstep(0.002, 0.012, fwidth(p.y));
-	float grain = 0.84 + 0.14 * swirl + 0.18 * bands + aa * (pores - 0.5) * 0.38;
+	float grain = 0.84 + 0.14 * swirl + 0.13 * bands + aa * (pores - 0.5) * 0.19;
 	grain -= 0.28 * knot_weight * (1.0 - smoothstep(0.025, 0.067, d));
 	ALBEDO = COLOR.rgb * grain;
-	EMISSION = COLOR.rgb * grain * 0.085;
+	EMISSION = COLOR.rgb * grain * 0.12;
 	ROUGHNESS = 0.77 + 0.14 * bands + 0.07 * (pores - 0.5) * aa;
 	SPECULAR = 0.20;
 }
