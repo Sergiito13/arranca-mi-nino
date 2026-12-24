@@ -15,7 +15,7 @@ const BLEND_DISTANCE: float = 40.0
 const MAX_GRADE: float = 0.18
 const SOURCE_SPAWN_INDEX: int = 234
 const SEA_COLOR := Color("#176b99")
-const ROAD_COLOR := Color("#70595b")
+const ROAD_COLOR := Color("#705f59")
 const SHOULDER_COLOR := Color("#8b7964")
 const ROAD_MARK := Color("#fff6ea")
 const ROAD_EDGE := Color("#fff6ea")
@@ -82,8 +82,10 @@ func _generate() -> void:
 	_build_terrain()
 	_build_road()
 	_build_houses()
+	preload("res://tools/time_farms.gd").new().build(self)
 	_build_vegetation()
 	_build_undergrowth()
+	_valley_fields()
 	_build_ocean()
 	_build_markers()
 	var errors: PackedStringArray = _root.validation_errors()
@@ -282,16 +284,16 @@ func _build_height_grid() -> void:
 			var i: int=z*_grid_width+x
 			var height: float=original[i]
 			var elevation: float=height/_manifest.scale_factor+_manifest.origin_elevation_m
-			if elevation<18 or elevation>275:continue
+			if elevation<18 or elevation>425:continue
 			var slope: float=Vector2(original[i+1]-original[i-1],original[i+_grid_width]-original[i-_grid_width]).length()/(2.0*GRID_STEP)
 			if slope<0.12 or slope>0.53:continue
 			var px: float=_grid_min.x+x*GRID_STEP
 			var pz: float=_grid_min.y+z*GRID_STEP
 			var distance: float=_road_distances[i]
-			if distance<16 or distance>44:continue
+			if distance<16 or distance>150:continue
 			var field: float=_noise.get_noise_2d(px*0.25+200,pz*0.25)
-			var strength: float=smoothstep(16,21,distance)*(1.0-smoothstep(35,44,distance))*smoothstep(-0.15,0.15,field)
-			_heights[i]=lerpf(height,roundf(height/1.15)*1.15,strength*0.75)
+			var strength: float=smoothstep(16,21,distance)*(1.0-smoothstep(119,150,distance))*smoothstep(-0.15,0.15,field)
+			_heights[i]=lerpf(height,roundf(height/1.9)*1.9,strength*0.89)
 	print("Terrain heightfield ready: %d samples" % _heights.size())
 
 func _height(x: float,z: float) -> float:
@@ -516,6 +518,11 @@ func _build_houses() -> void:
 		var top: float = ground_max+_rng.randf_range(2.2,3.8)
 		var plaster: Color = Color("#e8dfc9").lerp(Color("#e1dac6"),_rng.randf_range(0,0.4))
 		var roof: Color = Color("#b55b38").lerp(Color("#cc744a"),_rng.randf_range(0,0.55))
+		# OSM footprint 5 is the low flat-roofed lookout (frames 100, 104).
+		var mirador: bool = polygon[0].distance_to(Vector2(-245.28,-50.115)) < 0.02
+		if mirador:
+			top = ground_max + 3.2
+			roof = Color("#5c594e")
 		var direction := Vector2.RIGHT
 		var longest: float = 0
 		for i: int in range(polygon.size()):
@@ -572,6 +579,7 @@ func _build_houses() -> void:
 			var a: Vector2=polygon[triangles[i]]; var b: Vector2=polygon[triangles[i+1]]; var c: Vector2=polygon[triangles[i+2]]
 			var middle: Vector2=(a+b+c)/3.0
 			var peak: float = top+0.18+ridge_height*(1.0-clampf(absf((middle-center).dot(cross))/span,0,1))
+			if mirador: peak = top + 0.06
 			var va:=Vector3(a.x,top+0.06,a.y);var vb:=Vector3(b.x,top+0.06,b.y);var vc:=Vector3(c.x,top+0.06,c.y)
 			var r:=Vector3(middle.x,peak,middle.y)
 			house.triangle(va,vb,r,roof,Vector3.UP);house.triangle(vb,vc,r,roof.lightened(0.06),Vector3.UP);house.triangle(vc,va,r,roof.darkened(0.10),Vector3.UP)
@@ -698,6 +706,19 @@ func _terrace_wall(builder: RefCounted,p: Vector3,gradient: Vector2) -> void:
 		builder.quad(joint_a,joint_b,joint_b+Vector3.UP*0.023,joint_a+Vector3.UP*0.023,color.darkened(0.30),outward)
 
 
+func _orchard_tree(builder: RefCounted,p: Vector3,size: float,rotation: float) -> void:
+	builder.frustum(p-Vector3.UP*0.15,0.27,0.17,2.7*size,6,Color("#694a35"))
+	for k: int in range(4):
+		var angle: float = k*2.4+rotation
+		var center: Vector3 = p+Vector3(cos(angle)*0.87,2.6+0.38*k,sin(angle)*0.87)*size
+		var rim: PackedVector3Array = builder.ring(center,1.44*size,7,angle)
+		var hue := Color("#255c39").lerp(Color("#758d2f"),0.19*k)
+		for j: int in range(rim.size()):
+			var a: Vector3 = rim[j]
+			var b: Vector3 = rim[(j+1)%rim.size()]
+			builder.triangle(a,b,center+Vector3.UP*size,hue.lightened(j%3*0.035),Vector3.UP)
+			builder.triangle(a,b,center-Vector3.UP*size,hue.darkened(0.19),Vector3.DOWN)
+
 func _build_vegetation() -> void:
 	var plant_chunks: Dictionary = {}
 	var stone = MeshBuilder.new()
@@ -705,7 +726,7 @@ func _build_vegetation() -> void:
 	var rocks = MeshBuilder.new()
 	var rock_count: int = 0
 	var bananas: int = 0
-	var pines: int = 0
+	var trees: int = 0
 	for z: int in range(0,_grid_depth,2):
 		for x: int in range(0,_grid_width,2):
 			var px: float = _grid_min.x+x*GRID_STEP
@@ -726,12 +747,14 @@ func _build_vegetation() -> void:
 					var hue: Color = Color("#272433").lerp(Color("#735049"),_rng.randf_range(0.0,0.75))
 					_rock(rocks,p,size,_rng.randf_range(0,TAU),hue)
 					rock_count+=1
-			if elevation<275 and road_distance<36 and slope<0.58 and field>-0.24:
+			if _yards.has(Vector2i(x,z)): continue
+			if elevation<275 and road_distance<36 and slope<0.52 and field>-0.24:
 				# Small inferred terraces: ordered groves on valley slopes.
 				for dz: float in [-2.0,1.7]:
 					for dx: float in [-2.0,1.7]:
 						var u: float=px+dx;var v: float=pz+dz
 						if _nearest(u,v).x<ROAD_HALF+SHOULDER+2.1: continue
+						if _yards.has(Vector2i(floori(u/GRID_STEP),floori(v/GRID_STEP))): continue
 						_banana(plants,Vector3(u,_height(u,v),v),_rng.randf_range(0.75,1.1),_rng.randf_range(0,TAU))
 						solid_vegetation.frustum(Vector3(u,_height(u,v),v),0.10,0.07,1.35,5,Color("#697a38"))
 						bananas+=1
@@ -740,12 +763,17 @@ func _build_vegetation() -> void:
 					var gradient:=Vector2(_height(px+3,pz)-_height(px-3,pz),_height(px,pz+3)-_height(px,pz-3))
 					_terrace_wall(stone,Vector3(px,h,pz),gradient)
 			elif elevation>235 and slope<0.75 and field>0.02 and _rng.randf()<0.45:
-				if road_distance<72 or (x%6==0 and z%6==0):
+				if (road_distance<68 and field>0.14 and slope<0.48) or (x%6==0 and z%6==0):
 					var u: float=px+_rng.randf_range(-1.6,1.6);var v: float=pz+_rng.randf_range(-1.6,1.6)
 					if _nearest(u,v).x<9:continue
-					_pine(plants,Vector3(u,_height(u,v),v),_rng.randf_range(0.85,1.55),_rng.randf_range(0,TAU))
+					var trunk := Vector3(u,_height(u,v),v)
+					if trunk.distance_to(Vector3(-245,120,-71))<28: continue
+					if elevation>570 and road_distance>95:
+						_pine(plants,trunk,_rng.randf_range(0.85,1.55),_rng.randf_range(0,TAU))
+					else:
+						_orchard_tree(plants,trunk,_rng.randf_range(0.87,1.28),_rng.randf_range(0,TAU))
 					solid_vegetation.frustum(Vector3(u,_height(u,v),v),0.22,0.14,2.4,6,Color("#795d42"))
-					pines+=1
+					trees+=1
 	for cell: Vector2i in plant_chunks:
 		var plants: RefCounted=plant_chunks[cell]
 		_add_mesh(_prop_group,"Vegetation_%d_%d" % [cell.x+1000,cell.y+1000],plants.mesh())
@@ -763,7 +791,7 @@ func _build_vegetation() -> void:
 		_save_resource(concave,"tree_trunks_collision")
 		trunk_shape.shape=concave;trunk_body.add_child(trunk_shape);trunk_shape.owner=_root
 	print("Volcanic outcrops: %d" % rock_count)
-	print("Vegetation: %d banana plants, %d pines (artistic placement)" % [bananas,pines])
+	print("Vegetation: %d banana plants, %d trees (artistic placement)" % [bananas,trees])
 
 func _shrub_mesh() -> ArrayMesh:
 	# Three overlapping, faceted cushions with patches of golden blooms.
@@ -928,3 +956,41 @@ func _build_markers() -> void:
 	path.curve=curve
 	group.add_child(path);path.owner=_root
 	print("Spawn source point %d, route sample %d, XYZ %s" % [SOURCE_SPAWN_INDEX,index,spawn])
+
+func _valley_fields() -> void:
+	# Batches of small crowns extend the visible terraces beyond the detailed
+	# groves. These are scenic plantings, outside the driveable corridor.
+	var batches: Dictionary = {}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 42032
+	for z: int in range(2,_grid_depth-2):
+		for x: int in range(2,_grid_width-2):
+			var i: int = z*_grid_width+x
+			var h: float = _heights[i]
+			var elevation: float = h/_manifest.scale_factor+_manifest.origin_elevation_m
+			if elevation<23 or elevation>425 or _road_distances[i]<38.0: continue
+			if _yards.has(Vector2i(x,z)): continue
+			var slope: float = Vector2(_heights[i+1]-_heights[i-1],_heights[i+_grid_width]-_heights[i-_grid_width]).length()/(2.0*GRID_STEP)
+			if slope>0.54: continue
+			var px: float = _grid_min.x+x*GRID_STEP
+			var pz: float = _grid_min.y+z*GRID_STEP
+			var patch: float = _noise.get_noise_2d(px*0.25+200,pz*0.25)
+			if patch<0.03 or (z%11==0 or x%17==0): continue
+			var size: float = rng.randf_range(0.82,1.14)
+			var pose := Transform3D(Basis(Vector3.UP,rng.randf_range(0,TAU)).scaled(Vector3.ONE*size),Vector3(px,h,pz))
+			var cell := Vector2i(floori(px/150.0),floori(pz/150.0))
+			if not batches.has(cell): batches[cell]=[]
+			batches[cell].append(pose)
+	var cluster = MeshBuilder.new()
+	cluster.frustum(Vector3.DOWN*0.18,0.16,0.11,1.31,4,Color("#8b8539"))
+	for j: int in range(8):
+		var angle: float = j*2.399963
+		var forward := Vector3(cos(angle),0,sin(angle))
+		var wide: Vector3 = Vector3.UP.cross(forward)*0.43
+		var root_pos := Vector3.UP*1.11
+		var mid: Vector3 = root_pos+forward*0.92+Vector3.UP*(0.66+j%3*0.16)
+		var tip: Vector3 = root_pos+forward*1.74+Vector3.UP*(j%3*0.48-0.18)
+		var green := Color("#337633").lerp(Color("#b3ca34"),0.35*(j%3))
+		cluster.triangle(root_pos,mid+wide,mid-wide,green,Vector3.UP)
+		cluster.triangle(mid+wide,mid-wide,tip,green.darkened(0.09),Vector3.UP)
+	_add_plant_batches("ValleyGroves",cluster.mesh(),batches)

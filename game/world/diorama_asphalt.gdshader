@@ -20,15 +20,15 @@ void fragment() {
 	// Rubber wear follows both lanes through the bends, including hairpins.
 	float lateral = abs(UV.y);
 	float tracks = abs(abs(lateral - 2.05) - 0.71);
-	float wear = 1.0 - smoothstep(0.07, 0.34, tracks);
+	float wear = 1.0 - smoothstep(0.03, 0.45, tracks);
 	float verge = smoothstep(3.26, 4.12, lateral);
 	float shoulder = smoothstep(4.09, 4.13, lateral);
-	vec2 grain = UV * vec2(19.0, 33.0);
+	vec2 grain = UV * vec2(20.0, 42.0);
 	vec2 footprint = fwidth(grain);
 	float resolved = 1.0 - smoothstep(0.34, 1.18, max(footprint.x, footprint.y));
 	float gravel = (hash21(floor(grain)) - 0.5) * resolved;
-	vec3 surface = COLOR.rgb * (0.99 + 0.14 * gravel - 0.085 * wear);
-	surface *= mix(vec3(1.0), vec3(1.07, 1.02, 0.93), verge);
+	vec3 surface = COLOR.rgb * (1.0 + 0.039 * gravel - 0.021 * wear);
+	surface *= mix(vec3(1.0), vec3(1.045, 1.015, 0.973), verge);
 
 	// The steepest shoulder faces form retaining walls. Stagger the joints
 	// by course and map height in world space to avoid stretched aggregate.
@@ -36,15 +36,17 @@ void fragment() {
 	vec2 stone = vec2(UV.x * 1.27, elevation * 2.35);
 	vec2 pixel = fwidth(stone);
 	if (retaining > 0.0) {
+		// Break up the square grid of blocks on cuts under the shoulder.
+		stone.y += 0.14 * sin(1.72 * stone.x + 0.6 * stone.y) + 0.08 * sin(4.41 * stone.x);
 		float offset = hash21(vec2(floor(stone.y), 4.75));
-		stone.x = stone.x * (0.78 + offset * 0.45) + offset;
+		stone.x = stone.x * (0.67 + offset * 0.42) + offset + 0.123 * sin(stone.y * 3.24);
 		float tone = hash21(floor(stone));
 		vec2 local = abs(fract(stone) - 0.5);
 		float edge = max(max(local.x, local.y), 0.57 * (local.x + local.y));
 		float blur = min(0.24, max(pixel.x, pixel.y));
 		float joint = smoothstep(0.432 - blur, 0.493 + blur, edge);
-		vec3 rock = mix(vec3(0.165, 0.16, 0.20), vec3(0.48, 0.385, 0.32), tone);
-		rock *= 1.0 - joint * 0.42;
+		vec3 rock = mix(vec3(0.195, 0.147, 0.165), vec3(0.427, 0.313, 0.284), tone);
+		rock *= 1.0 - joint * 0.26;
 		rock = mix(rock, vec3(0.28, 0.24, 0.235), smoothstep(0.1, 0.67, max(pixel.x, pixel.y)));
 		surface = mix(surface, rock, retaining);
 	}

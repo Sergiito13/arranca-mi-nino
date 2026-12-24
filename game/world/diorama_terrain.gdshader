@@ -44,9 +44,9 @@ void fragment() {
 	float ore = smoothstep(0.37, 0.82, 0.57 * mass + 0.43 * strata);
 	float facets = floor(clamp(0.54 * fissure + 0.46 * strata, 0.0, 0.999) * 6.0) * 0.2;
 	float ledge = floor(clamp(strata * 0.71 + mass * 0.29, 0.0, 0.999) * 5.0) * 0.25;
-	vec3 basalt = mix(vec3(0.125, 0.118, 0.17), vec3(0.54, 0.365, 0.258), 0.56 * ore + 0.44 * ledge);
-	basalt *= (0.48 + 0.86 * facets + 0.33 * ledge);
-	vec3 land = COLOR.rgb * (0.75 + 0.29 * mass + 0.19 * strata + 0.065 * facets);
+	vec3 basalt = mix(vec3(0.149, 0.115, 0.156), vec3(0.448, 0.293, 0.253), 0.56 * ore + 0.44 * ledge);
+	basalt *= (0.69 + 0.49 * facets + 0.27 * ledge);
+	vec3 land = COLOR.rgb * (0.8 + 0.26 * mass + 0.136 * strata + 0.043 * facets);
 	ALBEDO = mix(land, basalt, rock * 0.87);
 
 	// Vary the lighting of the cut faces without moving the collision surface.
@@ -55,6 +55,6 @@ void fragment() {
 	if (dot(face, NORMAL) < 0.0) {
 		face = -face;
 	}
-	NORMAL = normalize(mix(NORMAL, face, 0.14 + 0.71 * rock));
+	NORMAL = normalize(mix(NORMAL, face, 0.08 + 0.64 * rock));
 	ROUGHNESS = 0.98;
 }

@@ -4,9 +4,9 @@ extends RefCounted
 ## See docs/time-observaciones.md for source frames and confidence limits.
 const MeshBuilder = preload("res://tools/diorama_mesh_builder.gd")
 const LEFT := [
-	[580,637], [679,779], [787,825], [858,925], [1024,1036],
-	[1080,1154], [1160,1186], [1201,1238], [1323,1340], [1352,1396],
-	[1640,1733], [1739,2046], [2057,2246], [2264,2331]
+	[580,637], [679,779], [792,825], [858,925], [1024,1036],
+	[1080,1154], [1160,1186], [1201,1238], [1325,1340], [1352,1396],
+	[1640,1733], [1739,2044], [2057,2246], [2264,2331]
 ]
 const RIGHT := [
 	[645,676], [925,1036], [1042,1077], [1406,1456], [1473,1561],
@@ -15,7 +15,7 @@ const RIGHT := [
 # Start, end, side, approximate maximum relief at the cut. Rock may occur on
 # both sides in a cutting. A low foreground ridge is visible at photo 017.
 const CUTS := [
-	[643,676,-1,8.0], [670,838,1,6.8], [777,787,-1,2.4],
+	[643,676,-1,8.0], [670,838,1,6.8], [776,792,-1,3.8],
 	[828,858,-1,8.5], [838,923,1,7.8], [925,1019,-1,8.6],
 	[1042,1079,-1,3.8], [1086,1132,1,4.2],
 	[1659,1757,1,3.1], [1757,1917,1,5.3], [1917,2016,1,8.2],
@@ -28,6 +28,8 @@ var _steel = MeshBuilder.new()
 var _kerb = MeshBuilder.new()
 var _amber = MeshBuilder.new()
 var _cuts = MeshBuilder.new()
+var _straw := {}
+var _blooms := {}
 var _signs = MeshBuilder.new()
 
 func _init(generator) -> void:
@@ -54,6 +56,9 @@ func build() -> void:
 	for row: Array in CUTS:
 		_cut(row[0],row[1],row[2],row[3])
 	_waymarks()
+	_pipe()
+	world._add_plant_batches("DryGrass",_tuft(false),_straw)
+	world._add_plant_batches("RockFlowers",_tuft(true),_blooms)
 	world._add_mesh(world._prop_group,"Guardrails",_steel.mesh(),WorldLayers.PROPS)
 	world._add_mesh(world._prop_group,"ParapetBases",_kerb.mesh(),WorldLayers.PROPS)
 	world._add_mesh(world._prop_group,"Reflectors",_amber.mesh())
@@ -82,8 +87,8 @@ func _beam(i: int,side: int) -> void:
 	var out: Vector3 = world._rights[i]*side
 	var p: Vector3 = world._edge(i,side*4.62)
 	var along: Vector3 = Vector3.UP.cross(world._rights[i])
-	var silver := Color("#bac4cf")
-	var dark := Color("#69748a")
+	var silver := Color("#8d9198")
+	var dark := Color("#545967")
 	_profile(_kerb,i,side,[Vector2(4.33,-0.6),Vector2(4.33,0.12),Vector2(4.37,0.17),
 		Vector2(4.91,0.17),Vector2(4.91,-0.93)],
 		[Color("#907f72"),Color("#e1cdb3"),Color("#c6b7a4"),Color("#8b807a")])
@@ -91,7 +96,7 @@ func _beam(i: int,side: int) -> void:
 	_profile(_steel,i,side,[Vector2(4.54,0.49),Vector2(4.43,0.56),Vector2(4.43,0.64),
 		Vector2(4.52,0.70),Vector2(4.43,0.77),Vector2(4.43,0.86),Vector2(4.55,0.91),
 		Vector2(4.59,0.88),Vector2(4.59,0.49),Vector2(4.54,0.49)],
-		[dark,silver,Color("#e6ebf0"),dark,silver,Color("#faf1e7"),silver,dark,dark])
+		[dark,silver,Color("#a4a8aa"),dark,silver,Color("#c8c0ae"),silver,dark,dark])
 	if i%2 == 0 or not has_rail(i-1,side):
 		_steel.frustum(p+Vector3.UP*0.13,0.117,0.106,0.73,4,dark,atan2(out.z,out.x)+PI/4.0)
 	if not has_rail(i+1,side):
@@ -111,20 +116,26 @@ func _cut(start: int,finish: int,side: int,relief: float) -> void:
 	rng.seed = 19210+start
 	for i: int in range(start,finish+1):
 		var fade: float = smoothstep(0,5,mini(i-start,finish-i))
-		var wave: float = 0.78+0.12*sin(i*0.31)+0.085*sin(i*0.069)+rng.randf_range(-0.06,0.08)
+		var wave: float = 0.9+0.12*sin(i*0.31)+0.085*sin(i*0.069)+rng.randf_range(-0.06,0.08)
 		var height: float = maxf(0.12,relief*wave*fade)
-		var ridge: float = 5.85+height*0.34
-		var exterior: Vector3 = world._edge(i,side*(ridge+4.0))
-		var near: Vector3 = world._nearest(exterior.x,exterior.z)
-		if near.x<5.4 and absf(near.z-i)>5.0:
-			prev.clear()
-			continue
-		exterior.y = world._height(exterior.x,exterior.z)-0.25
+		# A second leg may run only 12 m away and 24 m above the lower
+		# lane. Fit the cliff between the shoulders without skipping whole
+		# faces, and keep the rear slope clear of the upper road.
+		var probe: Vector3 = world._edge(i,side*10.0)
+		var near: Vector3 = world._nearest(probe.x,probe.z)
+		var width_limit: float = 14.0
+		if near.x < 9 and absf(near.z-i)>7:
+			width_limit = maxf(5.2,10.0+near.x-5.8)
+			if near.y-probe.y>height:
+				height = lerpf(height,minf(11.0,near.y-probe.y)*wave*fade,0.72)
+		var ridge: float = minf(5.55+height*0.32,width_limit-0.18)
+		var exterior: Vector3 = world._edge(i,side*minf(ridge+4.0,width_limit))
+		exterior.y = minf(probe.y+height,world._height(exterior.x,exterior.z))-0.25
 		var out: Vector3 = world._rights[i]*side
-		var here := PackedVector3Array([world._edge(i,side*4.69,-0.72)])
+		var here := PackedVector3Array([world._edge(i,side*4.59,-1.05)])
 		for tier: int in range(5):
 			var t: float = (float(tier)+rng.randf_range(-0.19,0.19))*0.25 if tier>0 and tier<4 else tier*0.25
-			var width: float = lerpf(4.67,ridge,pow(t,1.6))+rng.randf_range(-0.29,0.29)
+			var width: float = lerpf(4.55,ridge,pow(t,1.55))+rng.randf_range(-0.27,0.27)
 			var pos: Vector3 = world._edge(i,side*width,height*t)
 			if tier>0: pos += Vector3.UP.cross(out)*rng.randf_range(-0.53,0.53)
 			here.append(pos)
@@ -135,10 +146,13 @@ func _cut(start: int,finish: int,side: int,relief: float) -> void:
 				var normal: Vector3 = -out
 				if j==5:
 					normal = Vector3.UP
-					color = Color("#988046")
+					color = Color("#7d6441")
 				var shade: Color = color.lerp(Color("#301f32"),rng.randf_range(0.04,0.31))
 				_cuts.triangle(prev[j],here[j],prev[j+1],color,normal)
 				_cuts.triangle(here[j],here[j+1],prev[j+1],shade,normal)
+		# Anchor drought-tolerant tufts to actual mesh vertices or
+		# shared edges. A separate seed avoids changing the rock silhouette.
+		_dress(i,side,here,prev,out)
 		prev = here
 
 # Small panels use vector pictograms, including legible digits at 083 and 115.
@@ -174,9 +188,9 @@ func _post(i: int, side: int, height: float, offset: float) -> Vector3:
 	return p
 
 func _bus_stop() -> void:
-	var right: Vector3 = world._rights[1323]
+	var right: Vector3 = world._rights[1325]
 	var n: Vector3 = right.cross(Vector3.UP)
-	var p: Vector3 = _post(1323,1,2.1,4.87)+n*0.07
+	var p: Vector3 = _post(1325,1,2.1,4.87)+n*0.07
 	world._panel(_signs,p,right*0.34,0.50,Color("#26539c"),n)
 	world._panel(_signs,p+n*0.01+Vector3.UP*0.17,right*0.25,0.23,Color.WHITE,n)
 	world._panel(_signs,p+n*0.02+Vector3.UP*0.14,right*0.21,0.078,Color("#222232"),n)
@@ -235,3 +249,59 @@ func _warning(i: int, works: bool) -> void:
 		_signs.triangle(p+r*0.05+up*0.25,p+r*0.36-up*0.21,p-r*0.10-up*0.21,ink,n)
 		for j: int in range(4):
 			_disk(p-up*(j*0.105-0.18)-r*(0.026+j*0.075),r,n,0.032+0.008*j,ink)
+
+func _dress(i: int, side: int, here: PackedVector3Array, prev: PackedVector3Array, out: Vector3) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 19077+i*19+side
+	for tier: int in [1,2,3,4,5]:
+		var chance: float = [0.0,0.58,0.21,0.23,0.56,0.96][tier]
+		if rng.randf()>chance: continue
+		var point := here[tier]
+		if not prev.is_empty():
+			point = point.lerp(prev[tier],rng.randf_range(0.06,0.94))
+		point -= out*0.055
+		var flowering: bool = rng.randf()<0.16 and tier!=1
+		var size: float = rng.randf_range(0.37,0.62) if tier==1 else rng.randf_range(0.66,1.42)
+		var basis := Basis(Vector3.UP,rng.randf_range(0,TAU)).scaled(Vector3.ONE*size)
+		var cell := Vector2i(floori(point.x/150),floori(point.z/150))
+		var group: Dictionary = _blooms if flowering else _straw
+		if not group.has(cell): group[cell]=[]
+		group[cell].append(Transform3D(basis,point))
+
+func _tuft(flowers: bool) -> ArrayMesh:
+	# Splayed folded blades. Dark sheaths, sunlit straw tips and occasional
+	# pink flowers form small isolated clumps instead of a continuous hedge.
+	var mesh = MeshBuilder.new()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 42031
+	for j: int in range(31):
+		var angle: float = j*2.399963
+		var radial := Vector3(cos(angle),0,sin(angle))
+		var reach: float = rng.randf_range(0.12,0.72)
+		var base: Vector3 = radial*reach*0.21-Vector3.UP*0.18
+		var high: float = (0.83-reach*0.71)*rng.randf_range(0.72,1.26)
+		var knee: Vector3 = radial*reach*0.52+Vector3.UP*high
+		var tip: Vector3 = radial*reach+Vector3.UP*(high+0.21-reach*0.48)
+		var w: Vector3 = radial.cross(Vector3.UP)*rng.randf_range(0.024,0.061)
+		var straw: Color = Color("#ca821f").lerp(Color("#ffe172"),rng.randf())
+		if flowers or j%5==1: straw = Color("#62832a").lerp(Color("#a9b833"),rng.randf())
+		mesh.quad(base-w,base+w,knee+w,knee-w,straw.darkened(0.19),radial)
+		mesh.triangle(knee-w,knee+w,tip,straw,Vector3.UP)
+		if flowers and j%3==0:
+			var red := Color("#ed3f43").lerp(Color("#ff9387"),rng.randf())
+			mesh.frustum(knee,0.088,0.061,0.105,5,red)
+			mesh.frustum(knee+Vector3.UP*0.103,0.028,0.020,0.016,4,Color("#ffce35"))
+	return mesh.mesh()
+
+func _pipe() -> void:
+	# Photo 017. Height and supports are approximated from the silhouette.
+	var a: Vector3 = world._edge(787,-6.1,5.55)
+	var b: Vector3 = world._edge(792,6.45,6.15)
+	var r: Vector3 = (b-a).normalized().cross(Vector3.UP)*0.103
+	for j: int in range(8):
+		var d: Vector3 = r.rotated((b-a).normalized(),TAU*j/8.0)
+		var e: Vector3 = r.rotated((b-a).normalized(),TAU*(j+1)/8.0)
+		_steel.quad(a+d,b+d,b+e,a+e,Color("#4f4340"),d)
+	for p: Vector3 in [a,b]:
+		var h: float = world._height(p.x,p.z)
+		_steel.frustum(Vector3(p.x,h-0.12,p.z),0.108,0.076,maxf(0.2,p.y-h+0.12),6,Color("#504438"))

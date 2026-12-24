@@ -20,14 +20,14 @@ sky_material = SubResource("SkyMaterial")
 background_mode = 2
 sky = SubResource("Sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.76, 0.76, 0.83, 1)
-ambient_light_energy = 0.67
+ambient_light_color = Color(0.78, 0.745, 0.85, 1)
+ambient_light_energy = 0.61
 tonemap_mode = 2
 tonemap_exposure = 0.96
 fog_enabled = true
-fog_light_color = Color(0.55, 0.68, 0.82, 1)
-fog_light_energy = 0.75
-fog_density = 0.00042
+fog_light_color = Color(0.715, 0.749, 0.944, 1)
+fog_light_energy = 0.83
+fog_density = 0.00037
 fog_height = -99.0
 fog_height_density = 0.008
 fog_sun_scatter = 0.08
@@ -45,11 +45,12 @@ script = ExtResource("1")
 environment = SubResource("Environment")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-22, -111, 0)
-light_color = Color(1, 0.75, 0.49, 1)
-light_energy = 0.55
+rotation_degrees = Vector3(-37, 121, 0)
+light_color = Color(1, 0.805, 0.575, 1)
+light_energy = 0.58
 shadow_enabled = true
-shadow_blur = 2.6
+shadow_blur = 2.2
+directional_shadow_blend_splits = true
 directional_shadow_max_distance = 185.0
 
 [node name="ChaseRig" type="Node3D" parent="."]
