@@ -58,6 +58,7 @@ func _physics_process(delta: float) -> void:
 		# Use the remaining slide velocity, not the pre-contact displacement.
 		_speed = clampf(_chassis.velocity.dot(forward), -config.max_reverse_kmh / MPS_TO_KMH, config.max_forward_kmh / MPS_TO_KMH)
 		if not _touching_wall and impact > CONTACT_EPSILON_MPS:
+			_record_impact(impact)
 			contact_observed.emit(impact)
 	longitudinal_accel_mps2 = clampf((_speed - previous_speed) / delta, -14.0, 14.0)
 	# Measure the tyre force before collision resolution. Road facet seams
@@ -77,7 +78,7 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 			_reverse_wait = maxf(0.0, _reverse_wait - delta)
 		else:
 			var reverse: float = -config.max_reverse_kmh * _brake / MPS_TO_KMH
-			_speed = move_toward(_speed, reverse, config.reverse_acceleration_mps2 * ratio * delta)
+			_speed = move_toward(_speed, reverse, config.reverse_acceleration_mps2 * ratio * engine_condition_factor() * delta)
 		return
 	_reverse_wait = 0.0
 	if _throttle <= 0.0:
@@ -88,7 +89,7 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 		var top: float = config.max_forward_kmh / MPS_TO_KMH
 		var goal: float = top * _throttle
 		var grade: float = _chassis.get_floor_normal().dot(_chassis.global_basis.z)
-		var engine: float = config.acceleration_mps2 * ratio * (1.0 - 0.30 * _speed / top)
+		var engine: float = config.acceleration_mps2 * ratio * engine_condition_factor() * (1.0 - 0.30 * _speed / top)
 		var rate: float = maxf(0.5, engine - 3.0 * grade) if goal > _speed else config.coast_mps2 * ratio
 		_speed = move_toward(_speed, goal, rate * delta)
 

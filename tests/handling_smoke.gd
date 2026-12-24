@@ -106,12 +106,18 @@ func _run() -> void:
 	await _reset(Vector3(-60, 0, -51))
 	await _drive(2.0, 1, 0)
 	_check(losses.is_empty(), "Low-speed bump is harmless")
+	_check(is_equal_approx(truck.condition_percent(), 100.0), "Low-speed bump does not damage the chassis")
 	await _reset(Vector3(-60, 0, 0))
 	await _drive(6.5, 1, 0)
 	_check(chassis.position.z > -53.1 and chassis.position.z < -52.5 and chassis.is_on_floor(), "Thin barrier holds without launching the truck")
 	_check(losses.size() == 1 and _loose_count() == 1, "Single high-speed impact, even while pushing against a wall")
+	var damaged: float = truck.condition_percent()
+	_check(damaged < 100.0 and damaged > 0.0 and truck.engine_condition_factor() < 1.0, "A real high-speed impact damages the chassis and reduces engine power")
+	await _drive(1.0, 1, 0)
+	_check(is_equal_approx(truck.condition_percent(), damaged), "Sustained wall contact cannot repeatedly damage the chassis")
 	await _reset()
 	_check(_loose_count() == 0 and truck.cargo.count() == 6 and truck.speed_kmh() == 0.0, "Reset clears debris, speed and cooldown")
+	_check(is_equal_approx(truck.condition_percent(), 100.0) and is_equal_approx(truck.engine_condition_factor(), 1.0), "Reset restores condition and power")
 	for i: int in range(6):
 		_check(sprung.get_node("Bunch%d" % i).visible, "Reset restores each visual slot")
 

@@ -4,6 +4,7 @@ extends Node3D
 # Stable interface for HUD, input, camera and future mission rules.
 signal speed_changed(kmh: float)
 signal contact_observed(speed_mps: float)
+signal condition_changed(percent: float)
 
 const MPS_TO_KMH: float = 3.6
 const SPEED_SIGNAL_EPSILON: float = 0.1
@@ -12,7 +13,10 @@ const SPEED_SIGNAL_EPSILON: float = 0.1
 @export var body: Node3D
 
 # Physics state only. The mesh and any observers read this without touching saves or HUD.
-var cargo := preload("res://game/vehicles/cargo_load.gd").new()
+const CargoLoad = preload("res://game/vehicles/cargo_load.gd")
+
+var cargo := CargoLoad.new()
+var _condition_percent: float = 100.0
 var longitudinal_accel_mps2: float = 0.0
 var lateral_accel_mps2: float = 0.0
 
@@ -22,7 +26,30 @@ var _steering: float = 0.0
 var _speed_kmh: float = 0.0
 
 func mass_kg() -> float:
-	return config.empty_mass_kg + cargo.count() * config.bunch_mass_kg
+	return config.empty_mass_kg + cargo_mass_kg()
+
+func cargo_mass_kg() -> float:
+	return cargo.count() * config.bunch_mass_kg
+
+func cargo_capacity_kg() -> float:
+	return CargoLoad.CAPACITY * config.bunch_mass_kg
+
+func cargo_percent() -> float:
+	return 100.0 * float(cargo.count()) / float(CargoLoad.CAPACITY)
+
+func condition_percent() -> float:
+	return _condition_percent
+
+func engine_condition_factor() -> float:
+	return lerpf(config.damaged_engine_min_factor, 1.0, _condition_percent / 100.0)
+
+# Only discrete incoming wall contacts reach here, not floor facets or sustained pushing.
+func _record_impact(impact_mps: float) -> void:
+	var damage: float = maxf(0.0, impact_mps - config.damage_threshold_mps) * config.damage_percent_per_mps
+	var remaining: float = maxf(0.0, _condition_percent - damage)
+	if not is_equal_approx(remaining, _condition_percent):
+		_condition_percent = remaining
+		condition_changed.emit(_condition_percent)
 
 func brake_input() -> float:
 	return _brake
@@ -60,6 +87,8 @@ func reset_to(spawn: Transform3D) -> void:
 	longitudinal_accel_mps2 = 0.0
 	lateral_accel_mps2 = 0.0
 	cargo.reset()
+	_condition_percent = 100.0
+	condition_changed.emit(_condition_percent)
 	set_controls(0.0, 0.0, 0.0)
 	_speed_kmh = 0.0
 	speed_changed.emit(0.0)

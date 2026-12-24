@@ -26,6 +26,11 @@ extends Resource
 @export_range(0.1, 3, 0.01) var sustained_turn_s: float = 0.48
 @export_range(0.1, 5, 0.1) var loss_cooldown_s: float = 1.4
 
+@export_group("Vehicle condition")
+@export_range(0, 20, 0.1) var damage_threshold_mps: float = 6.0
+@export_range(0.1, 10, 0.1) var damage_percent_per_mps: float = 2.5
+@export_range(0.1, 1, 0.05) var damaged_engine_min_factor: float = 0.55
+
 @export_group("Suspension")
 @export_range(0, 8, 0.1) var roll_degrees: float = 3.2
 @export_range(0, 5, 0.1) var pitch_degrees: float = 1.6
