@@ -12,7 +12,7 @@ const FRONTS := [
 	[582, 598, 1, Front.STONE],                          # 001-002
 	[1127, 1141, -1, Front.HIGH_NET],                    # 047
 	[1184, 1196, -1, Front.LATTICE], [1185, 1195, 1, Front.GREEN_NET], # 050
-	[1236, 1249, -1, Front.HIGH_NET], [1241, 1253, 1, Front.REEDS],   # 055-056
+	[1236, 1253, -1, Front.HIGH_NET], [1241, 1253, 1, Front.REEDS],   # 055-056
 	[1269, 1279, -1, Front.LATTICE], [1272, 1280, 1, Front.LATTICE], # 058
 	[1293, 1307, 1, Front.LATTICE], [1296, 1304, -1, Front.LATTICE], # 059
 	[1318, 1323, -1, Front.LATTICE], [1343, 1351, 1, Front.LATTICE], # 060, 065
@@ -48,7 +48,7 @@ func build(world) -> void:
 	_mirador(world)
 	# 062, 068, 072, 104, 118, 120, 123, 124 and 126.
 	for point: Array in [[1330,1], [1333,1], [1386,-1], [1389,-1], [1392,-1],
-			[1469,-1], [2059,1], [2280,1], [2321,-1], [2377,-1], [2398,1], [2419,1]]:
+			[1473,-1], [2059,1], [2280,1], [2321,-1], [2377,-1], [2398,1], [2423,1]]:
 		_palm(world, point[0], point[1])
 	var count := 0
 	for grove: Array in GROVES:
@@ -196,7 +196,7 @@ func _palm(world, i: int, side: int) -> void:
 		return
 	p.y = world._height(p.x, p.z)
 	_palms.append(p)
-	var height := _rng.randf_range(4.7, 6.4)
+	var height := _rng.randf_range(5.1, 6.8) + (2.1 if i==1473 else 0.0)
 	var bark := Color("#674934")
 	_trunks.frustum(p-Vector3.UP*0.23, 0.35, 0.22, height+0.23, 8, bark)
 	var crown := p + Vector3.UP*height

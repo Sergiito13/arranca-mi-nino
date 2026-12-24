@@ -15,7 +15,7 @@ const BLEND_DISTANCE: float = 40.0
 const MAX_GRADE: float = 0.18
 const SOURCE_SPAWN_INDEX: int = 234
 const SEA_COLOR := Color("#176b99")
-const ROAD_COLOR := Color("#705f59")
+const ROAD_COLOR := Color("#655756")
 const SHOULDER_COLOR := Color("#8b7964")
 const ROAD_MARK := Color("#fff6ea")
 const ROAD_EDGE := Color("#fff6ea")
@@ -419,6 +419,17 @@ func _strip_normal(i: int) -> Vector3:
 func _strip(builder: RefCounted,i: int,l: float,r: float,height: float,color: Color) -> void:
 	builder.smooth_quad(_edge(i,l,height),_edge(i,r,height),_edge(i+1,r,height),_edge(i+1,l,height),_strip_normal(i),_strip_normal(i+1),color)
 
+func _paint(builder: RefCounted,i: int,l: float,r: float,color: Color) -> void:
+	# The road is two triangles meeting along the near-left to far-right
+	# diagonal. Split paint at precisely the same diagonal. A single narrow
+	# quad would dip under the pavement wherever grade and curvature combine.
+	var a: Vector3 = _edge(i,-ROAD_HALF,0.016)
+	var c: Vector3 = _edge(i+1,ROAD_HALF,0.016)
+	var dl := a.lerp(c,(l+ROAD_HALF)/(2.0*ROAD_HALF))
+	var dr := a.lerp(c,(r+ROAD_HALF)/(2.0*ROAD_HALF))
+	builder.quad(_edge(i,l,0.016),_edge(i,r,0.016),dr,dl,color,Vector3.UP)
+	builder.quad(dl,dr,_edge(i+1,r,0.016),_edge(i+1,l,0.016),color,Vector3.UP)
+
 func _shoulder_point(i: int, side: float) -> Vector3:
 	var p: Vector3 = _edge(i,side*(ROAD_HALF+SHOULDER))
 	p.y = minf(p.y-0.18,_height(p.x,p.z)+0.06)
@@ -452,9 +463,9 @@ func _build_road() -> void:
 		_strip(road,i,-ROAD_HALF,ROAD_HALF,0.0,ROAD_COLOR.lightened(variation*0.04))
 		for side: float in [-1.0,1.0]:
 			road.quad(_edge(i,side*ROAD_HALF),_shoulder_point(i,side),_shoulder_point(i+1,side),_edge(i+1,side*ROAD_HALF),SHOULDER_COLOR,Vector3.UP)
-			_strip(markings,i,side*(ROAD_HALF-0.24)-0.07,side*(ROAD_HALF-0.24)+0.07,0.026,ROAD_EDGE)
-		if i%4 < 2:
-			_strip(markings,i,-0.085,0.085,0.029,ROAD_MARK)
+			_paint(markings,i,side*(ROAD_HALF-0.24)-0.07,side*(ROAD_HALF-0.24)+0.07,ROAD_EDGE)
+		if i%3 == 0:
+			_paint(markings,i,-0.085,0.085,ROAD_MARK)
 	_add_mesh(_road_group,"LP1",road.mesh(road_uv),WorldLayers.ROAD)
 	_add_mesh(_road_group,"RoadMarkings",markings.mesh())
 	roadside.build()
@@ -767,7 +778,7 @@ func _build_vegetation() -> void:
 					var u: float=px+_rng.randf_range(-1.6,1.6);var v: float=pz+_rng.randf_range(-1.6,1.6)
 					if _nearest(u,v).x<9:continue
 					var trunk := Vector3(u,_height(u,v),v)
-					if trunk.distance_to(Vector3(-245,120,-71))<28: continue
+					if Vector2(u,v).distance_to(Vector2(-245,-71))<47: continue
 					if elevation>570 and road_distance>95:
 						_pine(plants,trunk,_rng.randf_range(0.85,1.55),_rng.randf_range(0,TAU))
 					else:
@@ -890,7 +901,7 @@ func _add_plant_batches(label: String,mesh: ArrayMesh,batches: Dictionary) -> vo
 		for pose: Transform3D in poses:
 			bounds = bounds.merge(pose * mesh.get_aabb())
 		patch.custom_aabb = bounds
-		patch.visibility_range_end = 260.0
+		patch.visibility_range_end = 910.0 if label=="ValleyGroves" else 260.0
 		patch.visibility_range_end_margin = 25.0
 		group.add_child(patch)
 		patch.owner = _root

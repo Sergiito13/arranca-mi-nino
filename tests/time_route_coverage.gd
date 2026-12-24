@@ -67,6 +67,7 @@ func _run() -> void:
 	print("Truck clearance: %d box queries, %d overlaps" % [clearance_checked,clearance_fail])
 	print("ROUTE coverage: %d checks; road failures %d; terrain intrusions %d; obstacle intrusions %d; max road-height error %.3f m" % [checked,cover_fail,terrain_fail,obstacle_fail,max_error])
 	var dressing_fail: int = _check_plant_batches(map, space)
+	dressing_fail += _check_photo_margins(curve, space)
 	map.queue_free()
 	await process_frame
 	quit(0 if cover_fail+terrain_fail+obstacle_fail+clearance_fail+dressing_fail==0 else 1)
@@ -76,7 +77,7 @@ func _check_plant_batches(map: MapRoot, space: PhysicsDirectSpaceState3D) -> int
 	# that a dummy rendering backend cannot read back from a MultiMesh.
 	var failures: int = 0
 	var total: int = 0
-	for group: String in ["Shrubs", "Strelitzia"]:
+	for group: String in ["Shrubs", "Strelitzia", "ValleyGroves"]:
 		var plants: Node = map.get_node("Geometry/Props/" + group)
 		if plants == null or plants.get_child_count() == 0:
 			failures += 1
@@ -96,4 +97,31 @@ func _check_plant_batches(map: MapRoot, space: PhysicsDirectSpaceState3D) -> int
 					if failures <= 3:
 						print("Plant placement mismatch ", p, " in ", patch.name)
 	print("Roadside plants: %d instances checked, %d placement errors" % [total, failures])
+	return failures
+
+func _check_photo_margins(curve: Curve3D, space: PhysicsDirectSpaceState3D) -> int:
+	# Check actual static bodies across consecutive spans. Directions are
+	# relative to the ascent even where the photograph faces downhill.
+	# Each row gives the start and end indices, rail side and rock side.
+	var surveyed := [[655,664,1,-1], [700,772,-1,1], [868,921,-1,1],
+		[940,1005,1,-1], [1049,1074,1,-1], [1919,2013,-1,1], [2190,2220,-1,1]]
+	var failures := 0
+	var checks := 0
+	for span: Array in surveyed:
+		for i: int in range(span[0],span[1]):
+			var a := curve.get_point_position(i)
+			var b := curve.get_point_position(i+1)
+			var right := Vector3(-(b.z-a.z),0,b.x-a.x).normalized()
+			for k: int in [2,3]:
+				var expected := "Guardrails" if k==2 else "RoadCuts"
+				var origin := a.lerp(b,0.5)+Vector3.UP*(0.62 if k==2 else 0.39)
+				var end := origin+right*(6.4*float(span[k]))
+				var ray := PhysicsRayQueryParameters3D.create(origin,end,WorldLayers.PROPS)
+				var hit := space.intersect_ray(ray)
+				checks += 1
+				if hit.is_empty() or hit.collider.name != expected:
+					failures += 1
+					if failures<=5:
+						print("LP-1 margin at ",i," expected ",expected," found ",hit.get("collider"))
+	print("LP-1 photo margins: %d collision checks, %d failures" % [checks,failures])
 	return failures

@@ -29,6 +29,7 @@ var _kerb = MeshBuilder.new()
 var _amber = MeshBuilder.new()
 var _cuts = MeshBuilder.new()
 var _straw := {}
+var _green := {}
 var _blooms := {}
 var _signs = MeshBuilder.new()
 
@@ -57,6 +58,7 @@ func build() -> void:
 		_cut(row[0],row[1],row[2],row[3])
 	_waymarks()
 	_pipe()
+	world._add_plant_batches("CliffShrub",world._shrub_mesh(),_green)
 	world._add_plant_batches("DryGrass",_tuft(false),_straw)
 	world._add_plant_batches("RockFlowers",_tuft(true),_blooms)
 	world._add_mesh(world._prop_group,"Guardrails",_steel.mesh(),WorldLayers.PROPS)
@@ -142,7 +144,7 @@ func _cut(start: int,finish: int,side: int,relief: float) -> void:
 		here.append(exterior)
 		if not prev.is_empty():
 			for j: int in range(here.size()-1):
-				var color: Color = Color("#382f3b").lerp(Color("#81594c"),rng.randf_range(0.05,0.88))
+				var color: Color = Color("#292635").lerp(Color("#573d38"),rng.randf_range(0.05,0.88))
 				var normal: Vector3 = -out
 				if j==5:
 					normal = Vector3.UP
@@ -169,6 +171,13 @@ func _waymarks() -> void:
 			for dy: float in [-0.35,0.35]:
 				var end: Vector3 = tip-across*0.34+Vector3.UP*dy
 				_signs.quad(tip,end,end-across*0.23,tip-across*0.23,Color("#fff7db"),normal)
+	# Solar streetlamp on the open side opposite the palm in frame 072.
+	var lamp: Vector3 = _post(1471,1,5.6,5.41)
+	var axis: Vector3 = world._rights[1471]
+	var along: Vector3 = axis.cross(Vector3.UP)
+	var lip := axis*0.40+Vector3.UP*0.18
+	_signs.quad(lamp-lip-along*0.51,lamp+lip-along*0.51,lamp+lip+along*0.51,lamp-lip+along*0.51,Color("#32435b"),along)
+	world._panel(_signs,lamp-Vector3.UP*0.46-axis*0.34,axis*0.38,0.065,Color("#615b58"),along)
 	_bus_stop()
 	_number(1647,"95",true)
 	_number(2193,"40",false)
@@ -265,6 +274,13 @@ func _dress(i: int, side: int, here: PackedVector3Array, prev: PackedVector3Arra
 		var basis := Basis(Vector3.UP,rng.randf_range(0,TAU)).scaled(Vector3.ONE*size)
 		var cell := Vector2i(floori(point.x/150),floori(point.z/150))
 		var group: Dictionary = _blooms if flowering else _straw
+		if i >= 2100 and tier>1 and rng.randf()<0.73:
+			group = _green
+		elif tier>1 and not flowering:
+			# Break the regularity of sampling with asymmetric companions.
+			if not group.has(cell): group[cell]=[]
+			var second: Vector3 = point.lerp(here[tier],0.63)
+			group[cell].append(Transform3D(basis.scaled(Vector3.ONE*0.83),second))
 		if not group.has(cell): group[cell]=[]
 		group[cell].append(Transform3D(basis,point))
 
@@ -274,20 +290,22 @@ func _tuft(flowers: bool) -> ArrayMesh:
 	var mesh = MeshBuilder.new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 42031
-	for j: int in range(31):
+	for j: int in range(46):
 		var angle: float = j*2.399963
 		var radial := Vector3(cos(angle),0,sin(angle))
-		var reach: float = rng.randf_range(0.12,0.72)
+		var reach: float = rng.randf_range(0.15,0.88)
 		var base: Vector3 = radial*reach*0.21-Vector3.UP*0.18
-		var high: float = (0.83-reach*0.71)*rng.randf_range(0.72,1.26)
-		var knee: Vector3 = radial*reach*0.52+Vector3.UP*high
-		var tip: Vector3 = radial*reach+Vector3.UP*(high+0.21-reach*0.48)
-		var w: Vector3 = radial.cross(Vector3.UP)*rng.randf_range(0.024,0.061)
-		var straw: Color = Color("#ca821f").lerp(Color("#ffe172"),rng.randf())
+		var high: float = (0.72-reach*0.46)*rng.randf_range(0.72,1.26)
+		var knee: Vector3 = radial*reach*0.45+Vector3.UP*high
+		var tip: Vector3 = radial*reach+Vector3.UP*(high+0.17-reach*0.62)
+		var w: Vector3 = radial.cross(Vector3.UP)*rng.randf_range(0.014,0.043)
+		var straw: Color = Color("#d89d29").lerp(Color("#ffe172"),rng.randf())
 		if flowers or j%5==1: straw = Color("#62832a").lerp(Color("#a9b833"),rng.randf())
 		mesh.quad(base-w,base+w,knee+w,knee-w,straw.darkened(0.19),radial)
-		mesh.triangle(knee-w,knee+w,tip,straw,Vector3.UP)
-		if flowers and j%3==0:
+		var arc: Vector3 = knee.lerp(tip,0.45)+Vector3.UP*0.091
+		mesh.quad(knee-w,knee+w,arc+w*0.72,arc-w*0.72,straw,Vector3.UP)
+		mesh.triangle(arc-w*0.72,arc+w*0.72,tip,straw,Vector3.UP)
+		if flowers and j%4==0:
 			var red := Color("#ed3f43").lerp(Color("#ff9387"),rng.randf())
 			mesh.frustum(knee,0.088,0.061,0.105,5,red)
 			mesh.frustum(knee+Vector3.UP*0.103,0.028,0.020,0.016,4,Color("#ffce35"))
@@ -295,8 +313,8 @@ func _tuft(flowers: bool) -> ArrayMesh:
 
 func _pipe() -> void:
 	# Photo 017. Height and supports are approximated from the silhouette.
-	var a: Vector3 = world._edge(787,-6.1,5.55)
-	var b: Vector3 = world._edge(792,6.45,6.15)
+	var a: Vector3 = world._edge(789,-6.1,4.84)
+	var b: Vector3 = world._edge(788,6.45,7.37)
 	var r: Vector3 = (b-a).normalized().cross(Vector3.UP)*0.103
 	for j: int in range(8):
 		var d: Vector3 = r.rotated((b-a).normalized(),TAU*j/8.0)
