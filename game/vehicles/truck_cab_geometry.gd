@@ -2,6 +2,7 @@ extends RefCounted
 ## The cab is a hollow shell. Separate reveals return into the window openings
 ## so there is no painted panel behind the glass or coincident door skin.
 const Builder = preload("res://game/vehicles/truck_mesh_builder.gd")
+const Dimensions = preload("res://game/vehicles/truck_dimensions.gd")
 const WHITE := Color("#eeece3")
 const EDGE := Color("#d7d4cb")
 const FOLD := Color("#767779")
@@ -15,8 +16,8 @@ const BELT := 1.035
 const HEADER := 2.044
 const FRONT := -1.55
 const BACK := 0.1
-const FENDER_Z := -0.95
-const AXLE := 0.425
+const FENDER_Z := -0.82143
+const AXLE := 0.46364
 var _paint := Builder.new()
 var _trim: Builder
 var _steel: Builder
@@ -28,8 +29,8 @@ var _reverse := Builder.new()
 var _interior := Builder.new()
 
 func build(truck) -> void:
-	_trim = truck._trim
-	_steel = truck._metal
+	_trim = Builder.new()
+	_steel = Builder.new()
 	_shell()
 	_front_window()
 	_dashboard()
@@ -38,6 +39,10 @@ func build(truck) -> void:
 		_door(side)
 		_mirror(side)
 		_lighting(side)
+	for builder: Builder in [_paint, _trim, _steel, _glass, _windscreen, _lamps, _stops, _reverse, _interior]:
+		builder.reshape(Dimensions.BODY_SCALE, Dimensions.CAB_HEIGHT_SCALE)
+	truck._emit(_trim, "CabTrim", truck._sprung, 0.86)
+	truck._emit(_steel, "CabMetal", truck._sprung, 0.52, 0.15)
 	var skin: MeshInstance3D = truck._emit(_paint, "CabAndPaint", truck._sprung, 0.6)
 	var paint := ShaderMaterial.new()
 	paint.shader = preload("res://game/vehicles/cab_paint.gdshader")
@@ -165,9 +170,9 @@ func _door(side: int) -> void:
 	for i: int in range(13):
 		var angle := PI * float(i) / 12.0
 		var ray := Vector2(-cos(angle), sin(angle))
-		arch.append(Vector2(FENDER_Z, AXLE) + ray * 0.460)
-		lip.append(Vector2(FENDER_Z, AXLE) + ray * 0.491)
-		fold.append(Vector2(FENDER_Z, AXLE) + ray * 0.520)
+		arch.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.650, 0.491))
+		lip.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.674, 0.522))
+		fold.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.701, 0.550))
 	var normal := Vector3.RIGHT * side
 	var a := _panel(arch, side, 0.017)
 	var b := _panel(lip, side, 0.018)
@@ -175,37 +180,35 @@ func _door(side: int) -> void:
 	var lining := _panel(arch, side, -0.330)
 	var inner_arch := PackedVector2Array()
 	for point: Vector2 in arch:
-		inner_arch.append(Vector2(FENDER_Z, AXLE) + (point - Vector2(FENDER_Z, AXLE)).normalized() * 0.438)
+		inner_arch.append(Vector2(FENDER_Z, AXLE) + (point - Vector2(FENDER_Z, AXLE)) * 0.965)
 	_trim.strip(_panel(inner_arch, side, 0.018), _panel(arch, side, 0.019), normal, RUBBER, false)
-	_paint.strip(a, b, normal, EDGE, false)
+	_paint.strip(a, b, normal, Color("#b1aa9c"), false)
 	_trim.strip(_panel(arch, side, 0.016), _panel(arch, side, -0.02), normal, RUBBER, false)
 	_paint.strip(b, c, normal + Vector3.UP, WHITE, false)
 	for i: int in range(a.size()-1):
 		_trim.quad(a[i], a[i+1], lining[i+1], lining[i], RUBBER, Vector3(0, AXLE, FENDER_Z)-a[i])
 	# The step cutout aft of the front wheel leaves the tank and footplate visible.
-	var edge := PackedVector2Array([Vector2(f, 0.585)])
-	for i: int in range(2, 11):
-		var p: Vector2 = fold[i]
-		if p.x > f and p.x < -0.555:
-			edge.append(p)
-	edge.append(Vector2(-0.555, 0.819))
-	edge.append(Vector2(-0.49, 0.785))
-	edge.append(Vector2(-0.42, 0.675))
+	var start_y := AXLE + 0.55 * sqrt(maxf(0.0, 1.0 - pow((f - FENDER_Z) / 0.701, 2.0)))
+	var edge := PackedVector2Array([Vector2(f, maxf(0.585, start_y))])
+	for point: Vector2 in fold:
+		if point.x > f and point.x < -0.16 and point.y > 0.585:
+			edge.append(point)
+	edge.append(Vector2(-0.16, 0.675))
 	edge.append(Vector2(r, 0.675))
 	for i: int in range(edge.size() - 1):
 		var lower_a := edge[i]
 		var lower_b := edge[i+1]
 		var panel := _panel([lower_a, lower_b, Vector2(lower_b.x, BELT), Vector2(lower_a.x, BELT)], side)
 		_paint.face(panel, WHITE, normal)
-	_trim.bevel_box(Vector3(0.760*side, 0.625, -0.168), Vector3(0.28, 0.35, 0.412), 0.025, Color("#353430"))
-	_steel.bevel_box(Vector3(0.807*side, 0.398, -0.178), Vector3(0.265, 0.082, 0.422), 0.018, FOLD)
+	_trim.bevel_box(Vector3(0.760*side, 0.625, -0.077), Vector3(0.28, 0.35, 0.23), 0.025, Color("#353430"))
+	_steel.bevel_box(Vector3(0.807*side, 0.398, -0.085), Vector3(0.265, 0.082, 0.24), 0.018, FOLD)
 	for i: int in range(4):
-		_trim.box(Vector3((0.79+0.04*i)*side, 0.446, -0.178), Vector3(0.022, 0.014, 0.39), RUBBER)
+		_trim.box(Vector3((0.79+0.04*i)*side, 0.446, -0.085), Vector3(0.022, 0.014, 0.21), RUBBER)
 	_seam([Vector2(f+0.008, 0.621), Vector2(f+0.008, 1.087), Vector2(-1.145, 1.930),
 		Vector2(-1.107, 1.983), Vector2(-1.047, 2.026), Vector2(-0.104, 2.026),
 		Vector2(-0.050, 1.982), Vector2(-0.050, 0.916), Vector2(-0.085, 0.877),
-		Vector2(-0.598, 0.877), Vector2(-0.722, 0.928), Vector2(-0.925, 0.970),
-		Vector2(-1.069, 0.958), Vector2(-1.246, 0.883), Vector2(-1.370, 0.775)],
+		Vector2(-0.32, 0.90), Vector2(-0.54, 1.04), Vector2(-0.82, 1.07),
+		Vector2(-1.069, 1.04), Vector2(-1.246, 0.96), Vector2(-1.370, 0.83)],
 		side, 0.0040, FOLD)
 	_trim.bevel_box(Vector3(0.933*side, 1.056, -0.240), Vector3(0.034, 0.085, 0.227), 0.014, SEAL)
 	_trim.bevel_box(Vector3(0.951*side, 1.067, -0.240), Vector3(0.024, 0.036, 0.202), 0.009, SLATE)

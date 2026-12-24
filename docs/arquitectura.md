@@ -145,22 +145,29 @@ de recursos y dejan la reproducción audible para la sesión normal.
 
 ## Camioneta chibi (hoja de modelo)
 
-Geometría procedural en metros de juego, según la hoja de modelo de Sergio:
+Una única silueta procedural en metros de juego, exagerada respecto a la hoja
+original para dejar las ruedas claramente fuera de la carrocería:
 
-- Longitud total de la carrocería: 3,20 m (cabina 1,70 m, separación 0,10 m,
-  caja 1,40 m). Anchura 1,90 m sin espejos ni herrajes salientes.
-- Cabina 2,20 m hasta el techo y caja 1,90 m hasta el borde superior.
-  Los tablones miden 0,70 m de alto; la carga puede superar el techo.
-- Parabrisas 1,50 × 0,90 m en proyección frontal. Batalla 1,90 m.
-- Cuatro ruedas de 0,85 m de diámetro y 0,35 m de ancho, con llantas
-  independientes, rueda orientable delante y 0,35 m de altura libre del
-  bastidor visible. El casco de contacto llega al plano de rodadura, como
-  requiere CharacterBody3D; no representa la altura libre visual.
-- El casco convexo adapta su envolvente a las cotas sin modificar las
-  fuerzas, las relaciones de aceleración, la masa, el HUD o el audio.
+- Carrocería de 2,688 m de largo y 1,7765 m de ancho, sin espejos ni herrajes.
+- Cabina alta (2,42 m hasta el techo) y caja de madera baja (borde a 1,55 m),
+  con tablones biselados y herrajes. Seis lotes de plátanos independientes,
+  escalonados, atados y por encima del techo.
+- Parabrisas de aproximadamente 1,40 × 0,99 m en proyección frontal. Batalla
+  de 1,38 m, solo 0,36 m de separación entre neumáticos.
+- Cuatro ruedas de 1,02 m de diámetro y 0,64 m de ancho. Cada flanco sobresale
+  0,292 m por lado; vía entre centros de 1,72 m. Dirección visible y real
+  en los hombros delanteros; sombra de contacto por rueda. Bastidor visible
+  a 0,35 m.
+- El casco principal de apoyo físico conserva la envolvente probada de 3,20
+  × 1,90 m y 2,20 m de altura, con 0,256 m de tolerancia longitudinal por
+  extremo respecto al nuevo cuerpo visual. Los cuatro hombros laterales
+  coinciden con las ruedas nuevas, con la parte inferior recortada a 0,209 m
+  del plano de rodadura para que no se conviertan en apoyos de asfalto
+  adicionales. El casco principal sigue resolviendo el contacto con el suelo;
+  no se alteran fuerzas, masa, frenado, HUD ni audio.
 
-Las 37 comprobaciones de tests/truck_dimensions_smoke.gd miden mallas,
-anclajes y el casco real, con tolerancia de 5 mm. La prueba de barrera compara
-la nariz del casco con el contacto real, no una posición central fija.
-Los seis lotes de plátanos mantienen sus slots y señales. Las vistas de
-revisión se generan con tools/capture_truck.gd.
+Las 91 comprobaciones de tests/truck_dimensions_smoke.gd miden mallas,
+anclajes, hombros orientables y el casco real con tolerancia de 5 mm. La
+prueba de gálibo de ambos carriles comprueba la envolvente principal y los
+cuatro hombros. Las vistas de revisión usan el recurso real del juego
+mediante tools/capture_truck.gd y tools/capture_truck_studio.gd.

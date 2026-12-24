@@ -2,11 +2,15 @@ extends RefCounted
 ## Unsprung wheels share geometry. The straight rails, guards and tank ride
 ## with the bed. The CharacterBody keeps its own support surface on grades.
 const Builder = preload("res://game/vehicles/truck_mesh_builder.gd")
-const RADIUS := 0.425
-const HALF_WIDTH := 0.225
-const TRACK_CENTER := 0.825
-const FRONT := -0.95
-const REAR := 0.95
+const Dimensions = preload("res://game/vehicles/truck_dimensions.gd")
+const RADIUS := Dimensions.TYRE_RADIUS
+const HALF_WIDTH := Dimensions.TYRE_HALF_WIDTH
+const TRACK_CENTER := Dimensions.TRACK_CENTER
+const FRONT := Dimensions.FRONT_AXLE
+const REAR := Dimensions.REAR_AXLE
+# Original sectional drawing, enlarged in _point without scaling contact nodes.
+const PROFILE_RADIUS := 0.425
+const PROFILE_HALF_WIDTH := 0.225
 const STEPS := 24
 const STEP := TAU / STEPS
 const RUBBER := Color("#292727")
@@ -34,6 +38,8 @@ func _set_angle(value: float) -> void:
 
 func build(truck) -> void:
 	_underframe(truck._trim, truck._metal)
+	truck._trim.reshape(Dimensions.BODY_SCALE)
+	truck._metal.reshape(Dimensions.BODY_SCALE)
 	var plate := Label3D.new()
 	plate.name = "RearRegistration"
 	plate.text = "LP  001"
@@ -41,7 +47,7 @@ func build(truck) -> void:
 	plate.pixel_size = 0.0037
 	plate.outline_size = 0
 	plate.modulate = Color("#2f3030")
-	plate.position = Vector3(0,0.807,1.602)
+	plate.position = Vector3(0,0.807,1.602) * Dimensions.BODY_SCALE
 	truck._sprung.add_child(plate)
 	var tyre := Builder.new()
 	var rim := Builder.new()
@@ -73,7 +79,7 @@ func _radial(angle: float) -> Vector3:
 	return Vector3(0, cos(angle), sin(angle))
 
 func _point(offset: float, radius: float, angle: float) -> Vector3:
-	return Vector3.RIGHT * offset + _radial(angle) * radius
+	return Vector3.RIGHT * offset * (HALF_WIDTH / PROFILE_HALF_WIDTH) + _radial(angle) * radius * (RADIUS / PROFILE_RADIUS)
 
 # Each section is (axial distance, radius). Sweep the entire profile so
 # sidewalls, rolled bead, dished steel and raised centre meet edge to edge.
@@ -89,9 +95,9 @@ func _revolve(mesh: RefCounted, profile: Array[Vector2], colors: Array[Color]) -
 
 func _casing(tyre: RefCounted) -> void:
 	_revolve(tyre, [
-		Vector2(-0.19, 0.227), Vector2(-HALF_WIDTH, 0.278), Vector2(-HALF_WIDTH, 0.335),
+		Vector2(-0.19, 0.227), Vector2(-PROFILE_HALF_WIDTH, 0.278), Vector2(-PROFILE_HALF_WIDTH, 0.335),
 		Vector2(-0.205, 0.37), Vector2(-0.16, 0.405), Vector2(0.16, 0.405),
-		Vector2(0.205, 0.37), Vector2(HALF_WIDTH, 0.335), Vector2(HALF_WIDTH, 0.278),
+		Vector2(0.205, 0.37), Vector2(PROFILE_HALF_WIDTH, 0.335), Vector2(PROFILE_HALF_WIDTH, 0.278),
 		Vector2(0.22, 0.253), Vector2(0.21, 0.238), Vector2(0.198, 0.227)
 	], [
 		GROOVE, RUBBER, RUBBER, GROOVE, GROOVE, GROOVE, RUBBER, RUBBER,
@@ -102,8 +108,8 @@ func _casing(tyre: RefCounted) -> void:
 	for i: int in range(STEPS):
 		for side: int in [-1, 1]:
 			var t := STEP * i
-			var start := _point(side * 0.006, RADIUS, t)
-			var corner := _point(side * 0.149, RADIUS, t - STEP * 0.26)
+			var start := _point(side * 0.006, PROFILE_RADIUS, t)
+			var corner := _point(side * 0.149, PROFILE_RADIUS, t - STEP * 0.26)
 			var edge := _point(side * 0.218, 0.344, t - STEP * 0.29)
 			var sweep := Basis(Vector3.RIGHT, STEP * 0.78)
 			var color := RUBBER.lightened(0.012 * (i % 3))
@@ -139,15 +145,15 @@ func _rim(rim: RefCounted) -> void:
 		rim.rod(vent, vent + Vector3.RIGHT * 0.014, 0.012, FRAME, 8)
 
 func _underframe(trim: RefCounted, metal: RefCounted) -> void:
-	for axle: float in [FRONT, REAR]:
+	for axle: float in [FRONT / Dimensions.BODY_SCALE.z, REAR / Dimensions.BODY_SCALE.z]:
 		trim.rod(Vector3(-0.72, RADIUS, axle), Vector3(0.72, RADIUS, axle), 0.075, GROOVE, 10)
 		trim.box(Vector3(0, 0.46, axle), Vector3(0.37, 0.22, 0.24), FRAME)
-	trim.rod(Vector3(0, 0.48, FRONT), Vector3(0, 0.48, REAR), 0.066, FRAME)
+	trim.rod(Vector3(0, 0.48, FRONT / Dimensions.BODY_SCALE.z), Vector3(0, 0.48, REAR / Dimensions.BODY_SCALE.z), 0.066, FRAME)
 	for side: int in [-1, 1]:
 		var x := side * 0.49
 		trim.box(Vector3(x, 0.54, 0.04), Vector3(0.13, 0.16, 2.92), FRAME)
 		trim.box(Vector3(x, 0.735, 0.85), Vector3(0.12, 0.32, 1.26), GROOVE)
-		trim.box(Vector3(x, 0.893, 0.88), Vector3(0.17, 0.116, 1.35), FRAME)
+		trim.box(Vector3(x, 0.99, 0.88), Vector3(0.17, 0.116, 1.35), FRAME)
 		_guard(trim, metal, side, -1)
 		_guard(trim, metal, side, 1)
 		trim.box(Vector3(side * 0.782, 0.6, 1.46), Vector3(0.31, 0.265, 0.035), GROOVE)
@@ -172,8 +178,8 @@ func _underframe(trim: RefCounted, metal: RefCounted) -> void:
 
 func _guard(trim: RefCounted, metal: RefCounted, side: int, end: int) -> void:
 	# Folded diagonal splash guard, tucked under the bed at both ends.
-	var a := Vector3(side * 0.94, 0.935, REAR + end * 0.253)
-	var b := Vector3(side * 0.94, 0.717, REAR + end * 0.51)
+	var a := Vector3(side * 0.94, 1.055, REAR / Dimensions.BODY_SCALE.z + end * 0.253)
+	var b := Vector3(side * 0.94, 0.717, REAR / Dimensions.BODY_SCALE.z + end * 0.51)
 	var inner := Vector3.LEFT * side * 0.13
 	var lip := Vector3.BACK * end * 0.035
 	trim.quad(a, b, b + inner, a + inner, FRAME, Vector3.DOWN)

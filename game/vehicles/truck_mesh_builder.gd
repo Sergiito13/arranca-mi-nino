@@ -101,6 +101,16 @@ func tube(points: PackedVector3Array,radii: PackedFloat32Array,color: Color,segm
 func rod(a: Vector3,b: Vector3,r: float,color: Color,segments: int=6) -> void:
 	tube(PackedVector3Array([a,b]),PackedFloat32Array([r,r]),color,segments)
 
+# Bake the silhouette into vertices (and transform normals correctly). No
+# scaled physics nodes or inherited non-uniform transforms at runtime.
+func reshape(axes: Vector3, cab_height: float = 1.0) -> void:
+	for i: int in range(_vertices.size()):
+		var stretch := axes
+		if _vertices[i].z < 0.2:
+			stretch.y *= cab_height
+		_vertices[i] *= stretch
+		_normals[i] = (_normals[i] / stretch).normalized()
+
 func mesh() -> ArrayMesh:
 	var result := ArrayMesh.new()
 	if _vertices.is_empty():return result
