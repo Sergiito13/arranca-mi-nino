@@ -12,11 +12,18 @@ func _run() -> void:
 	await physics_frame
 	var route: Path3D = map.get_node("TrafficRoutes/lp1_principal")
 	var curve: Curve3D = route.curve
+	var widths: PackedFloat32Array = route.get_meta(&"road_widths_m", PackedFloat32Array())
+	if widths.size() != curve.point_count:
+		push_error("Missing measured width per route sample"); quit(1); return
+	for width: float in widths:
+		if not is_finite(width) or width <= 0.0:
+			push_error("Invalid road width"); quit(1); return
 	var space: PhysicsDirectSpaceState3D = map.get_world_3d().direct_space_state
 	var cover_fail: int = 0
 	var terrain_fail: int = 0
 	var obstacle_fail: int = 0
 	var checked: int = 0
+	var seam_probes: int = 0
 	var clearance_fail: int = 0
 	var clearance_checked: int = 0
 	var truck_shape := BoxShape3D.new()
@@ -57,9 +64,22 @@ func _run() -> void:
 		var side_a := Vector3(-da.z,0,da.x)
 		var side_b := Vector3(-db.z,0,db.x)
 		for fraction: float in [0.0,0.5,1.0] if i==curve.point_count-2 else [0.0,0.5]:
-			for lane: float in [-1.9,0.0,1.9]:
-				var p: Vector3 = (a+side_a*lane).lerp(b+side_b*lane,fraction)
+			for lane_fraction: float in [-0.25,0.0,0.25]:
+				var lane: float = widths[i] * lane_fraction
+				var p: Vector3 = (a+side_a*lane).lerp(b+side_b*(widths[i+1]*lane_fraction),fraction)
 				var road: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*2,p-Vector3.UP*2,WorldLayers.ROAD))
+				# A ray precisely on a shared triangle edge can miss due to float
+				# rounding. Confirm *all* four 2cm probes before classifying it
+				# as a seam, and report these separately from direct ray hits.
+				if road.is_empty():
+					var neighbouring: Array[Dictionary] = []
+					for shift: Vector3 in [da*0.02,-da*0.02,side_a*0.02,-side_a*0.02]:
+						var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(p+shift+Vector3.UP*2,p+shift-Vector3.UP*2,WorldLayers.ROAD))
+						if not hit.is_empty() and absf(float(hit.position.y)-p.y)<=0.08:
+							neighbouring.append(hit)
+					if neighbouring.size()==4:
+						road=neighbouring[0]
+						seam_probes+=1
 				checked+=1
 				if road.is_empty() or absf(float(road["position"].y)-p.y)>0.42:
 					cover_fail+=1
@@ -78,7 +98,8 @@ func _run() -> void:
 		# Clearance samples using the chassis envelope and four tyre shoulder hulls,
 		# in both lanes. This checks walls/buildings/trunks as volumes, not rays.
 		if i%2==0:
-			for lane: float in [-1.9,1.9]:
+			for lane_fraction: float in [-0.25,0.25]:
+				var lane: float = widths[i] * lane_fraction
 				var p: Vector3=a+side_a*lane
 				var query := PhysicsShapeQueryParameters3D.new()
 				query.shape=truck_shape
@@ -98,6 +119,7 @@ func _run() -> void:
 					if not hits.is_empty():
 						clearance_fail += 1
 						if clearance_fail<=12: print("TYRE CLEARANCE sample=%d lane=%.1f p=%s node=%s" % [i,lane,p,hits[0]["collider"].name])
+	print("Confirmed precision seams: %d / %d reference rays; all four neighbouring 2 cm rays hit" % [seam_probes,checked])
 	print("Truck clearance: %d chassis/tyre queries, %d overlaps" % [clearance_checked,clearance_fail])
 	print("ROUTE coverage: %d checks; road failures %d; terrain intrusions %d; obstacle intrusions %d; max road-height error %.3f m" % [checked,cover_fail,terrain_fail,obstacle_fail,max_error])
 	var dressing_fail: int = _check_plant_batches(map, space)

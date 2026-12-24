@@ -312,10 +312,10 @@ func _test_menu() -> void:
 	await _test_drive(current_scene, map)
 
 func _test_time_map(session: Node, map: MapRoot) -> void:
-	_check(map.manifest.map_id == &"subida_al_time" and map.manifest.is_geographic, "Menu selects Muse's real map")
-	_check(is_equal_approx(map.manifest.scale_factor, 0.5), "Runtime scene declares compression factor 0.5")
+	_check(map.manifest.map_id == &"subida_al_time" and map.manifest.is_geographic, "Menu selects the reconstructed geographic map")
+	_check(is_equal_approx(map.manifest.scale_factor, 1.0), "Runtime scene declares measured scale 1:1")
 	var route: Path3D = map.get_node("TrafficRoutes/lp1_principal") as Path3D
-	_check(route != null and route.curve.point_count >= 555, "Resampled geographic route retains source detail")
+	_check(route != null and route.curve.point_count >= 1556, "Resampled geographic route retains source detail")
 	var spawn: Vector3 = map.player_start().global_position
 	var title: Label = session.get_node("CanvasLayer/HUD/Info/Title")
 	_check(title.text == GameText.TIME_ROUTE, "HUD labels the Time map")
