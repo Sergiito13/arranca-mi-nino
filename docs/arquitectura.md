@@ -145,29 +145,46 @@ de recursos y dejan la reproducción audible para la sesión normal.
 
 ## Camioneta chibi (hoja de modelo)
 
-Una única silueta procedural en metros de juego, exagerada respecto a la hoja
-original para dejar las ruedas claramente fuera de la carrocería:
+La única geometría se calibra a la hoja de modelo de 2048 × 973 px, no a una
+estimación de chibi. Se midió en la vista lateral la distancia entre suelo
+(y=713) y techo (y=326): 387 px = 2,20 m. La escala uniforme es 2,20/387
+metros por píxel. Las demás cotas se proyectan ortográficamente sin estirar
+ni normalizar cada imagen por separado.
 
-- Carrocería de 2,688 m de largo y 1,7765 m de ancho, sin espejos ni herrajes.
-- Cabina alta (2,42 m hasta el techo) y caja de madera baja (borde a 1,55 m),
-  con tablones biselados y herrajes. Seis lotes de plátanos independientes,
-  escalonados, atados y por encima del techo.
-- Parabrisas de aproximadamente 1,40 × 0,99 m en proyección frontal. Batalla
-  de 1,38 m, solo 0,36 m de separación entre neumáticos.
-- Cuatro ruedas de 1,02 m de diámetro y 0,64 m de ancho. Cada flanco sobresale
-  0,292 m por lado; vía entre centros de 1,72 m. Dirección visible y real
-  en los hombros delanteros; sombra de contacto por rueda. Bastidor visible
-  a 0,35 m.
-- El casco principal de apoyo físico conserva la envolvente probada de 3,20
-  × 1,90 m y 2,20 m de altura, con 0,256 m de tolerancia longitudinal por
-  extremo respecto al nuevo cuerpo visual. Los cuatro hombros laterales
-  coinciden con las ruedas nuevas, con la parte inferior recortada a 0,209 m
-  del plano de rodadura para que no se conviertan en apoyos de asfalto
-  adicionales. El casco principal sigue resolviendo el contacto con el suelo;
-  no se alteran fuerzas, masa, frenado, HUD ni audio.
+| Cota | Hoja (px) | Malla (m) | Malla equivalente (px) |
+| --- | ---: | ---: | ---: |
+| Techo a suelo | 387 | 2,200 | 387,0 |
+| Longitud total (x467–1005) | 538 | 3,0602 | 538,3 |
+| Longitud cabina (x468–717) | 249 | 1,4195 | 249,7 |
+| Anchura carrocería delantera (x90–384) | 294 | 1,6701 | 293,8 |
+| Longitud caja (x720–1004) | 284 | 1,6058 | 282,5 |
+| Borde de caja al suelo (y454–713) | 259 | 1,472 | 258,9 |
+| Diámetro rueda lateral | 139 | 0,790 | 139,0 |
+| Anchura neumático frontal | 72 | 0,410 | 72,1 |
+| Batalla (centros x627–879) | 252 | 1,430 | 251,6 |
+| Anchura exterior ruedas (x75–400) | 325 | 1,850 | 325,4 |
+
+Las lecturas de píxeles son aproximadas debido a bordes y sombras del
+boceto; las diferencias de escala están por debajo de dos píxeles en estas
+cotas. La caja se mide a 1,472 m en el modelo (frente a la estimación anterior
+de 1,55 m), con tablones de 0,602 m de alto. Los ejes están a −0,62 y +0,81 m
+respecto al centro de carrocería, con vía de 1,44 m y flanco exterior de
+0,09 m respecto a la carrocería. El parabrisas mide 1,3765 × 0,90 m.
+Seis lotes de plátanos independientes ocupan la caja, con sujeción visible;
+la parte de fruta bajo el borde se mantiene dentro de la madera. El dibujo
+guía el volumen y color, sin copiar una textura fotográfica.
+
+El casco de apoyo físico conserva la envolvente probada de 3,20 × 1,90 m y
+2,20 m de altura, con tolerancia longitudinal de unos 0,07 m por extremo
+respecto al nuevo cuerpo visual. Los cuatro hombros laterales acompañan la
+geometría nueva, con su parte inferior a 0,2095 m del plano de rodadura;
+no se convierten en apoyos adicionales de asfalto. No se alteran fuerzas,
+masa, frenado, HUD ni audio.
 
 Las 91 comprobaciones de tests/truck_dimensions_smoke.gd miden mallas,
 anclajes, hombros orientables y el casco real con tolerancia de 5 mm. La
 prueba de gálibo de ambos carriles comprueba la envolvente principal y los
-cuatro hombros. Las vistas de revisión usan el recurso real del juego
-mediante tools/capture_truck.gd y tools/capture_truck_studio.gd.
+cuatro hombros. tools/capture_truck_studio.gd genera vistas ortográficas
+del recurso real a la escala de la hoja; tools/capture_truck.gd lo muestra
+en el escenario. La vista de tres cuartos es ilustrativa porque la
+perspectiva exacta del boceto no se conoce.

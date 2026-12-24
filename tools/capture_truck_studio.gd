@@ -15,10 +15,10 @@ func _run() -> void:
 	var world := WorldEnvironment.new()
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color("#e6e5e2")
+	environment.background_color = Color("#f1f0ee")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color("#f5f4ed")
-	environment.ambient_light_energy = 0.62
+	environment.ambient_light_energy = 0.81
 	world.environment = environment
 	stage.add_child(world)
 	var floor_mesh := PlaneMesh.new()
@@ -26,7 +26,7 @@ func _run() -> void:
 	var floor_instance := MeshInstance3D.new()
 	floor_instance.mesh = floor_mesh
 	var floor_material := StandardMaterial3D.new()
-	floor_material.albedo_color = Color("#e6e5e2")
+	floor_material.albedo_color = Color("#f1f0ee")
 	floor_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	floor_material.roughness = 0.95
 	floor_instance.material_override = floor_material
@@ -34,7 +34,7 @@ func _run() -> void:
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-52, 142, 0)
 	key.light_color = Color("#fff9f0")
-	key.light_energy = 0.79
+	key.light_energy = 0.68
 	key.shadow_enabled = true
 	stage.add_child(key)
 	var fill := DirectionalLight3D.new()
@@ -52,12 +52,12 @@ func _run() -> void:
 	stage.add_child(camera)
 	camera.current = true
 	var target := Vector3(0, 1.36, 0)
-	var positions: Array[Vector3] = [Vector3(0,1.30,-5.7),Vector3(-6,1.33,0),Vector3(0,1.32,5.7),Vector3(-5.4,2.1,-5.8)]
+	var positions: Array[Vector3] = [Vector3(0,1.36,-5.7),Vector3(-6,1.36,0),Vector3(0,1.36,5.7),Vector3(-6.5,2.1,-5.3)]
 	var labels: Array[String] = ["truck-front", "truck-side", "truck-rear", "truck-three-quarter"]
 	for i: int in range(positions.size()):
 		camera.position = positions[i]
 		camera.look_at(target, Vector3.UP)
-		camera.set_orthogonal(2.85 if i < 3 else 3.08, 0.1, 150.0)
+		camera.set_orthogonal(720.0 * preload("res://game/vehicles/truck_dimensions.gd").METRES_PER_PIXEL, 0.1, 150.0)
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var frame := root.get_texture().get_image()

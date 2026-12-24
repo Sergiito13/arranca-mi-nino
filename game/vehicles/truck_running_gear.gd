@@ -13,8 +13,8 @@ const PROFILE_RADIUS := 0.425
 const PROFILE_HALF_WIDTH := 0.225
 const STEPS := 24
 const STEP := TAU / STEPS
-const RUBBER := Color("#292727")
-const GROOVE := Color("#191818")
+const RUBBER := Color("#393735")
+const GROOVE := Color("#252321")
 const ENAMEL := Color("#f1e8d8")
 const SHADOW := Color("#968b7e")
 const FRAME := Color("#393531")
@@ -153,11 +153,11 @@ func _underframe(trim: RefCounted, metal: RefCounted) -> void:
 		var x := side * 0.49
 		trim.box(Vector3(x, 0.54, 0.04), Vector3(0.13, 0.16, 2.92), FRAME)
 		trim.box(Vector3(x, 0.735, 0.85), Vector3(0.12, 0.32, 1.26), GROOVE)
-		trim.box(Vector3(x, 0.99, 0.88), Vector3(0.17, 0.116, 1.35), FRAME)
+		trim.box(Vector3(x, 0.84, 0.88), Vector3(0.17, 0.116, 1.35), FRAME)
 		_guard(trim, metal, side, -1)
 		_guard(trim, metal, side, 1)
 		trim.box(Vector3(side * 0.782, 0.6, 1.46), Vector3(0.31, 0.265, 0.035), GROOVE)
-		metal.box(Vector3(side * 0.782, 0.755, 1.486), Vector3(0.33, 0.038, 0.021), STEEL)
+		metal.box(Vector3(side * 0.782, 0.68, 1.486), Vector3(0.33, 0.038, 0.021), STEEL)
 		_tank(trim, metal, side)
 	# Rear crossmember, two bolted brackets and lower protective rail.
 	trim.box(Vector3(0, 0.696, 1.343), Vector3(1.09, 0.439, 0.38), FRAME)
@@ -178,8 +178,8 @@ func _underframe(trim: RefCounted, metal: RefCounted) -> void:
 
 func _guard(trim: RefCounted, metal: RefCounted, side: int, end: int) -> void:
 	# Folded diagonal splash guard, tucked under the bed at both ends.
-	var a := Vector3(side * 0.94, 1.055, REAR / Dimensions.BODY_SCALE.z + end * 0.253)
-	var b := Vector3(side * 0.94, 0.717, REAR / Dimensions.BODY_SCALE.z + end * 0.51)
+	var a := Vector3(side * 0.94, 0.88, REAR / Dimensions.BODY_SCALE.z + end * 0.253)
+	var b := Vector3(side * 0.94, 0.59, REAR / Dimensions.BODY_SCALE.z + end * 0.51)
 	var inner := Vector3.LEFT * side * 0.13
 	var lip := Vector3.BACK * end * 0.035
 	trim.quad(a, b, b + inner, a + inner, FRAME, Vector3.DOWN)

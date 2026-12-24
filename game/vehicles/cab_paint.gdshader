@@ -25,10 +25,10 @@ void vertex() {
 
 void fragment() {
 	vec3 p = cab_position;
-	float arch_dist = abs(length(p.yz - vec2(0.51, -0.69)) - 0.56);
-	float arch = (1.0 - smoothstep(0.0, 0.16, arch_dist)) * smoothstep(0.72, 0.88, abs(p.x));
+	float arch_dist = abs(length(p.yz - vec2(0.395, -0.62)) - 0.46);
+	float arch = (1.0 - smoothstep(0.0, 0.16, arch_dist)) * smoothstep(0.68, 0.83, abs(p.x));
 	float sill = 1.0 - smoothstep(0.35, 0.47, p.y);
-	float crease = 1.0 - smoothstep(0.0, 0.035, abs(p.y-0.6413));
+	float crease = 1.0 - smoothstep(0.0, 0.035, abs(p.y-0.583));
 	float low = 1.0 - smoothstep(0.38, 1.40, p.y);
 	float exposed = max(arch, max(sill, crease));
 	float dust = mottling(p * vec3(5.5, 11.0, 5.5));

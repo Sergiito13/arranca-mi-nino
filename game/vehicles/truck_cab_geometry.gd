@@ -16,8 +16,8 @@ const BELT := 1.035
 const HEADER := 2.044
 const FRONT := -1.55
 const BACK := 0.1
-const FENDER_Z := -0.82143
-const AXLE := 0.46364
+const FENDER_Z := -0.51018
+const AXLE := 0.395
 var _paint := Builder.new()
 var _trim: Builder
 var _steel: Builder
@@ -40,7 +40,7 @@ func build(truck) -> void:
 		_mirror(side)
 		_lighting(side)
 	for builder: Builder in [_paint, _trim, _steel, _glass, _windscreen, _lamps, _stops, _reverse, _interior]:
-		builder.reshape(Dimensions.BODY_SCALE, Dimensions.CAB_HEIGHT_SCALE)
+		builder.reshape(Dimensions.CAB_SCALE, Dimensions.CAB_OFFSET, Dimensions.BED_SCALE, Dimensions.BED_OFFSET)
 	truck._emit(_trim, "CabTrim", truck._sprung, 0.86)
 	truck._emit(_steel, "CabMetal", truck._sprung, 0.52, 0.15)
 	var skin: MeshInstance3D = truck._emit(_paint, "CabAndPaint", truck._sprung, 0.6)
@@ -66,7 +66,7 @@ func _half(y: float) -> float:
 
 func _section(y: float, w: float, z: float, end: float) -> PackedVector3Array:
 	return PackedVector3Array([
-		Vector3(-w+0.134, y, z), Vector3(w-0.134, y, z),
+		Vector3(-w+0.095, y, z), Vector3(w-0.095, y, z),
 		Vector3(w-0.044, y, z+0.043), Vector3(w, y, z+0.130),
 		Vector3(w, y, end-0.082), Vector3(w-0.082, y, end),
 		Vector3(-w+0.082, y, end), Vector3(-w, y, end-0.082),
@@ -125,18 +125,18 @@ func _window(outer: PackedVector2Array, aperture: PackedVector2Array, pane: Pack
 	glass_builder.polygon(d, n, Color.WHITE)
 
 func _front_window() -> void:
-	var w := _half(BELT) - 0.134
-	var t := _half(HEADER) - 0.134
+	var w := _half(BELT) - 0.095
+	var t := _half(HEADER) - 0.095
 	_window([
 		Vector2(-0.67, BELT), Vector2(0.67, BELT), Vector2(w, BELT),
 		Vector2(t, HEADER), Vector2(0.67, HEADER), Vector2(-0.67, HEADER),
 		Vector2(-t, HEADER), Vector2(-w, BELT)], [
-		Vector2(-0.701, 1.065), Vector2(0.701, 1.065), Vector2(0.783, 1.122),
-		Vector2(0.744, 1.978), Vector2(0.689, 2.030), Vector2(-0.689, 2.030),
-		Vector2(-0.744, 1.978), Vector2(-0.783, 1.122)], [
-		Vector2(-0.689, 1.099), Vector2(0.689, 1.099), Vector2(0.75, 1.142),
-		Vector2(0.713, 1.959), Vector2(0.672, 1.999), Vector2(-0.672, 1.999),
-		Vector2(-0.713, 1.959), Vector2(-0.75, 1.142)], 0)
+		Vector2(-0.701, 1.065), Vector2(0.701, 1.065), Vector2(0.816, 1.122),
+		Vector2(0.778, 1.978), Vector2(0.689, 2.030), Vector2(-0.689, 2.030),
+		Vector2(-0.778, 1.978), Vector2(-0.816, 1.122)], [
+		Vector2(-0.689, 1.099), Vector2(0.689, 1.099), Vector2(0.783, 1.142),
+		Vector2(0.747, 1.959), Vector2(0.672, 1.999), Vector2(-0.672, 1.999),
+		Vector2(-0.747, 1.959), Vector2(-0.783, 1.142)], 0)
 	# Centre pivot, angled metal arm and the short rubber blade on the sheet.
 	_trim.rod(Vector3(0.06, 1.026, -1.547), Vector3(0.06, 1.026, -1.588), 0.023, SEAL, 10)
 	_trim.rod(Vector3(0.06, 1.026, -1.584), Vector3(-0.429, 1.192, -1.518), 0.013, RUBBER)
@@ -170,9 +170,9 @@ func _door(side: int) -> void:
 	for i: int in range(13):
 		var angle := PI * float(i) / 12.0
 		var ray := Vector2(-cos(angle), sin(angle))
-		arch.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.650, 0.491))
-		lip.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.674, 0.522))
-		fold.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.701, 0.550))
+		arch.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.523, 0.442))
+		lip.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.548, 0.465))
+		fold.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.575, 0.491))
 	var normal := Vector3.RIGHT * side
 	var a := _panel(arch, side, 0.017)
 	var b := _panel(lip, side, 0.018)
@@ -188,7 +188,7 @@ func _door(side: int) -> void:
 	for i: int in range(a.size()-1):
 		_trim.quad(a[i], a[i+1], lining[i+1], lining[i], RUBBER, Vector3(0, AXLE, FENDER_Z)-a[i])
 	# The step cutout aft of the front wheel leaves the tank and footplate visible.
-	var start_y := AXLE + 0.55 * sqrt(maxf(0.0, 1.0 - pow((f - FENDER_Z) / 0.701, 2.0)))
+	var start_y := AXLE + 0.491 * sqrt(maxf(0.0, 1.0 - pow((f - FENDER_Z) / 0.575, 2.0)))
 	var edge := PackedVector2Array([Vector2(f, maxf(0.585, start_y))])
 	for point: Vector2 in fold:
 		if point.x > f and point.x < -0.16 and point.y > 0.585:

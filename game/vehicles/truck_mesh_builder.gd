@@ -103,14 +103,24 @@ func rod(a: Vector3,b: Vector3,r: float,color: Color,segments: int=6) -> void:
 
 # Bake the silhouette into vertices (and transform normals correctly). No
 # scaled physics nodes or inherited non-uniform transforms at runtime.
-func reshape(axes: Vector3, cab_height: float = 1.0) -> void:
+func reshape(axes: Vector3, offset: Vector3 = Vector3.ZERO, rear_axes: Vector3 = Vector3.ZERO, rear_offset: Vector3 = Vector3.ZERO) -> void:
+	if rear_axes == Vector3.ZERO:
+		rear_axes = axes
+		rear_offset = offset
 	for i: int in range(_vertices.size()):
-		var stretch := axes
-		if _vertices[i].z < 0.2:
-			stretch.y *= cab_height
-		_vertices[i] *= stretch
+		var stretch := axes if _vertices[i].z < 0.2 else rear_axes
+		_vertices[i] = _vertices[i] * stretch + (offset if _vertices[i].z < 0.2 else rear_offset)
 		_normals[i] = (_normals[i] / stretch).normalized()
 
+# Keep the portions of the fruit below the bed lip inside the wooden box.
+# Fruit above the lip may naturally project over the sideboards.
+func contain_cargo(base: Vector3, lip_y: float) -> void:
+	for i: int in range(_vertices.size()):
+		var p := _vertices[i] + base
+		var inside := 1.0 - smoothstep(lip_y, lip_y + 0.13, p.y)
+		p.x = lerpf(p.x, clampf(p.x, -0.78, 0.78), inside)
+		p.z = lerpf(p.z, clampf(p.z, 0.32, 1.46), inside)
+		_vertices[i] = p - base
 func mesh() -> ArrayMesh:
 	var result := ArrayMesh.new()
 	if _vertices.is_empty():return result
