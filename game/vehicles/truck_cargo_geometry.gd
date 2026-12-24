@@ -127,7 +127,7 @@ func _load_bunches(truck) -> void:
 		var half_pair: float = [0.61, 0.28, 0.64][row]
 		var base := Vector3(side * half_pair, 1.18, 0.46 + row * 0.42)
 		# Tilt the bunches into one another, with layered hands filling the box.
-		var crown := Vector3(side * [0.10, 0.04, 0.13][row], [1.16, 1.12, 0.88][row] + 0.035 * side, 0.02 * side)
+		var crown := Vector3(side * [0.10, 0.04, 0.13][row], [1.11, 1.10, 0.88][row] + 0.035 * side, 0.02 * side)
 		var hand_axis := Vector3(-side * 0.62, 0, 0.78).normalized() if row == 0 else Vector3(-side, 0, -0.14).normalized()
 		if row == 1:
 			hand_axis = Vector3(-side * 0.85, 0, -0.50 if side > 0 else 0.50).normalized()
@@ -143,9 +143,9 @@ func _load_bunches(truck) -> void:
 func _hand(bunch: Builder, base: Vector3, crown: Vector3, axis: Vector3, slot: int) -> void:
 	# A cut stalk with two hands of separate bowed fruit. Each banana hangs
 	# from the top, curves downward and turns up at its narrow end.
-	var stalk_tip := crown - axis * 0.035 + Vector3.UP * 0.018
-	bunch.rod(crown + Vector3.DOWN * 0.065, stalk_tip, 0.039, Color("#65752d"), 8)
-	bunch.rod(stalk_tip, stalk_tip + (stalk_tip - crown).normalized() * 0.015, 0.045, CUT, 8)
+	var stalk_tip := crown - axis * 0.023 + Vector3.UP * 0.008
+	bunch.rod(crown + Vector3.DOWN * 0.042, stalk_tip, 0.039, Color("#65752d"), 8)
+	bunch.rod(stalk_tip, stalk_tip + (stalk_tip - crown).normalized() * 0.009, 0.040, CUT, 8)
 	for tier: int in range(3):
 		var count := 6 if tier == 0 else 5
 		var stem: Vector3 = crown - Vector3.UP * [0.0, 0.06, 0.36][tier] + axis * [0.0, -0.08, 0.08][tier]

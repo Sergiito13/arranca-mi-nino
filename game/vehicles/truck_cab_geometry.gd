@@ -8,6 +8,7 @@ const EDGE := Color("#d7d4cb")
 const FOLD := Color("#767779")
 const SEAL := Color("#1b2024")
 const RUBBER := Color("#232529")
+const GROOVE_COLOR := Color("#232323")
 const SLATE := Color("#343c44")
 const BRIGHT := Color("#b2b5b1")
 const AMBER := Color("#df8026")
@@ -180,8 +181,8 @@ func _door(side: int) -> void:
 	var lining := _panel(arch, side, -0.330)
 	var inner_arch := PackedVector2Array()
 	for point: Vector2 in arch:
-		inner_arch.append(Vector2(FENDER_Z, AXLE) + (point - Vector2(FENDER_Z, AXLE)) * 0.965)
-	_trim.strip(_panel(inner_arch, side, 0.018), _panel(arch, side, 0.019), normal, RUBBER, false)
+		inner_arch.append(Vector2(FENDER_Z, AXLE) + (point - Vector2(FENDER_Z, AXLE)) * 0.84)
+	_trim.strip(_panel(inner_arch, side, -0.035), _panel(arch, side, 0.019), normal, GROOVE_COLOR, false)
 	_paint.strip(a, b, normal, Color("#b1aa9c"), false)
 	_trim.strip(_panel(arch, side, 0.016), _panel(arch, side, -0.02), normal, RUBBER, false)
 	_paint.strip(b, c, normal + Vector3.UP, WHITE, false)
@@ -200,6 +201,15 @@ func _door(side: int) -> void:
 		var lower_b := edge[i+1]
 		var panel := _panel([lower_a, lower_b, Vector2(lower_b.x, BELT), Vector2(lower_a.x, BELT)], side)
 		_paint.face(panel, WHITE, normal)
+	# Close the beam-to-cab return: the bumper and the wheel opening are
+	# part of the same lower side pressing, not two disconnected shells.
+	_paint.face(_panel([Vector2(-1.47, 0.585), Vector2(f, 0.585),
+		Vector2(fold[0].x, 0.585), Vector2(fold[0].x, AXLE),
+		Vector2(-1.47, 0.395)], side, -0.004), WHITE, normal)
+	_paint.face(_panel([Vector2(-1.46, 0.56), Vector2(fold[0].x, 0.56),
+		Vector2(fold[0].x, 0.73), Vector2(-1.46, 0.73)], side, -0.025), WHITE, normal)
+	# Inner splash panel hides the body seam behind the tyre from oblique views.
+	_trim.box(Vector3(side * 0.62, 0.56, -1.13), Vector3(0.20, 0.40, 0.55), RUBBER)
 	_trim.bevel_box(Vector3(0.760*side, 0.625, -0.077), Vector3(0.28, 0.35, 0.23), 0.025, Color("#353430"))
 	_steel.bevel_box(Vector3(0.807*side, 0.398, -0.085), Vector3(0.265, 0.082, 0.24), 0.018, FOLD)
 	for i: int in range(4):
@@ -295,7 +305,8 @@ func _fascia() -> void:
 			Vector2(0.797*side, 0.815)], 0, 0.004, FOLD)
 		_trim.rod(Vector3(0.799*side, 0.847, -1.551), Vector3(0.889*side, 0.847, -1.508), 0.004, FOLD)
 		_trim.rod(Vector3(0.889*side, 0.847, -1.508), Vector3(0.933*side, 0.847, -1.420), 0.004, FOLD)
-	# Body-coloured bumper with rolled corners, a shadow gap and blank plate.
+	# Body-coloured bumper with rolled corners, a narrow seam and blank plate.
+	_paint.bevel_box(Vector3(0, 0.548, -1.466), Vector3(1.82, 0.126, 0.148), 0.015, WHITE)
 	_trim.bevel_box(Vector3(0, 0.586, -1.504), Vector3(1.821, 0.04, 0.115), 0.015, SEAL)
 	_paint.bevel_box(Vector3(0, 0.464, -1.495), Vector3(1.90, 0.228, 0.176), 0.035, WHITE)
 	_paint.bevel_box(Vector3(0, 0.454, -1.589), Vector3(0.492, 0.151, 0.022), 0.005, EDGE)
