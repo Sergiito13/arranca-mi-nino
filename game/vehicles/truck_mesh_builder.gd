@@ -37,7 +37,7 @@ func box(center: Vector3,size: Vector3,color: Color) -> void:
 	quad(a+up,b+up,c+up,d+up,color.lightened(0.035),Vector3.UP)
 	quad(a,d,c,b,color.darkened(0.11),Vector3.DOWN)
 
-func tube(points: PackedVector3Array,radii: PackedFloat32Array,color: Color,segments: int=8) -> void:
+func tube(points: PackedVector3Array,radii: PackedFloat32Array,color: Color,segments: int=8, cap_ends: bool=true) -> void:
 	if points.size()<2 or radii.size()!=points.size():return
 	var rings: Array[PackedVector3Array]=[]
 	for i: int in range(points.size()):
@@ -56,6 +56,7 @@ func tube(points: PackedVector3Array,radii: PackedFloat32Array,color: Color,segm
 			var a: Vector3=rings[i][j];var b: Vector3=rings[i][k]
 			var c: Vector3=rings[i+1][k];var d: Vector3=rings[i+1][j]
 			quad(a,b,c,d,color.lightened(float(j%3)*0.024),(a+b)*0.5-points[i])
+	if not cap_ends: return
 	for j: int in range(segments):
 		var k: int=(j+1)%segments
 		tri(rings[0][j],rings[0][k],points[0],color,points[0]-points[1])

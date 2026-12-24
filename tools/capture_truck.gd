@@ -38,8 +38,8 @@ func _run() -> void:
 	var pose: Transform3D=truck.vehicle_transform()
 	var forward: Vector3=-pose.basis.z
 	var right: Vector3=pose.basis.x
-	var target: Vector3=pose.origin+Vector3.UP*1.35
-	var angles: Array[Vector3]=[forward*6.0-right*0.42+Vector3.UP*2.6,right*6.25+Vector3.UP*2.7,-forward*6.0-right*0.48+Vector3.UP*2.6,forward*4.8+right*4.1+Vector3.UP*2.7]
+	var target: Vector3=pose.origin+Vector3.UP*1.20
+	var angles: Array[Vector3]=[forward*5.7-right*0.32+Vector3.UP*2.35,right*6.0+Vector3.UP*2.35,-forward*5.7-right*0.32+Vector3.UP*2.4,forward*4.6+right*4.15+Vector3.UP*2.7]
 	var names: Array[String]=["truck-front","truck-side","truck-rear","truck-three-quarter"]
 	var space: PhysicsDirectSpaceState3D=truck.get_world_3d().direct_space_state
 	for i: int in [2] if _rear_only else range(angles.size()):

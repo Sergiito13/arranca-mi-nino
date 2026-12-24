@@ -143,14 +143,24 @@ fragmento del archivo de encendido/apagado y la bocina se reproduce por
 demandas discretas. Las pruebas sin pantalla verifican la lógica y la carga
 de recursos y dejan la reproducción audible para la sesión normal.
 
-## Camioneta chibi (propuesta visual)
+## Camioneta chibi (hoja de modelo)
 
-El modelo generativo representa una cabina sobredimensionada, caja de madera
-corta y ruedas de juguete (radio visual 0,59 m, batalla visual 1,60 m).
-El casco convexo se adapta a la silueta (3,52 m de largo; 1,86 m de ancho;
-2,55 m de altura desde el suelo), sin modificar masa, fuerza, velocidad,
-gravedad, pérdida de carga ni cálculo de daño. La prueba de barrera compara
+Geometría procedural en metros de juego, según la hoja de modelo de Sergio:
+
+- Longitud total de la carrocería: 3,20 m (cabina 1,70 m, separación 0,10 m,
+  caja 1,40 m). Anchura 1,90 m sin espejos ni herrajes salientes.
+- Cabina 2,20 m hasta el techo y caja 1,90 m hasta el borde superior.
+  Los tablones miden 0,70 m de alto; la carga puede superar el techo.
+- Parabrisas 1,50 × 0,90 m en proyección frontal. Batalla 1,90 m.
+- Cuatro ruedas de 0,85 m de diámetro y 0,35 m de ancho, con llantas
+  independientes, rueda orientable delante y 0,35 m de altura libre del
+  bastidor visible. El casco de contacto llega al plano de rodadura, como
+  requiere CharacterBody3D; no representa la altura libre visual.
+- El casco convexo adapta su envolvente a las cotas sin modificar las
+  fuerzas, las relaciones de aceleración, la masa, el HUD o el audio.
+
+Las 37 comprobaciones de tests/truck_dimensions_smoke.gd miden mallas,
+anclajes y el casco real, con tolerancia de 5 mm. La prueba de barrera compara
 la nariz del casco con el contacto real, no una posición central fija.
-La cobertura del Time obtiene el volumen conservador de sus puntos actuales.
-Los seis lotes de plátanos mantienen sus slots y señales.
-Las vistas de revisión se generan con tools/capture_truck.gd.
+Los seis lotes de plátanos mantienen sus slots y señales. Las vistas de
+revisión se generan con tools/capture_truck.gd.

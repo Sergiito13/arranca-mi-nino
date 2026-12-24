@@ -27,7 +27,7 @@ void fragment() {
 	vec3 p = cab_position;
 	float patches = mottling(p * vec3(8.0, 12.0, 8.0));
 	float grit = mottling(p * vec3(31.0, 40.0, 31.0));
-	float arch = 1.0 - smoothstep(0.60, 0.84, length(p.yz - vec2(0.59, -0.81)));
+	float arch = 1.0 - smoothstep(0.43, 0.64, length(p.yz - vec2(0.425, -0.95)));
 	float bumper = 1.0 - smoothstep(0.64, 0.72, p.y);
 	float lower = 1.0 - smoothstep(0.58, 1.33, p.y);
 	float edge = max(arch, bumper * smoothstep(0.28, 0.72, abs(p.x)));
@@ -35,13 +35,13 @@ void fragment() {
 
 	// Broad, few-colour chips with a narrow ochre edge and exposed steel.
 	float wear = patches * 0.58 + grit * 0.42 + edge * 0.10 + lower * 0.05;
-	float zone = max(1.0 - smoothstep(1.02, 1.23, p.y), smoothstep(2.40, 2.55, p.y) * 0.48);
+	float zone = max(1.0 - smoothstep(1.02, 1.23, p.y), smoothstep(2.05, 2.20, p.y) * 0.48);
 	float aa = max(0.012, fwidth(wear) * 0.53);
 	float chip = zone * smoothstep(0.75-aa, 0.75+aa, wear);
 	float core = zone * smoothstep(0.81-aa, 0.81+aa, wear);
 	vec3 paint = mix(COLOR.rgb * 0.75, vec3(0.47, 0.37, 0.27), dust);
-	paint = mix(paint, vec3(0.38, 0.24, 0.16), chip * 0.55);
-	ALBEDO = mix(paint, vec3(0.28, 0.22, 0.18), core * 0.60);
+	paint = mix(paint, vec3(0.38, 0.24, 0.16), chip * 0.35);
+	ALBEDO = mix(paint, vec3(0.28, 0.22, 0.18), core * 0.38);
 	ROUGHNESS = 0.73 + 0.22 * dust;
 	SPECULAR = 0.22;
 }
