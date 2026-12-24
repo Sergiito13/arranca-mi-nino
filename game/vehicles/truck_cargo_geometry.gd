@@ -109,79 +109,101 @@ func _tailgate_hardware(side: int) -> void:
 
 
 func _load_bunches(truck) -> void:
-	# Two columns of hands. The middle pair sits higher and points across
-	# the bed. The ends lean in fore/aft so the load reads from both sides.
+	# Six detachable clusters, irregularly staggered like the model sheet.
 	for slot: int in range(CargoLoad.CAPACITY):
 		var row := int(slot / 2.0)
-		var side := -1 if slot % 2 == 0 else 1
-		var forward := float(1 - row)
-		var base := Vector3(0.415 * side, 1.53, 0.90 - forward * 0.405)
-		var height: float = [2.31, 2.46, 2.33][row] + 0.035 * side
-		var crown := Vector3(0.211 * side, height - base.y - 0.05, -forward * 0.052)
-		var reach := Vector3(-0.50 * side, -0.40, forward * 0.19)
+		var side := -1.0 if slot % 2 == 0 else 1.0
+		var base := Vector3(side * 0.41, 1.53, 0.48 + row * 0.42)
+		var crown := Vector3(side * [0.10, 0.14, 0.10][row], [0.83, 0.99, 0.80][row] + 0.035 * side, 0.02 * side)
+		var hand_axis := Vector3(-side, 0, (1.0 - row) * 0.45).normalized()
 		if row == 1:
-			crown.x = -side * 0.24
-			reach = Vector3(0.39 * side, -0.29, 0.22 * side)
+			hand_axis = Vector3(-side * 0.95, 0, 0.42 if side > 0 else -0.42).normalized()
 		var bunch := Builder.new()
-		_hand(bunch, crown, reach, slot)
-		var fruit: MeshInstance3D = truck._emit(bunch, "Bunch%d" % slot, truck._sprung, 0.71)
+		_hand(bunch, base, crown, hand_axis, slot)
+		var fruit: MeshInstance3D = truck._emit(bunch, "Bunch%d" % slot, truck._sprung, 0.77)
 		fruit.position = base
 		truck._bunches.append(fruit)
 
 
-func _hand(bunch: Builder, crown: Vector3, reach: Vector3, slot: int) -> void:
-	var axis := reach.normalized()
-	var across := axis.cross(Vector3.UP).normalized()
-	var around := across.cross(axis)
-	var stump := crown - axis * 0.067
-	bunch.rod(crown + axis * 0.053, stump, 0.055, Color("#6a7726"), 7)
-	bunch.rod(stump, stump - axis * 0.012, 0.058, CUT, 7)
-	# A full hand has a curved outer layer and a smaller nested layer.
-	# Vary the stem orientation between slots rather than mirroring a flower.
-	for i: int in range(12):
-		var inner := i >= 8
-		var theta := TAU * float(i - 8 if inner else i) / (4.0 if inner else 8.0) + slot * 0.71
-		var radial := across * cos(theta) + around * sin(theta)
-		var bend := _rng.randf_range(0.205, 0.25) if not inner else 0.103
-		var length := _rng.randf_range(0.85, 1.07) if not inner else 0.79
-		var gold := slot == 5 and i == 4
-		var peel := RIPE if gold else PEEL.lerp(Color("#9db83c"), _rng.randf_range(0.10, 0.85))
-		_finger(bunch, crown, reach * length, radial, bend, peel)
+func _hand(bunch: Builder, base: Vector3, crown: Vector3, axis: Vector3, slot: int) -> void:
+	# A cut stalk with two hands of separate bowed fruit. Each banana hangs
+	# from the top, curves downward and turns up at its narrow end.
+	var stalk_tip := crown - axis * 0.048 + Vector3.UP * 0.046
+	bunch.rod(crown + Vector3.DOWN * 0.54, stalk_tip, 0.039, Color("#65752d"), 8)
+	bunch.rod(stalk_tip, stalk_tip + (stalk_tip - crown).normalized() * 0.015, 0.045, CUT, 8)
+	for tier: int in range(5):
+		var count := 6 if tier < 2 else 5
+		var stem := crown - Vector3.UP * (0.08 * tier) + axis * (0.035 * tier)
+		for i: int in range(count):
+			var fan := lerpf(-1.0, 1.0, float(i) / float(count - 1))
+			var origin := stem + axis.cross(Vector3.UP) * fan * 0.080 + Vector3.UP * fan * 0.045
+			var angle := fan * 0.56 + (0.28 if tier else -0.18)
+			var direction := axis.rotated(Vector3.UP, angle)
+			if tier >= 2:
+				direction = -axis.rotated(Vector3.UP, fan * 1.2 + 0.40 + 0.8 * (tier-2))
+				origin = crown - Vector3.UP * (0.13 + 0.19 * (tier-2)) + axis.cross(Vector3.UP) * fan * 0.06
+			var reach := lerpf(0.44, 0.62, float(i) / float(count - 1)) * _rng.randf_range(0.96, 1.04)
+			if tier >= 2:
+				reach *= 0.73 if tier == 2 else 0.85
+			# Keep the fruit above and within the boards even in the outer slots.
+			var world_origin := base + origin
+			var edge := world_origin + direction * reach
+			var max_x := 0.715 if tier > 2 else 0.84
+			var min_z := 0.38 if tier > 2 else 0.27
+			var max_z := 1.42 if tier > 2 else 1.52
+			if absf(edge.x) > max_x:
+				reach *= maxf(0.38, (max_x - absf(world_origin.x)) / maxf(0.01, absf(edge.x - world_origin.x)))
+			if edge.z < min_z or edge.z > max_z:
+				var available := max_z - world_origin.z if direction.z > 0.0 else world_origin.z - min_z
+				reach = minf(reach, maxf(0.18, available / maxf(0.01, absf(direction.z))))
+			var peel := Color("#42751d").lerp(Color("#89ab2f"), _rng.randf_range(0.30, 0.94))
+			if slot == 4 and tier == 1 and i == 2:
+				peel = Color("#c1b13b")
+			_finger(bunch, origin, direction, reach, peel, tier, i, count)
 
-# Sweep a six-sided section around a bowed spine. Keeping the same binormal
-# from cut to tip avoids twisting the coloured ridges at the steepest turn.
-func _finger(bunch: Builder, crown: Vector3, reach: Vector3, radial: Vector3, bend: float, peel: Color) -> void:
-	const DISTANCE := [0.0, 0.14, 0.35, 0.60, 0.85, 0.97, 1.0]
-	const CURVE := [0.18, 0.40, 0.81, 1.0, 0.93, 0.74, 0.67]
-	const WIDTH := [0.025, 0.046, 0.072, 0.085, 0.073, 0.040, 0.014]
+
+func _finger(bunch: Builder, origin: Vector3, direction: Vector3, reach: float, peel: Color, tier: int, index: int, count: int) -> void:
+	const DISTANCE := [0.025, 0.13, 0.30, 0.52, 0.73, 0.90, 1.0]
+	const DROP := [0.0, 0.39, 0.82, 1.0, 1.02, 0.97, 0.91]
+	const WIDTH := [0.022, 0.045, 0.082, 0.103, 0.093, 0.054, 0.017]
+	const SIDES := 10
 	var spine := PackedVector3Array()
+	var sag := lerpf(0.16, 0.29, float(index) / float(count-1)) + 0.017 * tier
+	if tier >= 2:
+		sag = lerpf(0.13, 0.24, float(index) / float(count-1))
 	for i: int in range(DISTANCE.size()):
-		spine.append(crown + reach * DISTANCE[i] + radial * bend * CURVE[i])
-	var lateral := reach.cross(radial).normalized()
+		spine.append(origin + direction * reach * DISTANCE[i] - Vector3.UP * sag * DROP[i])
+	var lateral := Vector3.UP.cross(direction).normalized()
 	var previous := PackedVector3Array()
-	var thickness := _rng.randf_range(0.95, 1.05) if bend > 0.1 else 0.82
+	var previous_normals := PackedVector3Array()
+	var thickness := _rng.randf_range(0.93, 1.09) * (0.93 if tier >= 2 else 1.0)
 	for i: int in range(spine.size()):
 		var low := maxi(0, i - 1)
 		var high := mini(spine.size() - 1, i + 1)
 		var tangent := (spine[high] - spine[low]).normalized()
-		var outward := lateral.cross(tangent)
+		var outward := lateral.cross(tangent).normalized()
 		var ring := PackedVector3Array()
-		for j: int in range(6):
-			var angle := TAU * (j - 0.5) / 6.0
+		var normals := PackedVector3Array()
+		for j: int in range(SIDES):
+			var angle := TAU * (j - 0.5) / SIDES
 			var normal := outward * cos(angle) + lateral * sin(angle)
 			ring.append(spine[i] + normal * WIDTH[i] * thickness)
+			normals.append(normal)
 		if i > 0:
-			for j: int in range(6):
-				var k := (j + 1) % 6
-				var shade := peel.darkened(0.19 if j in [2, 3, 4] else 0.04)
-				if j == 0:
-					shade = peel.lerp(Color("#d4de66"), 0.35)
-				if i == 1 or i == 6:
-					shade = shade.darkened(0.23)
-				var outside := (ring[j] + ring[k]) * 0.5 - spine[i]
-				bunch.quad(previous[j], previous[k], ring[k], ring[j], shade, outside)
+			for j: int in range(SIDES):
+				var k := (j + 1) % SIDES
+				var shade := peel.darkened(0.16 if j in [4, 5, 6, 7] else 0.01)
+				if j in [0, 1]:
+					shade = peel.lerp(Color("#a6c34c"), 0.28)
+				if i == 1:
+					shade = shade.darkened(0.18)
+				if i == 6:
+					shade = shade.darkened(0.12)
+				bunch.curved_quad(previous[j], previous[k], ring[k], ring[j], previous_normals[j], previous_normals[k], normals[k], normals[j], shade)
 		previous = ring
+		previous_normals = normals
 	bunch.face(previous, TIP, spine[-1] - spine[-2])
+
 
 
 func _tie_down(truck) -> void:

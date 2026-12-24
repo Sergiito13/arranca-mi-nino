@@ -23,6 +23,35 @@ func face(points: PackedVector3Array,color: Color,outward: Vector3) -> void:
 func quad(a: Vector3,b: Vector3,c: Vector3,d: Vector3,color: Color,outward: Vector3) -> void:
 	tri(a,b,c,color,outward);tri(a,c,d,color,outward)
 
+# Rounded normals for curved produce while preserving the low-poly outline.
+# Other vehicle geometry keeps the existing flat faces.
+func curved_quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3,
+		na: Vector3, nb: Vector3, nc: Vector3, nd: Vector3, color: Color) -> void:
+	_curved_triangle(a, b, c, na, nb, nc, color)
+	_curved_triangle(a, c, d, na, nc, nd, color)
+
+func _curved_triangle(a: Vector3, b: Vector3, c: Vector3,
+		na: Vector3, nb: Vector3, nc: Vector3, color: Color) -> void:
+	var face_normal := (c - a).cross(b - a)
+	if face_normal.length_squared() < 0.00000001:
+		return
+	if face_normal.dot(na + nb + nc) < 0.0:
+		var temporary := b
+		b = c
+		c = temporary
+		var temporary_normal := nb
+		nb = nc
+		nc = temporary_normal
+		face_normal = -face_normal
+	face_normal = face_normal.normalized()
+	_vertices.append_array([a, b, c])
+	_normals.append_array([
+		face_normal.lerp(na.normalized(), 0.68).normalized(),
+		face_normal.lerp(nb.normalized(), 0.68).normalized(),
+		face_normal.lerp(nc.normalized(), 0.68).normalized()])
+	_colors.append_array([color, color, color])
+
+
 func box(center: Vector3,size: Vector3,color: Color) -> void:
 	var h: Vector3=size/2.0
 	var a: Vector3=center+Vector3(-h.x,-h.y,-h.z)

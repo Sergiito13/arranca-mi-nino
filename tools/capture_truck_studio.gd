@@ -1,0 +1,69 @@
+extends SceneTree
+## Inspect the exact game vehicle under neutral lighting. No new asset,
+## no map or game state changes. Gameplay comparisons use capture_truck.gd.
+var _output := "user://"
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--output="):
+			_output = argument.trim_prefix("--output=")
+	var stage := Node3D.new()
+	root.add_child(stage)
+	var world := WorldEnvironment.new()
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_COLOR
+	environment.background_color = Color("#e6e5e2")
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color("#f5f4ed")
+	environment.ambient_light_energy = 0.62
+	world.environment = environment
+	stage.add_child(world)
+	var floor_mesh := PlaneMesh.new()
+	floor_mesh.size = Vector2(60, 60)
+	var floor_instance := MeshInstance3D.new()
+	floor_instance.mesh = floor_mesh
+	var floor_material := StandardMaterial3D.new()
+	floor_material.albedo_color = Color("#deddd8")
+	floor_material.roughness = 0.95
+	floor_instance.material_override = floor_material
+	stage.add_child(floor_instance)
+	var key := DirectionalLight3D.new()
+	key.rotation_degrees = Vector3(-52, -38, 0)
+	key.light_color = Color("#fff9f0")
+	key.light_energy = 0.94
+	key.shadow_enabled = true
+	stage.add_child(key)
+	var fill := DirectionalLight3D.new()
+	fill.rotation_degrees = Vector3(-42, 138, 0)
+	fill.light_color = Color("#e7f2ff")
+	fill.light_energy = 0.28
+	stage.add_child(fill)
+	var truck: VehicleDrive = preload("res://game/vehicles/white_truck.tscn").instantiate()
+	stage.add_child(truck)
+	truck.set_physics_process(false)
+	var visual: Node3D = truck.body.get_node("Visual")
+	visual.set_physics_process(false)
+	visual.get_node("RoadContactShadow").follow_ground(visual.get("_hubs"), 0.425, true)
+	var camera := Camera3D.new()
+	stage.add_child(camera)
+	camera.current = true
+	var target := Vector3(0, 1.30, 0)
+	var positions: Array[Vector3] = [Vector3(0,1.30,-5.7),Vector3(-6,1.33,0),Vector3(0,1.32,5.7),Vector3(-5.4,2.1,-5.8)]
+	var labels: Array[String] = ["truck-front", "truck-side", "truck-rear", "truck-three-quarter"]
+	for i: int in range(positions.size()):
+		camera.position = positions[i]
+		camera.look_at(target, Vector3.UP)
+		camera.set_orthogonal(3.30, 0.1, 150.0)
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var frame := root.get_texture().get_image()
+		if frame.save_png(_output.path_join(labels[i] + ".png")) != OK:
+			quit(1)
+			return
+		print("Studio inspection, actual game asset: ", labels[i])
+	stage.queue_free()
+	await process_frame
+	quit(0)

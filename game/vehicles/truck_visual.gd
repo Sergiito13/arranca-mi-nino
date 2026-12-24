@@ -5,11 +5,13 @@ const Builder = preload("res://game/vehicles/truck_mesh_builder.gd")
 const Gear = preload("res://game/vehicles/truck_running_gear.gd")
 const Cab = preload("res://game/vehicles/truck_cab_geometry.gd")
 const Cargo = preload("res://game/vehicles/truck_cargo_geometry.gd")
+const ContactShadow = preload("res://game/vehicles/truck_contact_shadow.gd")
 const FRONT_AXLE: float = Gear.FRONT
 const REAR_AXLE: float = Gear.REAR
 const TYRE_RADIUS: float = Gear.RADIUS
 const HALF_TRACK: float = Gear.TRACK_CENTER
 var _gear := Gear.new()
+var _road_shadow := ContactShadow.new()
 const MAX_FALLEN: int = 3
 const FALLEN_LIFETIME: float = 6.0
 const CargoLoad = preload("res://game/vehicles/cargo_load.gd")
@@ -40,6 +42,9 @@ func _ready() -> void:
 		_drive.cargo.lost.connect(_drop_bunch)
 		_drive.cargo.restored.connect(_reset_suspension)
 	_gear.build(self)
+	_road_shadow.name = "RoadContactShadow"
+	add_child(_road_shadow)
+	_road_shadow.build()
 	Cab.new().build(self)
 	Cargo.new().build(self)
 	_emit(_trim, "RubberAndTrim", _sprung, 0.86)
@@ -127,6 +132,7 @@ func _align_to_road(delta: float) -> void:
 			var foot: Vector3 = transform * Vector3(hub.position.x, 0, hub.position.z)
 			travel = clampf((_heights[i] - foot.y) / basis.y.y, -0.095, 0.06)
 		hub.position.y = lerpf(hub.position.y, TYRE_RADIUS + travel, 1.0 - exp(-32.0 * delta))
+	_road_shadow.follow_ground(_hubs, TYRE_RADIUS, complete)
 
 func _update_suspension(delta: float) -> void:
 	var cfg: VehicleConfig = _drive.config
@@ -209,6 +215,7 @@ func _reset_suspension() -> void:
 	_lean = Vector2.ZERO
 	_lean_velocity = Vector2.ZERO
 	transform = Transform3D.IDENTITY
+	_road_shadow.hide()
 	_sprung.transform = Transform3D.IDENTITY
 	for fruit: MeshInstance3D in _bunches:
 		fruit.rotation = Vector3.ZERO

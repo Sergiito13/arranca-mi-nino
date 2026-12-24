@@ -2,8 +2,8 @@ extends RefCounted
 ## The cab is a hollow shell. Separate reveals return into the window openings
 ## so there is no painted panel behind the glass or coincident door skin.
 const Builder = preload("res://game/vehicles/truck_mesh_builder.gd")
-const WHITE := Color("#ebeff2")
-const EDGE := Color("#cfd6d9")
+const WHITE := Color("#eeece3")
+const EDGE := Color("#d7d4cb")
 const FOLD := Color("#767779")
 const SEAL := Color("#1b2024")
 const RUBBER := Color("#232529")
@@ -49,7 +49,7 @@ func build(truck) -> void:
 		window.material_override = glass
 		window.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	truck._emit(_interior, "CabInterior", truck._sprung, 0.85)
-	truck._lamp_material(_lamps, "Headlamps", Color("#ffeac4"), 0.05)
+	truck._lamp_material(_lamps, "Headlamps", Color("#ffeac4"), 0.0)
 	truck._brake_light = truck._lamp_material(_stops, "BrakeLamps", Color("#ff2912"), 0.0)
 	truck._reverse_light = truck._lamp_material(_reverse, "ReverseLamps", Color("#fff5d8"), 0.0)
 
@@ -173,7 +173,12 @@ func _door(side: int) -> void:
 	var b := _panel(lip, side, 0.018)
 	var c := _panel(fold, side)
 	var lining := _panel(arch, side, -0.330)
+	var inner_arch := PackedVector2Array()
+	for point: Vector2 in arch:
+		inner_arch.append(Vector2(FENDER_Z, AXLE) + (point - Vector2(FENDER_Z, AXLE)).normalized() * 0.438)
+	_trim.strip(_panel(inner_arch, side, 0.018), _panel(arch, side, 0.019), normal, RUBBER, false)
 	_paint.strip(a, b, normal, EDGE, false)
+	_trim.strip(_panel(arch, side, 0.016), _panel(arch, side, -0.02), normal, RUBBER, false)
 	_paint.strip(b, c, normal + Vector3.UP, WHITE, false)
 	for i: int in range(a.size()-1):
 		_trim.quad(a[i], a[i+1], lining[i+1], lining[i], RUBBER, Vector3(0, AXLE, FENDER_Z)-a[i])
@@ -192,7 +197,7 @@ func _door(side: int) -> void:
 		var lower_b := edge[i+1]
 		var panel := _panel([lower_a, lower_b, Vector2(lower_b.x, BELT), Vector2(lower_a.x, BELT)], side)
 		_paint.face(panel, WHITE, normal)
-	_trim.bevel_box(Vector3(0.760*side, 0.625, -0.168), Vector3(0.28, 0.35, 0.412), 0.025, SLATE)
+	_trim.bevel_box(Vector3(0.760*side, 0.625, -0.168), Vector3(0.28, 0.35, 0.412), 0.025, Color("#353430"))
 	_steel.bevel_box(Vector3(0.807*side, 0.398, -0.178), Vector3(0.265, 0.082, 0.422), 0.018, FOLD)
 	for i: int in range(4):
 		_trim.box(Vector3((0.79+0.04*i)*side, 0.446, -0.178), Vector3(0.022, 0.014, 0.39), RUBBER)
@@ -300,14 +305,14 @@ func _lighting(side: int) -> void:
 	# Glass flutes, reflector and amber corner lens wrap around the front corner.
 	var x := side * 0.639
 	_recess(x, 0.716, 0.297, 0.177, -0.006, -1.555, FOLD, SLATE, _steel)
-	_lamps.bevel_box(Vector3(x, 0.715, -1.563), Vector3(0.257, 0.141, 0.018), 0.008, Color("#b0babd"))
+	_lamps.bevel_box(Vector3(x, 0.715, -1.563), Vector3(0.257, 0.141, 0.018), 0.008, Color("#9fa9aa"))
 	for i: int in range(11):
 		var y := 0.714 + 0.005*cos(float(i))
-		_lamps.box(Vector3(x+0.021*(i-5), y, -1.573), Vector3(0.007, 0.113, 0.002), Color("#bbc4c5"))
-	_lamps.box(Vector3(x, 0.689, -1.575), Vector3(0.237, 0.012, 0.003), Color("#d0d5d0"))
+		_lamps.box(Vector3(x+0.021*(i-5), y, -1.573), Vector3(0.007, 0.113, 0.002), Color("#aeb7b6"))
+	_lamps.box(Vector3(x, 0.689, -1.575), Vector3(0.237, 0.012, 0.003), Color("#c3c9c4"))
 	_steel.bevel_box(Vector3(side*0.860, 0.714, -1.482), Vector3(0.136, 0.183, 0.119), 0.025, BRIGHT)
-	_lamps.bevel_box(Vector3(side*0.859, 0.742, -1.503), Vector3(0.152, 0.112, 0.106), 0.022, AMBER)
-	_lamps.bevel_box(Vector3(side*0.916, 0.742, -1.446), Vector3(0.040, 0.098, 0.103), 0.013, AMBER)
+	_lamps.bevel_box(Vector3(side*0.859, 0.742, -1.526), Vector3(0.152, 0.112, 0.086), 0.022, AMBER)
+	_lamps.bevel_box(Vector3(side*0.916, 0.742, -1.446), Vector3(0.028, 0.098, 0.083), 0.013, AMBER)
 	# Individual rear lamp housings hang below the wooden tailgate.
 	_trim.bevel_box(Vector3(side*0.728, 1.002, 1.546), Vector3(0.346, 0.190, 0.075), 0.015, SEAL)
 	_steel.bevel_box(Vector3(side*0.728, 0.906, 1.546), Vector3(0.363, 0.032, 0.101), 0.009, FOLD)

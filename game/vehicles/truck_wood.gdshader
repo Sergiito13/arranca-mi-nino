@@ -46,6 +46,7 @@ void fragment() {
 	float grain = 0.84 + 0.14 * swirl + 0.18 * bands + aa * (pores - 0.5) * 0.38;
 	grain -= 0.28 * knot_weight * (1.0 - smoothstep(0.025, 0.067, d));
 	ALBEDO = COLOR.rgb * grain;
+	EMISSION = COLOR.rgb * grain * 0.085;
 	ROUGHNESS = 0.77 + 0.14 * bands + 0.07 * (pores - 0.5) * aa;
 	SPECULAR = 0.20;
 }

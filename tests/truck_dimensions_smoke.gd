@@ -88,6 +88,20 @@ func _run() -> void:
 	_near(hull.end.y,2.20,"collider roof")
 	var underframe: AABB=_bounds(sprung,"RubberAndTrim")
 	_near(underframe.position.y,0.35,"visible underframe clearance")
+	# Visible contact patches are attached to the measured wheel plane, not
+	# physical shapes, and disappear as soon as the support is lost.
+	var shadow: Node3D = visual.get_node("RoadContactShadow")
+	_near(float(shadow.get_child_count()), 5.0, "body + four contact patches")
+	_near(float(shadow.visible), 0.0, "uninitialized contact shadows hidden")
+	shadow.follow_ground(visual.get("_hubs"), 0.425, true)
+	_near(float(shadow.visible), 1.0, "grounded contact shadows shown")
+	for i: int in range(1, 5):
+		var patch: Node3D = shadow.get_child(i)
+		_near(patch.position.y, 0.022, "tyre contact patch follows wheel")
+	shadow.follow_ground(visual.get("_hubs"), 0.425, false)
+	_near(float(shadow.visible), 0.0, "airborne contact shadows hidden")
+	_near(float(sprung.has_node("RearRegistration")), 1.0, "registration plate")
+	_near(float(visual.get("_bunches").size()), 6.0, "six separate cargo slots")
 	# Steering changes the exposed tyre shoulder, never the rear patch or body.
 	visual.get("_gear").steer(1.0, 1.0)
 	await physics_frame
