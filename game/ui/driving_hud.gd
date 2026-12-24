@@ -18,6 +18,8 @@ extends Control
 var _drive: VehicleDrive
 var _pose_elapsed: float = 0.0
 var _geographic: bool = false
+var _loss_remaining: float = 0.0
+const LOSS_DISPLAY_SECONDS: float = 2.0
 
 func _ready() -> void:
 	set_process(false)
@@ -65,6 +67,12 @@ func _ready() -> void:
 		_dial.set_rpm(sample.preview_rpm)
 		_update_speed(float(sample.preview_speed_kmh))
 	else:
+		%VehicleValue.text = "—"
+		%VehicleBar.value = 0
+		%CargoValue.text = "—"
+		%CargoBar.value = 0
+		%WeightValue.text = "— kg"
+		%StatusExample.text = tr(GameText.HUD_STATUS_LIVE)
 		_heading.text = "—"
 		%RouteLabel.text = tr(GameText.HUD_ROUTE_SCHEMATIC)
 		%TurnIcon.hide()
@@ -90,13 +98,46 @@ func bind_map(map: MapRoot) -> void:
 func bind_drive(drive: VehicleDrive) -> void:
 	if is_instance_valid(_drive):
 		_drive.speed_changed.disconnect(_update_speed)
+		_drive.condition_changed.disconnect(_update_condition)
+		_drive.cargo.lost.disconnect(_on_cargo_lost)
+		_drive.cargo.restored.disconnect(_on_cargo_restored)
 	_drive = drive
 	_drive.speed_changed.connect(_update_speed)
+	_drive.condition_changed.connect(_update_condition)
+	_drive.cargo.lost.connect(_on_cargo_lost)
+	_drive.cargo.restored.connect(_on_cargo_restored)
 	_update_speed(_drive.speed_kmh())
+	_update_condition(_drive.condition_percent())
+	_on_cargo_restored()
 	_update_pose()
 	set_process(true)
 
+func _update_condition(percent: float) -> void:
+	%VehicleValue.text = "%d %%" % roundi(percent)
+	%VehicleBar.value = percent
+
+func _update_cargo() -> void:
+	var percent: float = _drive.cargo_percent()
+	%CargoValue.text = "%d %%" % roundi(percent)
+	%CargoBar.value = percent
+	%WeightValue.text = "%d / %d kg" % [roundi(_drive.cargo_mass_kg()), roundi(_drive.cargo_capacity_kg())]
+
+func _on_cargo_lost(_slot: int, _side: float) -> void:
+	_update_cargo()
+	%LossValue.text = "-%d kg" % roundi(_drive.config.bunch_mass_kg)
+	%LossAlert.show()
+	_loss_remaining = LOSS_DISPLAY_SECONDS
+
+func _on_cargo_restored() -> void:
+	_update_cargo()
+	%LossAlert.hide()
+	_loss_remaining = 0.0
+
 func _process(delta: float) -> void:
+	if _loss_remaining > 0.0:
+		_loss_remaining = maxf(0.0, _loss_remaining - delta)
+		if _loss_remaining == 0.0:
+			%LossAlert.hide()
 	_pose_elapsed += delta
 	if _pose_elapsed >= 0.1:
 		_pose_elapsed = 0.0

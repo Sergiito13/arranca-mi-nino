@@ -19,6 +19,12 @@ func _run() -> void:
 	truck.contact_observed.connect(func(speed: float) -> void: contacts.append(speed))
 	for tick: int in range(24):
 		await physics_frame
+	await RenderingServer.frame_post_draw
+	var departure: String = output.path_join("cargo-full.png")
+	if root.get_texture().get_image().save_png(departure) != OK:
+		quit(1)
+		return
+	print("Captured ", departure)
 	Input.action_press(&"accelerate")
 	for tick: int in range(420):
 		if tick == 165:

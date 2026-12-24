@@ -23,10 +23,13 @@ el trabajo diario son los protagonistas. Vehículos genéricos, sin marcas reale
    arrastra con el botón derecho del ratón o usa el stick derecho.
    Al soltar, la cámara vuelve suavemente.
 
-La carga pesa 34 kg por piña en este ajuste de juego. Una curva fuerte
+La carga pesa 34 kg por piña en este ajuste de juego (204 kg a plena carga). Una curva fuerte
 sostenida o un golpe frontal pueden soltar una piña. Al perder peso, la
-camioneta acelera más y frena en menos metros. El estado se reinicia con
-R y no se guarda. Los indicadores del HUD que llevan la marca «Ejemplo»
+camioneta acelera más y frena en menos metros. Los impactos fuertes deterioran
+el vehículo y reducen la potencia del motor; los roces leves no lo dañan.
+El HUD muestra el peso, la carga restante y el estado reales. R restablece
+la camioneta y la carga; este estado de prueba no se guarda.
+Los indicadores del HUD que llevan la marca «Ejemplo»
 siguen mostrando datos de muestra. Ajusta masa, agarre, suspensión y
 umbrales de pérdida en `game/vehicles/white_truck.tres`.
 

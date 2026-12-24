@@ -325,7 +325,7 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	_check(hud.get_node("%Heading").text.ends_with("°"), "Actual heading rendered from vehicle transform")
 	_check(not hud.get_node("%LossAlert").visible and not hud.get_node("%SpeedLimit").visible, "No fictional cargo loss or speed limit emitted in actual game")
 	_check(hud.get_node("%Gear").text == "—" and hud.get_node("%TempValue").text == "— °C" and hud.get_node("%RPMInfo").text == GameText.HUD_RPM_UNKNOWN, "Unsupported telemetry is unavailable rather than fabricated")
-	_check(hud.get_node("%MissionExample").text == GameText.HUD_MISSION_EXAMPLE and hud.get_node("%StatusExample").text == GameText.HUD_STATUS_EXAMPLE, "Sample mission and damage data labelled")
+	_check(hud.get_node("%MissionExample").text == GameText.HUD_MISSION_EXAMPLE and hud.get_node("%StatusExample").text == GameText.HUD_STATUS_LIVE, "Only unfinished mission data remains labelled as an example")
 	_check(hud.get_node("Metrics").scale.is_equal_approx(Vector2(0.77, 0.77)) and hud.get_node("SpeedPanel").scale.is_equal_approx(Vector2(0.77, 0.77)), "Only lower-right dashboard is compacted by 23 percent")
 	var drive: VehicleDrive = session.get_node_or_null("WhiteTruck") as VehicleDrive
 	_check(drive != null and drive.is_configured(), "Real map spawns the existing vehicle")
@@ -370,6 +370,17 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	_check(Vector2(end.x-start.x, end.z-start.z).length() > 1.0, "Vehicle moves under input in real scene")
 	drive.reset_to(map.player_start().global_transform)
 	_check(drive.vehicle_transform().origin.is_equal_approx(spawn), "Real map reset uses declared spawn")
+	_check(hud.get_node("%VehicleValue").text == "100 %" and hud.get_node("%CargoValue").text == "100 %", "Live HUD starts at full vehicle and cargo condition")
+	_check(hud.get_node("%WeightValue").text == "204 / 204 kg", "Live payload uses configured bunch mass and capacity")
+	drive.cargo.advance(1.0, drive.config, 0.0, 12.0)
+	_check(hud.get_node("%CargoValue").text == "83 %" and hud.get_node("%WeightValue").text == "170 / 204 kg", "Actual lost bunch updates percent and weight")
+	_check(hud.get_node("%LossAlert").visible and hud.get_node("%LossValue").text == "-34 kg", "Real loss reveals the warning")
+	drive._record_impact(12.0)
+	_check(hud.get_node("%VehicleValue").text == "85 %" and is_equal_approx(hud.get_node("%VehicleBar").value, 85.0), "Vehicle condition signal updates HUD")
+	hud._process(2.1)
+	_check(not hud.get_node("%LossAlert").visible, "Loss warning expires without changing cargo")
+	drive.reset_to(map.player_start().global_transform)
+	_check(hud.get_node("%VehicleValue").text == "100 %" and hud.get_node("%WeightValue").text == "204 / 204 kg" and not hud.get_node("%LossAlert").visible, "Reset restores condition and load HUD")
 func _test_map() -> void:
 	var scene: PackedScene = preload("res://game/world/test_track.tscn")
 	var map: MapRoot = scene.instantiate() as MapRoot
