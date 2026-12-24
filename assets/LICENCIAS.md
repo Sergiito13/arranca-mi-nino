@@ -28,7 +28,7 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
   No asumir CC0. Mostrar las atribuciones que correspondan en los créditos
   del juego y con los datos/mapas distribuidos.
 
-## Mapa subida_al_time (entregado por Muse, 2026-12-23)
+## Versión histórica de subida_al_time (2026-12-23, sustituida)
 
 - OpenStreetMap: geometría de la LP-1 y huellas de edificios, descargados el
   2026-12-23 vía Overpass. © OpenStreetMap contributors, ODbL 1.0.
@@ -74,7 +74,7 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
   `hud_preview.tscn`; no se usa en la conducción ni representa el mapa real.
 - `assets/textures/ui/hud-icons.svg`: vectores originales creados por el proyecto.
 
-## Reconstrucción procedimental del Time (23/12/2026)
+## Reconstrucción histórica del Time (23/12/2026, sustituida)
 
 - `game/world/subida_al_time/generated/*.res` y la escena generada: geometría original del proyecto derivada del manifiesto ya atribuido de OpenStreetMap (ODbL 1.0) y Open-Meteo (CC BY 4.0). Se conserva el manifiesto sin alterar. El terreno interpolado no aumenta la precisión del DEM; el fondo fuera de cobertura, materiales y vegetación son artísticos. No se han descargado nuevos datos ni modelos.
 
@@ -136,3 +136,39 @@ Se aplicaron recortes, ecualizacion, ajuste de amplitud, retiming y crossfades
 sobre el PCM original para reducir transitorios artificiales y costuras.
 El modelo de revoluciones sigue siendo una estimacion acustica de cinco
 marchas de la Dyna 150, no una grabacion de ese vehiculo.
+
+## Subida al Time 1:1 (24/12/2026)
+
+La base de entrada y sus derivados están en `game/world/subida_al_time/`.
+Consulta y descarga de cartografía el 24/12/2026. Se conserva la procedencia
+por producto en `manifiesto-mapa.json`. El origen local es REGCAN95 UTM 28N
+(EPSG:4083). Las cotas del terreno y las medidas visuales tienen incertidumbre.
+
+- © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright).
+  [Overpass](https://overpass-api.de/api/interpreter), consulta en el manifiesto.
+  Ejes, enlaces, cruces, puentes y polígonos, reproyectados, recortados y con
+  etiquetas seleccionadas. La base derivada de OSM se ofrece bajo ODbL 1.0
+  en `manifiesto-mapa.json`, `buildings.json` y `osm_features.json`.
+- PNOA-LiDAR IGN/CNIG/SCNE, [WCS MDT](https://servicios.idee.es/wcs-inspire/mdt),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MDT05
+  Elevacion4083_5 en `terrain.json` y MDT25 Elevacion4083_25 en `horizon.json`
+  (media 2 × 2). Filas sur a norte, cotas redondeadas al centímetro. Muestreo
+  bilineal del eje y estimación de los tableros a partir de sus accesos.
+- [PNOA Ortofotos de máxima actualidad](https://www.ign.es/wms-inspire/pnoa-ma),
+  IGN/CNIG/SCNE, CC BY 4.0. En `road_widths.json` se conservan 28 lecturas
+  visuales de secciones a 0,20 m/píxel, las peticiones y sus incertidumbres.
+  Se interpolan los bordes, con extensión longitudinal estimada de los ensanches.
+- [Gobierno de Canarias, Mapa de Cultivos de Canarias, La Palma 2022](https://datos.gob.es/es/catalogo/a05003638-mapa-de-cultivos-de-canarias1),
+  [Canarias Datos Abiertos, CC BY 4.0](https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso).
+  `cultivos.json` reúne anillos en metros locales y clasificaciones agrícolas
+  del recorte de LP_MCultivos_2022. El año de cultivo puede diferir del actual.
+- Contribuyentes de Mapillary, diciembre de 2025, colección ya inventariada
+  el 24/12/2026, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  `survey.json` conserva identificadores 000–103, progresivas y observaciones
+  por lado en subida bajo esa licencia. [Visor de la primera referencia](https://www.mapillary.com/app/?pKey=1405011341343631).
+  Para las demás se sustituye pKey por el campo id. El índice carece de nombres
+  de autor. Se usan observaciones visuales, sin imágenes ni texturas añadidas.
+
+La escena, `manifest.tres` y los recursos de `generated/` combinan las mallas
+con geometría y materiales originales del proyecto. Ninguna altura de edificio,
+detalle de fachada ni posición individual de planta procede de un levantamiento.

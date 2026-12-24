@@ -1,0 +1,1650 @@
+[
+  {
+    "index": 0,
+    "id": "1405011341343631",
+    "chainage_m": 181.177,
+    "left": [
+      "metal_guardrail",
+      "rock_cut"
+    ],
+    "right": [
+      "stone_masonry",
+      "banana_crop"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 1,
+    "id": "661999370239787",
+    "chainage_m": 193.944,
+    "left": [
+      "metal_guardrail",
+      "banana_crop"
+    ],
+    "right": [
+      "stone_masonry",
+      "banana_crop"
+    ],
+    "landmarks": [
+      "utility"
+    ]
+  },
+  {
+    "index": 2,
+    "id": "877924434621577",
+    "chainage_m": 214.453,
+    "left": [
+      "metal_guardrail",
+      "banana_crop"
+    ],
+    "right": [
+      "stone_masonry",
+      "banana_crop"
+    ],
+    "landmarks": [
+      "utility"
+    ]
+  },
+  {
+    "index": 3,
+    "id": "1884697412134285",
+    "chainage_m": 337.15,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "dry_grass"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 4,
+    "id": "1397523925310755",
+    "chainage_m": 354.762,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 5,
+    "id": "1366861118454286",
+    "chainage_m": 376.454,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "metal_guardrail",
+      "rock_cut"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 6,
+    "id": "1919395752120681",
+    "chainage_m": 389.855,
+    "left": [
+      "rock_cut",
+      "dry_grass"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 7,
+    "id": "1578932536447719",
+    "chainage_m": 501.912,
+    "left": [
+      "dry_grass"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "rock_cut",
+      "curve"
+    ]
+  },
+  {
+    "index": 8,
+    "id": "1533621511277931",
+    "chainage_m": 544.296,
+    "left": [],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 9,
+    "id": "25274190875614700",
+    "chainage_m": 547.55,
+    "left": [
+      "rock_cut",
+      "shoulder"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 10,
+    "id": "886952717320922",
+    "chainage_m": 561.878,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "metal_guardrail",
+      "rock_cut"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 11,
+    "id": "1361857328541611",
+    "chainage_m": 573.947,
+    "left": [
+      "shoulder"
+    ],
+    "right": [
+      "metal_guardrail"
+    ],
+    "landmarks": [
+      "rock_cut",
+      "curve"
+    ]
+  },
+  {
+    "index": 12,
+    "id": "2335648756908190",
+    "chainage_m": 682.916,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "dry_grass",
+      "ocean_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 13,
+    "id": "1234846018519241",
+    "chainage_m": 702.634,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "dry_grass"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 14,
+    "id": "25493351646985340",
+    "chainage_m": 747.491,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 15,
+    "id": "1961102111454966",
+    "chainage_m": 789.129,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 16,
+    "id": "1250913993764700",
+    "chainage_m": 858.205,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 17,
+    "id": "1785654402149073",
+    "chainage_m": 987.196,
+    "left": [
+      "concrete_parapet",
+      "rock_cut"
+    ],
+    "right": [
+      "rock_cut",
+      "ocean_view"
+    ],
+    "landmarks": [
+      "utility",
+      "narrow_passage"
+    ]
+  },
+  {
+    "index": 18,
+    "id": "882093401445823",
+    "chainage_m": 1045.648,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [],
+    "landmarks": [
+      "utility"
+    ]
+  },
+  {
+    "index": 19,
+    "id": "1559370328560326",
+    "chainage_m": 1233.619,
+    "left": [
+      "rock_cut"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": [
+      "curve",
+      "narrow_passage"
+    ]
+  },
+  {
+    "index": 20,
+    "id": "25741880075445278",
+    "chainage_m": 1244.475,
+    "left": [
+      "rock_cut"
+    ],
+    "right": [],
+    "landmarks": [
+      "valley_view",
+      "narrow_passage"
+    ]
+  },
+  {
+    "index": 21,
+    "id": "1308471794302229",
+    "chainage_m": 1260.506,
+    "left": [
+      "concrete_parapet",
+      "blue_white_bridge_rail"
+    ],
+    "right": [
+      "metal_guardrail"
+    ],
+    "landmarks": [
+      "concrete_parapet",
+      "blue_white_bridge_rail",
+      "bridge",
+      "narrow_passage"
+    ]
+  },
+  {
+    "index": 22,
+    "id": "1406025977913577",
+    "chainage_m": 1312.732,
+    "left": [
+      "concrete_parapet",
+      "blue_white_bridge_rail",
+      "valley_view"
+    ],
+    "right": [
+      "concrete_parapet",
+      "blue_white_bridge_rail",
+      "rock_cut",
+      "dry_grass"
+    ],
+    "landmarks": [
+      "traffic_sign",
+      "bridge"
+    ]
+  },
+  {
+    "index": 23,
+    "id": "1859463908043641",
+    "chainage_m": 1313.614,
+    "left": [
+      "curve"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 24,
+    "id": "2113395099432894",
+    "chainage_m": 1330.685,
+    "left": [
+      "metal_guardrail",
+      "shoulder"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": [
+      "concrete_parapet",
+      "blue_white_bridge_rail",
+      "curve"
+    ]
+  },
+  {
+    "index": 25,
+    "id": "1211593364220949",
+    "chainage_m": 1404.674,
+    "left": [
+      "metal_guardrail",
+      "rock_cut"
+    ],
+    "right": [
+      "dry_grass"
+    ],
+    "landmarks": [
+      "valley_view",
+      "curve"
+    ]
+  },
+  {
+    "index": 26,
+    "id": "871760302070254",
+    "chainage_m": 1548.275,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 27,
+    "id": "827284733433868",
+    "chainage_m": 1566.87,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "valley_view",
+      "curve"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 28,
+    "id": "1869107637032935",
+    "chainage_m": 1597.905,
+    "left": [
+      "rock_cut"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 29,
+    "id": "755808580225009",
+    "chainage_m": 1731.333,
+    "left": [
+      "rock_cut"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 30,
+    "id": "1786486512056849",
+    "chainage_m": 1765.633,
+    "left": [],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 31,
+    "id": "1914817912764781",
+    "chainage_m": 1817.804,
+    "left": [
+      "rock_cut"
+    ],
+    "right": [
+      "metal_guardrail",
+      "utility"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 32,
+    "id": "1650288749266912",
+    "chainage_m": 1875.409,
+    "left": [],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 33,
+    "id": "3667135143428873",
+    "chainage_m": 1948.344,
+    "left": [
+      "stone_masonry",
+      "utility"
+    ],
+    "right": [
+      "metal_guardrail",
+      "concrete_parapet"
+    ],
+    "landmarks": [
+      "blue_white_bridge_rail",
+      "entrance",
+      "curve",
+      "bridge"
+    ]
+  },
+  {
+    "index": 34,
+    "id": "2059966974764310",
+    "chainage_m": 1962.016,
+    "left": [
+      "metal_guardrail",
+      "blue_white_bridge_rail"
+    ],
+    "right": [
+      "blue_white_bridge_rail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "bridge",
+      "narrow_passage"
+    ]
+  },
+  {
+    "index": 35,
+    "id": "1195584595978209",
+    "chainage_m": 1989.465,
+    "left": [
+      "concrete_parapet",
+      "blue_white_bridge_rail"
+    ],
+    "right": [
+      "concrete_parapet",
+      "blue_white_bridge_rail"
+    ],
+    "landmarks": [
+      "bridge"
+    ]
+  },
+  {
+    "index": 36,
+    "id": "1560824775254623",
+    "chainage_m": 2044.599,
+    "left": [
+      "rock_cut",
+      "stone_masonry",
+      "utility"
+    ],
+    "right": [
+      "rock_cut",
+      "valley_view"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 37,
+    "id": "1570994917579467",
+    "chainage_m": 2088.927,
+    "left": [
+      "rock_cut",
+      "stone_masonry",
+      "utility"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 38,
+    "id": "1768896620452367",
+    "chainage_m": 2138.513,
+    "left": [
+      "rock_cut"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 39,
+    "id": "1243204877625311",
+    "chainage_m": 2151.772,
+    "left": [
+      "rock_cut",
+      "dry_grass"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 40,
+    "id": "3809175679383845",
+    "chainage_m": 2183.606,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "stone_masonry",
+      "utility"
+    ],
+    "landmarks": [
+      "shoulder",
+      "curve"
+    ]
+  },
+  {
+    "index": 41,
+    "id": "862531486655639",
+    "chainage_m": 2242.606,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "stone_masonry",
+      "perforated_wall"
+    ],
+    "landmarks": [
+      "greenhouse_screen",
+      "valley_view"
+    ]
+  },
+  {
+    "index": 42,
+    "id": "25116314998068867",
+    "chainage_m": 2282.053,
+    "left": [
+      "metal_guardrail",
+      "ocean_view"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 43,
+    "id": "1532600191352581",
+    "chainage_m": 2298.705,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "stone_masonry",
+      "perforated_wall"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 44,
+    "id": "1848422745819103",
+    "chainage_m": 2316.951,
+    "left": [
+      "metal_guardrail",
+      "rock_cut"
+    ],
+    "right": [
+      "stone_masonry",
+      "perforated_wall",
+      "other_agriculture"
+    ],
+    "landmarks": [
+      "ocean_view",
+      "curve"
+    ]
+  },
+  {
+    "index": 45,
+    "id": "1250318033822572",
+    "chainage_m": 2379.442,
+    "left": [
+      "metal_guardrail"
+    ],
+    "right": [
+      "banana_crop"
+    ],
+    "landmarks": [
+      "traffic_sign"
+    ]
+  },
+  {
+    "index": 46,
+    "id": "2050211285742803",
+    "chainage_m": 2409.28,
+    "left": [
+      "metal_guardrail",
+      "greenhouse_screen"
+    ],
+    "right": [
+      "stone_masonry",
+      "perforated_wall",
+      "banana_crop",
+      "utility"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 47,
+    "id": "1591560841998313",
+    "chainage_m": 2430.436,
+    "left": [
+      "metal_guardrail",
+      "greenhouse_screen"
+    ],
+    "right": [],
+    "landmarks": [
+      "greenhouse_screen",
+      "curve"
+    ]
+  },
+  {
+    "index": 48,
+    "id": "4183628811966488",
+    "chainage_m": 2573.315,
+    "left": [
+      "greenhouse_screen",
+      "shoulder"
+    ],
+    "right": [
+      "metal_guardrail",
+      "ocean_view",
+      "valley_view"
+    ],
+    "landmarks": [
+      "other_agriculture",
+      "entrance",
+      "curve"
+    ]
+  },
+  {
+    "index": 49,
+    "id": "1306230084855929",
+    "chainage_m": 2601.334,
+    "left": [
+      "stone_masonry",
+      "greenhouse_screen"
+    ],
+    "right": [
+      "banana_crop",
+      "green_crop_screen"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 50,
+    "id": "1600236034475355",
+    "chainage_m": 2652.987,
+    "left": [
+      "stone_masonry",
+      "banana_crop"
+    ],
+    "right": [
+      "banana_crop",
+      "green_crop_screen"
+    ],
+    "landmarks": [
+      "other_agriculture"
+    ]
+  },
+  {
+    "index": 51,
+    "id": "888325030666371",
+    "chainage_m": 2688.547,
+    "left": [
+      "metal_guardrail",
+      "stone_masonry",
+      "perforated_wall",
+      "banana_crop"
+    ],
+    "right": [
+      "stone_masonry",
+      "entrance"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 52,
+    "id": "26039284245676580",
+    "chainage_m": 2705.045,
+    "left": [
+      "metal_guardrail",
+      "greenhouse_screen"
+    ],
+    "right": [
+      "woody_vegetation",
+      "traffic_sign"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 53,
+    "id": "2083968679113949",
+    "chainage_m": 2747.588,
+    "left": [
+      "metal_guardrail",
+      "greenhouse_screen"
+    ],
+    "right": [
+      "stone_masonry",
+      "banana_crop"
+    ],
+    "landmarks": [
+      "traffic_sign",
+      "curve"
+    ]
+  },
+  {
+    "index": 54,
+    "id": "2097994411025509",
+    "chainage_m": 2777.567,
+    "left": [
+      "stone_masonry",
+      "perforated_wall",
+      "greenhouse_screen",
+      "entrance"
+    ],
+    "right": [
+      "metal_guardrail",
+      "palm",
+      "valley_view"
+    ],
+    "landmarks": [
+      "blue_white_bridge_rail",
+      "traffic_sign",
+      "curve"
+    ]
+  },
+  {
+    "index": 55,
+    "id": "4072775409701891",
+    "chainage_m": 2851.926,
+    "left": [
+      "stone_masonry",
+      "greenhouse_screen"
+    ],
+    "right": [],
+    "landmarks": [
+      "traffic_sign",
+      "curve"
+    ]
+  },
+  {
+    "index": 56,
+    "id": "2333038667211528",
+    "chainage_m": 2887.291,
+    "left": [
+      "rock_cut",
+      "greenhouse_screen"
+    ],
+    "right": [
+      "concrete_parapet"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 57,
+    "id": "912243707895774",
+    "chainage_m": 2954.048,
+    "left": [
+      "stone_masonry"
+    ],
+    "right": [
+      "turnout"
+    ],
+    "landmarks": [
+      "utility",
+      "curve"
+    ]
+  },
+  {
+    "index": 58,
+    "id": "2739245326408058",
+    "chainage_m": 2987.171,
+    "left": [
+      "stone_masonry",
+      "utility"
+    ],
+    "right": [
+      "stone_masonry",
+      "perforated_wall",
+      "house"
+    ],
+    "landmarks": [
+      "utility"
+    ]
+  },
+  {
+    "index": 59,
+    "id": "854452167438688",
+    "chainage_m": 3097.113,
+    "left": [
+      "banana_crop"
+    ],
+    "right": [
+      "stone_masonry",
+      "perforated_wall",
+      "other_agriculture",
+      "entrance"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 60,
+    "id": "688144667569610",
+    "chainage_m": 3151.778,
+    "left": [
+      "other_agriculture",
+      "house"
+    ],
+    "right": [
+      "utility"
+    ],
+    "landmarks": [
+      "palm"
+    ]
+  },
+  {
+    "index": 61,
+    "id": "3294414864054729",
+    "chainage_m": 3187.755,
+    "left": [
+      "metal_guardrail",
+      "rock_cut"
+    ],
+    "right": [
+      "turnout",
+      "bus_shelter"
+    ],
+    "landmarks": [
+      "ocean_view"
+    ]
+  },
+  {
+    "index": 62,
+    "id": "1567686654371413",
+    "chainage_m": 3211.622,
+    "left": [
+      "metal_guardrail",
+      "rock_cut"
+    ],
+    "right": [
+      "other_agriculture",
+      "palm",
+      "entrance"
+    ],
+    "landmarks": [
+      "ocean_view",
+      "bus_shelter",
+      "curve"
+    ]
+  },
+  {
+    "index": 63,
+    "id": "877778938338780",
+    "chainage_m": 3234.7,
+    "left": [
+      "metal_guardrail",
+      "woody_vegetation"
+    ],
+    "right": [
+      "stone_masonry",
+      "perforated_wall",
+      "banana_crop",
+      "turnout"
+    ],
+    "landmarks": [
+      "palm",
+      "ocean_view",
+      "traffic_sign",
+      "curve"
+    ]
+  },
+  {
+    "index": 64,
+    "id": "881477241041340",
+    "chainage_m": 3257.991,
+    "left": [
+      "stone_masonry"
+    ],
+    "right": [
+      "stone_masonry",
+      "perforated_wall",
+      "banana_crop"
+    ],
+    "landmarks": [
+      "utility",
+      "curve"
+    ]
+  },
+  {
+    "index": 65,
+    "id": "1179792680997150",
+    "chainage_m": 3273.533,
+    "left": [
+      "woody_vegetation"
+    ],
+    "right": [
+      "stone_masonry"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 66,
+    "id": "1352439716147828",
+    "chainage_m": 3295.39,
+    "left": [
+      "metal_guardrail",
+      "woody_vegetation"
+    ],
+    "right": [
+      "rock_cut",
+      "banana_crop",
+      "shoulder"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 67,
+    "id": "2342985929471621",
+    "chainage_m": 3365.531,
+    "left": [
+      "metal_guardrail",
+      "woody_vegetation"
+    ],
+    "right": [
+      "banana_crop",
+      "other_agriculture",
+      "entrance"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 68,
+    "id": "891396199959556",
+    "chainage_m": 3437.75,
+    "left": [
+      "metal_guardrail",
+      "palm"
+    ],
+    "right": [
+      "woody_vegetation"
+    ],
+    "landmarks": [
+      "palm",
+      "curve"
+    ]
+  },
+  {
+    "index": 69,
+    "id": "1580692152951143",
+    "chainage_m": 3455.854,
+    "left": [
+      "woody_vegetation",
+      "turnout"
+    ],
+    "right": [
+      "metal_guardrail",
+      "palm"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 70,
+    "id": "644778988662762",
+    "chainage_m": 3474.22,
+    "left": [],
+    "right": [
+      "metal_guardrail",
+      "palm"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 71,
+    "id": "2071775630303020",
+    "chainage_m": 3635.201,
+    "left": [
+      "rock_cut",
+      "woody_vegetation"
+    ],
+    "right": [
+      "metal_guardrail"
+    ],
+    "landmarks": [
+      "utility",
+      "curve"
+    ]
+  },
+  {
+    "index": 72,
+    "id": "888599026978498",
+    "chainage_m": 3723.875,
+    "left": [
+      "stone_masonry",
+      "perforated_wall",
+      "palm",
+      "utility"
+    ],
+    "right": [
+      "shoulder"
+    ],
+    "landmarks": [
+      "utility"
+    ]
+  },
+  {
+    "index": 73,
+    "id": "1745653196078918",
+    "chainage_m": 3979.579,
+    "left": [
+      "rock_cut",
+      "woody_vegetation"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 74,
+    "id": "898454559368361",
+    "chainage_m": 4105.6,
+    "left": [
+      "woody_vegetation",
+      "house",
+      "turnout",
+      "narrow_passage"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "woody_vegetation",
+      "house"
+    ]
+  },
+  {
+    "index": 75,
+    "id": "1201046128163394",
+    "chainage_m": 4114.654,
+    "left": [
+      "house"
+    ],
+    "right": [
+      "greenhouse_screen"
+    ],
+    "landmarks": [
+      "utility"
+    ]
+  },
+  {
+    "index": 76,
+    "id": "1523218112238783",
+    "chainage_m": 4140.842,
+    "left": [
+      "stone_masonry",
+      "other_agriculture",
+      "entrance"
+    ],
+    "right": [
+      "metal_guardrail",
+      "greenhouse_screen"
+    ],
+    "landmarks": [
+      "utility"
+    ]
+  },
+  {
+    "index": 77,
+    "id": "1646111049914291",
+    "chainage_m": 4181.521,
+    "left": [
+      "rock_cut",
+      "stone_masonry"
+    ],
+    "right": [
+      "turnout",
+      "entrance"
+    ],
+    "landmarks": [
+      "house"
+    ]
+  },
+  {
+    "index": 78,
+    "id": "1360819035844921",
+    "chainage_m": 4216.252,
+    "left": [
+      "rock_cut",
+      "house"
+    ],
+    "right": [
+      "concrete_parapet",
+      "valley_view",
+      "turnout"
+    ],
+    "landmarks": [
+      "utility",
+      "curve"
+    ]
+  },
+  {
+    "index": 79,
+    "id": "1160894662698263",
+    "chainage_m": 4291.813,
+    "left": [
+      "rock_cut",
+      "dry_grass",
+      "house"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "landmarks": [
+      "utility",
+      "curve"
+    ]
+  },
+  {
+    "index": 80,
+    "id": "845561245063354",
+    "chainage_m": 4329.48,
+    "left": [
+      "other_agriculture",
+      "woody_vegetation"
+    ],
+    "right": [
+      "metal_guardrail",
+      "valley_view",
+      "utility"
+    ],
+    "landmarks": [
+      "turnout"
+    ]
+  },
+  {
+    "index": 81,
+    "id": "1213333383461185",
+    "chainage_m": 4365.663,
+    "left": [
+      "woody_vegetation"
+    ],
+    "right": [
+      "rock_cut",
+      "woody_vegetation"
+    ],
+    "landmarks": []
+  },
+  {
+    "index": 82,
+    "id": "1997903821140995",
+    "chainage_m": 4390.552,
+    "left": [
+      "banana_crop"
+    ],
+    "right": [
+      "stone_masonry",
+      "flower"
+    ],
+    "landmarks": [
+      "flower",
+      "curve"
+    ]
+  },
+  {
+    "index": 83,
+    "id": "855158493797629",
+    "chainage_m": 4450.469,
+    "left": [
+      "metal_guardrail",
+      "woody_vegetation"
+    ],
+    "right": [
+      "woody_vegetation"
+    ],
+    "landmarks": [
+      "traffic_sign"
+    ]
+  },
+  {
+    "index": 84,
+    "id": "2877500772446010",
+    "chainage_m": 4490.578,
+    "left": [
+      "metal_guardrail",
+      "woody_vegetation"
+    ],
+    "right": [
+      "rock_cut",
+      "other_agriculture"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 85,
+    "id": "1959709484888687",
+    "chainage_m": 4657.231,
+    "left": [
+      "metal_guardrail",
+      "concrete_parapet",
+      "ocean_view",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "dry_grass"
+    ],
+    "landmarks": [
+      "rock_cut"
+    ]
+  },
+  {
+    "index": 86,
+    "id": "889977853448648",
+    "chainage_m": 4804.412,
+    "left": [
+      "metal_guardrail",
+      "turnout"
+    ],
+    "right": [
+      "rock_cut",
+      "dry_grass"
+    ],
+    "landmarks": [
+      "valley_view"
+    ]
+  },
+  {
+    "index": 87,
+    "id": "1566995101184606",
+    "chainage_m": 4870.494,
+    "left": [
+      "metal_guardrail",
+      "concrete_parapet",
+      "ocean_view"
+    ],
+    "right": [],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 88,
+    "id": "1868959594010297",
+    "chainage_m": 5076.677,
+    "left": [
+      "metal_guardrail",
+      "concrete_parapet"
+    ],
+    "right": [
+      "rock_cut",
+      "dry_grass",
+      "ocean_view"
+    ],
+    "landmarks": [
+      "ocean_view"
+    ]
+  },
+  {
+    "index": 89,
+    "id": "1534395851038628",
+    "chainage_m": 5530.552,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "dry_grass"
+    ],
+    "landmarks": [
+      "greenhouse_screen"
+    ]
+  },
+  {
+    "index": 90,
+    "id": "1390353399249769",
+    "chainage_m": 5604.169,
+    "left": [
+      "metal_guardrail",
+      "concrete_parapet",
+      "turnout"
+    ],
+    "right": [
+      "stone_masonry"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 91,
+    "id": "1371982667752670",
+    "chainage_m": 5650.189,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "ocean_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 92,
+    "id": "2154338505094552",
+    "chainage_m": 5710.034,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 93,
+    "id": "2089976411820185",
+    "chainage_m": 5783.625,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "utility"
+    ],
+    "landmarks": [
+      "utility"
+    ]
+  },
+  {
+    "index": 94,
+    "id": "1594010131591621",
+    "chainage_m": 5850.026,
+    "left": [
+      "metal_guardrail",
+      "traffic_sign"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": [
+      "greenhouse_screen"
+    ]
+  },
+  {
+    "index": 95,
+    "id": "887111303770265",
+    "chainage_m": 5903.11,
+    "left": [
+      "metal_guardrail",
+      "utility"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": [
+      "valley_view"
+    ]
+  },
+  {
+    "index": 96,
+    "id": "888032847195694",
+    "chainage_m": 5947.249,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "dry_grass"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 97,
+    "id": "1529592674827994",
+    "chainage_m": 5966.048,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut",
+      "dry_grass",
+      "ocean_view"
+    ],
+    "landmarks": [
+      "curve"
+    ]
+  },
+  {
+    "index": 98,
+    "id": "871048312084667",
+    "chainage_m": 6032.145,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "utility"
+    ],
+    "landmarks": [
+      "mirador",
+      "curve"
+    ]
+  },
+  {
+    "index": 99,
+    "id": "631259793381167",
+    "chainage_m": 6052.791,
+    "left": [
+      "metal_guardrail",
+      "valley_view"
+    ],
+    "right": [
+      "rock_cut"
+    ],
+    "landmarks": [
+      "mirador",
+      "curve"
+    ]
+  },
+  {
+    "index": 100,
+    "id": "1591302195547448",
+    "chainage_m": 6070.083,
+    "left": [
+      "house",
+      "turnout",
+      "mirador"
+    ],
+    "right": [
+      "rock_cut",
+      "curve"
+    ],
+    "landmarks": [
+      "turnout",
+      "mirador",
+      "curve"
+    ]
+  },
+  {
+    "index": 101,
+    "id": "1393368629127159",
+    "chainage_m": 6083.732,
+    "left": [
+      "house",
+      "turnout"
+    ],
+    "right": [],
+    "landmarks": [
+      "turnout",
+      "entrance",
+      "mirador"
+    ]
+  },
+  {
+    "index": 102,
+    "id": "876056558712127",
+    "chainage_m": 6099.782,
+    "left": [
+      "metal_guardrail",
+      "ocean_view",
+      "valley_view",
+      "utility"
+    ],
+    "right": [
+      "stone_masonry",
+      "turnout"
+    ],
+    "landmarks": [
+      "mirador",
+      "curve"
+    ]
+  },
+  {
+    "index": 103,
+    "id": "1547326359845483",
+    "chainage_m": 6102.419,
+    "left": [
+      "utility",
+      "traffic_sign"
+    ],
+    "right": [
+      "house",
+      "turnout",
+      "mirador"
+    ],
+    "landmarks": [
+      "turnout",
+      "mirador"
+    ]
+  }
+]
