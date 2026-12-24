@@ -174,7 +174,10 @@ func _underframe(trim: RefCounted, metal: RefCounted) -> void:
 	# Fictional, unbranded registration plate and lamp across the tail frame.
 	metal.bevel_box(Vector3(0,0.807,1.571),Vector3(0.38,0.132,0.041),0.009,Color("#262525"))
 	metal.bevel_box(Vector3(0,0.807,1.596),Vector3(0.344,0.108,0.008),0.003,Color("#d9d4c6"))
-	metal.box(Vector3(0,0.885,1.59),Vector3(0.14,0.035,0.022),Color("#aaa391"))
+	metal.box(Vector3(0,0.885,1.59),Vector3(0.14,0.035,0.022),Color("#393531"))
+	metal.bevel_box(Vector3(0,0.882,1.604),Vector3(0.118,0.024,0.012),0.004,Color("#d6dac4"))
+	for x: float in [-0.035, 0.035]:
+		metal.box(Vector3(x,0.873,1.609),Vector3(0.035,0.008,0.004),Color("#f0e2b9"))
 
 func _guard(trim: RefCounted, metal: RefCounted, side: int, end: int) -> void:
 	# Folded diagonal splash guard, tucked under the bed at both ends.
@@ -194,6 +197,8 @@ func _tank(trim: RefCounted, metal: RefCounted, side: int) -> void:
 		center + axis * 0.194, center + axis * 0.216]),
 		PackedFloat32Array([0.119, 0.14, 0.14, 0.119]), Color("#484641"), 12)
 	trim.box(center - Vector3.UP * 0.213, Vector3(0.297, 0.051, 0.331), FRAME)
+	metal.rod(center + Vector3(side * 0.088, 0.095, -0.10), center + Vector3(side * 0.146, 0.125, -0.10), 0.039, STEEL, 10)
+	trim.rod(center + Vector3(side * 0.145, 0.125, -0.10), center + Vector3(side * 0.158, 0.135, -0.10), 0.046, GROOVE, 10)
 	for z: float in [-0.153, 0.153]:
 		var p := center + axis * z
 		metal.rod(p - axis * 0.015, p + axis * 0.015, 0.15, STEEL, 12)

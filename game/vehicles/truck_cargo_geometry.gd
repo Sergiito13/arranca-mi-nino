@@ -88,6 +88,12 @@ func _bed() -> void:
 			var y := 1.315 + 0.235 * i
 			_timber(Vector3(side * 0.861, y, 0.90), Vector3(0.074, 0.218, 1.40), PLANKS[i])
 			_timber(Vector3(0, y, 0.90 + side * 0.606), Vector3(1.648, 0.218, 0.076), PLANKS[i])
+			# Individual small recessed nail heads hold each board on the posts.
+			for z: float in [0.352, 1.448]:
+				_nail(Vector3(side * 0.899, y - 0.055, z), Vector3.RIGHT * side)
+				_nail(Vector3(side * 0.899, y + 0.055, z), Vector3.RIGHT * side)
+			for x: float in [-0.70, 0.70]:
+				_nail(Vector3(x, y, 0.90 + side * 0.645), Vector3.BACK * side)
 		for z: float in [0.304, 1.496]:
 			_timber(Vector3(side * 0.923, 1.55, z), Vector3(0.054, 0.70, 0.094), BATTEN)
 			_steel.box(Vector3(side * 0.915, 1.206, z), Vector3(0.034, 0.054, 0.19), IRON)
@@ -98,8 +104,15 @@ func _bed() -> void:
 		for z: float in [0.228, 1.572]:
 			_timber(Vector3(side * 0.776, 1.55, z), Vector3(0.088, 0.70, 0.056), BATTEN)
 		_tailgate_hardware(side)
+		_steel.bevel_box(Vector3(side * 0.908, 1.244, 1.375), Vector3(0.018, 0.068, 0.104), 0.006, IRON)
+		_steel.bevel_box(Vector3(side * 0.923, 1.244, 1.375), Vector3(0.012, 0.044, 0.083), 0.006, Color("#dca13d"))
+		_steel.bevel_box(Vector3(side * 0.51, 1.244, 1.560), Vector3(0.095, 0.065, 0.018), 0.006, IRON)
+		_steel.bevel_box(Vector3(side * 0.51, 1.244, 1.574), Vector3(0.073, 0.044, 0.012), 0.006, Color("#b83d27"))
 
 
+func _nail(base: Vector3, normal: Vector3) -> void:
+	_steel.rod(base, base + normal * 0.002, 0.008, Color("#433e37"), 6)
+	_steel.rod(base + normal * 0.002, base + normal * 0.004, 0.005, Color("#a49b88"), 6)
 func _bolt(base: Vector3, normal: Vector3) -> void:
 	_steel.rod(base, base + normal * 0.006, 0.017, IRON, 8)
 	_steel.rod(base + normal * 0.006, base + normal * 0.015, 0.012, BOLT, 6)
@@ -153,8 +166,8 @@ func _hand(bunch: Builder, base: Vector3, crown: Vector3, axis: Vector3, slot: i
 		for i: int in range(count):
 			var fan := lerpf(-1.0, 1.0, float(i) / float(count - 1))
 			var hand := axis.rotated(Vector3.UP, hand_turn)
-			var origin := stem + hand.cross(Vector3.UP) * fan * 0.086 + Vector3.UP * fan * 0.045
-			var direction := hand.rotated(Vector3.UP, fan * 0.62)
+			var origin := stem + hand.cross(Vector3.UP) * fan * 0.105 + Vector3.UP * fan * 0.045
+			var direction := hand.rotated(Vector3.UP, fan * 0.72)
 			var reach := lerpf(0.64, 0.80, 1.0 - absf(fan)) * _rng.randf_range(0.94, 1.04)
 			if tier > 0:
 				reach *= 0.91
@@ -180,10 +193,10 @@ func _hand(bunch: Builder, base: Vector3, crown: Vector3, axis: Vector3, slot: i
 
 
 func _finger(bunch: Builder, origin: Vector3, direction: Vector3, reach: float, peel: Color, tier: int, index: int, count: int) -> void:
-	const DISTANCE := [0.025, 0.09, 0.23, 0.44, 0.68, 0.88, 1.0]
-	const DROP := [0.0, 0.24, 0.55, 0.81, 1.0, 0.98, 0.89]
-	const WIDTH := [0.024, 0.054, 0.091, 0.107, 0.102, 0.059, 0.019]
-	const SIDES := 10
+	const DISTANCE := [0.025, 0.07, 0.13, 0.23, 0.35, 0.49, 0.64, 0.77, 0.88, 0.96, 1.0]
+	const DROP := [0.0, 0.14, 0.30, 0.55, 0.72, 0.89, 0.99, 1.0, 0.97, 0.92, 0.89]
+	const WIDTH := [0.022, 0.033, 0.052, 0.077, 0.091, 0.094, 0.090, 0.076, 0.054, 0.026, 0.013]
+	const SIDES := 14
 	var spine := PackedVector3Array()
 	var sag := lerpf(0.36, 0.55, float(index) / float(count-1)) if tier == 0 else lerpf(0.47, 0.64, float(index) / float(count-1))
 	if tier == 2:
@@ -210,13 +223,13 @@ func _finger(bunch: Builder, origin: Vector3, direction: Vector3, reach: float, 
 		if i > 0:
 			for j: int in range(SIDES):
 				var k := (j + 1) % SIDES
-				var shade := peel.darkened(0.16 if j in [4, 5, 6, 7] else 0.01)
-				if j in [0, 1]:
+				var shade := peel.darkened(0.15 * (1.0 - cos(TAU * float(j)/SIDES)) * 0.5)
+				if j in [0, 1, SIDES-1]:
 					shade = peel.lerp(Color("#bad75f"), 0.42)
 				if i == 1:
 					shade = shade.darkened(0.18)
-				if i == 6:
-					shade = shade.darkened(0.12)
+				if i == 10:
+					shade = TIP
 				bunch.curved_quad(previous[j], previous[k], ring[k], ring[j], previous_normals[j], previous_normals[k], normals[k], normals[j], shade)
 		previous = ring
 		previous_normals = normals
