@@ -140,10 +140,10 @@ func _load_bunches(truck) -> void:
 		var half_pair: float = [0.61, 0.28, 0.64][row]
 		var base := Vector3(side * half_pair, 1.18, 0.46 + row * 0.42)
 		# Tilt the bunches into one another, with layered hands filling the box.
-		var crown := Vector3(side * [0.10, 0.04, 0.13][row], [1.11, 1.10, 0.88][row] + 0.035 * side, 0.02 * side)
+		var crown := Vector3(side * [0.10, 0.04, 0.13][row], [1.11, 1.14, 0.95][row] + 0.035 * side, 0.02 * side)
 		var hand_axis := Vector3(-side * 0.62, 0, 0.78).normalized() if row == 0 else Vector3(-side, 0, -0.14).normalized()
 		if row == 1:
-			hand_axis = Vector3(-side * 0.85, 0, -0.50 if side > 0 else 0.50).normalized()
+			hand_axis = Vector3(-side * 0.95, 0, 0.30 if side > 0 else -0.30).normalized()
 		var bunch := Builder.new()
 		_hand(bunch, base, crown, hand_axis, slot)
 		bunch.contain_cargo(base, 1.48)
@@ -161,16 +161,17 @@ func _hand(bunch: Builder, base: Vector3, crown: Vector3, axis: Vector3, slot: i
 	bunch.rod(stalk_tip, stalk_tip + (stalk_tip - crown).normalized() * 0.009, 0.040, CUT, 8)
 	for tier: int in range(3):
 		var count := 6 if tier == 0 else 5
-		var stem: Vector3 = crown - Vector3.UP * [0.0, 0.06, 0.36][tier] + axis * [0.0, -0.08, 0.08][tier]
-		var hand_turn: float = [-0.12, 0.23, -0.42][tier]
+		var stem: Vector3 = crown - Vector3.UP * [0.0, 0.17, 0.36][tier] + axis * [0.0, -0.04, 0.07][tier]
+		var hand_turn: float = [-0.08, 0.12, -0.25][tier] if slot >= 4 else [-0.08, 0.38, -0.52][tier]
 		for i: int in range(count):
 			var fan := lerpf(-1.0, 1.0, float(i) / float(count - 1))
 			var hand := axis.rotated(Vector3.UP, hand_turn)
-			var origin := stem + hand.cross(Vector3.UP) * fan * 0.105 + Vector3.UP * fan * 0.045
-			var direction := hand.rotated(Vector3.UP, fan * 0.72)
-			var reach := lerpf(0.64, 0.80, 1.0 - absf(fan)) * _rng.randf_range(0.94, 1.04)
+			var origin := stem + hand.cross(Vector3.UP) * fan * 0.150 + Vector3.UP * fan * 0.045
+			var spread := 0.72 if slot >= 4 else 0.91
+			var direction := hand.rotated(Vector3.UP, fan * spread)
+			var reach := lerpf(0.67, 0.86, 1.0 - absf(fan)) * _rng.randf_range(0.94, 1.04)
 			if tier > 0:
-				reach *= 0.91
+				reach *= 0.94
 			# Keep the fruit above and within the boards even in the outer slots.
 			var world_origin := base + origin
 			var centre_direction := Vector3(-world_origin.x, 0.0, 0.9 - world_origin.z).normalized()
@@ -178,7 +179,7 @@ func _hand(bunch: Builder, base: Vector3, crown: Vector3, axis: Vector3, slot: i
 			if absf(trial.x) > 1.00 or trial.z < 0.12 or trial.z > 1.68:
 				direction = direction.lerp(centre_direction, 0.45).normalized()
 			var edge := world_origin + direction * reach
-			var max_x := 0.79 if world_origin.y < 1.53 else 0.97
+			var max_x := 0.79 if world_origin.y < 1.53 else 0.94
 			var min_z := 0.26 if world_origin.y < 1.53 else 0.16
 			var max_z := 1.49 if world_origin.y < 1.53 else 1.62
 			if absf(edge.x) > max_x:
@@ -186,21 +187,23 @@ func _hand(bunch: Builder, base: Vector3, crown: Vector3, axis: Vector3, slot: i
 			if edge.z < min_z or edge.z > max_z:
 				var available := max_z - world_origin.z if direction.z > 0.0 else world_origin.z - min_z
 				reach = minf(reach, maxf(0.18, available / maxf(0.01, absf(direction.z))))
-			var peel := Color("#3d741b").lerp(Color("#a4bf3a"), _rng.randf_range(0.30, 0.90))
-			if slot == 4 and tier == 1 and i == 2:
-				peel = Color("#c1b13b")
-			_finger(bunch, origin, direction, reach, peel, tier, i, count)
+			var peel := Color("#396b22").lerp(Color("#98b336"), _rng.randf_range(0.25, 0.85))
+			if (slot == 4 and tier == 1 and i == 2) or (slot == 2 and tier == 2 and i == 1):
+				peel = Color("#c2b641")
+			_finger(bunch, origin, direction, reach, peel, tier, i, count, 0.76 if slot in [2,3] and tier == 0 else 1.0)
 
 
-func _finger(bunch: Builder, origin: Vector3, direction: Vector3, reach: float, peel: Color, tier: int, index: int, count: int) -> void:
+func _finger(bunch: Builder, origin: Vector3, direction: Vector3, reach: float, peel: Color, tier: int, index: int, count: int, arch_scale: float) -> void:
 	const DISTANCE := [0.025, 0.07, 0.13, 0.23, 0.35, 0.49, 0.64, 0.77, 0.88, 0.96, 1.0]
-	const DROP := [0.0, 0.14, 0.30, 0.55, 0.72, 0.89, 0.99, 1.0, 0.97, 0.92, 0.89]
-	const WIDTH := [0.022, 0.033, 0.052, 0.077, 0.091, 0.094, 0.090, 0.076, 0.054, 0.026, 0.013]
+	const DROP := [0.0, 0.06, 0.15, 0.30, 0.49, 0.70, 0.89, 1.0, 0.94, 0.79, 0.63]
+	const WIDTH := [0.018, 0.030, 0.048, 0.065, 0.079, 0.084, 0.083, 0.076, 0.054, 0.026, 0.012]
 	const SIDES := 14
 	var spine := PackedVector3Array()
-	var sag := lerpf(0.36, 0.55, float(index) / float(count-1)) if tier == 0 else lerpf(0.47, 0.64, float(index) / float(count-1))
+	var sag := lerpf(0.36, 0.50, float(index) / float(count-1)) if tier == 0 else lerpf(0.40, 0.53, float(index) / float(count-1))
 	if tier == 2:
-		sag = lerpf(0.34, 0.45, float(index) / float(count-1))
+		sag = lerpf(0.32, 0.47, float(index) / float(count-1))
+	# A fruit shortened by the bed limits must retain its curved aspect ratio.
+	sag *= clampf(reach / 0.70, 0.30, 1.05) * arch_scale
 
 	for i: int in range(DISTANCE.size()):
 		spine.append(origin + direction * reach * DISTANCE[i] - Vector3.UP * sag * DROP[i])
@@ -225,11 +228,11 @@ func _finger(bunch: Builder, origin: Vector3, direction: Vector3, reach: float, 
 				var k := (j + 1) % SIDES
 				var shade := peel.darkened(0.15 * (1.0 - cos(TAU * float(j)/SIDES)) * 0.5)
 				if j in [0, 1, SIDES-1]:
-					shade = peel.lerp(Color("#bad75f"), 0.42)
+					shade = peel.lerp(Color("#c5d66f"), 0.32)
 				if i == 1:
 					shade = shade.darkened(0.18)
 				if i == 10:
-					shade = TIP
+					shade = peel.lerp(TIP, 0.78)
 				bunch.curved_quad(previous[j], previous[k], ring[k], ring[j], previous_normals[j], previous_normals[k], normals[k], normals[j], shade)
 		previous = ring
 		previous_normals = normals

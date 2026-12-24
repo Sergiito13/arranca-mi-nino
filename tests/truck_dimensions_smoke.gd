@@ -106,17 +106,32 @@ func _run() -> void:
 	_near(float(shadow.visible), 0.0, "airborne contact shadows hidden")
 	_near(float(sprung.has_node("RearRegistration")), 1.0, "registration plate")
 	# The real asset keeps independent optical parts and lamp state materials.
-	for label: String in ["Headlamps", "HeadlampGlass", "LampReflectors", "AmberIndicators", "MirrorGlass", "BrakeLamps", "ReverseLamps"]:
+	for label: String in ["Headlamps", "HeadlampGlass", "RearLampGlass", "LampReflectors", "AmberIndicators", "MirrorGlass", "BrakeLamps", "ReverseLamps"]:
 		var part := sprung.get_node_or_null(label) as MeshInstance3D
 		_near(float(part != null and part.mesh.get_surface_count() == 1),1.0,label + " actual optical mesh")
 	var lens := sprung.get_node("HeadlampGlass") as MeshInstance3D
 	var lens_material := lens.material_override as StandardMaterial3D
 	_near(float(lens_material.transparency),float(BaseMaterial3D.TRANSPARENCY_ALPHA),"transparent headlamp lens")
 	_near(lens_material.albedo_color.a,0.32,"headlamp lens alpha")
+	var tail_lens := (sprung.get_node("RearLampGlass") as MeshInstance3D).material_override as StandardMaterial3D
+	_near(float(tail_lens.transparency),float(BaseMaterial3D.TRANSPARENCY_ALPHA),"transparent rear lamp lens")
+	_near(tail_lens.albedo_color.a,0.24,"rear lens alpha")
 	var brake_material := (sprung.get_node("BrakeLamps") as MeshInstance3D).material_override
 	var reverse_material := (sprung.get_node("ReverseLamps") as MeshInstance3D).material_override
 	_near(float(brake_material != reverse_material),1.0,"independent brake and reverse materials")
 	_near(float(visual.get("_bunches").size()), 6.0, "six separate cargo slots")
+	var cargo_bounds := AABB()
+	var cargo_triangles: int = 0
+	var cargo_slots: Array = visual.get("_bunches")
+	for i: int in range(cargo_slots.size()):
+		var bunch := cargo_slots[i] as MeshInstance3D
+		var bounds := bunch.transform * bunch.mesh.get_aabb()
+		cargo_bounds = bounds if i == 0 else cargo_bounds.merge(bounds)
+		cargo_triangles += bunch.mesh.surface_get_array_len(0) / 3
+	_near(float(cargo_bounds.size.x <= 1.95),1.0,"cargo stays within lateral loading envelope")
+	_near(float(cargo_bounds.end.y >= 2.28 and cargo_bounds.end.y <= 2.50),1.0,"cargo crest stays within approved loading envelope")
+	_near(float(cargo_triangles <= 28000),1.0,"cargo triangle budget")
+	print("Cargo actual: envelope ",cargo_bounds,"; triangles ",cargo_triangles,"; slots ",cargo_slots.size())
 	# Steering changes the exposed tyre shoulder, never the rear patch or body.
 	visual.get("_gear").steer(1.0, 1.0)
 	await physics_frame
