@@ -109,7 +109,13 @@ func _run() -> void:
 	_check(is_equal_approx(truck.condition_percent(), 100.0), "Low-speed bump does not damage the chassis")
 	await _reset(Vector3(-60, 0, 0))
 	await _drive(6.5, 1, 0)
-	_check(chassis.position.z > -53.1 and chassis.position.z < -52.5 and chassis.is_on_floor(), "Thin barrier holds without launching the truck")
+	var shape: ConvexPolygonShape3D = (chassis.get_node("Collision") as CollisionShape3D).shape
+	var nose_z: float = INF
+	for point: Vector3 in shape.points:
+		nose_z = minf(nose_z, chassis.to_global(point).z)
+	# Compare the actual front of the collider to the near face of the wall.
+	# Centre position depends on the vehicle's length; contact tolerance does not.
+	_check(absf(nose_z - (-54.95)) < 0.12 and chassis.is_on_floor(), "Thin barrier holds without launching the truck")
 	_check(losses.size() == 1 and _loose_count() == 1, "Single high-speed impact, even while pushing against a wall")
 	var damaged: float = truck.condition_percent()
 	_check(damaged < 100.0 and damaged > 0.0 and truck.engine_condition_factor() < 1.0, "A real high-speed impact damages the chassis and reduces engine power")

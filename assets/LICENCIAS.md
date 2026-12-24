@@ -117,3 +117,9 @@ aportada por Sergio en `docs/sonidos-dyna.zip`:
 No se incorporan los restantes efectos de impacto que no utiliza el juego.
 Se reproducen fragmentos y se ajustan volumen/tono/mezcla en tiempo de
 ejecución; las grabaciones fuente no se alteran.
+
+## Rediseño chibi de camioneta (24/12/2026)
+
+- Geometría procedural original y materiales generados por código, inspirados
+  en la ilustración aportada por Sergio para el rediseño. No se distribuye
+  la ilustración, ni se incluyen marcas, logotipos o matrículas reales.

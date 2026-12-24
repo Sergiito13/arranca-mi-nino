@@ -1,29 +1,29 @@
 extends Node3D
-## Original, generic cab-over model based on the provided proportions.
+## Original chibi cab-over model: large cab, short wooden bed, toy tyres.
 ## Photographs guide geometry only; no source pixels, logos or plates are used.
 const Builder = preload("res://game/vehicles/truck_mesh_builder.gd")
-const PAINT := Color("#edeae1")
-const PAINT_SHADE := Color("#d2d0c3")
+const PAINT := Color("#dce0e2")
+const PAINT_SHADE := Color("#b9bec2")
 const RUBBER := Color("#25292b")
 const DARK := Color("#343c41")
 const SEAL := Color("#2d373b")
 const GLASS := Color("#334e68")
 const GLASS_LIGHT := Color("#7799ad")
-const METAL := Color("#a9b0ad")
-const CHROME := Color("#d0d5d0")
+const METAL := Color("#888e8a")
+const CHROME := Color("#b0b4b1")
 const AMBER := Color("#e6a13f")
 const CLEAR := Color("#dce7dc")
 const RED := Color("#a7262c")
-const WOOD := Color("#79432a")
-const WOOD_LIGHT := Color("#b86f3e")
-const ROPE := Color("#cebc83")
-const FRONT_Z: float = -2.215
-const REAR_Z: float = 2.215
-const CAB_BACK: float = -0.55
-const FRONT_AXLE: float = -1.32
-const REAR_AXLE: float = 1.18
-const TYRE_RADIUS: float = 0.335
-const HALF_TRACK: float = 0.755
+const WOOD := Color("#553526")
+const WOOD_LIGHT := Color("#704524")
+const ROPE := Color("#b09b69")
+const FRONT_Z: float = -1.76
+const REAR_Z: float = 1.76
+const CAB_BACK: float = 0.055
+const FRONT_AXLE: float = -0.81
+const REAR_AXLE: float = 0.79
+const TYRE_RADIUS: float = 0.59
+const HALF_TRACK: float = 0.765
 const MAX_FALLEN: int = 3
 const FALLEN_LIFETIME: float = 6.0
 const CargoLoad = preload("res://game/vehicles/cargo_load.gd")
@@ -93,17 +93,17 @@ func _emit(builder: RefCounted,label: String,parent: Node3D,roughness: float,met
 	return instance
 
 func _build_chassis() -> void:
-	# Two longitudinal ladder-frame members, axle, suspension and low step.
+	# Tiny ladder frame, short wheelbase, axle housings and running boards.
 	for side: int in [-1,1]:
-		_trim.box(Vector3(side*0.52,0.43,0.0),Vector3(0.14,0.18,4.20),DARK)
+		_trim.box(Vector3(side*0.49,0.54,0),Vector3(0.15,0.18,3.10),DARK)
 		for z: float in [FRONT_AXLE,REAR_AXLE]:
-			_metal.rod(Vector3(side*0.19,0.35,z),Vector3(side*0.77,0.35,z),0.065,METAL)
-		_trim.box(Vector3(side*0.72,0.43,-0.73),Vector3(0.24,0.11,0.35),RUBBER)
-		_metal.box(Vector3(side*0.60,0.48,0.12),Vector3(0.38,0.35,0.61),METAL.darkened(0.16))
-		_trim.box(Vector3(side*0.73,0.44,REAR_AXLE+0.38),Vector3(0.23,0.43,0.065),RUBBER)
-	_trim.box(Vector3(0,0.41,FRONT_AXLE),Vector3(1.37,0.18,0.13),DARK)
-	_trim.box(Vector3(0,0.41,REAR_AXLE),Vector3(1.37,0.18,0.16),DARK)
-	_trim.box(Vector3(0,0.49,0.2),Vector3(0.47,0.32,0.83),DARK)
+			_metal.rod(Vector3(side*0.12,TYRE_RADIUS,z),Vector3(side*HALF_TRACK,TYRE_RADIUS,z),0.075,METAL)
+		_trim.box(Vector3(side*0.81,0.43,-0.05),Vector3(0.27,0.13,0.38),RUBBER)
+		_metal.box(Vector3(side*0.64,0.61,0.10),Vector3(0.35,0.34,0.40),DARK.lightened(0.08))
+		_trim.box(Vector3(side*0.76,0.65,REAR_AXLE+0.64),Vector3(0.29,0.35,0.055),RUBBER)
+	_trim.box(Vector3(0,0.61,0),Vector3(0.51,0.31,1.0),DARK)
+	_trim.box(Vector3(0,0.50,FRONT_AXLE),Vector3(1.46,0.20,0.20),DARK)
+	_trim.box(Vector3(0,0.50,REAR_AXLE),Vector3(1.46,0.20,0.20),DARK)
 
 func _cab_ring(y: float,half: float,front: float,rear: float,bevel: float) -> PackedVector3Array:
 	return PackedVector3Array([
@@ -113,374 +113,308 @@ func _cab_ring(y: float,half: float,front: float,rear: float,bevel: float) -> Pa
 		Vector3(-half,y,rear-bevel),Vector3(-half,y,front+bevel)])
 
 func _build_cab() -> void:
-	# Band above the front wheel arch, inset roof and forward-raked glass.
+	# Super-deformed, tall cab with broad bevels and a forward-sloping windscreen.
 	var rows: Array[PackedVector3Array]=[
-		_cab_ring(0.88,0.85,-2.19,CAB_BACK,0.085),
-		_cab_ring(1.22,0.85,-2.21,CAB_BACK,0.085),
-		_cab_ring(1.39,0.84,-2.16,CAB_BACK,0.09),
-		_cab_ring(1.94,0.80,-1.89,-0.59,0.095),
-		_cab_ring(2.05,0.735,-1.82,-0.65,0.12)]
+		_cab_ring(1.25,0.93,-1.69,CAB_BACK,0.12),
+		_cab_ring(1.43,0.93,-1.71,CAB_BACK,0.12),
+		_cab_ring(2.40,0.90,-1.49,CAB_BACK-0.045,0.14),
+		_cab_ring(2.55,0.79,-1.38,CAB_BACK-0.14,0.15)]
 	for i: int in range(rows.size()-1):
 		for j: int in range(8):
 			var k: int=(j+1)%8
-			var a: Vector3=rows[i][j];var b: Vector3=rows[i][k]
-			var c: Vector3=rows[i+1][k];var d: Vector3=rows[i+1][j]
-			var normal: Vector3=(a+b)*0.5-Vector3(0,a.y,-1.35)
-			_paint.quad(a,b,c,d,PAINT.lightened(float(i)*0.008),normal)
+			var a: Vector3=rows[i][j]
+			var b: Vector3=rows[i][k]
+			var normal: Vector3=(a+b)*0.5-Vector3(0,a.y,-0.75)
+			_paint.quad(a,b,rows[i+1][k],rows[i+1][j],PAINT.lightened(float(i)*0.015),normal)
 	_paint.face(rows[-1],PAINT,Vector3.UP)
 	_paint.face(rows[0],PAINT_SHADE,Vector3.DOWN)
-	# Lower front face and white bumper; front and rear wheel space remains open.
-	_paint.quad(Vector3(-0.74,0.50,-2.19),Vector3(0.74,0.50,-2.19),Vector3(0.765,0.88,-2.19),Vector3(-0.765,0.88,-2.19),PAINT,Vector3.FORWARD)
-	_paint.quad(Vector3(0.76,0.50,CAB_BACK),Vector3(-0.76,0.50,CAB_BACK),Vector3(-0.765,0.88,CAB_BACK),Vector3(0.765,0.88,CAB_BACK),PAINT_SHADE,Vector3.BACK)
-	# Rear window (rubber surround and cold glass).
-	_trim.quad(Vector3(-0.62,1.42,CAB_BACK+0.012),Vector3(0.62,1.42,CAB_BACK+0.012),Vector3(0.58,1.83,-0.582),Vector3(-0.58,1.83,-0.582),SEAL,Vector3.BACK)
-	_glazing.quad(Vector3(-0.56,1.46,CAB_BACK+0.019),Vector3(0.56,1.46,CAB_BACK+0.019),Vector3(0.53,1.79,-0.573),Vector3(-0.53,1.79,-0.573),GLASS.darkened(0.10),Vector3.BACK)
-	# Shaded backrests and a sky reflection behind the rear glass.
+	# Front apron; never covers the tyres at the sides.
+	_paint.box(Vector3(0,0.91,-1.62),Vector3(1.59,0.70,0.13),PAINT)
+	_paint.box(Vector3(0,0.91,0.015),Vector3(1.65,0.70,0.09),PAINT_SHADE)
+	# Faceted wrap joins the front apron and carved side sections into
+	# a single closed outer body, including both lower bumper corners.
 	for side: int in [-1,1]:
-		var x: float = side * 0.34
-		_glazing.quad(Vector3(x-0.125,1.46,-0.526),Vector3(x+0.125,1.46,-0.526),
-				Vector3(x+0.09,1.63,-0.547),Vector3(x-0.09,1.63,-0.547),
-				GLASS.darkened(0.30),Vector3.BACK)
-	_glazing.quad(Vector3(-0.54,1.67,-0.549),Vector3(0.53,1.75,-0.561),
-			Vector3(0.53,1.79,-0.567),Vector3(-0.53,1.79,-0.567),
-			GLASS.lerp(GLASS_LIGHT,0.42),Vector3.BACK)
-	# Shallow stamped ribs along the roof, with the original gutter line.
-	for x: float in [-0.46,-0.23,0.0,0.23,0.46]:
-		_paint.rod(Vector3(x,2.039,-1.68),Vector3(x,2.039,-0.76),0.021,PAINT_SHADE,8)
+		var outward:=Vector3(float(side),0,-1).normalized()
+		_paint.quad(Vector3(side*0.795,0.57,-1.685),Vector3(side*0.93,0.64,-1.57),Vector3(side*0.93,1.25,-1.57),Vector3(side*0.795,1.25,-1.685),PAINT,outward)
+		_paint.quad(Vector3(side*0.825,0.56,-1.56),Vector3(side*0.825,0.46,-1.66),Vector3(side*0.91,0.47,-1.66),Vector3(side*0.93,0.58,-1.53),PAINT_SHADE,outward)
+	# Big rear pane, black gasket and two seat backs.
+	_trim.box(Vector3(0,1.96,0.044),Vector3(1.43,0.64,0.025),SEAL)
+	_glazing.box(Vector3(0,1.96,0.061),Vector3(1.34,0.55,0.009),GLASS)
 	for side: int in [-1,1]:
-		# The lower corner wraps the front panel back to the door skin.
-		var outward := Vector3(side,0,-1)
-		_paint.quad(Vector3(side*0.74,0.50,-2.19),Vector3(side*0.845,0.50,-2.10),
-				Vector3(side*0.85,0.88,-2.105),Vector3(side*0.765,0.88,-2.19),
-				PAINT,outward)
-		# Rain gutters.
-		_metal.rod(Vector3(side*0.77,1.98,-1.77),Vector3(side*0.77,1.98,-0.70),0.018,PAINT_SHADE)
+		_glazing.box(Vector3(side*0.34,1.81,0.071),Vector3(0.26,0.27,0.01),GLASS.darkened(0.40))
+	_glazing.quad(Vector3(-0.65,2.12,0.078),Vector3(0.65,2.05,0.078),
+		Vector3(0.65,2.20,0.078),Vector3(-0.65,2.20,0.078),GLASS.lerp(GLASS_LIGHT,0.38),Vector3.BACK)
+	for x: float in [-0.47,0.0,0.47]:
+		_paint.rod(Vector3(x,2.55,-1.22),Vector3(x,2.55,-0.20),0.013,PAINT_SHADE,6)
 
 func _front_poly(builder: RefCounted,points: Array[Vector2],z: float,color: Color) -> void:
 	var poly:=PackedVector3Array()
-	for p: Vector2 in points:poly.append(Vector3(p.x,p.y,z))
+	for p: Vector2 in points:
+		poly.append(Vector3(p.x,p.y,z))
 	builder.face(poly,color,Vector3.FORWARD)
 
-func _lamp_material(builder: RefCounted, label: String, tint: Color, strength: float) -> StandardMaterial3D:
-	var lamp := _emit(builder, label, _sprung, 0.32)
-	lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var material := lamp.material_override as StandardMaterial3D
-	material.emission_enabled = true
-	material.emission = tint
-	material.emission_energy_multiplier = strength
+func _windshield(builder: RefCounted, points: PackedVector2Array, offset: float, color: Color) -> void:
+	var vertices:=PackedVector3Array()
+	for p: Vector2 in points:
+		vertices.append(Vector3(p.x,p.y,-1.71+(p.y-1.43)*0.22/0.97-offset))
+	builder.face(vertices,color,Vector3.FORWARD)
+
+func _lamp_material(builder: RefCounted,label: String,tint: Color,strength: float) -> StandardMaterial3D:
+	var lamp:=_emit(builder,label,_sprung,0.32)
+	lamp.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var material:=lamp.material_override as StandardMaterial3D
+	material.emission_enabled=true
+	material.emission=tint
+	material.emission_energy_multiplier=strength
 	return material
 
 func _build_lamps() -> void:
-	# Two lamps per material. The lenses glow without adding lights or shadow maps.
-	var headlamps := Builder.new()
-	var brakes := Builder.new()
-	var reversing := Builder.new()
+	var headlights:=Builder.new()
+	var brakes:=Builder.new()
+	var reversing:=Builder.new()
 	for side: int in [-1,1]:
-		_front_poly(headlamps,[Vector2(side*0.507,0.784),Vector2(side*0.673,0.78),
-				Vector2(side*0.673,0.91),Vector2(side*0.60,0.91)],-2.245,Color("#ffe6ae"))
-		brakes.box(Vector3(side*0.611,0.633,2.244),Vector3(0.152,0.053,0.010),RED)
-		reversing.box(Vector3(side*0.57,0.57,2.244),Vector3(0.067,0.056,0.012),CLEAR)
-	# High stop light stays visible over a full load in the chase view.
-	_trim.box(Vector3(0,1.897,-0.58),Vector3(0.36,0.077,0.042),SEAL)
-	brakes.box(Vector3(0,1.897,-0.554),Vector3(0.307,0.047,0.016),RED)
-	_lamp_material(headlamps,"Headlamps",Color("#ffb347"),0.54)
-	_brake_light = _lamp_material(brakes,"BrakeLamps",Color("#ff2e13"),0.0)
-	_reverse_light = _lamp_material(reversing,"ReverseLamps",Color("#fff5d8"),0.0)
+		headlights.box(Vector3(side*0.64,0.81,-1.738),Vector3(0.24,0.15,0.010),Color("#ffe6ae"))
+		brakes.box(Vector3(side*0.66,1.10,1.752),Vector3(0.18,0.09,0.014),RED)
+		reversing.box(Vector3(side*0.49,1.10,1.753),Vector3(0.09,0.09,0.014),CLEAR)
+	_trim.box(Vector3(0,2.30,0.030),Vector3(0.31,0.07,0.04),SEAL)
+	brakes.box(Vector3(0,2.30,0.057),Vector3(0.27,0.049,0.018),RED)
+	_lamp_material(headlights,"Headlamps",Color("#ffb347"),0.54)
+	_brake_light=_lamp_material(brakes,"BrakeLamps",Color("#ff2e13"),0.0)
+	_reverse_light=_lamp_material(reversing,"ReverseLamps",Color("#fff5d8"),0.0)
 
 func _update_lamps() -> void:
 	var reversing: bool = _drive.signed_speed_mps() < -0.10
 	var braking: bool = _drive.brake_input() > 0.04 and not reversing
-	if braking != (_brake_light.emission_energy_multiplier > 0.0):
-		_brake_light.emission_energy_multiplier = 1.65 if braking else 0.0
-	if reversing != (_reverse_light.emission_energy_multiplier > 0.0):
-		_reverse_light.emission_energy_multiplier = 1.25 if reversing else 0.0
+	_brake_light.emission_energy_multiplier = 1.65 if braking else 0.0
+	_reverse_light.emission_energy_multiplier = 1.25 if reversing else 0.0
 
 func _build_front() -> void:
 	_build_lamps()
-	# Wide sloped windscreen and dark seal, with tapered rounded corners.
-	var frame:=PackedVector3Array([
-		Vector3(-0.704,1.397,-2.173),Vector3(0.704,1.397,-2.173),
-		Vector3(0.735,1.448,-2.148),Vector3(0.658,1.928,-1.907),
-		Vector3(0.571,1.953,-1.886),Vector3(-0.571,1.953,-1.886),
-		Vector3(-0.658,1.928,-1.907),Vector3(-0.735,1.448,-2.148)])
-	_trim.face(frame,SEAL,Vector3.FORWARD)
-	var pane:=PackedVector3Array([
-		Vector3(-0.661,1.435,-2.167),Vector3(0.661,1.435,-2.167),
-		Vector3(0.693,1.466,-2.153),Vector3(0.618,1.900,-1.926),
-		Vector3(0.553,1.923,-1.907),Vector3(-0.553,1.923,-1.907),
-		Vector3(-0.618,1.900,-1.926),Vector3(-0.693,1.466,-2.153)])
-	_glazing.face(pane,GLASS,Vector3.FORWARD)
-	# Broad tinted reflections shaped to the raked glass.
-	_glazing.quad(Vector3(-0.62,1.72,-2.034),Vector3(0.60,1.84,-1.971),
-			Vector3(0.56,1.90,-1.940),Vector3(-0.60,1.90,-1.940),
-			GLASS.lerp(GLASS_LIGHT,0.46),Vector3.FORWARD)
-	_glazing.quad(Vector3(-0.63,1.47,-2.162),Vector3(-0.46,1.47,-2.162),
-			Vector3(-0.11,1.90,-1.946),Vector3(-0.32,1.90,-1.946),
-			GLASS_LIGHT.darkened(0.21),Vector3.FORWARD)
-	_glazing.quad(Vector3(-0.40,1.47,-2.162),Vector3(-0.36,1.47,-2.162),
-			Vector3(-0.01,1.90,-1.946),Vector3(-0.05,1.90,-1.946),
-			Color("#8d8494"),Vector3.FORWARD)
+	# Glass dominates the face: chunky black gasket, faceted blue reflection,
+	# two clearly visible wipers, no logo or manufacturer plate.
+	_windshield(_trim,PackedVector2Array([Vector2(-0.74,1.47),Vector2(0.74,1.47),
+		Vector2(0.80,1.56),Vector2(0.78,2.28),Vector2(0.69,2.38),
+		Vector2(-0.69,2.38),Vector2(-0.78,2.28),Vector2(-0.80,1.56)]),0.018,SEAL)
+	_windshield(_glazing,PackedVector2Array([Vector2(-0.70,1.52),Vector2(0.70,1.52),
+		Vector2(0.75,1.58),Vector2(0.73,2.26),Vector2(0.65,2.33),
+		Vector2(-0.65,2.33),Vector2(-0.73,2.26),Vector2(-0.75,1.58)]),0.026,GLASS)
+	_windshield(_glazing,PackedVector2Array([Vector2(-0.70,2.12),Vector2(0.70,2.25),
+		Vector2(0.65,2.32),Vector2(-0.65,2.32)]),0.033,GLASS.lerp(GLASS_LIGHT,0.34))
+	_windshield(_glazing,PackedVector2Array([Vector2(-0.68,1.59),Vector2(-0.42,1.59),
+		Vector2(0.01,2.31),Vector2(-0.18,2.31)]),0.035,GLASS.lerp(GLASS_LIGHT,0.38))
+	# Low-poly silhouettes are painted within the opaque tinted glazing.
+	# These suggest two seats, dashboard and steering wheel without glass sorting.
 	for side: int in [-1,1]:
-		_trim.rod(Vector3(side*0.32,1.395,-2.198),Vector3(side*0.42,1.457,-2.174),0.016,RUBBER)
-		_trim.rod(Vector3(side*0.42,1.457,-2.174),Vector3(side*0.06,1.463,-2.176),0.018,RUBBER)
-		_trim.rod(Vector3(side*0.32,1.395,-2.198),Vector3(side*0.32,1.395,-2.218),0.029,DARK,8)
-	# Signature broad black horizontal trim below the windscreen.
-	_trim.quad(Vector3(-0.765,1.20,-2.224),Vector3(0.765,1.20,-2.224),Vector3(0.765,1.285,-2.207),Vector3(-0.765,1.285,-2.207),SEAL,Vector3.FORWARD)
-	# Two wide recessed radiator slots and a plain lower white bumper.
-	_front_poly(_trim,[Vector2(-0.47,0.96),Vector2(0.47,0.96),Vector2(0.38,0.78),Vector2(-0.38,0.78)],-2.214,RUBBER)
-	for x: float in [-0.28,0.0,0.28]:
-		_trim.box(Vector3(x,0.87,-2.217),Vector3(0.022,0.18,0.004),Color("#586062"))
-	_front_poly(_metal,[Vector2(-0.445,0.895),Vector2(0.445,0.895),Vector2(0.432,0.922),Vector2(-0.432,0.922)],-2.221,CHROME)
-	_front_poly(_metal,[Vector2(-0.41,0.818),Vector2(0.41,0.818),Vector2(0.395,0.844),Vector2(-0.395,0.844)],-2.222,METAL)
-	_metal.box(Vector3(0,0.985,-2.219),Vector3(1.56,0.026,0.018),METAL)
-	_trim.box(Vector3(0,0.676,-2.194),Vector3(1.54,0.041,0.030),SEAL)
-	_paint.box(Vector3(0,0.53,-2.15),Vector3(1.68,0.25,0.13),PAINT_SHADE)
+		var x: float=side*0.34
+		_windshield(_glazing,PackedVector2Array([Vector2(x-0.18,1.56),Vector2(x+0.18,1.56),Vector2(x+0.13,1.86),Vector2(x+0.095,1.94),Vector2(x-0.095,1.94),Vector2(x-0.13,1.86)]),0.039,GLASS.darkened(0.23))
+	_windshield(_glazing,PackedVector2Array([Vector2(-0.68,1.53),Vector2(0.68,1.53),Vector2(0.61,1.66),Vector2(-0.61,1.66)]),0.044,GLASS.darkened(0.32))
+	for i: int in range(12):
+		var a: float=TAU*float(i)/12.0
+		var b: float=TAU*float(i+1)/12.0
+		var inner: float=0.105
+		var outer: float=0.130
+		_windshield(_glazing,PackedVector2Array([Vector2(0.34,1.70)+Vector2(cos(a),sin(a))*inner,Vector2(0.34,1.70)+Vector2(cos(b),sin(b))*inner,Vector2(0.34,1.70)+Vector2(cos(b),sin(b))*outer,Vector2(0.34,1.70)+Vector2(cos(a),sin(a))*outer]),0.048,GLASS.darkened(0.49))
 	for side: int in [-1,1]:
-		_paint.box(Vector3(side*0.785,0.53,-2.011),Vector3(0.139,0.25,0.176),PAINT_SHADE)
-		var head: Array[Vector2]=[Vector2(side*0.43,0.73),Vector2(side*0.78,0.72),Vector2(side*0.78,0.97),Vector2(side*0.58,0.97)]
-		_front_poly(_trim,head,-2.233,RUBBER)
-		_front_poly(_glazing,[Vector2(side*0.47,0.765),Vector2(side*0.755,0.755),Vector2(side*0.755,0.934),Vector2(side*0.59,0.934)],-2.239,Color("#dca465"))
-		_front_poly(_glazing,[Vector2(side*0.693,0.758),Vector2(side*0.77,0.75),Vector2(side*0.77,0.93),Vector2(side*0.695,0.93)],-2.242,AMBER)
-		_front_poly(_trim,[Vector2(side*0.52,0.48),Vector2(side*0.71,0.48),Vector2(side*0.73,0.56),Vector2(side*0.51,0.56)],-2.225,RUBBER)
-		_metal.box(Vector3(side*0.62,0.52,-2.229),Vector3(0.136,0.018,0.009),METAL)
-	# Blank plate holder, no real registration and no manufacturer emblem.
-	_trim.box(Vector3(0,0.54,-2.228),Vector3(0.43,0.13,0.025),RUBBER)
-	_metal.box(Vector3(0,0.54,-2.244),Vector3(0.37,0.092,0.012),Color("#d3ccba"))
+		_trim.rod(Vector3(side*0.34,1.50,-1.722),Vector3(side*0.49,1.59,-1.698),0.022,RUBBER)
+		_trim.rod(Vector3(side*0.49,1.59,-1.698),Vector3(side*0.04,1.65,-1.685),0.022,RUBBER)
+		_trim.box(Vector3(side*0.65,0.81,-1.712),Vector3(0.40,0.23,0.033),SEAL)
+		_glazing.box(Vector3(side*0.64,0.81,-1.729),Vector3(0.32,0.18,0.018),CLEAR)
+		_glazing.box(Vector3(side*0.78,0.81,-1.741),Vector3(0.085,0.18,0.015),AMBER)
+		_trim.box(Vector3(side*0.62,0.57,-1.735),Vector3(0.19,0.085,0.016),RUBBER)
+		_glazing.box(Vector3(side*0.62,0.57,-1.745),Vector3(0.13,0.05,0.012),AMBER)
+	_trim.box(Vector3(0,1.08,-1.70),Vector3(1.11,0.105,0.03),SEAL)
+	for i: int in range(3):
+		_metal.box(Vector3(0,1.045+float(i)*0.035,-1.722),Vector3(1.01,0.012,0.008),METAL.darkened(0.26))
+	_paint.box(Vector3(0,0.57,-1.65),Vector3(1.82,0.20,0.17),PAINT_SHADE)
+	_trim.box(Vector3(0,0.43,-1.68),Vector3(1.19,0.13,0.12),DARK)
+	_trim.box(Vector3(0,0.57,-1.746),Vector3(0.42,0.10,0.015),RUBBER)
+	_metal.box(Vector3(0,0.57,-1.758),Vector3(0.36,0.074,0.012),Color("#d3ccba"))
 
 func _side_x(y: float) -> float:
-	return lerpf(0.845,0.796,clampf((y-1.39)/0.55,0,1))
+	return lerpf(0.93,0.90,clampf((y-1.43)/0.97,0.0,1.0))
 
 func _side_polygon(builder: RefCounted,side: int,polygon: PackedVector2Array,color: Color,offset: float=0.0) -> void:
-	var indices: PackedInt32Array=Geometry2D.triangulate_polygon(polygon)
-	for i: int in range(0,indices.size(),3):
-		var a: Vector2=polygon[indices[i]]
-		var b: Vector2=polygon[indices[i+1]]
-		var c: Vector2=polygon[indices[i+2]]
+	var ids: PackedInt32Array=Geometry2D.triangulate_polygon(polygon)
+	for i: int in range(0,ids.size(),3):
+		var a: Vector2=polygon[ids[i]]
+		var b: Vector2=polygon[ids[i+1]]
+		var c: Vector2=polygon[ids[i+2]]
 		builder.tri(Vector3(side*(_side_x(a.y)+offset),a.y,a.x),Vector3(side*(_side_x(b.y)+offset),b.y,b.x),Vector3(side*(_side_x(c.y)+offset),c.y,c.x),color,Vector3.RIGHT*side)
 
 func _build_sides() -> void:
 	for side: int in [-1,1]:
-		# Lower door and fender outline cut around the actual front tyre.
-		var outline:=PackedVector2Array([Vector2(-2.10,0.50),Vector2(FRONT_AXLE-0.42,0.50)])
+		var radius: float=TYRE_RADIUS+0.09
+		# Door outline has an actual semicircular notch for the fat front wheel.
+		var outline:=PackedVector2Array([Vector2(-1.57,0.64),Vector2(FRONT_AXLE-radius,0.64)])
 		for i: int in range(13):
-			var angle: float=PI-PI*float(i)/12.0
-			outline.append(Vector2(FRONT_AXLE+cos(angle)*0.417,0.34+sin(angle)*0.432))
-		outline.append_array([Vector2(FRONT_AXLE+0.42,0.53),Vector2(-0.61,0.56),Vector2(-0.61,0.90),Vector2(-2.10,0.90)])
+			var a: float=PI-PI*float(i)/12.0
+			outline.append(Vector2(FRONT_AXLE+cos(a)*radius,TYRE_RADIUS+sin(a)*radius))
+		outline.append_array([Vector2(FRONT_AXLE+radius,0.64),Vector2(0.015,0.65),Vector2(0.015,1.29),Vector2(-1.57,1.29)])
 		_side_polygon(_paint,side,outline,PAINT)
-		# Dark lip and sculpted arch, with silver wheel visible inside.
 		for i: int in range(12):
 			var a: float=PI*float(i)/12.0
 			var b: float=PI*float(i+1)/12.0
-			var x: float=side*0.856
-			var v1:=Vector3(x,0.34+sin(a)*0.418,FRONT_AXLE+cos(a)*0.413)
-			var v2:=Vector3(x,0.34+sin(b)*0.418,FRONT_AXLE+cos(b)*0.413)
-			var v3:=Vector3(x,0.34+sin(b)*0.448,FRONT_AXLE+cos(b)*0.445)
-			var v4:=Vector3(x,0.34+sin(a)*0.448,FRONT_AXLE+cos(a)*0.445)
-			_trim.quad(v1,v2,v3,v4,DARK,Vector3.RIGHT*side)
-		# Large tapered side door glazing.
-		_side_polygon(_trim,side,PackedVector2Array([Vector2(-2.04,1.33),Vector2(-1.81,1.91),Vector2(-0.78,1.91),Vector2(-0.66,1.81),Vector2(-0.66,1.48)]),SEAL,0.018)
-		_side_polygon(_glazing,side,PackedVector2Array([Vector2(-1.98,1.385),Vector2(-1.78,1.87),Vector2(-0.82,1.87),Vector2(-0.705,1.79),Vector2(-0.705,1.51)]),GLASS,0.026)
-		_side_polygon(_glazing,side,PackedVector2Array([Vector2(-1.86,1.53),Vector2(-1.71,1.86),Vector2(-1.56,1.86),Vector2(-1.68,1.58)]),GLASS_LIGHT.darkened(0.10),0.034)
-		# A pressed door crease and the front closing seam.
-		_side_polygon(_paint,side,PackedVector2Array([Vector2(-1.986,1.066),Vector2(-0.672,1.066),
-				Vector2(-0.672,1.098),Vector2(-1.99,1.098)]),PAINT_SHADE.darkened(0.12),0.018)
-		_trim.rod(Vector3(side*0.856,0.80,-1.966),Vector3(side*0.856,1.36,-2.045),0.007,Color("#77756d"))
-		_trim.rod(Vector3(side*0.856,0.80,-1.966),Vector3(side*0.856,0.71,-1.60),0.007,Color("#77756d"))
-		# Seams, recessed handle and mirror stalks.
-		_trim.rod(Vector3(side*0.856,0.94,-0.63),Vector3(side*0.856,1.42,-0.63),0.007,Color("#8d9189"))
-		_trim.rod(Vector3(side*0.831,1.42,-0.63),Vector3(side*0.81,1.86,-0.63),0.007,Color("#8d9189"))
-		_trim.box(Vector3(side*0.861,1.19,-0.78),Vector3(0.027,0.095,0.215),RUBBER)
-		_metal.box(Vector3(side*0.879,1.20,-0.78),Vector3(0.012,0.035,0.13),METAL.darkened(0.30))
-		var a:=Vector3(side*0.80,1.42,-2.10)
-		var b:=Vector3(side*1.04,1.40,-2.13)
-		var c:=Vector3(side*1.12,1.63,-2.09)
-		_trim.tube(PackedVector3Array([a,b,c]),PackedFloat32Array([0.027,0.027,0.027]),RUBBER,7)
-		_trim.box(Vector3(side*1.12,1.69,-2.05),Vector3(0.19,0.34,0.14),RUBBER)
-		_glazing.box(Vector3(side*1.12,1.69,-1.972),Vector3(0.155,0.28,0.015),Color("#8aa7aa"))
-		_glazing.quad(Vector3(side*1.05,1.708,-1.959),Vector3(side*1.19,1.765,-1.959),
-				Vector3(side*1.19,1.82,-1.959),Vector3(side*1.05,1.82,-1.959),
-				Color("#c5d3cf"),Vector3.BACK)
-		_glazing.box(Vector3(side*0.863,1.00,-2.042),Vector3(0.022,0.06,0.095),AMBER)
-		# Small irregular paint wear on lower door; independent of source photos.
-		for i: int in range(5):
-			var z: float=_rng.randf_range(-2.03,-0.68)
-			var y: float=_rng.randf_range(0.88,1.10)
-			var w: float=_rng.randf_range(0.015,0.07)
-			var h: float=_rng.randf_range(0.012,0.041)
-			var dust: Color=Color("#c5bba4").lerp(Color("#a99b84"),_rng.randf_range(0,0.18))
-			_side_polygon(_paint,side,PackedVector2Array([Vector2(z-w,y),Vector2(z,y-h),Vector2(z+w,y+h*0.5),Vector2(z-w*0.3,y+h)]),dust,0.012)
-		# A subtle scuffed lower edge, no manufacturer emblems.
-		_side_polygon(_paint,side,PackedVector2Array([Vector2(-2.04,0.91),Vector2(-1.93,0.92),Vector2(-1.89,0.97),Vector2(-2.06,0.985)]),Color("#beb1a1"),0.014)
+			var x: float=side*0.948
+			var inner: float=TYRE_RADIUS+0.04
+			var outer: float=TYRE_RADIUS+0.12
+			_paint.quad(Vector3(x,TYRE_RADIUS+sin(a)*inner,FRONT_AXLE+cos(a)*inner),
+				Vector3(x,TYRE_RADIUS+sin(b)*inner,FRONT_AXLE+cos(b)*inner),
+				Vector3(x,TYRE_RADIUS+sin(b)*outer,FRONT_AXLE+cos(b)*outer),
+				Vector3(x,TYRE_RADIUS+sin(a)*outer,FRONT_AXLE+cos(a)*outer),PAINT_SHADE,Vector3.RIGHT*side)
+		_side_polygon(_trim,side,PackedVector2Array([Vector2(-1.57,1.52),Vector2(-1.34,2.34),Vector2(-0.13,2.34),Vector2(-0.035,2.22),Vector2(-0.035,1.71),Vector2(-0.35,1.52)]),SEAL,0.018)
+		_side_polygon(_glazing,side,PackedVector2Array([Vector2(-1.51,1.58),Vector2(-1.29,2.28),Vector2(-0.17,2.28),Vector2(-0.095,2.19),Vector2(-0.095,1.75),Vector2(-0.37,1.58)]),GLASS,0.027)
+		_side_polygon(_glazing,side,PackedVector2Array([Vector2(-1.43,1.71),Vector2(-1.25,2.26),Vector2(-1.07,2.26),Vector2(-1.25,1.65)]),GLASS.lerp(GLASS_LIGHT,0.33),0.034)
+		_trim.rod(Vector3(side*0.945,1.48,-1.53),Vector3(side*0.945,1.36,-1.41),0.009,DARK)
+		_trim.rod(Vector3(side*0.951,1.36,-0.03),Vector3(side*0.932,2.19,-0.03),0.009,DARK)
+		_trim.box(Vector3(side*0.949,1.40,-0.19),Vector3(0.052,0.064,0.19),RUBBER)
+		_metal.box(Vector3(side*0.979,1.40,-0.19),Vector3(0.02,0.018,0.12),METAL)
+		_trim.rod(Vector3(side*0.93,1.63,-1.39),Vector3(side*1.12,1.76,-1.40),0.044,DARK)
+		_trim.box(Vector3(side*1.12,1.91,-1.41),Vector3(0.16,0.31,0.16),RUBBER)
+		_glazing.box(Vector3(side*1.12,1.91,-1.305),Vector3(0.125,0.25,0.014),GLASS_LIGHT)
+		_glazing.box(Vector3(side*0.947,1.32,-1.50),Vector3(0.027,0.045,0.09),AMBER)
+		# Chips and ochre mud, in addition to procedural weathering shader.
+		for i: int in range(7):
+			var z: float=_rng.randf_range(-1.55,-0.07)
+			var y: float=_rng.randf_range(1.26,1.46)
+			_side_polygon(_paint,side,PackedVector2Array([Vector2(z-0.04,y),Vector2(z,y-0.025),Vector2(z+0.05,y+0.015)]),Color("#bdad91"),0.013)
 
 func _wood_grain(origin: Vector3, along: Vector3, normal: Vector3, plank: int) -> void:
-	# Broken, tapered strokes. Independent of the random sequence for the fruit.
-	for mark: int in range(5):
-		var phase: float = float(9*plank + mark)
-		var center: Vector3 = origin + along * (0.18 * float(mark-2)) + Vector3.UP * sin(phase*3.7) * 0.039
-		var span: Vector3 = along * (0.062 + cos(phase*2.7)*0.036)
-		var shade: Color = WOOD.darkened(0.18) if mark%3 != 0 else WOOD_LIGHT.lightened(0.21)
+	for mark: int in range(7):
+		var phase: float=float(9*plank+mark)
+		var center: Vector3=origin+along*(0.11*float(mark-3))+Vector3.UP*sin(phase*3.7)*0.042
+		var span: Vector3=along*(0.11+cos(phase*2.7)*0.038)
+		var shade: Color=WOOD.darkened(0.18) if mark%3!=0 else WOOD_LIGHT.lightened(0.2)
 		_load.tri(center-span,center+span,center+Vector3.UP*0.012,shade,normal)
 
 func _build_bed() -> void:
-	# The original vehicle's cargo platform is longer than its cab. A
-	# wooden, banana-carrying conversion retains the white steel frame.
-	var center_z: float=0.82
-	_metal.box(Vector3(0,0.70,center_z),Vector3(1.70,0.19,2.77),PAINT_SHADE)
-	for i: int in range(8):
-		var x: float=-0.74+float(i)*0.212
-		_load.box(Vector3(x,0.81,center_z),Vector3(0.205,0.08,2.72),WOOD.lightened(float(i%3)*0.04))
+	# Short, high-sided wooden crate. Brown planks, iron corner plates, no white
+	# cargo side panels: the cab and the cargo material are visibly distinct.
+	var center_z: float=0.9
+	_metal.box(Vector3(0,1.16,center_z),Vector3(1.86,0.15,1.60),DARK)
+	for i: int in range(7):
+		_load.box(Vector3(-0.78+float(i)*0.26,1.24,center_z),Vector3(0.25,0.085,1.55),WOOD)
 	for side: int in [-1,1]:
-		var x: float=side*0.815
 		for i: int in range(3):
-			var y: float=0.91+float(i)*0.153
-			_load.box(Vector3(x,y,center_z),Vector3(0.10,0.143,2.72),WOOD_LIGHT.lerp(WOOD,float(i)*0.20))
-			_wood_grain(Vector3(side*0.868,y,center_z),Vector3.BACK*2.7,Vector3.RIGHT*side,i)
-			_load.rod(Vector3(side*0.876,y-0.05,-0.45),Vector3(side*0.876,y-0.05,2.14),0.007,WOOD.darkened(0.14),5)
-		for marker_z: float in [-0.28,1.92]:
-			_trim.box(Vector3(side*0.88,0.756,marker_z),Vector3(0.025,0.079,0.137),DARK)
-			_glazing.box(Vector3(side*0.896,0.756,marker_z),Vector3(0.018,0.050,0.099),AMBER)
-		_metal.box(Vector3(x,0.791,center_z),Vector3(0.12,0.10,2.77),PAINT_SHADE)
-		_load.box(Vector3(x,1.30,center_z),Vector3(0.125,0.075,2.77),WOOD_LIGHT)
-		for z: float in [-0.48,0.38,1.32,2.15]:
-			_metal.box(Vector3(side*0.875,1.04,z),Vector3(0.06,0.55,0.065),METAL.darkened(0.12))
-			_metal.box(Vector3(side*0.910,0.87,z),Vector3(0.035,0.07,0.075),CHROME)
-			_trim.box(Vector3(side*0.914,1.19,z),Vector3(0.015,0.03,0.035),DARK)
-		# Rounded rear fender over each tyre, fabricated from a polygon strip.
+			var y: float=1.35+0.153*float(i)
+			_load.box(Vector3(side*0.89,y,center_z),Vector3(0.105,0.145,1.58),WOOD_LIGHT.lerp(WOOD,float(i)*0.13))
+			_wood_grain(Vector3(side*0.947,y,center_z),Vector3.BACK*1.55,Vector3.RIGHT*side,i)
+		_load.box(Vector3(side*0.89,1.74,center_z),Vector3(0.13,0.065,1.64),WOOD_LIGHT)
+		for z: float in [0.12,1.67]:
+			_load.box(Vector3(side*0.93,1.48,z),Vector3(0.12,0.58,0.12),WOOD.darkened(0.11))
+			for y: float in [1.29,1.67]:
+				_metal.box(Vector3(side*1.0,y,z),Vector3(0.025,0.08,0.13),DARK)
+				_metal.rod(Vector3(side*1.019,y,z),Vector3(side*1.027,y,z),0.019,METAL,6)
+		# Faceted rear mudguard follows the tyre rather than floating.
 		for i: int in range(12):
 			var a: float=PI*float(i)/12.0
 			var b: float=PI*float(i+1)/12.0
-			var v1:=Vector3(side*0.93,0.335+sin(a)*0.39,REAR_AXLE+cos(a)*0.39)
-			var v2:=Vector3(side*0.93,0.335+sin(b)*0.39,REAR_AXLE+cos(b)*0.39)
-			var v3:=Vector3(side*0.63,v2.y,v2.z)
-			var v4:=Vector3(side*0.63,v1.y,v1.z)
-			_metal.quad(v1,v2,v3,v4,PAINT_SHADE,Vector3.UP+Vector3.RIGHT*side*0.2)
-	# Front headboard, slatted tailgate and securing hardware.
-	for z: float in [-0.49,2.153]:
+			var r: float=TYRE_RADIUS+0.065
+			var p:=Vector3(side*0.995,TYRE_RADIUS+sin(a)*r,REAR_AXLE+cos(a)*r)
+			var q:=Vector3(side*0.995,TYRE_RADIUS+sin(b)*r,REAR_AXLE+cos(b)*r)
+			_trim.quad(p,q,Vector3(side*0.65,q.y,q.z),Vector3(side*0.65,p.y,p.z),DARK,Vector3.UP+Vector3.RIGHT*side*0.2)
+	for z: float in [0.12,1.67]:
 		for i: int in range(3):
-			_load.box(Vector3(0,0.91+float(i)*0.153,z),Vector3(1.63,0.143,0.095),WOOD_LIGHT.lerp(WOOD,float(i)*0.20))
-		_load.box(Vector3(0,1.30,z),Vector3(1.68,0.075,0.12),WOOD_LIGHT)
-		for x: float in [-0.73,0.73]:
-			_metal.box(Vector3(x,1.04,z+0.065),Vector3(0.07,0.55,0.04),METAL)
-	for plank: int in range(3):
-		var y: float = 0.91+float(plank)*0.153
-		_wood_grain(Vector3(0,y,2.205),Vector3.RIGHT*1.52,Vector3.BACK,plank)
-		_load.box(Vector3(0,y-0.064,2.205),Vector3(1.59,0.012,0.012),WOOD.darkened(0.20))
-		for side: int in [-1,1]:
-			var bolt := Vector3(side*0.73,y,2.239)
-			_metal.rod(bolt,bolt+Vector3.BACK*0.012,0.016,DARK,6)
-	_paint.box(Vector3(0,0.71,2.17),Vector3(1.72,0.13,0.09),PAINT_SHADE)
-	_trim.box(Vector3(0,0.49,2.12),Vector3(1.66,0.18,0.15),DARK)
+			var y: float=1.35+0.153*float(i)
+			_load.box(Vector3(0,y,z),Vector3(1.76,0.145,0.09),WOOD_LIGHT.lerp(WOOD,float(i)*0.13))
+			if z>1.0:
+				_wood_grain(Vector3(0,y,z+0.048),Vector3.RIGHT*1.65,Vector3.BACK,i)
+		_load.box(Vector3(0,1.74,z),Vector3(1.88,0.065,0.115),WOOD_LIGHT)
 	for side: int in [-1,1]:
-		_trim.box(Vector3(side*0.65,0.59,2.214),Vector3(0.29,0.17,0.025),RUBBER)
-		_glazing.box(Vector3(side*0.65,0.60,2.232),Vector3(0.25,0.135,0.018),RED)
-		_glazing.box(Vector3(side*0.735,0.60,2.244),Vector3(0.08,0.13,0.012),AMBER)
-		# Tailgate hinge straps and rolled pins.
-		var hinge := Vector3(side*0.50,0.81,2.215)
-		_metal.box(hinge+Vector3.UP*0.063,Vector3(0.083,0.157,0.025),METAL.darkened(0.16))
-		_metal.rod(hinge-Vector3.RIGHT*0.082,hinge+Vector3.RIGHT*0.082,0.028,METAL,8)
-		_trim.box(hinge+Vector3(0,0.103,0.016),Vector3(0.028,0.028,0.012),DARK)
-	_trim.box(Vector3(0,0.49,2.207),Vector3(0.43,0.13,0.035),RUBBER)
-	_metal.box(Vector3(0,0.49,2.229),Vector3(0.37,0.085,0.01),Color("#d3ccba"))
+		_metal.box(Vector3(side*0.70,1.26,1.724),Vector3(0.09,0.19,0.031),DARK)
+		_trim.box(Vector3(side*0.61,1.10,1.734),Vector3(0.38,0.15,0.04),RUBBER)
+		_glazing.box(Vector3(side*0.66,1.10,1.751),Vector3(0.24,0.11,0.013),RED)
+		_glazing.box(Vector3(side*0.81,1.10,1.751),Vector3(0.07,0.11,0.013),AMBER)
+	_trim.box(Vector3(0,1.06,1.66),Vector3(1.80,0.13,0.16),DARK)
+	_metal.box(Vector3(0,1.07,1.751),Vector3(0.34,0.085,0.017),Color("#d3ccba"))
 
 func _build_bananas() -> void:
-	# Six complete banana bunches, each built from dozens of tapered,
-	# curved fingers around a natural upright stem.
+	# Keep the six independent gameplay slots. Fruit meshes are smaller but
+	# generous and readable above the wooden rails, with individual stems.
 	for i: int in range(CargoLoad.CAPACITY):
-		var center:=Vector3(-0.41 if i%2==0 else 0.41,0.86,0.02+floorf(float(i)/2.0)*0.81)
-		var gold: bool=i in [2,5]
-		var builder := Builder.new()
-		_bunch(builder, Vector3.ZERO, gold, float(i) * 0.81)
-		var fruit := _emit(builder, "Bunch%d" % i, _sprung, 0.83)
-		fruit.position = center
+		var center:=Vector3(-0.40 if i%2==0 else 0.40,1.27,0.46+floorf(float(i)/2.0)*0.43)
+		var builder:=Builder.new()
+		_bunch(builder,Vector3.ZERO,i in [0,2,5],float(i)*0.81)
+		var fruit:=_emit(builder,"Bunch%d" % i,_sprung,0.83)
+		fruit.position=center
 		_bunches.append(fruit)
-	# Two transverse ropes and a longitudinal lashing wrap the actual
-	# visible cargo; the endpoints sit on the bed's securing hardware.
-	for z: float in [0.34,1.43]:
-		var strap := Builder.new()
-		var path:=PackedVector3Array([Vector3(-0.9,1.10,z),Vector3(-0.80,1.35,z),Vector3(-0.53,1.64,z),Vector3(-0.22,1.89,z),Vector3(0.22,1.89,z),Vector3(0.55,1.65,z),Vector3(0.82,1.35,z),Vector3(0.9,1.10,z)])
-		var rs:=PackedFloat32Array();rs.resize(path.size());rs.fill(0.027)
-		strap.tube(path,rs,ROPE,7)
-		strap.rod(Vector3(-0.89,1.10,z),Vector3(-0.79,1.20,z+0.08),0.022,ROPE,6)
-		strap.rod(Vector3(0.89,1.10,z),Vector3(0.8,1.20,z+0.08),0.022,ROPE,6)
-		_straps.append(_emit(strap, "Strap%d" % _straps.size(), _sprung, 0.92))
-	var lashing := Builder.new()
-	var lengthwise:=PackedVector3Array([Vector3(-0.16,1.30,-0.48),Vector3(-0.16,1.75,-0.20),Vector3(-0.16,1.90,0.40),Vector3(-0.16,1.89,1.35),Vector3(-0.16,1.68,1.98),Vector3(-0.16,1.22,2.15)])
-	var rope_radii:=PackedFloat32Array();rope_radii.resize(lengthwise.size());rope_radii.fill(0.022)
-	lashing.tube(lengthwise,rope_radii,ROPE.darkened(0.06),7)
-	_straps.append(_emit(lashing, "Lashing", _sprung, 0.92))
+	for z: float in [0.59,1.17]:
+		var strap:=Builder.new()
+		var p:=PackedVector3Array([Vector3(-0.96,1.53,z),Vector3(-0.86,1.76,z),Vector3(-0.60,1.97,z),Vector3(-0.24,2.06,z),Vector3(0.24,2.06,z),Vector3(0.60,1.97,z),Vector3(0.86,1.76,z),Vector3(0.96,1.53,z)])
+		var rs:=PackedFloat32Array()
+		rs.resize(p.size())
+		rs.fill(0.020)
+		strap.tube(p,rs,ROPE,7)
+		_straps.append(_emit(strap,"Strap%d" % _straps.size(),_sprung,0.92))
+	var lashing:=Builder.new()
+	var lengthwise:=PackedVector3Array([Vector3(-0.14,1.60,0.11),Vector3(-0.14,1.88,0.30),Vector3(-0.14,2.10,0.65),Vector3(-0.14,2.10,1.18),Vector3(-0.14,1.89,1.52),Vector3(-0.14,1.60,1.70)])
+	var rs:=PackedFloat32Array()
+	rs.resize(lengthwise.size())
+	rs.fill(0.018)
+	lashing.tube(lengthwise,rs,ROPE.darkened(0.06),7)
+	_straps.append(_emit(lashing,"Lashing",_sprung,0.92))
 
-func _bunch(fruit: RefCounted, center: Vector3,gold: bool,offset: float) -> void:
-	var stem_top: Vector3=center+Vector3(0.045,1.01,0.02)
-	fruit.tube(PackedVector3Array([center,center+Vector3(0,0.87,0),stem_top]),PackedFloat32Array([0.048,0.043,0.030]),Color("#727b3c"),7)
+func _bunch(fruit: RefCounted,center: Vector3,gold: bool,offset: float) -> void:
+	fruit.tube(PackedVector3Array([center,center+Vector3(0,0.83,0),center+Vector3(0.025,0.95,0.015)]),PackedFloat32Array([0.048,0.039,0.025]),Color("#727b3c"),7)
 	for layer: int in range(6):
-		var y: float=0.13+float(layer)*0.144
-		var length: float=0.352-0.022*absf(layer-2.5)
-		var count: int=9-layer%2
+		var y: float=0.10+float(layer)*0.118
+		var length: float=0.36-0.026*absf(layer-2.5)
+		var count: int=8-layer%2
 		for j: int in range(count):
-			var angle: float=offset+TAU*float(j)/float(count)+float(layer)*0.28
-			var dir:=Vector3(cos(angle),0,sin(angle))
+			var angle: float=offset+TAU*float(j)/float(count)+float(layer)*0.31
+			var dir:=Vector3(cos(angle),0,sin(angle)*0.80)
 			var origin: Vector3=center+Vector3.UP*y
-			var points:=PackedVector3Array([origin+dir*0.05,origin+dir*0.125-Vector3.UP*0.039,origin+dir*(length*0.72),origin+dir*length+Vector3.UP*0.105])
-			var color: Color=Color("#aacc34").lerp(Color("#388430"),_rng.randf_range(0.0,0.65))
-			if gold:color=Color("#f6c837").lerp(Color("#db9621"),_rng.randf_range(0.0,0.5))
-			fruit.tube(points,PackedFloat32Array([0.021,0.060,0.054,0.020]),color,6)
-			fruit.rod(points[-1],points[-1]+Vector3.UP*0.013,0.017,Color("#5c5131"),5)
-
-func _tyre_details(rubber: RefCounted, side: int) -> void:
-	# Keep the chevrons close to the contact radius used for wheel rotation.
-	var normal := Vector3.RIGHT * side
-	var center := normal * 0.122
-	for i: int in range(18):
-		var angle: float = TAU * float(i) / 18.0
-		var radial := Vector3(0,-sin(angle),cos(angle))
-		var tangent := Vector3(0,-cos(angle),-sin(angle))
-		var start := radial * (TYRE_RADIUS+0.003)
-		for edge: int in [-1,1]:
-			var shoulder := start + Vector3.RIGHT * (edge*0.077)
-			rubber.quad(shoulder,shoulder+tangent*0.024,start+tangent*0.046,
-					start+tangent*0.022,RUBBER.darkened(0.39),radial)
-		var next := radial.rotated(Vector3.RIGHT,TAU/18.0)
-		var sidewall: Color = Color("#54473c") if i == 2 else Color("#373436")
-		rubber.quad(center+radial*0.254,center+next*0.254,
-				center+next*0.276,center+radial*0.276,sidewall,normal)
-		rubber.quad(center+radial*0.215,center+next*0.215,
-				center+next*0.232,center+radial*0.232,RUBBER.darkened(0.54),normal)
+			var points:=PackedVector3Array([origin+dir*0.04,origin+dir*0.10-Vector3.UP*0.030,origin+dir*(length*0.55)-Vector3.UP*0.017,origin+dir*(length*0.85)+Vector3.UP*0.046,origin+dir*length+Vector3.UP*0.12])
+			var color: Color=Color("#b9d540").lerp(Color("#4b8c2f"),_rng.randf_range(0.0,0.72))
+			if gold:
+				color=Color("#f8ce46").lerp(Color("#dca13a"),_rng.randf_range(0.0,0.5))
+			fruit.tube(points,PackedFloat32Array([0.022,0.054,0.055,0.039,0.014]),color,8)
+			fruit.rod(points[-1],points[-1]+Vector3.UP*0.013,0.012,Color("#5c5131"),5)
 
 func _build_wheels() -> void:
-	# Reuse one mesh pair per side. Each wheel retains its own transform.
-	var templates: Dictionary[int, Node3D] = {}
+	# Four chunky toy tyres. Radius used in roll equals visual contact radius.
+	var templates: Dictionary[int,Node3D]={}
 	for axle: float in [FRONT_AXLE,REAR_AXLE]:
 		for side: int in [-1,1]:
 			var pivot:=Node3D.new()
-			pivot.name = ("Front" if axle == FRONT_AXLE else "Rear") + ("Left" if side < 0 else "Right")
-			pivot.position = Vector3(side * HALF_TRACK, TYRE_RADIUS, axle)
+			pivot.name=("Front" if axle==FRONT_AXLE else "Rear")+("Left" if side<0 else "Right")
+			pivot.position=Vector3(side*HALF_TRACK,TYRE_RADIUS,axle)
 			_hubs.append(pivot)
 			add_child(pivot)
-			var wheel: Node3D = (templates[side].duplicate() as Node3D) if templates.has(side) else Node3D.new()
-			wheel.name = "Wheel"
+			var wheel: Node3D=(templates[side].duplicate() as Node3D) if templates.has(side) else Node3D.new()
+			wheel.name="Wheel"
 			pivot.add_child(wheel)
 			_wheels.append(wheel)
-			if axle==FRONT_AXLE:_steering_pivots.append(pivot)
+			if axle==FRONT_AXLE:
+				_steering_pivots.append(pivot)
 			if templates.has(side):
 				continue
-			templates[side] = wheel
-			var rubber=Builder.new()
-			rubber.tube(PackedVector3Array([Vector3(-0.12,0,0),Vector3(-0.10,0,0),Vector3(-0.077,0,0),Vector3(0.077,0,0),Vector3(0.10,0,0),Vector3(0.12,0,0)]),PackedFloat32Array([0.29,0.32,TYRE_RADIUS,TYRE_RADIUS,0.32,0.29]),RUBBER,18)
-			_tyre_details(rubber,side)
+			templates[side]=wheel
+			var rubber:=Builder.new()
+			rubber.tube(PackedVector3Array([Vector3(-0.175,0,0),Vector3(-0.16,0,0),Vector3(-0.11,0,0),Vector3(0.11,0,0),Vector3(0.16,0,0),Vector3(0.175,0,0)]),
+				PackedFloat32Array([0.47,0.53,TYRE_RADIUS,TYRE_RADIUS,0.53,0.47]),RUBBER,20)
+			for i: int in range(20):
+				var angle: float=TAU*float(i)/20.0
+				var radial:=Vector3(0,cos(angle),sin(angle))
+				var tangent:=Vector3(0,-sin(angle),cos(angle))
+				var center: Vector3=radial*(TYRE_RADIUS-0.008)
+				for edge: int in [-1,1]:
+					var a: Vector3=center+Vector3.RIGHT*float(edge)*0.14
+					var b: Vector3=center+Vector3.RIGHT*float(edge)*0.02+tangent*0.09
+					rubber.quad(a,b,b-tangent*0.055,a-tangent*0.064,DARK.darkened(0.36),radial)
 			_emit(rubber,"Tyre",wheel,0.98)
-			var rim=Builder.new()
-			rim.tube(PackedVector3Array([Vector3(side*0.121,0,0),Vector3(side*0.142,0,0),Vector3(side*0.150,0,0)]),PackedFloat32Array([0.214,0.214,0.188]),METAL,18)
-			rim.rod(Vector3(side*0.150,0,0),Vector3(side*0.155,0,0),0.166,DARK,18)
-			rim.rod(Vector3(side*0.155,0,0),Vector3(side*0.162,0,0),0.147,METAL.darkened(0.16),18)
-			rim.rod(Vector3(side*0.150,0.171,0),Vector3(side*0.177,0.171,0),0.012,RUBBER,6)
+			var rim:=Builder.new()
+			rim.tube(PackedVector3Array([Vector3(side*0.176,0,0),Vector3(side*0.199,0,0),Vector3(side*0.208,0,0)]),PackedFloat32Array([0.347,0.347,0.29]),METAL,18)
+			rim.rod(Vector3(side*0.208,0,0),Vector3(side*0.215,0,0),0.276,DARK,18)
+			rim.rod(Vector3(side*0.215,0,0),Vector3(side*0.228,0,0),0.234,METAL.darkened(0.13),18)
 			for i: int in range(6):
-				var angle: float=TAU*float(i)/6.0
-				var p:=Vector3(side*0.166,cos(angle)*0.12,sin(angle)*0.12)
-				rim.rod(p,p+Vector3(side*0.008,0,0),0.035,DARK,8)
-				var lug: Vector3=p*Vector3(1,0.56,0.56)
-				rim.rod(lug,lug+Vector3(side*0.015,0,0),0.019,CHROME,6)
-			rim.rod(Vector3(side*0.165,0,0),Vector3(side*0.181,0,0),0.055,METAL,12)
+				var a: float=TAU*float(i)/6.0
+				var p:=Vector3(side*0.230,cos(a)*0.18,sin(a)*0.18)
+				rim.rod(p,p+Vector3(side*0.012,0,0),0.041,DARK,8)
+				var lug:=Vector3(side*0.230,cos(a)*0.10,sin(a)*0.10)
+				rim.rod(lug,lug+Vector3(side*0.019,0,0),0.023,CHROME,6)
+			rim.rod(Vector3(side*0.230,0,0),Vector3(side*0.254,0,0),0.09,CHROME,12)
 			_emit(rim,"SteelRim",wheel,0.48,0.18)
+
 
 func _physics_process(delta: float) -> void:
 	if _body==null or _drive==null:return
@@ -548,7 +482,7 @@ func _update_suspension(delta: float) -> void:
 	_lean_velocity = (_lean_velocity - omega * step) * decay
 	_sprung.rotation = Vector3(deg_to_rad(cfg.pitch_degrees) * _lean.x, 0, deg_to_rad(cfg.roll_degrees) * _lean.y)
 	# Unsprung wheels stay planted. Rotate the cab and bed about axle height.
-	var pivot := Vector3.UP * 0.43
+	var pivot := Vector3.UP * TYRE_RADIUS
 	_sprung.position = pivot - _sprung.basis * pivot - Vector3.UP * (0.014 * fill)
 	for i: int in range(_bunches.size()):
 		var bunch: MeshInstance3D = _bunches[i]
@@ -577,7 +511,7 @@ func _drop_bunch(slot: int, side: float) -> void:
 				supported = true
 		var stretch: float = 1.0 if supported else 0.12
 		_straps[i].scale.y = stretch
-		_straps[i].position.y = 1.27 * (1.0 - stretch)
+		_straps[i].position.y = 1.60 * (1.0 - stretch)
 	if _fallen.size() >= MAX_FALLEN:
 		_remove_fallen(0)
 	var loose := RigidBody3D.new()
@@ -589,7 +523,7 @@ func _drop_bunch(slot: int, side: float) -> void:
 	loose.continuous_cd = true
 	loose.set_meta(&"ttl", FALLEN_LIFETIME)
 	var sphere := SphereShape3D.new()
-	sphere.radius = 0.38
+	sphere.radius = 0.32
 	var shape := CollisionShape3D.new()
 	shape.shape = sphere
 	loose.add_child(shape)

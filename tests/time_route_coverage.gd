@@ -20,7 +20,21 @@ func _run() -> void:
 	var clearance_fail: int = 0
 	var clearance_checked: int = 0
 	var truck_shape := BoxShape3D.new()
-	truck_shape.size=Vector3(1.86,2.06,4.43)
+	var state: SceneState=preload("res://game/vehicles/white_truck.tscn").get_state()
+	var shape: ConvexPolygonShape3D
+	for node: int in range(state.get_node_count()):
+		if state.get_node_name(node)==&"Collision":
+			for property: int in range(state.get_node_property_count(node)):
+				if state.get_node_property_name(node,property)==&"shape":
+					shape=state.get_node_property_value(node,property) as ConvexPolygonShape3D
+	if shape==null or shape.points.is_empty():
+		push_error("Missing vehicle collider")
+		quit(1)
+		return
+	var bounds:=AABB(shape.points[0],Vector3.ZERO)
+	for point: Vector3 in shape.points:
+		bounds=bounds.expand(point)
+	truck_shape.size=bounds.size
 	var max_error: float = 0.0
 	for i: int in range(curve.point_count-1):
 		var a: Vector3 = curve.get_point_position(i)
@@ -46,7 +60,7 @@ func _run() -> void:
 				if not terrain.is_empty() and float(terrain["position"].y)>road_y+0.04:
 					terrain_fail+=1
 					if terrain_fail<=12: print("TERRAIN sample=%d lane=%.1f at=%s terrain=%s" % [i,lane,p,terrain["position"]])
-				var blocked: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(p.x,road_y+2.3,p.z),Vector3(p.x,road_y+0.04,p.z),WorldLayers.BUILDINGS|WorldLayers.PROPS))
+				var blocked: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(p.x,road_y+bounds.end.y+0.24,p.z),Vector3(p.x,road_y+0.04,p.z),WorldLayers.BUILDINGS|WorldLayers.PROPS))
 				if not blocked.is_empty():
 					obstacle_fail+=1
 					if obstacle_fail<=12: print("OBSTACLE sample=%d lane=%.1f p=%s node=%s" % [i,lane,p,blocked["collider"].name])
@@ -57,7 +71,7 @@ func _run() -> void:
 				var p: Vector3=a+side_a*lane
 				var query := PhysicsShapeQueryParameters3D.new()
 				query.shape=truck_shape
-				query.transform=Transform3D(Basis.looking_at(da,Vector3.UP),p+Vector3.UP*1.15)
+				query.transform=Transform3D(Basis.looking_at(da,Vector3.UP),p+Basis.looking_at(da,Vector3.UP)*bounds.get_center()+Vector3.UP*0.12)
 				query.collision_mask=WorldLayers.PROPS|WorldLayers.BUILDINGS
 				clearance_checked+=1
 				var hits: Array[Dictionary]=space.intersect_shape(query,4)

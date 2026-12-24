@@ -38,9 +38,9 @@ func _run() -> void:
 	var pose: Transform3D=truck.vehicle_transform()
 	var forward: Vector3=-pose.basis.z
 	var right: Vector3=pose.basis.x
-	var target: Vector3=pose.origin+Vector3.UP*1.07
-	var angles: Array[Vector3]=[forward*6.7-right*0.35+Vector3.UP*2.65,right*6.2+Vector3.UP*2.25,-forward*6.7-right*0.35+Vector3.UP*2.60]
-	var names: Array[String]=["truck-front","truck-side","truck-rear"]
+	var target: Vector3=pose.origin+Vector3.UP*1.35
+	var angles: Array[Vector3]=[forward*6.0-right*0.42+Vector3.UP*2.6,right*6.25+Vector3.UP*2.7,-forward*6.0-right*0.48+Vector3.UP*2.6,forward*4.8+right*4.1+Vector3.UP*2.7]
+	var names: Array[String]=["truck-front","truck-side","truck-rear","truck-three-quarter"]
 	var space: PhysicsDirectSpaceState3D=truck.get_world_3d().direct_space_state
 	for i: int in [2] if _rear_only else range(angles.size()):
 		camera.fov=52.0 if i==2 else 43.0

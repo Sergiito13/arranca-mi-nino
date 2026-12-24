@@ -142,3 +142,15 @@ Dyna concreta. Registro en `assets/LICENCIAS.md`. El arranque usa solo un
 fragmento del archivo de encendido/apagado y la bocina se reproduce por
 demandas discretas. Las pruebas sin pantalla verifican la lógica y la carga
 de recursos y dejan la reproducción audible para la sesión normal.
+
+## Camioneta chibi (propuesta visual)
+
+El modelo generativo representa una cabina sobredimensionada, caja de madera
+corta y ruedas de juguete (radio visual 0,59 m, batalla visual 1,60 m).
+El casco convexo se adapta a la silueta (3,52 m de largo; 1,86 m de ancho;
+2,55 m de altura desde el suelo), sin modificar masa, fuerza, velocidad,
+gravedad, pérdida de carga ni cálculo de daño. La prueba de barrera compara
+la nariz del casco con el contacto real, no una posición central fija.
+La cobertura del Time obtiene el volumen conservador de sus puntos actuales.
+Los seis lotes de plátanos mantienen sus slots y señales.
+Las vistas de revisión se generan con tools/capture_truck.gd.
