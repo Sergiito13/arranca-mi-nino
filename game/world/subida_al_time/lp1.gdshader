@@ -1,0 +1,33 @@
+shader_type spatial;
+render_mode diffuse_burley, specular_disabled;
+
+// UV is in metres (source chainage and actual signed lateral distance).
+// The second channel carries local half-width and the centre paint mask.
+float hash(vec2 p) {
+	vec3 v = fract(p.xyx * vec3(0.1031, 0.1030, 0.0973));
+	v += dot(v, v.yzx + 33.33);
+	return fract((v.x + v.y) * v.z);
+}
+
+float stripe(float d, float half_width, float aa) {
+	return 1.0 - smoothstep(half_width-aa, half_width+aa, abs(d));
+}
+
+void fragment() {
+	float t = abs(UV.y);
+	float half_road = UV2.x;
+	float edge = t - half_road;
+	float tyre = abs(abs(t - half_road*0.5) - 0.70);
+	float wear = 1.0 - smoothstep(0.05, 0.34, tyre);
+	vec2 grain = UV * vec2(23.0, 33.0);
+	float detail = 1.0 - smoothstep(0.5, 1.4, length(fwidth(grain)));
+	float gravel = (hash(floor(grain))-0.5) * detail;
+	float fade = smoothstep(-0.45,0.07,edge);
+	vec3 asphalt = mix(vec3(0.108,0.123,0.148), vec3(0.163,0.166,0.165),fade);
+	asphalt *= 1.0 - 0.095*wear + 0.26*gravel;
+	float aa = clamp(fwidth(t)*0.61,0.002,0.080);
+	float dash = stripe(mod(UV.x+1.6,8.0)-1.6,1.55,clamp(fwidth(UV.x),0.01,1.5));
+	float white = max(stripe(edge+0.155,0.062,aa), stripe(t,0.055,aa)*max(dash,UV2.y));
+	ALBEDO = mix(asphalt,vec3(0.87,0.862,0.81)*(1.0+gravel*0.09),white);
+	ROUGHNESS = 0.94;
+}
