@@ -1,0 +1,93 @@
+# Registro de licencias y procedencia
+
+Presupuesto cero. No incorporar assets de terceros sin licencia y fuente
+comprobadas. Por defecto, modelos de primitivas generados por el proyecto;
+si se incorporan CC0 posteriormente se registrará autor, URL, licencia,
+versión y ficheros concretos.
+
+| Asset | Procedencia | Condiciones |
+|---|---|---|
+| `docs/portada.jpg` | Portada aportada y aprobada por Sergio, generada con asistencia de IA | Autorizada para uso en este proyecto; no se atribuye CC0 ni licencia de reutilización no confirmada. |
+| Primitivas del prototipo | Geometría generada por el proyecto | Sin modelos descargados ni marcas reales. |
+
+## Mapa real (reserva; todavía no hay datos)
+
+Muse deberá identificar cada dataset, fecha/versión, URL de origen, licencia,
+transformaciones y archivos derivados antes de incorporar datos. No mezclar
+datos incompatibles ni afirmar una licencia única para todos los productos.
+
+- OpenStreetMap: datos bajo ODbL 1.0; atribución «© OpenStreetMap contributors»,
+  enlace a [copyright](https://www.openstreetmap.org/copyright) y obligaciones
+  de la base derivada cuando correspondan.
+- IGN/CNIG: verificar condiciones del producto concreto; la licencia aplicable
+  a productos incluidos en la Orden FOM/2807/2015 es CC BY 4.0 según
+  [condiciones de uso](https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf).
+  Registrar identificador del producto, fecha, productor y si se ha transformado.
+- GRAFCAN/IDECanarias: registrar fuente y términos específicos del dataset,
+  productor, fecha, licencia y atribución exigida por su catálogo/servicio.
+  No asumir CC0. Mostrar las atribuciones que correspondan en los créditos
+  del juego y con los datos/mapas distribuidos.
+
+## Mapa subida_al_time (entregado por Muse, 2026-12-23)
+
+- OpenStreetMap: geometría de la LP-1 y huellas de edificios, descargados el
+  2026-12-23 vía Overpass. © OpenStreetMap contributors, ODbL 1.0.
+  Transformación: marco métrico local, compresión uniforme x0.5, casas low poly
+  generadas por código sobre cada huella.
+- Open-Meteo elevation API: elevaciones de terreno y carretera muestreadas el
+  2026-12-23. Datos bajo CC BY 4.0 según https://open-meteo.com/en/terms ;
+  atribución: «Elevation data by Open-Meteo.com».
+- Archivos derivados: `game/world/subida_al_time/subida_al_time.tscn`,
+  `game/world/subida_al_time/manifest.tres`,
+  `game/world/subida_al_time/manifiesto-mapa.json`.
+
+## UI-1 — pantalla de título
+
+- `assets/textures/ui/title-warehouse.png`: edición con IA de la referencia
+  aprobada por Sergio `docs/arte/Amanecer_en_la_plantaci_n_bananera-1.jpg`.
+  Solo ilustración y marca del juego, sin instrucciones UI incrustadas. Uso en
+  este proyecto autorizado; no se atribuye CC0 ni licencia de reutilización no confirmada.
+- `assets/textures/ui/title-brush.svg`: vector original creado por el proyecto.
+- Tipografía: SystemFont de Godot (fuentes disponibles en el sistema); no se
+  redistribuyen archivos de tipografía de terceros.
+- `assets/textures/ui/menu-landscape.png`: edición con IA de la referencia
+  aprobada por Sergio `docs/arte/Men__de_carreras_en_La_Palma-1.jpg`, sin
+  texto de opciones ni controles incrustados. Uso autorizado en el proyecto;
+  no se atribuye CC0 ni licencia de reutilización no confirmada.
+- `assets/textures/ui/menu-brush.svg` y `menu-icons.svg`: vectores originales
+  creados por el proyecto.
+- `assets/textures/ui/settings-landscape.png`: edición con IA de la referencia
+  aprobada por Sergio `docs/arte/Ajustes_de_v_deo_del_arcade_de_camiones-2.jpg`,
+  fondo sin controles incrustados. Uso autorizado en el proyecto, sin afirmar
+  CC0 ni licencia de reutilización no confirmada.
+- `assets/textures/ui/settings-icons.svg` y `slider-knob.svg`: vectores originales.
+- `assets/textures/ui/loading-time.png`, `loading-clouds.png`,
+  `loading-fajana.png` y `loading-tajogaite.png`: ediciones con IA de las
+  correspondientes referencias visuales aprobadas por Sergio en `docs/arte/`
+  (Subida al Time, mar de nubes, lava negra y Tajogaite histórico 2021).
+  Solo ilustraciones, sin textos ni controles. Uso autorizado para el juego;
+  no se atribuye CC0 ni licencia de reutilización no confirmada.
+- `assets/textures/ui/loading-truck.svg` y `location-pin.svg`: vectores originales.
+- `assets/textures/ui/hud-preview-art.png`: edición con IA de la referencia
+  aprobada por Sergio `docs/arte/Br_jula_y_tablero_del_cami_n_bananero.jpg`.
+  Fondo artístico de revisión visual, exclusivamente en la escena de prueba
+  `hud_preview.tscn`; no se usa en la conducción ni representa el mapa real.
+- `assets/textures/ui/hud-icons.svg`: vectores originales creados por el proyecto.
+
+## Reconstrucción procedimental del Time (23/12/2026)
+
+- `game/world/subida_al_time/generated/*.res` y la escena generada: geometría original del proyecto derivada del manifiesto ya atribuido de OpenStreetMap (ODbL 1.0) y Open-Meteo (CC BY 4.0). Se conserva el manifiesto sin alterar. El terreno interpolado no aumenta la precisión del DEM; el fondo fuera de cobertura, materiales y vegetación son artísticos. No se han descargado nuevos datos ni modelos.
+
+## Camioneta y arte procedimental (23/12/2026)
+
+- Modelo genérico original en `game/vehicles/truck_visual.gd` y
+  `truck_mesh_builder.gd`: proporciones basadas en las dimensiones y fotografías
+  aportadas por Sergio (referencia visual del vehículo cab-over 2008). No se
+  copian ni distribuyen fotografías, texturas, matrícula, logotipos o marcas.
+- Materiales de pintura, cielo, terreno, carretera y mar: shaders originales
+  del proyecto (`cab_paint.gdshader`, `diorama_*.gdshader`). Vegetación y
+  mampostería generadas por código; mismos datos geográficos atribuidos.
+- Los paneles de curva, reflectores, puertas, contraventanas, matorral,
+  aves del paraíso, piñas independientes y acabado de la camioneta son
+  geometría y materiales originales generados por código. No se añaden
+  archivos de terceros ni se modifican las atribuciones del mapa.

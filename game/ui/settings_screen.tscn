@@ -1,0 +1,586 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://game/ui/settings_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/settings-landscape.png" id="2"]
+[ext_resource type="PackedScene" path="res://game/ui/menu_option.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://game/ui/video_stepper.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/settings-icons.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/menu-icons.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/menu-brush.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/title-brush.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/slider-knob.svg" id="9"]
+
+[sub_resource type="SystemFont" id="Font"]
+font_names = PackedStringArray("DejaVu Sans Condensed", "Arial", "Noto Sans")
+font_italic = true
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.02, 0.09, 0.15, 0.76)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.75, 0.78, 0.55)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+content_margin_left = 29.0
+content_margin_right = 29.0
+content_margin_top = 13.0
+content_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxEmpty" id="TabPlain"]
+content_margin_left = 23.0
+content_margin_right = 13.0
+
+[sub_resource type="StyleBoxTexture" id="TabBrush"]
+texture = ExtResource("7")
+content_margin_left = 23.0
+content_margin_right = 13.0
+
+[sub_resource type="StyleBoxLine" id="Divider"]
+color = Color(0.75, 0.79, 0.78, 0.35)
+thickness = 1
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0.72, 0.73, 0.69, 0.58)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="Fill"]
+bg_color = Color(1, 0.82, 0.08, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0.0, 0.0, 0.0, 0.0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.94, 0.78, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="Keycap"]
+bg_color = Color(0.02, 0.10, 0.17, 0.55)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.94, 0.78, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+content_margin_left = 5.0
+content_margin_right = 5.0
+
+[sub_resource type="AtlasTexture" id="Gear"]
+atlas = ExtResource("6")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Game"]
+atlas = ExtResource("5")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Video"]
+atlas = ExtResource("5")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Audio"]
+atlas = ExtResource("5")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Controls"]
+atlas = ExtResource("5")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Access"]
+atlas = ExtResource("5")
+region = Rect2(192, 0, 48, 48)
+
+[node name="SettingsScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="SettingsArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HeadingRow" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.035
+anchor_top = 0.047
+anchor_right = 0.38
+anchor_bottom = 0.146
+theme_override_constants/separation = 12
+
+[node name="Gear" type="TextureRect" parent="HeadingRow"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+texture = SubResource("Gear")
+modulate = Color(1, 0.94, 0.78, 1)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heading" type="Label" parent="HeadingRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("Font")
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 61
+text = "AJUSTES"
+
+[node name="HeadingBrush" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.10
+anchor_top = 0.145
+anchor_right = 0.30
+anchor_bottom = 0.177
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Tabs" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.014
+anchor_top = 0.24
+anchor_right = 0.252
+anchor_bottom = 0.74
+theme_override_constants/separation = 7
+
+[node name="GameTab" parent="Tabs" instance=ExtResource("3")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(282, 64)
+layout_mode = 2
+theme_override_constants/h_separation = 13
+theme_override_constants/icon_max_width = 43
+theme_override_font_sizes/font_size = 28
+text = "JUEGO"
+icon = SubResource("Game")
+plain_style = SubResource("TabPlain")
+selected_style = SubResource("TabBrush")
+show_arrow = false
+
+[node name="VideoTab" parent="Tabs" instance=ExtResource("3")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(282, 64)
+layout_mode = 2
+theme_override_constants/h_separation = 13
+theme_override_constants/icon_max_width = 43
+theme_override_font_sizes/font_size = 28
+text = "VÍDEO"
+icon = SubResource("Video")
+plain_style = SubResource("TabPlain")
+selected_style = SubResource("TabBrush")
+show_arrow = false
+
+[node name="AudioTab" parent="Tabs" instance=ExtResource("3")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(282, 64)
+layout_mode = 2
+theme_override_constants/h_separation = 13
+theme_override_constants/icon_max_width = 43
+theme_override_font_sizes/font_size = 28
+text = "AUDIO"
+icon = SubResource("Audio")
+plain_style = SubResource("TabPlain")
+selected_style = SubResource("TabBrush")
+show_arrow = false
+
+[node name="ControlsTab" parent="Tabs" instance=ExtResource("3")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(282, 64)
+layout_mode = 2
+theme_override_constants/h_separation = 13
+theme_override_constants/icon_max_width = 43
+theme_override_font_sizes/font_size = 28
+text = "CONTROLES"
+icon = SubResource("Controls")
+plain_style = SubResource("TabPlain")
+selected_style = SubResource("TabBrush")
+show_arrow = false
+
+[node name="AccessTab" parent="Tabs" instance=ExtResource("3")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(282, 64)
+layout_mode = 2
+theme_override_constants/h_separation = 13
+theme_override_constants/icon_max_width = 43
+theme_override_font_sizes/font_size = 28
+text = "ACCESIBILIDAD"
+icon = SubResource("Access")
+plain_style = SubResource("TabPlain")
+selected_style = SubResource("TabBrush")
+show_arrow = false
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.258
+anchor_top = 0.215
+anchor_right = 0.905
+anchor_bottom = 0.892
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="VideoPage" type="VBoxContainer" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="ModeRow" type="HBoxContainer" parent="Panel/VideoPage"]
+custom_minimum_size = Vector2(0, 53)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ModeLabel" type="Label" parent="Panel/VideoPage/ModeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 29
+text = "Modo de pantalla"
+
+[node name="Mode" parent="Panel/VideoPage/ModeRow" instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ModeDivider" type="HSeparator" parent="Panel/VideoPage"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Divider")
+
+[node name="ResolutionRow" type="HBoxContainer" parent="Panel/VideoPage"]
+custom_minimum_size = Vector2(0, 53)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResolutionLabel" type="Label" parent="Panel/VideoPage/ResolutionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 29
+text = "Resolución"
+
+[node name="Resolution" parent="Panel/VideoPage/ResolutionRow" instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ResolutionDivider" type="HSeparator" parent="Panel/VideoPage"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Divider")
+
+[node name="QualityRow" type="HBoxContainer" parent="Panel/VideoPage"]
+custom_minimum_size = Vector2(0, 53)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="QualityLabel" type="Label" parent="Panel/VideoPage/QualityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 29
+text = "Calidad gráfica"
+
+[node name="Quality" parent="Panel/VideoPage/QualityRow" instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="QualityDivider" type="HSeparator" parent="Panel/VideoPage"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Divider")
+
+[node name="VsyncRow" type="HBoxContainer" parent="Panel/VideoPage"]
+custom_minimum_size = Vector2(0, 53)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="VsyncLabel" type="Label" parent="Panel/VideoPage/VsyncRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 29
+text = "Sincronización vertical"
+
+[node name="Vsync" parent="Panel/VideoPage/VsyncRow" instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VsyncDivider" type="HSeparator" parent="Panel/VideoPage"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Divider")
+
+[node name="FpsRow" type="HBoxContainer" parent="Panel/VideoPage"]
+custom_minimum_size = Vector2(0, 53)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FpsLabel" type="Label" parent="Panel/VideoPage/FpsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 29
+text = "Límite de FPS"
+
+[node name="Fps" parent="Panel/VideoPage/FpsRow" instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FpsDivider" type="HSeparator" parent="Panel/VideoPage"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Divider")
+
+[node name="BrightnessRow" type="HBoxContainer" parent="Panel/VideoPage"]
+custom_minimum_size = Vector2(0, 53)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BrightnessLabel" type="Label" parent="Panel/VideoPage/BrightnessRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 29
+text = "Brillo"
+
+[node name="BrightnessControl" type="HBoxContainer" parent="Panel/VideoPage/BrightnessRow"]
+custom_minimum_size = Vector2(365, 53)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Brightness" type="HSlider" parent="Panel/VideoPage/BrightnessRow/BrightnessControl"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = ExtResource("9")
+theme_override_icons/grabber_highlight = ExtResource("9")
+theme_override_styles/slider = SubResource("Track")
+theme_override_styles/grabber_area = SubResource("Fill")
+theme_override_styles/grabber_area_highlight = SubResource("Fill")
+min_value = 40.0
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="BrightnessValue" type="Label" parent="Panel/VideoPage/BrightnessRow/BrightnessControl"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(65, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 26
+text = "100%"
+horizontal_alignment = 2
+
+[node name="BrightnessDivider" type="HSeparator" parent="Panel/VideoPage"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Divider")
+
+[node name="Actions" type="HBoxContainer" parent="Panel/VideoPage"]
+custom_minimum_size = Vector2(0, 69)
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="ApplyButton" type="Button" parent="Panel/VideoPage/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(245, 60)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.02, 0.12, 0.19, 1)
+theme_override_colors/font_hover_color = Color(0.02, 0.12, 0.19, 1)
+theme_override_colors/font_pressed_color = Color(0.02, 0.12, 0.19, 1)
+theme_override_colors/font_focus_color = Color(0.02, 0.12, 0.19, 1)
+theme_override_styles/normal = SubResource("TabBrush")
+theme_override_styles/hover = SubResource("TabBrush")
+theme_override_styles/pressed = SubResource("TabBrush")
+theme_override_styles/focus = SubResource("Focus")
+text = "APLICAR"
+
+[node name="ResetButton" type="Button" parent="Panel/VideoPage/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 60)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.82, 0.16, 1)
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Focus")
+text = "RESTABLECER"
+
+[node name="Status" type="Label" parent="Panel/VideoPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.16, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+
+[node name="PlaceholderPage" type="VBoxContainer" parent="Panel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="PlaceholderTitle" type="Label" parent="Panel/PlaceholderPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("Font")
+theme_override_colors/font_color = Color(1, 0.82, 0.16, 1)
+theme_override_font_sizes/font_size = 43
+horizontal_alignment = 1
+
+[node name="PlaceholderText" type="Label" parent="Panel/PlaceholderPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("Font")
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.03
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_right = 600.0
+offset_bottom = -18.0
+theme_override_constants/separation = 8
+
+[node name="Key1" type="PanelContainer" parent="Footer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Keycap")
+
+[node name="Text" type="Label" parent="Footer/Key1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "↑"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key2" type="PanelContainer" parent="Footer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Keycap")
+
+[node name="Text" type="Label" parent="Footer/Key2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "↓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NavigateHelp" type="Label" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 17
+text = "Navegar"
+
+[node name="Space2" type="Control" parent="Footer"]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+
+[node name="Key3" type="PanelContainer" parent="Footer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Keycap")
+
+[node name="Text" type="Label" parent="Footer/Key3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "←"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key4" type="PanelContainer" parent="Footer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Keycap")
+
+[node name="Text" type="Label" parent="Footer/Key4"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "→"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChangeHelp" type="Label" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 17
+text = "Cambiar"
+
+[node name="Space4" type="Control" parent="Footer"]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+
+[node name="Key5" type="PanelContainer" parent="Footer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Keycap")
+
+[node name="Text" type="Label" parent="Footer/Key5"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackHelp" type="Label" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("Font")
+theme_override_font_sizes/font_size = 17
+text = "Volver"

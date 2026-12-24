@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/ui/menu_option.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/menu-brush.svg" id="2"]
+
+[sub_resource type="SystemFont" id="MenuFont"]
+font_names = PackedStringArray("DejaVu Sans Condensed", "Arial", "Noto Sans")
+font_italic = true
+font_weight = 700
+font_stretch = 80
+
+[sub_resource type="StyleBoxEmpty" id="Plain"]
+content_margin_left = 37.0
+content_margin_right = 38.0
+
+[sub_resource type="StyleBoxTexture" id="Brush"]
+texture = ExtResource("2")
+content_margin_left = 37.0
+content_margin_right = 38.0
+
+[node name="MenuOption" type="Button"]
+custom_minimum_size = Vector2(400, 55)
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.78, 1)
+theme_override_constants/h_separation = 19
+theme_override_constants/icon_max_width = 37
+theme_override_fonts/font = SubResource("MenuFont")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("Plain")
+theme_override_styles/hover = SubResource("Plain")
+theme_override_styles/pressed = SubResource("Plain")
+theme_override_styles/focus = SubResource("Plain")
+alignment = 0
+expand_icon = true
+script = ExtResource("1")
+plain_style = SubResource("Plain")
+selected_style = SubResource("Brush")
+
+[node name="Arrow" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -27.0
+offset_right = -24.0
+offset_bottom = 27.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.02, 0.12, 0.19, 1)
+theme_override_fonts/font = SubResource("MenuFont")
+theme_override_font_sizes/font_size = 44
+text = "›"
+horizontal_alignment = 1
+vertical_alignment = 1

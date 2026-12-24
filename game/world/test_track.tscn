@@ -1,0 +1,246 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://game/world/map_root.gd" id="1"]
+[ext_resource type="Resource" path="res://game/world/test_manifest.tres" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
+albedo_color = Color(0.36, 0.47, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("GroundMaterial")
+size = Vector3(92, 0.5, 112)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(92, 0.5, 112)
+
+[sub_resource type="StandardMaterial3D" id="RoadMaterial"]
+albedo_color = Color(0.20, 0.23, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="RoadMesh"]
+material = SubResource("RoadMaterial")
+size = Vector3(52, 0.08, 76)
+
+[sub_resource type="BoxShape3D" id="RoadShape"]
+size = Vector3(52, 0.08, 76)
+
+[sub_resource type="StandardMaterial3D" id="MarkMaterial"]
+albedo_color = Color(0.94, 0.84, 0.52, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="MarkMesh"]
+material = SubResource("MarkMaterial")
+size = Vector3(0.18, 0.02, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="ShedMaterial"]
+albedo_color = Color(0.88, 0.78, 0.63, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="ShedMesh"]
+material = SubResource("ShedMaterial")
+size = Vector3(9, 3.5, 6)
+
+[sub_resource type="BoxShape3D" id="ShedShape"]
+size = Vector3(9, 3.5, 6)
+
+[sub_resource type="StandardMaterial3D" id="ConeMaterial"]
+albedo_color = Color(0.98, 0.43, 0.13, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="ConeMesh"]
+material = SubResource("ConeMaterial")
+top_radius = 0.06
+bottom_radius = 0.34
+height = 0.8
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderShape3D" id="ConeShape"]
+radius = 0.34
+height = 0.8
+
+[node name="TestTrack" type="Node3D"]
+script = ExtResource("1")
+manifest = ExtResource("2")
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Terrain" type="Node3D" parent="Geometry"]
+
+[node name="Ground" type="StaticBody3D" parent="Geometry/Terrain"]
+position = Vector3(0, -0.25, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Terrain/Ground"]
+mesh = SubResource("GroundMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Terrain/Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Roads" type="Node3D" parent="Geometry"]
+
+[node name="PracticePad" type="StaticBody3D" parent="Geometry/Roads"]
+position = Vector3(0, 0.04, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Roads/PracticePad"]
+mesh = SubResource("RoadMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Roads/PracticePad"]
+shape = SubResource("RoadShape")
+
+[node name="LaneMarks" type="Node3D" parent="Geometry/Roads"]
+
+[node name="Mark0" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, -30)
+mesh = SubResource("MarkMesh")
+
+[node name="Mark1" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, -24)
+mesh = SubResource("MarkMesh")
+
+[node name="Mark2" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, -18)
+mesh = SubResource("MarkMesh")
+
+[node name="Mark3" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, -12)
+mesh = SubResource("MarkMesh")
+
+[node name="Mark4" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, -6)
+mesh = SubResource("MarkMesh")
+
+[node name="Mark5" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, 0)
+mesh = SubResource("MarkMesh")
+
+[node name="Mark6" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, 6)
+mesh = SubResource("MarkMesh")
+
+[node name="Mark7" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, 12)
+mesh = SubResource("MarkMesh")
+
+[node name="Mark8" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, 18)
+mesh = SubResource("MarkMesh")
+
+[node name="Mark9" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, 24)
+mesh = SubResource("MarkMesh")
+
+[node name="Mark10" type="MeshInstance3D" parent="Geometry/Roads/LaneMarks"]
+position = Vector3(0, 0.095, 30)
+mesh = SubResource("MarkMesh")
+
+[node name="Buildings" type="Node3D" parent="Geometry"]
+
+[node name="Shed" type="StaticBody3D" parent="Geometry/Buildings"]
+position = Vector3(33, 1.75, -24)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Buildings/Shed"]
+mesh = SubResource("ShedMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Buildings/Shed"]
+shape = SubResource("ShedShape")
+
+[node name="Props" type="Node3D" parent="Geometry"]
+
+[node name="Cone0" type="StaticBody3D" parent="Geometry/Props"]
+position = Vector3(-8, 0.48, 16)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Props/Cone0"]
+mesh = SubResource("ConeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Props/Cone0"]
+shape = SubResource("ConeShape")
+
+[node name="Cone1" type="StaticBody3D" parent="Geometry/Props"]
+position = Vector3(-14, 0.48, 10)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Props/Cone1"]
+mesh = SubResource("ConeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Props/Cone1"]
+shape = SubResource("ConeShape")
+
+[node name="Cone2" type="StaticBody3D" parent="Geometry/Props"]
+position = Vector3(-8, 0.48, 4)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Props/Cone2"]
+mesh = SubResource("ConeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Props/Cone2"]
+shape = SubResource("ConeShape")
+
+[node name="Cone3" type="StaticBody3D" parent="Geometry/Props"]
+position = Vector3(-14, 0.48, -2)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Props/Cone3"]
+mesh = SubResource("ConeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Props/Cone3"]
+shape = SubResource("ConeShape")
+
+[node name="Cone4" type="StaticBody3D" parent="Geometry/Props"]
+position = Vector3(-8, 0.48, -8)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Props/Cone4"]
+mesh = SubResource("ConeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Props/Cone4"]
+shape = SubResource("ConeShape")
+
+[node name="Cone5" type="StaticBody3D" parent="Geometry/Props"]
+position = Vector3(-14, 0.48, -14)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Props/Cone5"]
+mesh = SubResource("ConeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Props/Cone5"]
+shape = SubResource("ConeShape")
+
+[node name="Cone6" type="StaticBody3D" parent="Geometry/Props"]
+position = Vector3(-8, 0.48, -20)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Props/Cone6"]
+mesh = SubResource("ConeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/Props/Cone6"]
+shape = SubResource("ConeShape")
+
+[node name="PlayerStart" type="Marker3D" parent="."]
+position = Vector3(-4, 0.18, 26)
+
+[node name="PickupMarkers" type="Node3D" parent="."]
+
+[node name="practice_pickup" type="Marker3D" parent="PickupMarkers"]
+position = Vector3(-20, 0.18, 26)
+
+[node name="DeliveryMarkers" type="Node3D" parent="."]
+
+[node name="practice_delivery" type="Marker3D" parent="DeliveryMarkers"]
+position = Vector3(20, 0.18, -26)
+
+[node name="TrafficRoutes" type="Node3D" parent="."]

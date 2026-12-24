@@ -1,0 +1,259 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://game/ui/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/menu-landscape.png" id="2"]
+[ext_resource type="PackedScene" path="res://game/ui/menu_option.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/menu-icons.svg" id="4"]
+
+[sub_resource type="SystemFont" id="SmallFont"]
+font_names = PackedStringArray("DejaVu Sans Condensed", "Arial", "Noto Sans")
+font_italic = true
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="Keycap"]
+bg_color = Color(0.02, 0.10, 0.17, 0.55)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.94, 0.78, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+content_margin_left = 5.0
+content_margin_right = 5.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="AtlasTexture" id="Play"]
+atlas = ExtResource("4")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Plus"]
+atlas = ExtResource("4")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Folder"]
+atlas = ExtResource("4")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Gear"]
+atlas = ExtResource("4")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Star"]
+atlas = ExtResource("4")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Power"]
+atlas = ExtResource("4")
+region = Rect2(240, 0, 48, 48)
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="MenuArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Actions" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.025
+anchor_top = 0.282
+anchor_right = 0.39
+anchor_bottom = 0.85
+theme_override_constants/separation = 3
+
+[node name="ContinueButton" parent="Actions" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(400, 73)
+text = "CONTINUAR"
+icon = SubResource("Play")
+
+[node name="SaveHint" type="Label" parent="Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 31)
+theme_override_colors/font_color = Color(0.97, 0.90, 0.74, 1)
+theme_override_fonts/font = SubResource("SmallFont")
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+
+[node name="NewGameButton" parent="Actions" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "NUEVA PARTIDA"
+icon = SubResource("Plus")
+
+[node name="LoadGameButton" parent="Actions" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CARGAR PARTIDA"
+icon = SubResource("Folder")
+
+[node name="SettingsButton" parent="Actions" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "AJUSTES"
+icon = SubResource("Gear")
+
+[node name="CreditsButton" parent="Actions" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CRÉDITOS"
+icon = SubResource("Star")
+
+[node name="QuitButton" parent="Actions" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SALIR"
+icon = SubResource("Power")
+
+[node name="Status" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.055
+anchor_right = 0.45
+anchor_top = 0.875
+anchor_bottom = 0.925
+theme_override_colors/font_color = Color(1, 0.83, 0.32, 1)
+theme_override_fonts/font = SubResource("SmallFont")
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="Footer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.03
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -53.0
+offset_right = 620.0
+offset_bottom = -18.0
+theme_override_constants/separation = 8
+
+[node name="Key1" type="PanelContainer" parent="Footer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Keycap")
+
+[node name="Text" type="Label" parent="Footer/Key1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "↑"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key2" type="PanelContainer" parent="Footer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Keycap")
+
+[node name="Text" type="Label" parent="Footer/Key2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "↓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NavigateHelp" type="Label" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("SmallFont")
+theme_override_font_sizes/font_size = 17
+text = "Navegar"
+
+[node name="Space2" type="Control" parent="Footer"]
+custom_minimum_size = Vector2(14, 0)
+layout_mode = 2
+
+[node name="Key3" type="PanelContainer" parent="Footer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Keycap")
+
+[node name="Text" type="Label" parent="Footer/Key3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "Enter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectHelp" type="Label" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("SmallFont")
+theme_override_font_sizes/font_size = 17
+text = "Seleccionar"
+
+[node name="Space3" type="Control" parent="Footer"]
+custom_minimum_size = Vector2(14, 0)
+layout_mode = 2
+
+[node name="Key4" type="PanelContainer" parent="Footer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Keycap")
+
+[node name="Text" type="Label" parent="Footer/Key4"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitHelp" type="Label" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = SubResource("SmallFont")
+theme_override_font_sizes/font_size = 17
+text = "Salir"
+
+[node name="Version" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -235.0
+offset_top = -48.0
+offset_right = -28.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.09, 0.15, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SmallFont")
+theme_override_font_sizes/font_size = 18
+text = "v0.1.0 · PROTOTIPO"
+horizontal_alignment = 2
+
+[node name="CreditsDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+title = "Créditos"
+size = Vector2i(530, 260)
+visible = false
+
+[node name="QuitDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Salir"
+size = Vector2i(350, 130)
+visible = false

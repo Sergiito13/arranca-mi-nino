@@ -1,0 +1,65 @@
+extends Node3D
+
+@export var vehicle_scene: PackedScene = preload("res://game/vehicles/white_truck.tscn")
+
+@onready var _map_slot: Node3D = $MapSlot
+@onready var _map_error: Label = $CanvasLayer/HUD.get_node("%MapError") as Label
+@onready var _camera: ChaseCamera = $ChaseRig
+@onready var _hud: DrivingHUD = $CanvasLayer/HUD
+
+var active_map: MapRoot
+var vehicle: VehicleDrive
+
+func _ready() -> void:
+	var selected: PackedScene = SceneLoader.selected_map
+	if selected == null:
+		_map_error.text = tr(GameText.MAP_ERROR)
+		return
+	var candidate: Node = selected.instantiate()
+	active_map = candidate as MapRoot
+	if active_map == null:
+		candidate.free()
+		_map_error.text = tr(GameText.MAP_ERROR)
+		return
+	var errors: PackedStringArray = active_map.validation_errors()
+	if not errors.is_empty():
+		for error: String in errors:
+			push_warning(error)
+		active_map.free()
+		active_map = null
+		_map_error.text = tr(GameText.MAP_ERROR)
+		return
+	_map_slot.add_child(active_map)
+	_hud.set_map_title(GameText.TIME_ROUTE if active_map.manifest.map_id == &"subida_al_time" else GameText.SANDBOX)
+	_hud.bind_map(active_map)
+	if vehicle_scene == null:
+		_map_error.text = tr(GameText.LOAD_ERROR)
+		return
+	var actor: Node = vehicle_scene.instantiate()
+	vehicle = actor as VehicleDrive
+	if vehicle == null or not vehicle.is_configured():
+		actor.free()
+		vehicle = null
+		_map_error.text = tr(GameText.LOAD_ERROR)
+		return
+	add_child(vehicle)
+	vehicle.reset_to(active_map.player_start().global_transform)
+	_camera.follow(vehicle)
+	_hud.bind_drive(vehicle)
+	GameState.begin_session()
+
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed(&"return_to_menu"):
+		SceneLoader.return_to_menu()
+		return
+	if vehicle == null:
+		return
+	if Input.is_action_just_pressed(&"reset_vehicle"):
+		vehicle.reset_to(active_map.player_start().global_transform)
+		_camera.snap_to_target()
+		return
+	vehicle.set_controls(
+		Input.get_action_strength(&"accelerate"),
+		Input.get_action_strength(&"brake"),
+		Input.get_axis(&"steer_left", &"steer_right")
+	)
