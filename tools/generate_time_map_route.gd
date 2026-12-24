@@ -120,8 +120,8 @@ func smooth_grade() -> void:
 	for i: int in range(centres.size()):
 		var sum := 0.0
 		var weight := 0.0
-		for j: int in range(maxi(0, i-14), mini(centres.size(), i+15)):
-			var d := (stations[i] - stations[j]) / 7.5
+		for j: int in range(maxi(0, i-24), mini(centres.size(), i+25)):
+			var d := (stations[i] - stations[j]) / 12.0
 			var w := exp(-0.5*d*d)
 			sum += before[j].y * w
 			weight += w

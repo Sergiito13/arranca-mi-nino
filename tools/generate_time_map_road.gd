@@ -7,7 +7,7 @@ const STEEL := Color("a6b0b1")
 const ZINC := Color("798992")
 const WHITE := Color("f6f3e7")
 const BLUE := Color("1d73b6")
-const BASALT := Color("5b5149")
+const BASALT := Color("4a4945")
 const CONCRETE := Color("c7b9a2")
 var route: Route
 var dem: Ground
@@ -71,8 +71,13 @@ func pavement() -> void:
 		var s := route.stations[i]
 		var along := route.centres[mini(i+1,route.centres.size()-1)] - route.centres[maxi(i-1,0)]
 		var normal := route.rights[i].cross(along).normalized()
+		# A 20 cm apron at each boundary supports wheel/ray contact at the exact
+		# terminal station without extending the geographic Path3D itself.
+		var apron := Vector3.ZERO
+		if i == 0: apron = -along.normalized()*0.20
+		elif i == route.stations.size()-1: apron = along.normalized()*0.20
 		for offset: float in [-route.extent(i,-1),-h,0.0,h,route.extent(i,1)]:
-			positions.append(route.centres[i]+route.rights[i]*offset)
+			positions.append(route.centres[i]+route.rights[i]*offset+apron)
 			normals.append(normal)
 			uv.append(Vector2(s,offset))
 			# Extended white stroke at the exit (#102–103). Limits estimated.
@@ -94,7 +99,16 @@ func pavement() -> void:
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var surface := ArrayMesh.new()
 	surface.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	emit.call("LP1", surface, surface.get_faces(), "Roads", "asphalt", 0.0)
+	# The collision strip has no artificial centre-line seam. Its outer edges
+	# and surface heights exactly match the tessellated rendered pavement.
+	var faces := PackedVector3Array()
+	for i: int in range(route.stations.size()-1):
+		var a := positions[5*i]
+		var b := positions[5*i+4]
+		var c := positions[5*(i+1)]
+		var d := positions[5*(i+1)+4]
+		faces.append_array([a,d,b,a,c,d])
+	emit.call("LP1", surface, faces, "Roads", "asphalt", 0.0)
 
 func approaches() -> void:
 	# Follow each arm of the source way from its shared OSM node. Trim the
@@ -185,9 +199,12 @@ func supports(br: Dictionary) -> void:
 		else:
 			var across := route.rights[i]*(route.widths[i]*0.5+0.45)
 			var forward := U.cross(route.rights[i])
-			var up := U*maxf(0.9,(p.y-foot.y)*0.5)
+			# Abutments end beneath the deck slab, not 10 cm below the driving line.
+			var top := p-U*0.75
+			var bottom := Vector3(p.x,minf(foot.y,top.y-0.25),p.z)
+			var up := (top-bottom)*0.5
 			for builder: Meshes in [bridges,bridge_hits]:
-				builder.box(p-up-U*0.1,across,up,forward*0.53,CONCRETE)
+				builder.box((top+bottom)*0.5,across,up,forward*0.53,CONCRETE)
 
 func roadside(i: int, side: int, s: float, note: Dictionary) -> void:
 	var key := Vector2i(i, side)
@@ -202,16 +219,17 @@ func roadside(i: int, side: int, s: float, note: Dictionary) -> void:
 	var w := q + outside_next*0.48 - U*0.055
 	if entrance:
 		return
-	verges.quad(p,q,w,v,Color("998875"),U)
+	verges.quad(p,q,w,v,Color("8c806a"),U)
 	verges.fence(v,w,-0.25,Color("786955"))
 	if rail and not (s > 5596 and s < 5612) and not (s > 6049 and s < 6085):
 		guard(i,side)
-	if "stone_masonry" in tags or "perforated_wall" in tags or route.walls.has(key):
+	if ("stone_masonry" in tags and not "rock_cut" in tags) or "perforated_wall" in tags or route.walls.has(key):
 		wall(i,side,tags)
 	if "greenhouse_screen" in tags or "green_crop_screen" in tags:
 		screen(i,side,"green_crop_screen" in tags)
-	if "rock_cut" in tags and not "stone_masonry" in tags:
-		cut(i,side,rail, int(note.index))
+	var photo_notch := (s >= 1251.0 and s <= 1277.0) or (side < 0 and s >= 1951.0 and s < 1965.9)
+	if "rock_cut" in tags or photo_notch:
+		cut(i,side,rail, 21 if s >= 1251.0 and s <= 1277.0 else 34 if photo_notch else int(note.index))
 	if "concrete_parapet" in tags and not rail:
 		fixtures.beam(v+U*0.32,w+U*0.32,0.34,0.73,CONCRETE)
 		solids.beam(v+U*0.32,w+U*0.32,0.34,0.73,CONCRETE)
@@ -262,8 +280,11 @@ func screen(i: int, side: int, green: bool) -> void:
 	var p := route.edge(i,side,1.47,-0.18)
 	var q := route.edge(i+1,side,1.47,-0.18)
 	var h := 3.25 if green else 4.65
-	var cloth := Color("32815d") if green else Color("eee9d9")
+	var cloth := Color("245f50") if green else Color("dedbd0")
 	fixtures.fence(p,q,h,cloth)
+	# The shade cloth has a restrained frame rather than a blank bright slab.
+	for fraction: float in [0.26,0.52,0.78]:
+		fixtures.beam(p+U*h*fraction,q+U*h*fraction,0.025,0.025,cloth.darkened(0.13))
 	fixtures.beam(p+U*h,q+U*h,0.055,0.075,ZINC)
 	if i%2 == 0:
 		fixtures.beam(p,p+U*h,0.075,0.075,ZINC)
@@ -276,11 +297,17 @@ func cut(i: int, side: int, rail: bool, ref: int) -> void:
 		var out := route.rights[j]*side
 		var back := dem.ground(Route.plan(route.edge(j,side,6.1)),-0.12)
 		var relief := back.y-p.y
-		var notch := ref in [17,19,20,21]
+		var notch := ref in [17,19,20,21,34]
 		if relief < 1.3 and not notch:
 			return
 		var jitter := sin(route.stations[j]*2.38)
 		var h := clampf(relief*0.89,6.1 if notch else 1.28,13.0)
+		if ref == 21 and side < 0: h = minf(h,4.6)
+		if ref == 21:
+			var station := route.stations[j]
+			h *= clampf(minf((station-1248.0)/7.0,(1281.0-station)/7.0),0.15,1.0)
+		elif ref == 34:
+			h *= clampf(minf((route.stations[j]-1948.0)/5.0,(1967.0-route.stations[j])/4.0),0.15,1.0)
 		var crown := p + out*(0.5+0.32*jitter) + U*(h+0.35*jitter)
 		var ledge := p + out*(0.18-0.17*jitter) + U*h*0.45
 		end_points.append([p,ledge,crown,back])
@@ -373,6 +400,7 @@ func landmarks() -> void:
 			fixtures.beam(middle,top,0.036,0.036,BASALT)
 		prev = top
 	shelter()
+	utility_tower()
 	# Short parking bay delimiters at the two observed surfaces.
 	for s: float in [6061,6064,6067,6070,6096,6099,6102,6105]:
 		var i := route.index(s)
@@ -381,10 +409,12 @@ func landmarks() -> void:
 		fixtures.beam(inner,route.edge(i,side,-0.25,0.022),0.10,0.015,WHITE)
 
 func shelter() -> void:
-	var i := route.index(route.photos[61].chainage_m)
+	# The westbound photo #061 shows the shelter ahead, on uphill right.
+	# Estimate its chainage from the sightline, not the camera GPS itself.
+	var i := route.index(route.photos[61].chainage_m-13.0)
 	var z := route.rights[i]
 	var x := U.cross(z)
-	var p := route.edge(i,1,-1.13)
+	var p := route.edge(i,1,1.3,-0.05)
 	var wood := Color("a96d37")
 	var tile := Color("ad4c2b")
 	for dx: int in [-1,1]:
@@ -402,3 +432,32 @@ func shelter() -> void:
 			mid+x*1.15+U*0.78,mid-x*1.15+U*0.78,tile,U)
 		fixtures.triangle(mid+x*side*2.15-z*1.28,mid+x*side*2.15+z*1.28,
 			mid+x*side*1.15+U*0.78,tile.lightened(0.13),U)
+
+func utility_tower() -> void:
+	# Photo #002 shows a galvanized lattice pylon ahead on uphill left.
+	# Its estimated position/height are illustrative; no surveying claim.
+	var i := route.index(route.photos[2].chainage_m+30.0)
+	var edge := route.edge(i,-1,3.8)
+	var p := dem.ground(Route.plan(edge),-0.12)
+	var right := route.rights[i]
+	var forward := U.cross(right)
+	var levels: Array[PackedVector3Array] = []
+	for n: int in range(7):
+		var radius: float = lerpf(1.05,0.29,n/6.0)
+		var ring := PackedVector3Array()
+		for dir: Vector2 in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
+			ring.append(p+U*n*2.35+right*dir.x*radius+forward*dir.y*radius)
+		levels.append(ring)
+	for n: int in range(levels.size()-1):
+		for k: int in range(4):
+			var next := (k+1)%4
+			fixtures.beam(levels[n][k],levels[n+1][k],0.07,0.07,ZINC)
+			fixtures.beam(levels[n][k],levels[n][next],0.055,0.055,STEEL)
+			fixtures.beam(levels[n][k],levels[n+1][next],0.045,0.045,ZINC)
+			fixtures.beam(levels[n][next],levels[n+1][k],0.045,0.045,ZINC)
+	for h: float in [10.8,13.2]:
+		fixtures.beam(p+U*h-right*1.65,p+U*h+right*1.65,0.10,0.10,STEEL)
+		for side: int in [-1,1]:
+			fixtures.beam(p+U*(h-0.36)+right*side*1.56,p+U*h+right*side*1.56,0.07,0.07,WHITE)
+	# The tower base is outside the mapped driving envelope.
+	solids.box(p+U*0.55,right*1.05,U*0.55,forward*1.05,STEEL)

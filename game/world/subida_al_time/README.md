@@ -63,11 +63,11 @@ Path3D una estimación de 6,2 m. El horneado entregado usa las 28 secciones.
   punto medio de los bordes interpolados. Sobre las 1.556 progresivas, la
   desviación media y máxima antes de centrar son 0,048 y 0,513 m. Después
   de centrar son 0,339 y 1,550 m.
-- Las elevaciones se filtran con un núcleo gaussiano de desviación 7,5 m,
+- Las elevaciones se filtran con un núcleo gaussiano de desviación 12 m,
   ajuste local, envolventes de pendiente máxima en ambos sentidos y tres
   pasadas cortas de suavizado. El límite de diseño es 14,5 %. El máximo
-  generado es 14,496 %. El cambio absoluto frente a las cotas de entrada
-  promedia 0,421 m y alcanza 8,302 m en la progresiva 1.965 m, justo antes
+  generado es 14,495 %. El cambio absoluto frente a las cotas de entrada
+  promedia 0,472 m y alcanza 8,482 m en la progresiva 1.965 m, justo antes
   del tercer tablero, donde el MDT desciende hacia el cauce. Son diferencias
   frente a la base, no errores medidos contra una rasante topográfica.
 - `generate_time_map_terrain.gd` indexa los centros originales del MDT05
@@ -168,3 +168,10 @@ conserva consultas, URL, metadatos de origen y hashes de los productos.
   identificadores 000–103 de la colección. Se consultan en
   `https://www.mapillary.com/app/?pKey=<id>`. Sin datos de autor nominal
   en el índice. No se distribuyen píxeles de las fotos en esta escena.
+
+## Revisión local posterior al horneado
+
+- El asfalto tiene una banda de contacto independiente de las subdivisiones de marcado y dos remates de 20 cm exclusivamente en los extremos; el Path3D geográfico no se alarga. Los apoyos de puente terminan bajo la losa. En la prueba de aristas se comprueban cuatro puntos independientes a 2 cm de cada rayo puntual que falle por precisión de coma flotante; se registran por separado y un fallo de cualquiera de los cuatro sigue siendo un fallo real.
+- Correcciones a partir de las fotos: roca volcánica más oscura, muros no duplicados sobre cortes observados, mallas de invernadero menos saturadas, marquesina delante de la posición de la foto 061 y torre de celosía ilustrativa conforme a foto 002 y bloques de roca localizados antes de los puentes según fotos 021 y 034; posición/altura de estos hitos aproximadas, no medidas topográficamente.
+- Capturas con `tools/capture_time_reference.gd`: rumbo de brújula corregido a rejilla, posición GPS proyectada al mismo punto longitudinal del carril de circulación (se informa el desplazamiento lateral), altura de cámara y FOV estimados, pitch relativo corregido por pendiente. Las imágenes de referencia se consultan localmente, no se incorporan al juego.
+Validación del mapa revisado: 18.393 posiciones de calzada (cuatro juntas confirmadas mediante cuatro rayos a 2 cm), 15.330 consultas de chasis y ruedas sin solapamientos, cero intrusiones de terreno/obstáculos; 609 plantas verificadas. En conducción automatizada a 60 ticks/s, 6.083,3 m recorridos desde la primera sección interior hasta la última, 46.150 ticks, cero tirones, contactos de pared o pérdida de contacto con el suelo tras asentamiento inicial verificado; seis piñas y vehículo al 100 %. 144/144 comprobaciones de fase 0. Se capturaron 21 puntos geográficos, con ajuste medio GPS al carril de 2,54 m (máximo 11,52 m en el punto suplementario 103, menos fiable). Recorte central explícito para igualar el formato de la foto, originales conservados localmente. La cobertura de fotos comienza a 181 m; las formas y texturas de los elementos son interpretaciones low poly, no fotogrametría ni topografía de rasante.

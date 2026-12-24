@@ -167,12 +167,12 @@ func paint(rings: Array, tint: Color) -> void:
 
 func color_at(p: Vector3, n: Vector3, tint: Color) -> Color:
 	var amount := clampf(0.52 + noise.get_noise_2d(p.x,p.z)*0.82, 0.0, 1.0)
-	var base := Color("bd9764").lerp(Color("879451"), amount)
+	var base := Color("a9936a").lerp(Color("79854f"), amount)
 	base = base.lerp(Color("426348"), smoothstep(290,660,p.y)*0.85)
 	base = base.lerp(Color("73574b"), smoothstep(1200,1550,p.y))
 	if tint.a > 0.0:
 		base = tint.lightened(0.06*amount)
-	return base.lerp(Color("76564a"), smoothstep(0.10,0.54,1.0-n.y)*0.91)
+	return base.lerp(Color("4f4e47"), smoothstep(0.10,0.54,1.0-n.y)*0.91)
 
 func vertex(tile: Tile, grid: Grid, k: Vector2i, detailed: bool) -> int:
 	if tile.ids.has(k):
