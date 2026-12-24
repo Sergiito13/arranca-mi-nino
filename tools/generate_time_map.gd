@@ -15,10 +15,10 @@ const BLEND_DISTANCE: float = 40.0
 const MAX_GRADE: float = 0.18
 const SOURCE_SPAWN_INDEX: int = 234
 const SEA_COLOR := Color("#176b99")
-const ROAD_COLOR := Color("#45505a")
-const SHOULDER_COLOR := Color("#75695b")
-const ROAD_MARK := Color("#dfb545")
-const ROAD_EDGE := Color("#e9e3ce")
+const ROAD_COLOR := Color("#70595b")
+const SHOULDER_COLOR := Color("#8b7964")
+const ROAD_MARK := Color("#fff6ea")
+const ROAD_EDGE := Color("#fff6ea")
 var _root: MapRoot
 var _manifest: MapManifest
 var _data: Dictionary
@@ -33,8 +33,6 @@ var _grid_width: int
 var _grid_depth: int
 var _heights := PackedFloat32Array()
 var _road_distances := PackedFloat32Array()
-var _rail_centres: Dictionary[Vector2i,Vector3] = {}
-var _wall_uv: Dictionary[Vector3,Vector2] = {}
 var _yards: Dictionary[Vector2i,bool] = {}
 var _source_bounds := Rect2()
 var _noise := FastNoiseLite.new()
@@ -84,7 +82,6 @@ func _generate() -> void:
 	_build_terrain()
 	_build_road()
 	_build_houses()
-	_build_curve_signs()
 	_build_vegetation()
 	_build_undergrowth()
 	_build_ocean()
@@ -331,7 +328,7 @@ func _add_mesh(parent: Node3D,label: String,mesh: ArrayMesh,layer: int = 0) -> v
 	var shader_path: String = ""
 	match label:
 		"TerrainSurface": shader_path = "res://game/world/diorama_terrain.gdshader"
-		"LP1", "ParapetBases": shader_path = "res://game/world/diorama_asphalt.gdshader"
+		"LP1": shader_path = "res://game/world/diorama_asphalt.gdshader"
 		"Atlantic": shader_path = "res://game/world/diorama_ocean.gdshader"
 	if not shader_path.is_empty():
 		var shaded := ShaderMaterial.new()
@@ -428,9 +425,7 @@ func _shoulder_point(i: int, side: float) -> Vector3:
 func _build_road() -> void:
 	var road = MeshBuilder.new()
 	var markings = MeshBuilder.new()
-	var rails = MeshBuilder.new()
-	var bases = MeshBuilder.new()
-	var reflectors = MeshBuilder.new()
+	var roadside = preload("res://tools/time_roadside.gd").new(self)
 	# Assign UVs through the sampled edge positions, independent of the
 	# triangle winding chosen by MeshBuilder on steep roadside cuts.
 	var road_uv: Dictionary[Vector3,Vector2] = {}
@@ -449,130 +444,22 @@ func _build_road() -> void:
 		road_uv[a+forward] = Vector2(end_distance,-ROAD_HALF)
 		road_uv[b+forward] = Vector2(end_distance,ROAD_HALF)
 		# A physical end stop prevents accidentally leaving the mapped route.
-		_parapet(rails,a+forward,b+forward,forward.normalized())
+		roadside.end_stop(a+forward,b+forward,forward.normalized())
 	for i: int in range(_points.size()-1):
 		var variation: float = _noise.get_noise_2d(_points[i].x*0.8,_points[i].z*0.8)
 		_strip(road,i,-ROAD_HALF,ROAD_HALF,0.0,ROAD_COLOR.lightened(variation*0.04))
 		for side: float in [-1.0,1.0]:
 			road.quad(_edge(i,side*ROAD_HALF),_shoulder_point(i,side),_shoulder_point(i+1,side),_edge(i+1,side*ROAD_HALF),SHOULDER_COLOR,Vector3.UP)
 			_strip(markings,i,side*(ROAD_HALF-0.24)-0.07,side*(ROAD_HALF-0.24)+0.07,0.026,ROAD_EDGE)
-			# Continuous low parapet on outer bends and drop-offs. Do not
-			# put a guardrail across a nearby separate road segment.
-			if i%2==0 and i+2<_points.size():
-				var p: Vector3 = _edge(i,side*(ROAD_HALF+0.72))
-				var q: Vector3 = _edge(i+2,side*(ROAD_HALF+0.72))
-				var far: Vector3 = _edge(i,side*12.0)
-				var drop: float = p.y-_raw_height(far.x,far.z)
-				var bend: float = _rights[i].dot(_rights[mini(i+6,_rights.size()-1)])
-				var near: Vector3 = _nearest(p.x,p.z)
-				if (drop>1.8 or (bend<0.92 and drop>0.0)) and (near.x>ROAD_HALF+0.32 or absi(int(near.z)-i)<5):
-					var striped: bool = bend < 0.965 and i % 4 == 0
-					_parapet(rails,p,q,_rights[i]*side,striped)
-					_parapet_base(bases,reflectors,p,q,i,side)
-					for k: int in range(3):
-						_rail_centres[Vector2i(i+k,int(side))] = p.lerp(q,float(k)*0.5)
-		if fposmod(_distances[i],8.0)<4.0 or _rights[i].dot(_rights[mini(i+5,_rights.size()-1)])<0.90:
+		if i%4 < 2:
 			_strip(markings,i,-0.085,0.085,0.029,ROAD_MARK)
 	_add_mesh(_road_group,"LP1",road.mesh(road_uv),WorldLayers.ROAD)
 	_add_mesh(_road_group,"RoadMarkings",markings.mesh())
-	_add_mesh(_prop_group,"Guardrails",rails.mesh(),WorldLayers.PROPS)
-	_add_mesh(_prop_group,"ParapetBases",bases.mesh(_wall_uv))
-	_add_mesh(_prop_group,"Reflectors",reflectors.mesh())
-
-func _parapet_base(builder: RefCounted,reflectors: RefCounted,p: Vector3,q: Vector3,i: int,lateral: float) -> void:
-	# Continue the concrete down into the sloping shoulder. Only the original
-	# upper section engages the chassis, so no additional snag points appear.
-	var side: Vector3 = _rights[i]*lateral
-	var offset: Vector3 = side*0.24
-	var a: Vector3 = p-offset
-	var b: Vector3 = q-offset
-	var c: Vector3 = q+offset
-	var d: Vector3 = p+offset
-	# Lower only to the outer edge of the base on the shoulder plane.
-	var fraction: float = (0.72+0.24)/SHOULDER
-	var down_p: Vector3 = Vector3.DOWN*((p.y-_shoulder_point(i,lateral).y)*fraction+0.12)
-	var down_q: Vector3 = Vector3.DOWN*((q.y-_shoulder_point(i+2,lateral).y)*fraction+0.12)
-	# Project the stone courses continuously down from the asphalt edge.
-	for point: Vector3 in [a,d,a+down_p,d+down_p]:
-		_wall_uv[point] = Vector2(_distances[i],ROAD_HALF+0.72)
-	for point: Vector3 in [b,c,b+down_q,c+down_q]:
-		_wall_uv[point] = Vector2(_distances[i+2],ROAD_HALF+0.72)
-	var stone := Color("#645852")
-	builder.quad(a,b,b+down_q,a+down_p,stone,-side)
-	builder.quad(c,d,d+down_p,c+down_q,stone,side)
-	builder.quad(d,a,a+down_p,d+down_p,stone,p-q)
-	builder.quad(b,c,c+down_q,b+down_q,stone,q-p)
-	if i%6==0:
-		var center: Vector3 = (a+b)*0.5+Vector3.UP*0.46-side*0.018
-		var along: Vector3 = (b-a).normalized()
-		_panel(reflectors,center,along*0.16,0.12,Color("#28323b"),-side)
-		_panel(reflectors,center-side*0.013,along*0.115,0.078,Color("#ff9924"),-side)
+	roadside.build()
 
 func _panel(builder: RefCounted,center: Vector3,half_width: Vector3,half_height: float,color: Color,normal: Vector3) -> void:
 	var up: Vector3 = Vector3.UP*half_height
 	builder.quad(center-half_width-up,center+half_width-up,center+half_width+up,center-half_width+up,color,normal)
-
-func _build_curve_signs() -> void:
-	var signs = MeshBuilder.new()
-	var previous: float = -INF
-	var count: int = 0
-	for i: int in range(5,_points.size()-5):
-		if _distances[i]-previous<10.0: continue
-		# Compare the two ten-metre chords in plan. Uphill crests are not bends.
-		var incoming: Vector3 = _points[i]-_points[i-5]
-		var outgoing: Vector3 = _points[i+5]-_points[i]
-		incoming.y = 0.0
-		outgoing.y = 0.0
-		var turn: float = incoming.normalized().cross(outgoing.normalized()).y
-		if absf(turn)<0.28: continue
-		var outside: float = signf(turn)
-		var post: Vector3 = _edge(i,outside*(ROAD_HALF+SHOULDER+1.12))
-		if _yards.has(Vector2i(floori(post.x/GRID_STEP),floori(post.z/GRID_STEP))): continue
-		var grade: float = _height(post.x,post.z)
-		var support := Vector2i(i,int(outside))
-		var half_width: float = 0.88
-		var center: Vector3 = post+Vector3.UP*maxf(1.55,grade-post.y+1.03)
-		if _rail_centres.has(support):
-			# Narrow panels fit entirely over the shoulder even on high fills.
-			post = _rail_centres[support]
-			center = post+Vector3.UP*1.67
-			post.y += 0.62
-			half_width = 0.66
-		else:
-			if _nearest(post.x,post.z).x<ROAD_HALF+SHOULDER+0.97 or absf(post.y-grade)>2.0: continue
-			post.y = grade-0.12
-		signs.frustum(post,0.075,0.065,center.y-post.y,5,Color("#64747c"))
-		# Both faces point to the inside of the curve in world space.
-		var inward: Vector3 = -_rights[i]*outside
-		var panel_axis: Vector3 = inward*(half_width/0.88)
-		for side: float in [-1.0,1.0]:
-			var normal: Vector3 = Vector3.UP.cross(_rights[i])*side
-			var face: Vector3 = center+normal*0.082
-			_panel(signs,face,panel_axis*0.88,0.46,Color("#fff6da"),normal)
-			_panel(signs,face+normal*0.012,panel_axis*0.83,0.41,Color("#124581"),normal)
-			for shift: float in [-0.31,0.31]:
-				var tip: Vector3 = face+panel_axis*(shift+0.29)+normal*0.024
-				for dy: float in [-0.35,0.35]:
-					var end: Vector3 = tip-panel_axis*0.34+Vector3.UP*dy
-					signs.quad(tip,end,end-panel_axis*0.23,tip-panel_axis*0.23,Color("#fff7db"),normal)
-		previous = _distances[i]
-		count += 1
-	_add_mesh(_prop_group,"CurveSigns",signs.mesh())
-	print("Road and shoulders generated, %d two-way bend boards" % count)
-
-func _parapet(builder: RefCounted,p: Vector3,q: Vector3,side: Vector3,striped: bool = false) -> void:
-	var offset: Vector3 = side*0.24
-	var up := Vector3(0,0.68,0)
-	var a: Vector3 = p-offset
-	var b: Vector3 = q-offset
-	var c: Vector3 = q+offset
-	var d: Vector3 = p+offset
-	var stone := Color("#39363c") if striped else Color("#aea99e")
-	builder.quad(a,b,b+up,a+up,stone,-side)
-	builder.quad(c,d,d+up,c+up,stone.darkened(0.08),side)
-	builder.quad(a+up,b+up,c+up,d+up,stone.lightened(0.13),Vector3.UP)
-	builder.quad(d,a,a+up,d+up,stone,(p-q).normalized())
-	builder.quad(b,c,c+up,b+up,stone,(q-p).normalized())
 
 func _build_houses() -> void:
 	var house = MeshBuilder.new()
