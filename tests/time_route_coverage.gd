@@ -22,12 +22,23 @@ func _run() -> void:
 	var truck_shape := BoxShape3D.new()
 	var state: SceneState=preload("res://game/vehicles/white_truck.tscn").get_state()
 	var shape: ConvexPolygonShape3D
+	var tyres: Array[Dictionary] = []
 	for node: int in range(state.get_node_count()):
-		if state.get_node_name(node)==&"Collision":
+		var node_name: StringName = state.get_node_name(node)
+		if node_name==&"Collision":
 			for property: int in range(state.get_node_property_count(node)):
 				if state.get_node_property_name(node,property)==&"shape":
 					shape=state.get_node_property_value(node,property) as ConvexPolygonShape3D
-	if shape==null or shape.points.is_empty():
+		elif String(node_name).begins_with("Tyre"):
+			var tyre_shape: ConvexPolygonShape3D
+			var tyre_position := Vector3.ZERO
+			for property: int in range(state.get_node_property_count(node)):
+				match state.get_node_property_name(node,property):
+					&"shape": tyre_shape = state.get_node_property_value(node,property) as ConvexPolygonShape3D
+					&"position": tyre_position = state.get_node_property_value(node,property)
+			if tyre_shape != null:
+				tyres.append({"shape": tyre_shape, "position": tyre_position})
+	if shape==null or shape.points.is_empty() or tyres.size()!=4:
 		push_error("Missing vehicle collider")
 		quit(1)
 		return
@@ -64,7 +75,7 @@ func _run() -> void:
 				if not blocked.is_empty():
 					obstacle_fail+=1
 					if obstacle_fail<=12: print("OBSTACLE sample=%d lane=%.1f p=%s node=%s" % [i,lane,p,blocked["collider"].name])
-		# Swept-size clearance samples using the actual truck chassis dimensions,
+		# Clearance samples using the chassis envelope and four tyre shoulder hulls,
 		# in both lanes. This checks walls/buildings/trunks as volumes, not rays.
 		if i%2==0:
 			for lane: float in [-1.9,1.9]:
@@ -78,7 +89,16 @@ func _run() -> void:
 				if not hits.is_empty():
 					clearance_fail+=1
 					if clearance_fail<=12: print("CLEARANCE sample=%d lane=%.1f p=%s node=%s" % [i,lane,p,hits[0]["collider"].name])
-	print("Truck clearance: %d box queries, %d overlaps" % [clearance_checked,clearance_fail])
+				var direction := Basis.looking_at(da,Vector3.UP)
+				for tyre: Dictionary in tyres:
+					query.shape = tyre.shape
+					query.transform = Transform3D(direction,p+direction*tyre.position+Vector3.UP*0.12)
+					clearance_checked += 1
+					hits = space.intersect_shape(query,4)
+					if not hits.is_empty():
+						clearance_fail += 1
+						if clearance_fail<=12: print("TYRE CLEARANCE sample=%d lane=%.1f p=%s node=%s" % [i,lane,p,hits[0]["collider"].name])
+	print("Truck clearance: %d chassis/tyre queries, %d overlaps" % [clearance_checked,clearance_fail])
 	print("ROUTE coverage: %d checks; road failures %d; terrain intrusions %d; obstacle intrusions %d; max road-height error %.3f m" % [checked,cover_fail,terrain_fail,obstacle_fail,max_error])
 	var dressing_fail: int = _check_plant_batches(map, space)
 	map.queue_free()

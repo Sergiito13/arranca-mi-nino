@@ -47,11 +47,11 @@ func _run() -> void:
 	truck.set_physics_process(false)
 	var visual: Node3D = truck.body.get_node("Visual")
 	visual.set_physics_process(false)
-	visual.get_node("RoadContactShadow").follow_ground(visual.get("_hubs"), 0.425, true)
+	visual.get_node("RoadContactShadow").follow_ground(visual.get("_hubs"), preload("res://game/vehicles/truck_dimensions.gd").TYRE_RADIUS, true)
 	var camera := Camera3D.new()
 	stage.add_child(camera)
 	camera.current = true
-	var target := Vector3(0, 1.30, 0)
+	var target := Vector3(0, 1.36, 0)
 	var positions: Array[Vector3] = [Vector3(0,1.30,-5.7),Vector3(-6,1.33,0),Vector3(0,1.32,5.7),Vector3(-5.4,2.1,-5.8)]
 	var labels: Array[String] = ["truck-front", "truck-side", "truck-rear", "truck-three-quarter"]
 	for i: int in range(positions.size()):
