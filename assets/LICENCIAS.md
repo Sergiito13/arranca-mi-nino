@@ -10,7 +10,7 @@ versión y ficheros concretos.
 | `docs/portada.jpg` | Portada aportada y aprobada por Sergio, generada con asistencia de IA | Autorizada para uso en este proyecto; no se atribuye CC0 ni licencia de reutilización no confirmada. |
 | Primitivas del prototipo | Geometría generada por el proyecto | Sin modelos descargados ni marcas reales. |
 
-## Mapa real (reserva; todavía no hay datos)
+## Criterios de procedencia del mapa real
 
 Muse deberá identificar cada dataset, fecha/versión, URL de origen, licencia,
 transformaciones y archivos derivados antes de incorporar datos. No mezclar
