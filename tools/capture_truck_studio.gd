@@ -65,6 +65,22 @@ func _run() -> void:
 			quit(1)
 			return
 		print("Studio inspection, actual game asset: ", labels[i])
+	if "--details" in OS.get_cmdline_user_args():
+		var detail_targets: Array[Vector3] = [Vector3(-0.57,0.72,-1.5),Vector3(-0.82,1.27,-0.75),Vector3(0.48,0.72,1.5)]
+		var detail_positions: Array[Vector3] = [Vector3(-0.66,0.83,-5.7),Vector3(-6,1.27,-0.75),Vector3(0.55,0.83,5.7)]
+		var detail_labels: Array[String] = ["detail-headlamp","detail-door","detail-rear-lamp"]
+		var detail_sizes: Array[float] = [0.69,2.14,0.72]
+		for i: int in range(detail_labels.size()):
+			camera.position = detail_positions[i]
+			camera.look_at(detail_targets[i],Vector3.UP)
+			camera.set_orthogonal(detail_sizes[i],0.1,150.0)
+			await process_frame
+			await RenderingServer.frame_post_draw
+			var detail := root.get_texture().get_image()
+			if detail.save_png(_output.path_join(detail_labels[i] + ".png")) != OK:
+				quit(1)
+				return
+			print("Studio inspection, actual game asset: ", detail_labels[i])
 	stage.queue_free()
 	await process_frame
 	quit(0)

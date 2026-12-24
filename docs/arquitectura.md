@@ -181,10 +181,10 @@ geometría nueva, con su parte inferior a 0,2095 m del plano de rodadura;
 no se convierten en apoyos adicionales de asfalto. No se alteran fuerzas,
 masa, frenado, HUD ni audio.
 
-Las 91 comprobaciones de tests/truck_dimensions_smoke.gd miden mallas,
-anclajes, hombros orientables y el casco real con tolerancia de 5 mm. La
+Las 101 comprobaciones de tests/truck_dimensions_smoke.gd miden mallas,
+anclajes, hombros orientables y el casco real con tolerancia de 5 mm. También verifican piezas ópticas independientes, transparencia del cristal y materiales separados para frenado y marcha atrás. La
 prueba de gálibo de ambos carriles comprueba la envolvente principal y los
 cuatro hombros. tools/capture_truck_studio.gd genera vistas ortográficas
-del recurso real a la escala de la hoja; tools/capture_truck.gd lo muestra
+del recurso real a la escala de la hoja (opción --details para primeros planos); tools/capture_truck.gd lo muestra
 en el escenario. La vista de tres cuartos es ilustrativa porque la
 perspectiva exacta del boceto no se conoce.
