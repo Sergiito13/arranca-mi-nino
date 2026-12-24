@@ -29,18 +29,18 @@ void fragment() {
 	float arch = (1.0 - smoothstep(0.0, 0.16, arch_dist)) * smoothstep(0.68, 0.83, abs(p.x));
 	float sill = 1.0 - smoothstep(0.35, 0.47, p.y);
 	float crease = 1.0 - smoothstep(0.0, 0.035, abs(p.y-0.583));
-	float low = 1.0 - smoothstep(0.38, 1.40, p.y);
-	float exposed = max(arch, max(sill, crease));
+	float low = 1.0 - smoothstep(0.42, 1.10, p.y);
+	float exposed = max(arch, max(sill, crease)) * (1.0 - smoothstep(0.85, 1.12, p.y));
 	float dust = mottling(p * vec3(5.5, 11.0, 5.5));
 	float grain = mottling(p * 88.0);
 	float marks = mottling(p * vec3(166.0, 212.0, 166.0));
 	// Resolve small flecks only when the projected surface supports them.
 	float resolution = 1.0 - smoothstep(0.005, 0.017, length(fwidth(p)));
 	float specks = smoothstep(0.68, 0.87, marks * 0.73 + grain * 0.27);
-	float stain = (low * 0.20 + exposed * 0.19) * (dust + 0.18);
+	float stain = (low * 0.24 + exposed * 0.16) * (dust + 0.18);
 	float mud = mottling(p * vec3(9.0, 3.0, 7.0));
 	stain += low * low * 0.23 * smoothstep(0.30, 0.78, mud);
-	stain += resolution * ((0.08 + 0.31*low + 0.24*exposed)*specks + 0.036*grain);
+	stain += resolution * ((0.34*low + 0.24*exposed)*specks + 0.030*grain*low);
 	vec3 finish = mix(COLOR.rgb, vec3(0.34, 0.29, 0.25), clamp(stain, 0.0, 0.8));
 	ALBEDO = finish * vec3(0.54, 0.55, 0.57);
 	EMISSION = finish * vec3(0.41, 0.40, 0.39);
