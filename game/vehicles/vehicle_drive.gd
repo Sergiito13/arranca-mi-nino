@@ -4,6 +4,7 @@ extends Node3D
 # Stable interface for HUD, input, camera and future mission rules.
 signal speed_changed(kmh: float)
 signal contact_observed(speed_mps: float)
+signal contact_sound_observed(collider_id: int, point: Vector3, normal: Vector3, normal_mps: float, tangent_mps: float)
 signal condition_changed(percent: float)
 
 const MPS_TO_KMH: float = 3.6
@@ -19,6 +20,11 @@ var cargo := CargoLoad.new()
 var _condition_percent: float = 100.0
 var longitudinal_accel_mps2: float = 0.0
 var lateral_accel_mps2: float = 0.0
+# Passive acoustic telemetry; never used to change handling.
+var tyre_demand_ratio: float = 0.0
+var tyre_applied_ratio: float = 0.0
+var tyre_sound_grounded: bool = false
+var tyre_local_velocity: Vector3 = Vector3.ZERO
 
 var _throttle: float = 0.0
 var _brake: float = 0.0
@@ -89,6 +95,10 @@ func reset_to(spawn: Transform3D) -> void:
 		body.reset_physics_interpolation()
 	longitudinal_accel_mps2 = 0.0
 	lateral_accel_mps2 = 0.0
+	tyre_demand_ratio = 0.0
+	tyre_applied_ratio = 0.0
+	tyre_sound_grounded = false
+	tyre_local_velocity = Vector3.ZERO
 	cargo.reset()
 	_condition_percent = 100.0
 	condition_changed.emit(_condition_percent)

@@ -123,3 +123,16 @@ ejecución; las grabaciones fuente no se alteran.
 - Geometría procedural original y materiales generados por código, inspirados
   en la ilustración aportada por Sergio para el rediseño. No se distribuye
   la ilustración, ni se incluyen marcas, logotipos o matrículas reales.
+
+### Recortes y mezcla de vehiculo v3
+
+Los WAV de `assets/audio/dyna/cuts/` son ediciones de las grabaciones CC0 ya
+citadas de `docs/sonidos-dyna.zip`, sin audio externo. `idle`, `cruise` y `load`
+proceden respectivamente del motor 1145, 1146 y 1147; `ignition`, `horn` y
+`slip` de 0967, 2721 y 0500. `brush`, `panel`, `crush` derivan de metal ligero,
+medio y fuerte de Kenney; `board` y `splinter` de madera media y fuerte;
+`glass` de impacto de cristal medio (todos de Impact Sounds, CC0-1.0).
+Se aplicaron recortes, ecualizacion, ajuste de amplitud, retiming y crossfades
+sobre el PCM original para reducir transitorios artificiales y costuras.
+El modelo de revoluciones sigue siendo una estimacion acustica de cinco
+marchas de la Dyna 150, no una grabacion de ese vehiculo.

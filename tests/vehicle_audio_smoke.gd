@@ -1,6 +1,7 @@
 extends SceneTree
 const Model = preload("res://game/audio/dyna_engine_model.gd")
 const AudioObserver = preload("res://game/audio/vehicle_audio.gd")
+const Dynamics = preload("res://game/audio/vehicle_sound_dynamics.gd")
 var checks: int = 0
 var failures: int = 0
 
@@ -33,22 +34,34 @@ func _run() -> void:
 		model.advance(-3.0, 1.0, 1.0 / 60.0)
 	_check(model.gear == -1 and model.rpm > Model.IDLE_RPM, "reverse RPM")
 	_check(model.pitch() > 1.0 and model.pitch() <= 2.3, "pitch rises")
-	_check(Model.skid_intensity(10, 10, 10) == 0.0, "no parking squeal")
-	_check(Model.skid_intensity(40, 2, 10) == 0.0, "no gentle curve squeal")
-	_check(Model.skid_intensity(40, -9.8, 10) > 0.95, "strong curve squeal")
-	_check(Model.impact_category(0.1) == -1, "no tiny contact")
-	_check(Model.impact_category(1.0) == 0, "light")
-	_check(Model.impact_category(4.0) == 1, "medium")
-	_check(Model.impact_category(7.0) == 2, "heavy")
+	var dynamics = Dynamics.new()
+	for i: int in range(60):
+		dynamics.advance(1.0/60, Vector3(0.9,0,-13), true, 0.30, 0.30)
+	_check(not dynamics.sliding, "ordinary turn stays silent")
+	for i: int in range(60):
+		dynamics.advance(1.0/60, Vector3(1.0,0,-14), true, 1.4, 1.0)
+	_check(dynamics.sliding and dynamics.slip_volume > 0.0, "loaded grip saturation and measured sideslip")
+	for i: int in range(60):
+		dynamics.advance(1.0/60, Vector3(1.0,0,-14), false, 1.4, 1.0)
+	_check(not dynamics.sliding and dynamics.slip_volume < 0.012, "airborne stays silent")
+	_check(Dynamics.act(0.1, 0.0, 6.0) == Dynamics.Act.SILENT, "tiny contact silent")
+	_check(Dynamics.act(0.4, 5.0, 6.0) == Dynamics.Act.BRUSH, "metal scrape")
+	_check(Dynamics.act(4.0, 0.0, 6.0) == Dynamics.Act.DENT, "moderate impact")
+	_check(Dynamics.act(8.0, 0.0, 6.0) == Dynamics.Act.CRASH, "strong impact")
+	_check(Dynamics.zone(Vector3(0,1.5,1.6)) == Dynamics.Zone.BED, "wood contact")
+	_check(AudioObserver.material_clip(Dynamics.Act.CRASH, Dynamics.Zone.BED) == "splinter", "wood crash")
+	_check(Dynamics.glass_relevant(Dynamics.Act.CRASH, Vector3(0,1.4,-1.5), Vector3.BACK, 9.0), "front glass on severe collision")
+	_check(not Dynamics.glass_relevant(Dynamics.Act.CRASH, Vector3(0,1.4,1.5), Vector3.FORWARD, 9.0), "no glass on bed collision")
+	_check(dynamics.accept_contact(9) and not dynamics.accept_contact(9), "impact cooldown")
 	_check(InputMap.has_action(&"vehicle_horn"), "horn action")
 	var observer = AudioObserver.new()
 	for stream: AudioStream in [AudioObserver.IDLE, AudioObserver.SOFT, AudioObserver.HARD, AudioObserver.START, AudioObserver.HORN, AudioObserver.SKID]:
-		_check(stream.get_length() > 0.5, "decoded MP3")
-	_check(observer._loop(AudioObserver.IDLE).loop, "idle loops")
+		_check(stream.get_length() > 0.5, "decoded WAV")
+	_check(observer._loop(AudioObserver.IDLE).loop_mode == AudioStreamWAV.LOOP_FORWARD, "idle loops")
 	observer.free()
 	for category: String in AudioObserver.IMPACT_CATEGORIES:
-		for i: int in range(5):
+		for i: int in range(3):
 			var stream := load(AudioObserver.IMPACT_PATH % [category, i]) as AudioStream
 			_check(stream != null and stream.get_length() > 0, "decoded impact")
-	print("DYNA SOUND: ", checks - failures, "/", checks, " checks; gears ", seen, "; MP3 + 15 OGG decoded.")
+	print("DYNA SOUND: ", checks - failures, "/", checks, " checks; gears ", seen, "; Six WAV sources + 18 material variants decoded.")
 	quit(1 if failures else 0)
