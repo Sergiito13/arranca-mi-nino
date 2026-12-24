@@ -3,6 +3,9 @@ extends RefCounted
 const Builder = preload("res://game/vehicles/truck_mesh_builder.gd")
 const CargoLoad = preload("res://game/vehicles/cargo_load.gd")
 const WOOD_SHADER = preload("res://game/vehicles/truck_wood.gdshader")
+# The reference has the bed sill just above the tyre, with shorter boards.
+const BED_VERTICAL_SCALE := 0.87
+const BED_OFFSET := -0.104
 
 const PLANKS := [Color("#8b5839"), Color("#96613c"), Color("#a56d43")]
 const BATTEN := Color("#875536")
@@ -22,14 +25,19 @@ var _rng := RandomNumberGenerator.new()
 
 func build(truck) -> void:
 	_rng.seed = 10008
-	_steel = truck._metal
+	_steel = Builder.new()
 	_bed()
 	var boards: MeshInstance3D = truck._emit(_wood, "WoodBed", truck._sprung, 0.86)
 	var timber := ShaderMaterial.new()
 	timber.shader = WOOD_SHADER
 	boards.material_override = timber
+	boards.scale.y = BED_VERTICAL_SCALE
+	boards.position.y = BED_OFFSET
 	_load_bunches(truck)
 	_tie_down(truck)
+	var hardware: MeshInstance3D = truck._emit(_steel, "BedHardware", truck._sprung, 0.57, 0.16)
+	hardware.scale.y = BED_VERTICAL_SCALE
+	hardware.position.y = BED_OFFSET
 
 
 # An octagonal cross section gives each long edge a small worn bevel.
@@ -113,11 +121,12 @@ func _load_bunches(truck) -> void:
 	for slot: int in range(CargoLoad.CAPACITY):
 		var row := int(slot / 2.0)
 		var side := -1.0 if slot % 2 == 0 else 1.0
-		var base := Vector3(side * 0.41, 1.53, 0.48 + row * 0.42)
-		var crown := Vector3(side * [0.10, 0.14, 0.10][row], [0.83, 0.99, 0.80][row] + 0.035 * side, 0.02 * side)
-		var hand_axis := Vector3(-side, 0, (1.0 - row) * 0.45).normalized()
+		var half_pair := 0.26 if row == 1 else 0.41
+		var base := Vector3(side * half_pair, 1.39, 0.48 + row * 0.42)
+		var crown := Vector3(side * [0.10, 0.04, 0.10][row], [0.83, 0.99, 0.80][row] + 0.035 * side, 0.02 * side)
+		var hand_axis := Vector3(-side * 0.30, 0, 0.95).normalized() if row == 0 else Vector3(-side, 0, -0.12).normalized()
 		if row == 1:
-			hand_axis = Vector3(-side * 0.95, 0, 0.42 if side > 0 else -0.42).normalized()
+			hand_axis = Vector3(-side * 0.60, 0, -0.80 if side > 0 else 0.80).normalized()
 		var bunch := Builder.new()
 		_hand(bunch, base, crown, hand_axis, slot)
 		var fruit: MeshInstance3D = truck._emit(bunch, "Bunch%d" % slot, truck._sprung, 0.77)
@@ -132,7 +141,7 @@ func _hand(bunch: Builder, base: Vector3, crown: Vector3, axis: Vector3, slot: i
 	bunch.rod(crown + Vector3.DOWN * 0.54, stalk_tip, 0.039, Color("#65752d"), 8)
 	bunch.rod(stalk_tip, stalk_tip + (stalk_tip - crown).normalized() * 0.015, 0.045, CUT, 8)
 	for tier: int in range(5):
-		var count := 6 if tier < 2 else 5
+		var count := 5 if tier < 3 else 4
 		var stem := crown - Vector3.UP * (0.08 * tier) + axis * (0.035 * tier)
 		for i: int in range(count):
 			var fan := lerpf(-1.0, 1.0, float(i) / float(count - 1))
@@ -140,11 +149,11 @@ func _hand(bunch: Builder, base: Vector3, crown: Vector3, axis: Vector3, slot: i
 			var angle := fan * 0.56 + (0.28 if tier else -0.18)
 			var direction := axis.rotated(Vector3.UP, angle)
 			if tier >= 2:
-				direction = -axis.rotated(Vector3.UP, fan * 1.2 + 0.40 + 0.8 * (tier-2))
+				direction = axis.rotated(Vector3.UP, fan * 0.94 + 0.25 + 0.65 * (tier-2))
 				origin = crown - Vector3.UP * (0.13 + 0.19 * (tier-2)) + axis.cross(Vector3.UP) * fan * 0.06
 			var reach := lerpf(0.44, 0.62, float(i) / float(count - 1)) * _rng.randf_range(0.96, 1.04)
 			if tier >= 2:
-				reach *= 0.73 if tier == 2 else 0.85
+				reach *= 0.95 if tier == 2 else 0.90
 			# Keep the fruit above and within the boards even in the outer slots.
 			var world_origin := base + origin
 			var edge := world_origin + direction * reach
@@ -165,7 +174,7 @@ func _hand(bunch: Builder, base: Vector3, crown: Vector3, axis: Vector3, slot: i
 func _finger(bunch: Builder, origin: Vector3, direction: Vector3, reach: float, peel: Color, tier: int, index: int, count: int) -> void:
 	const DISTANCE := [0.025, 0.13, 0.30, 0.52, 0.73, 0.90, 1.0]
 	const DROP := [0.0, 0.39, 0.82, 1.0, 1.02, 0.97, 0.91]
-	const WIDTH := [0.022, 0.045, 0.082, 0.103, 0.093, 0.054, 0.017]
+	const WIDTH := [0.022, 0.039, 0.075, 0.091, 0.080, 0.050, 0.016]
 	const SIDES := 10
 	var spine := PackedVector3Array()
 	var sag := lerpf(0.16, 0.29, float(index) / float(count-1)) + 0.017 * tier
@@ -194,7 +203,7 @@ func _finger(bunch: Builder, origin: Vector3, direction: Vector3, reach: float, 
 				var k := (j + 1) % SIDES
 				var shade := peel.darkened(0.16 if j in [4, 5, 6, 7] else 0.01)
 				if j in [0, 1]:
-					shade = peel.lerp(Color("#a6c34c"), 0.28)
+					shade = peel.lerp(Color("#a6c34c"), 0.34)
 				if i == 1:
 					shade = shade.darkened(0.18)
 				if i == 6:
@@ -235,6 +244,11 @@ func _tie_down(truck) -> void:
 
 func _rope(truck, label: String, path: PackedVector3Array) -> void:
 	var rope := Builder.new()
+	# The tie hooks follow the lowered board. The crest follows the fruit.
+	for i: int in range(path.size()):
+		var p := path[i]
+		p.y -= lerpf(0.33, 0.14, smoothstep(1.76, 2.33, p.y))
+		path[i] = p
 	var radii := PackedFloat32Array()
 	radii.resize(path.size())
 	radii.fill(0.010)

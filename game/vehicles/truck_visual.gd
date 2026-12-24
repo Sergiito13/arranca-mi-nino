@@ -177,7 +177,7 @@ func _drop_bunch(slot: int, side: float) -> void:
 				supported = true
 		var stretch: float = 1.0 if supported else 0.12
 		_straps[i].scale.y = stretch
-		_straps[i].position.y = 1.80 * (1.0 - stretch)
+		_straps[i].position.y = 1.46 * (1.0 - stretch)
 	if _fallen.size() >= MAX_FALLEN:
 		_remove_fallen(0)
 	var loose := RigidBody3D.new()

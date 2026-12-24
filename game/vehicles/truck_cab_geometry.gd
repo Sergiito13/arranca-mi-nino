@@ -314,10 +314,10 @@ func _lighting(side: int) -> void:
 	_lamps.bevel_box(Vector3(side*0.859, 0.742, -1.526), Vector3(0.152, 0.112, 0.086), 0.022, AMBER)
 	_lamps.bevel_box(Vector3(side*0.916, 0.742, -1.446), Vector3(0.028, 0.098, 0.083), 0.013, AMBER)
 	# Individual rear lamp housings hang below the wooden tailgate.
-	_trim.bevel_box(Vector3(side*0.728, 1.002, 1.546), Vector3(0.346, 0.190, 0.075), 0.015, SEAL)
-	_steel.bevel_box(Vector3(side*0.728, 0.906, 1.546), Vector3(0.363, 0.032, 0.101), 0.009, FOLD)
-	_stops.bevel_box(Vector3(side*0.722, 1.004, 1.588), Vector3(0.169, 0.124, 0.024), 0.011, RED)
-	_reverse.bevel_box(Vector3(side*0.609, 1.004, 1.586), Vector3(0.046, 0.121, 0.022), 0.008, BRIGHT)
-	_lamps.bevel_box(Vector3(side*0.846, 1.004, 1.586), Vector3(0.063, 0.121, 0.024), 0.008, AMBER)
+	_trim.bevel_box(Vector3(side*0.728, 0.868, 1.546), Vector3(0.346, 0.190, 0.075), 0.015, SEAL)
+	_steel.bevel_box(Vector3(side*0.728, 0.772, 1.546), Vector3(0.363, 0.032, 0.101), 0.009, FOLD)
+	_stops.bevel_box(Vector3(side*0.722, 0.870, 1.588), Vector3(0.169, 0.124, 0.024), 0.011, RED)
+	_reverse.bevel_box(Vector3(side*0.609, 0.870, 1.586), Vector3(0.046, 0.121, 0.022), 0.008, BRIGHT)
+	_lamps.bevel_box(Vector3(side*0.846, 0.870, 1.586), Vector3(0.063, 0.121, 0.024), 0.008, AMBER)
 	for i: int in range(4):
-		_stops.box(Vector3(side*0.722, 0.966+i*0.024, 1.599), Vector3(0.145, 0.006, 0.004), Color("#912522"))
+		_stops.box(Vector3(side*0.722, 0.832+i*0.024, 1.599), Vector3(0.145, 0.006, 0.004), Color("#912522"))

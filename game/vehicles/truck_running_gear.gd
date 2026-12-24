@@ -41,7 +41,7 @@ func build(truck) -> void:
 	plate.pixel_size = 0.0037
 	plate.outline_size = 0
 	plate.modulate = Color("#2f3030")
-	plate.position = Vector3(0,0.896,1.602)
+	plate.position = Vector3(0,0.807,1.602)
 	truck._sprung.add_child(plate)
 	var tyre := Builder.new()
 	var rim := Builder.new()
@@ -146,8 +146,8 @@ func _underframe(trim: RefCounted, metal: RefCounted) -> void:
 	for side: int in [-1, 1]:
 		var x := side * 0.49
 		trim.box(Vector3(x, 0.54, 0.04), Vector3(0.13, 0.16, 2.92), FRAME)
-		trim.box(Vector3(x, 0.845, 0.85), Vector3(0.12, 0.48, 1.26), GROOVE)
-		trim.box(Vector3(x, 1.045, 0.88), Vector3(0.17, 0.116, 1.35), FRAME)
+		trim.box(Vector3(x, 0.735, 0.85), Vector3(0.12, 0.32, 1.26), GROOVE)
+		trim.box(Vector3(x, 0.893, 0.88), Vector3(0.17, 0.116, 1.35), FRAME)
 		_guard(trim, metal, side, -1)
 		_guard(trim, metal, side, 1)
 		trim.box(Vector3(side * 0.782, 0.6, 1.46), Vector3(0.31, 0.265, 0.035), GROOVE)
@@ -166,13 +166,13 @@ func _underframe(trim: RefCounted, metal: RefCounted) -> void:
 	metal.tube(PackedVector3Array([Vector3(-0.43,0.48,1.11),Vector3(-0.43,0.43,1.43),Vector3(-0.43,0.402,1.585)]),PackedFloat32Array([0.045,0.043,0.053]),Color("#90887a"),12,false)
 	trim.rod(Vector3(-0.43,0.402,1.58),Vector3(-0.43,0.402,1.586),0.041,GROOVE,12)
 	# Fictional, unbranded registration plate and lamp across the tail frame.
-	metal.bevel_box(Vector3(0,0.896,1.571),Vector3(0.38,0.132,0.041),0.009,Color("#262525"))
-	metal.bevel_box(Vector3(0,0.896,1.596),Vector3(0.344,0.108,0.008),0.003,Color("#d9d4c6"))
-	metal.box(Vector3(0,0.974,1.59),Vector3(0.14,0.035,0.022),Color("#aaa391"))
+	metal.bevel_box(Vector3(0,0.807,1.571),Vector3(0.38,0.132,0.041),0.009,Color("#262525"))
+	metal.bevel_box(Vector3(0,0.807,1.596),Vector3(0.344,0.108,0.008),0.003,Color("#d9d4c6"))
+	metal.box(Vector3(0,0.885,1.59),Vector3(0.14,0.035,0.022),Color("#aaa391"))
 
 func _guard(trim: RefCounted, metal: RefCounted, side: int, end: int) -> void:
 	# Folded diagonal splash guard, tucked under the bed at both ends.
-	var a := Vector3(side * 0.94, 1.102, REAR + end * 0.253)
+	var a := Vector3(side * 0.94, 0.935, REAR + end * 0.253)
 	var b := Vector3(side * 0.94, 0.717, REAR + end * 0.51)
 	var inner := Vector3.LEFT * side * 0.13
 	var lip := Vector3.BACK * end * 0.035

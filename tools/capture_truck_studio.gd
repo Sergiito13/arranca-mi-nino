@@ -26,18 +26,19 @@ func _run() -> void:
 	var floor_instance := MeshInstance3D.new()
 	floor_instance.mesh = floor_mesh
 	var floor_material := StandardMaterial3D.new()
-	floor_material.albedo_color = Color("#deddd8")
+	floor_material.albedo_color = Color("#e6e5e2")
+	floor_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	floor_material.roughness = 0.95
 	floor_instance.material_override = floor_material
 	stage.add_child(floor_instance)
 	var key := DirectionalLight3D.new()
-	key.rotation_degrees = Vector3(-52, -38, 0)
+	key.rotation_degrees = Vector3(-52, 142, 0)
 	key.light_color = Color("#fff9f0")
-	key.light_energy = 0.94
+	key.light_energy = 0.79
 	key.shadow_enabled = true
 	stage.add_child(key)
 	var fill := DirectionalLight3D.new()
-	fill.rotation_degrees = Vector3(-42, 138, 0)
+	fill.rotation_degrees = Vector3(-42, -38, 0)
 	fill.light_color = Color("#e7f2ff")
 	fill.light_energy = 0.28
 	stage.add_child(fill)
@@ -56,7 +57,7 @@ func _run() -> void:
 	for i: int in range(positions.size()):
 		camera.position = positions[i]
 		camera.look_at(target, Vector3.UP)
-		camera.set_orthogonal(3.30, 0.1, 150.0)
+		camera.set_orthogonal(2.85 if i < 3 else 3.08, 0.1, 150.0)
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var frame := root.get_texture().get_image()
