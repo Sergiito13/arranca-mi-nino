@@ -25,23 +25,23 @@ void vertex() {
 
 void fragment() {
 	vec3 p = cab_position;
-	float patches = mottling(p * vec3(8.0, 12.0, 8.0));
-	float grit = mottling(p * vec3(31.0, 40.0, 31.0));
-	float arch = 1.0 - smoothstep(0.43, 0.64, length(p.yz - vec2(0.425, -0.95)));
-	float bumper = 1.0 - smoothstep(0.64, 0.72, p.y);
-	float lower = 1.0 - smoothstep(0.58, 1.33, p.y);
-	float edge = max(arch, bumper * smoothstep(0.28, 0.72, abs(p.x)));
-	float dust = lower * (0.12 + 0.34 * patches) + edge * 0.20;
-
-	// Broad, few-colour chips with a narrow ochre edge and exposed steel.
-	float wear = patches * 0.58 + grit * 0.42 + edge * 0.10 + lower * 0.05;
-	float zone = max(1.0 - smoothstep(1.02, 1.23, p.y), smoothstep(2.05, 2.20, p.y) * 0.48);
-	float aa = max(0.012, fwidth(wear) * 0.53);
-	float chip = zone * smoothstep(0.75-aa, 0.75+aa, wear);
-	float core = zone * smoothstep(0.81-aa, 0.81+aa, wear);
-	vec3 paint = mix(COLOR.rgb * 0.75, vec3(0.47, 0.37, 0.27), dust);
-	paint = mix(paint, vec3(0.38, 0.24, 0.16), chip * 0.35);
-	ALBEDO = mix(paint, vec3(0.28, 0.22, 0.18), core * 0.38);
-	ROUGHNESS = 0.73 + 0.22 * dust;
-	SPECULAR = 0.22;
+	float arch_dist = abs(length(p.yz - vec2(0.425, -0.95)) - 0.465);
+	float arch = (1.0 - smoothstep(0.0, 0.16, arch_dist)) * smoothstep(0.77, 0.93, abs(p.x));
+	float sill = 1.0 - smoothstep(0.35, 0.47, p.y);
+	float crease = 1.0 - smoothstep(0.0, 0.035, abs(p.y-0.583));
+	float low = 1.0 - smoothstep(0.38, 1.40, p.y);
+	float exposed = max(arch, max(sill, crease));
+	float dust = mottling(p * 18.0);
+	float grain = mottling(p * 88.0);
+	float marks = mottling(p * vec3(166.0, 212.0, 166.0));
+	// Resolve small flecks only when the projected surface supports them.
+	float resolution = 1.0 - smoothstep(0.005, 0.017, length(fwidth(p)));
+	float specks = smoothstep(0.68, 0.87, marks * 0.73 + grain * 0.27);
+	float stain = (low * 0.082 + exposed * 0.15) * (dust + 0.18);
+	stain += resolution * ((0.08 + 0.31*low + 0.24*exposed)*specks + 0.036*grain);
+	vec3 finish = mix(COLOR.rgb, vec3(0.34, 0.29, 0.25), clamp(stain, 0.0, 0.8));
+	ALBEDO = finish * vec3(0.60, 0.60, 0.61);
+	EMISSION = finish * vec3(0.32, 0.31, 0.30);
+	ROUGHNESS = 0.56 + 0.32*stain;
+	SPECULAR = 0.18;
 }
