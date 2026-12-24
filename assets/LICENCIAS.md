@@ -91,3 +91,9 @@ datos incompatibles ni afirmar una licencia única para todos los productos.
   aves del paraíso, piñas independientes y acabado de la camioneta son
   geometría y materiales originales generados por código. No se añaden
   archivos de terceros ni se modifican las atribuciones del mapa.
+
+## LP-1 · referencias fotográficas de diciembre de 2025
+
+- Fotógrafos colaboradores de Mapillary, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), según el índice suministrado por Sergio. El índice carece de nombres de autor. [Crédito y enlace individual por toma](../docs/time-fuentes.md), con identificador de imagen, secuencia si consta y fecha UTC. Consultar el crédito de cada original antes de redistribuir fotografías.
+- Fuente conservada en `docs/referencias-mapillary-seleccion.zip`, con 132 JPG originales y `indice.json`. Uso de observación. En local se reducen y rotulan copias en hojas de contacto y se yuxtaponen con capturas del juego para revisión. Esas láminas conservan CC BY-SA 4.0 para el material fotográfico. No se incluyen fotos, recortes ni texturas extraídas en los recursos del juego.
+- [Observaciones por tramo](../docs/time-observaciones.md). Las mallas del juego son construcciones procedurales sobre el manifiesto OSM y Open-Meteo anterior. La ilustración de estilo de Sergio `62B9460A-E456-4A19-A7AB-D1B7CEFC1783.jpg` se usa solo como guía visual y queda fuera de los recursos.

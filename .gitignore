@@ -16,3 +16,7 @@ export_credentials.cfg
 Thumbs.db
 .vscode/
 .idea/
+
+# Local reference photos and Godot review renders
+/docs/referencias-mapillary/
+/.time-review/
