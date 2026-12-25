@@ -1614,13 +1614,13 @@ mesh = ExtResource("904_mirador")
 [node name="MiradorFacade" type="MeshInstance3D" parent="Geometry/Buildings" unique_id=2127371189]
 mesh = ExtResource("905_mirador")
 
-[node name="MiradorText" type="Label3D" parent="Geometry/Buildings" unique_id=1356639166]
-transform = Transform3D(-0.4711084, 0, 0.8820753, 0, 1, 0, -0.8820753, 0, -0.4711084, -483.2, 256.22, -130)
-pixel_size = 0.012
+[node name="MiradorText" type="Label3D" parent="Geometry/Buildings" unique_id=1315176250]
+transform = Transform3D(-0.47369266, 0, 0.8806902, 0, 1, 0, -0.8806902, 0, -0.47369266, -479.93298, 257.21, -122.941414)
+pixel_size = 0.0125
 shaded = true
-modulate = Color(0.9647059, 0.94509804, 0.8627451, 1)
+modulate = Color(0.9647059, 0.8980392, 0.73333335, 1)
 text = "MIRADOR EL TIME"
-font_size = 82
+font_size = 90
 outline_size = 0
 
 [node name="Props" type="Node3D" parent="Geometry" unique_id=81597306]

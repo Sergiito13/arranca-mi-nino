@@ -12,8 +12,15 @@ const GLASS := Color("314b50")
 const ROCK := Color("75685b")
 const WHITE := Color("f6f1dc")
 const RED := Color("a64d3e")
+const FRONT_START := Vector3(-477.738,253.28,-116.855)
+const FRONT_AXIS := Vector3(-0.473692,0,-0.880689)
+const FRONT_OUT := Vector3(0.880689,0,-0.473692)
+const FRONT_BLACK := Color("2b302d")
+const FRONT_CREAM := Color("e4d7b6")
+const FRONT_GREEN := Color("708067")
+const FRONT_OCHRE := Color("c99a3f")
 const ASPHALT := Color("50535b")
-const CONCRETE := Color("bcb7a6")
+const CONCRETE := Color("b4b6b5")
 const GRAVEL := Color("928674")
 var route: Route
 var dem: RefCounted
@@ -133,6 +140,7 @@ func bake(output: Callable, parent: Node3D) -> void:
 	_north_road()
 	_building()
 	_parking_detail()
+	_facade_detail()
 	output.call("MiradorSurfaces",area.mesh(),area.vertices,"Roads","flat",0.0)
 	output.call("MiradorMarkings",paint.mesh(),PackedVector3Array(),"Roads","flat",0.0)
 	output.call("MiradorBuilding",building.mesh(),building.vertices,"Buildings","flat",0.0)
@@ -142,12 +150,12 @@ func bake(output: Callable, parent: Node3D) -> void:
 	var label:=Label3D.new()
 	label.name="MiradorText"
 	label.text="MIRADOR EL TIME"
-	label.font_size=82
-	label.pixel_size=0.012
+	label.font_size=90
+	label.pixel_size=0.0125
 	label.outline_size=0
-	label.modulate=WHITE
-	label.position=Vector3(-483.2,256.22,-130.0)
-	label.basis=Basis.looking_at(Vector3(-0.88,0,0.47),U)
+	label.modulate=Color("f6e5bb")
+	label.position=FRONT_START+FRONT_AXIS*6.4+FRONT_OUT*0.95+U*3.93
+	label.basis=Basis.looking_at(-FRONT_OUT,U)
 	label.shaded=true
 	parent.add_child(label)
 	label.owner=parent.owner
@@ -166,7 +174,15 @@ func _surface(poly: PackedVector2Array, height: Callable, tint: Color) -> void:
 					for k: int in range(3):
 						var p:=part[ids[i+k]]
 						v.append(Vector3(p.x,height.call(p),p.y))
-					area.triangle(v[0],v[1],v[2],tint.lightened(0.009*sin(x*2.7+z*4.3)),U)
+					var color:=tint
+					if poly==concrete:
+						# Weathered exposed retaining apron. Darken near the actual
+						# drop edge only, rather than altering the slab elevation.
+						var q:=Route.plan((v[0]+v[1]+v[2])/3.0)
+						var d:=q.distance_to(Geometry2D.get_closest_point_to_segment(q,concrete[5],concrete[6]))
+						d=minf(d,q.distance_to(Geometry2D.get_closest_point_to_segment(q,concrete[6],concrete[7])))
+						color=Color("656965").lerp(tint,smoothstep(0.1,5.75,d))
+					area.triangle(v[0],v[1],v[2],color.lightened(0.009*sin(x*2.7+z*4.3)),U)
 
 func _north_road() -> void:
 	for i: int in range(north.size()-1):
@@ -202,6 +218,8 @@ func _building() -> void:
 		building.quad(a-U*1.6,b-U*1.6,b+U*(roof-base),a+U*(roof-base),PLASTER,outward)
 		facade.beam(a+U*0.22,b+U*0.22,0.08,0.57,ROCK)
 		facade.beam(a+U*3.13+outward*0.24,b+U*3.13+outward*0.24,0.58,0.29,PLASTER)
+		if outward.dot(FRONT_OUT)>0.88 and absf((a-FRONT_START).dot(FRONT_OUT))<1.6:
+			continue # Main elevation is detailed as a continuous composition below.
 		if width<3.0:continue
 		var street:=outward.x>0.45 and outward.z<0.65
 		var bays:=maxi(1,roundi(width/2.65))
@@ -225,6 +243,144 @@ func _building() -> void:
 					facade.box(glass_center+axis*width*(k-2)*0.102,axis*0.035,U*1.22,outward*0.065,Color("495450"))
 				facade.box(glass_center+U*1.36,axis*width*0.21,U*0.28,outward*0.065,Color("323b38"))
 
+func _front(s:float, y:float, offset:float=0.0)->Vector3:
+	return FRONT_START+FRONT_AXIS*s+FRONT_OUT*offset+U*y
+
+func _front_panel(s:float, width:float, height:float, y:float, tint:Color, offset:float=0.08)->void:
+	facade.box(_front(s,y,offset),FRONT_AXIS*width*0.5,U*height*0.5,FRONT_OUT*0.055,tint)
+
+func _front_window(s:float, width:float, height:float, y:float, frame:Color, panes:int)->void:
+	_front_panel(s,width,height,y,frame,0.16)
+	_front_panel(s,width-0.16,height-0.16,y,GLASS,0.23)
+	for k:int in range(1,panes):
+		_front_panel(s-width*0.5+width*k/panes,0.075,height,y,frame,0.30)
+	if height>1.3: _front_panel(s,width,0.075,y+height*0.16,frame,0.30)
+
+func _facade_detail()->void:
+	# One continuous frontage spans the two aligned OSM edges. The visual
+	# zones follow observation, not a reconstruction of copyrighted imagery.
+	_front_panel(6.1,12.15,2.77,1.53,FRONT_BLACK,0.11)
+	for s:float in [1.6,4.7,7.8,10.8]:
+		_front_window(s,2.68,1.95,1.62,Color("59605a"),3)
+		# Simplified information displays, without copied posters or logos.
+		_front_panel(s+0.69,0.57,0.93,1.25,Color("596a62"),0.32)
+		for k:int in range(3):
+			_front_panel(s+0.69,0.44,0.12,0.94+k*0.24,[Color("ba9863"),Color("c7c9a9"),Color("876e5c")][k],0.39)
+	facade.box(_front(6.0,2.97,0.56),FRONT_AXIS*6.22,U*0.10,FRONT_OUT*0.72,FRONT_BLACK)
+	# Projecting rectangular roof sign; text is native Label3D above the canopy.
+	facade.box(_front(6.4,3.93,0.84),FRONT_AXIS*5.40,U*0.59,FRONT_OUT*0.105,FRONT_BLACK)
+	for s:float in [1.8,10.6]:
+		facade.beam(_front(s,3.10,0.80),_front(s,4.06,0.80),0.075,0.075,FRONT_BLACK)
+	# Cream wall: two generous ochre shopfront bays, then progressively solid
+	# panels and small windows. Different widths deliberately break repetition.
+	_front_panel(23.05,21.65,2.78,1.54,FRONT_CREAM,0.065)
+	facade.box(_front(23.05,2.99,0.56),FRONT_AXIS*10.83,U*0.13,FRONT_OUT*0.73,Color("d4c3a0"))
+	for s:float in [12.4,18.3,25.15,31.9]:
+		_front_panel(s,0.23,2.83,1.54,FRONT_GREEN,0.24)
+	_front_window(13.45,1.48,2.2,1.33,FRONT_OCHRE,2)
+	_front_window(16.0,2.87,1.47,1.88,FRONT_OCHRE,3)
+	_front_panel(16.0,2.88,0.57,0.85,Color("d8a84f"),0.17)
+	_front_window(20.3,2.93,1.52,1.79,FRONT_OCHRE,4)
+	_front_window(24.1,1.15,1.23,1.68,FRONT_BLACK,2)
+	_front_window(28.0,2.65,1.19,1.86,FRONT_BLACK,3)
+	_front_panel(26.0,0.89,0.90,1.10,Color("ad8b75"),0.19)
+	_front_panel(30.65,1.22,0.61,1.53,Color("b59a79"),0.19)
+	# Simple abstract poster panes and a wall-mounted AC unit; no trade dress.
+	for s:float in [18.9,22.4,29.9]:
+		_front_panel(s,0.85,0.61,2.40,Color("c1bba8"),0.22)
+		facade.box(_front(s,2.40,0.30),FRONT_AXIS*0.25,U*0.22,FRONT_OUT*0.075,Color("555c56"))
+	for s:float in [13.55,14.7,21.05,23.1,26.0]:
+		_front_panel(s,0.43,0.60,0.8,Color("c49b62"),0.33)
+		_front_panel(s,0.32,0.09,0.97,Color("e5d3b0"),0.40)
+	# Stone plinth uses individual coloured stone courses; keep wall geometry
+	# and collision unchanged. Service end is plain off-white, no shop glass.
+	for i:int in range(55):
+		var s:=12.5+i*0.395
+		for row:int in range(2):
+			var shifted:=s+float(row)*0.17
+			if shifted>33.65:continue
+			_front_panel(shifted,0.37,0.235,0.17+row*0.25,Color("8c8171").lightened(0.12*sin(i*1.9+row*3.7)),0.24)
+	_front_panel(34.15,1.85,2.8,1.54,Color("f4f0e2"),0.08)
+	# pedestrian railing against the elevation, gaps at both accesses.
+	for segment:Vector2 in [Vector2(12.6,13.3),Vector2(14.55,18.15),Vector2(18.9,24.8),Vector2(25.5,32.8)]:
+		var count:=maxi(1,ceili((segment.y-segment.x)/1.4))
+		for i:int in range(count):
+			var a:=_front(lerpf(segment.x,segment.y,float(i)/count),0.06,0.75)
+			var b:=_front(lerpf(segment.x,segment.y,float(i+1)/count),0.06,0.75)
+			props.beam(a+U*0.86,b+U*0.86,0.062,0.062,WHITE)
+			props.beam(a+U*0.36,b+U*0.36,0.05,0.055,RED if i%3==1 else WHITE)
+			props.beam(a,a+U*0.89,0.075,0.075,WHITE)
+	# Two pots with compact tree silhouettes, tucked beside the wall.
+	for s:float in [9.6,28.8]:
+		var p:=_front(s,0.02,0.56)
+		props.frustum(p,0.30,0.38,0.44,8,Color("a77c59"))
+		props.beam(p+U*0.38,p+U*1.50,0.11,0.11,Color("78654c"))
+		for j:int in range(5):
+			var a:=j*TAU/5.0
+			var leaf:=p+U*(1.22+0.10*sin(a))+Vector3(cos(a),0,sin(a))*0.23
+			props.frustum(leaf,0.27,0.34,0.38,5,Color("71864e").lightened(0.04*j))
+	# Exposed cement terrace edge: ground-following dark masonry skirt rather
+	# than an enormous pale slope. Visual only, outside the parking surface.
+	for i:int in range(5,8):
+		var a:=concrete[i];var b:=concrete[i+1]
+		var normal:=(b-a).normalized().orthogonal()
+		if Geometry2D.is_point_in_polygon((a+b)*0.5+normal*0.05,concrete):normal=-normal
+		var count:=maxi(1,ceili(a.distance_to(b)/1.0))
+		for j:int in range(count):
+			var p:=a.lerp(b,float(j)/count);var q:=a.lerp(b,float(j+1)/count)
+			var top_a:=Vector3(p.x,_concrete_height(p)-0.02,p.y)
+			var top_b:=Vector3(q.x,_concrete_height(q)-0.02,q.y)
+			var mid_a:=dem.ground(p+normal*2.7,0.10) as Vector3
+			var mid_b:=dem.ground(q+normal*2.7,0.10) as Vector3
+			var low_a:=dem.ground(p+normal*5.3,0.09) as Vector3
+			var low_b:=dem.ground(q+normal*5.3,0.09) as Vector3
+			var color:=Color("74695c").lightened(0.06*sin(j*2.1+i))
+			facade.quad(top_a,top_b,mid_b,mid_a,color,U)
+			facade.quad(mid_a,mid_b,low_b,low_a,color.darkened(0.10),U)
+	# Taller visible dry-stone cladding follows the bank behind the existing
+	# parking wall. It sits behind the original collision and cannot narrow
+	# either entrance. Crest rests in the sampled slope, not an isolated fin.
+	for i:int in range(1,5):
+		var a:=gravel_outline[i];var b:=gravel_outline[i+1]
+		var outward:=(b-a).normalized().orthogonal()
+		if Geometry2D.is_point_in_polygon((a+b)*0.5+outward*0.06,gravel):outward=-outward
+		var length:=a.distance_to(b);var count:=maxi(1,ceili(length/0.75))
+		for j:int in range(count):
+			var p:=a.lerp(b,float(j)/count);var q:=a.lerp(b,float(j+1)/count)
+			var v:=p+outward*0.18;var w:=q+outward*0.18
+			var bottom_a:=_gravel_height(p)+0.48;var bottom_b:=_gravel_height(q)+0.48
+			var h1:=clampf(float(dem.height(p+outward*1.6))-bottom_a,0.12,2.1)
+			var h2:=clampf(float(dem.height(q+outward*1.6))-bottom_b,0.12,2.1)
+			var va:=Vector3(v.x,bottom_a,v.y);var vb:=Vector3(w.x,bottom_b,w.y)
+			var ta:=va+U*h1;var tb:=vb+U*h2
+			var out3:=Vector3(-outward.x,0,-outward.y)
+			facade.quad(va,vb,tb,ta,Color("3a3933"),out3)
+			var rows:=maxi(1,ceili(maxf(h1,h2)/0.38))
+			for row:int in range(rows):
+				var lo:=float(row)/rows;var hi:=float(row+1)/rows
+				var face_a:=va.lerp(ta,lo)+out3*0.025;var face_b:=vb.lerp(tb,lo)+out3*0.025
+				var face_c:=vb.lerp(tb,hi)+out3*0.025;var face_d:=va.lerp(ta,hi)+out3*0.025
+				var gap:=0.035
+				var c1:=face_a.lerp(face_b,gap)+U*0.018;var c2:=face_b.lerp(face_a,gap)+U*0.018
+				var c3:=face_c.lerp(face_d,gap)-U*0.018;var c4:=face_d.lerp(face_c,gap)-U*0.018
+				facade.quad(c1,c2,c3,c4,Color("4d4b42").lightened(0.075*sin(j*2.12+row*3.1)),out3)
+			var back_a:=dem.ground(p+outward*1.6,0.05) as Vector3
+			var back_b:=dem.ground(q+outward*1.6,0.05) as Vector3
+			facade.quad(ta,tb,back_b,back_a,Color("48453c"),U)
+	# More readable sign and unbranded waste/recycling labels.
+	var p2:=Vector2(-467.9,-211.2);var sign:=Vector3(p2.x,_gravel_height(p2)+2.1,p2.y)
+	props.box(sign,Vector3.RIGHT*0.44,U*0.44,Vector3.BACK*0.052,WHITE)
+	props.box(sign+Vector3.BACK*0.061,Vector3.RIGHT*0.39,U*0.39,Vector3.BACK*0.018,Color("236aa1"))
+	var letter:=sign+Vector3.BACK*0.088
+	props.beam(letter-U*0.25-Vector3.RIGHT*0.11,letter+U*0.25-Vector3.RIGHT*0.11,0.065,0.07,WHITE)
+	props.beam(letter+U*0.25-Vector3.RIGHT*0.11,letter+U*0.25+Vector3.RIGHT*0.15,0.065,0.07,WHITE)
+	props.beam(letter+U*0.25+Vector3.RIGHT*0.15,letter+U*0.02+Vector3.RIGHT*0.15,0.065,0.07,WHITE)
+	props.beam(letter+U*0.02+Vector3.RIGHT*0.15,letter+U*0.02-Vector3.RIGHT*0.11,0.065,0.07,WHITE)
+	for i:int in range(3):
+		var q:=Vector2(-469.3-i*0.55,-214.8-i*1.5)
+		var c:=Vector3(q.x,_gravel_height(q)+0.75,q.y)+Vector3.BACK*0.65
+		props.box(c,Vector3.RIGHT*0.37,U*0.13,Vector3.BACK*0.03,Color("d9d4c3"))
+		props.box(c+Vector3.BACK*0.038,Vector3.RIGHT*0.26,U*0.075,Vector3.BACK*0.02,[Color("557e62"),Color("b8a344"),Color("3c6b98")][i])
 func _solid_box(center:Vector3,x:Vector3,y:Vector3,z:Vector3,tint:Color)->void:
 	props.box(center,x,y,z,tint);hits.box(center,x,y,z,tint)
 
@@ -273,7 +429,7 @@ func _parking_detail() -> void:
 		var a:=Vector3(a2.x,_gravel_height(a2),a2.y);var b:=Vector3(b2.x,_gravel_height(b2),b2.y)
 		walls.beam(a+U*0.18,b+U*0.18,0.34,0.72,ROCK)
 	# Parking sign, recycling containers by the outside edge, away from aisle.
-	var sign2:=Vector2(-464.8,-211.2);var sign:=Vector3(sign2.x,_gravel_height(sign2),sign2.y)
+	var sign2:=Vector2(-467.9,-211.2);var sign:=Vector3(sign2.x,_gravel_height(sign2),sign2.y)
 	props.beam(sign,sign+U*2.4,0.085,0.085,Color("84918f"))
 	props.box(sign+U*2.1,Vector3.RIGHT*0.35,U*0.35,Vector3.BACK*0.055,Color("236aa1"))
 	var p:=sign+U*2.1+Vector3.BACK*0.064
@@ -282,7 +438,7 @@ func _parking_detail() -> void:
 	props.beam(p+U*0.23+Vector3.RIGHT*0.14,p+U*0.02+Vector3.RIGHT*0.14,0.06,0.06,WHITE)
 	props.beam(p+U*0.02+Vector3.RIGHT*0.14,p+U*0.02-Vector3.RIGHT*0.10,0.06,0.06,WHITE)
 	for i:int in range(3):
-		var q:=Vector2(-466.5-i*0.55,-214.8-i*1.5);var c:=Vector3(q.x,_gravel_height(q)+0.58,q.y)
+		var q:=Vector2(-469.3-i*0.55,-214.8-i*1.5);var c:=Vector3(q.x,_gravel_height(q)+0.58,q.y)
 		_solid_box(c,Vector3.RIGHT*0.50,U*0.58,Vector3.BACK*0.63,[Color("657d66"),Color("c0a23c"),Color("4e7190")][i])
 		props.box(c+U*0.62,Vector3.RIGHT*0.56,U*0.06,Vector3.BACK*0.68,Color("373f3d"))
 	# Rest area, palm and bus shelter on the outside of the original road.
