@@ -33,6 +33,7 @@ Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/ti
 Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/time_mirador_access.gd')
 Invoke-CheckedGodot @('--headless', '--path', $root, '--fixed-fps', '60', '--script', 'res://tests/time_bridge_parking.gd')
 Invoke-CheckedGodot @('--headless', '--path', $root, '--fixed-fps', '60', '--script', 'res://tests/time_angustias_access.gd')
+Invoke-CheckedGodot @('--headless', '--path', $root, '--fixed-fps', '60', '--script', 'res://tests/time_angustias_visual.gd')
 Invoke-CheckedGodot @('--headless', '--path', $root, '--fixed-fps', '60', '--script', 'res://tests/time_mirador_drive.gd')
 foreach ($fps in 30, 60, 120) {
     Invoke-CheckedGodot @('--headless', '--path', $root, '--fixed-fps', "$fps", '--script', 'res://tests/camera_smoke.gd')
