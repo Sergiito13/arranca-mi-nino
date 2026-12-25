@@ -13,12 +13,18 @@ var triangles:=0
 var occupied:={}
 var sand:=PackedVector2Array()
 var channel:=PackedVector2Array()
+var coastal_surfaces: Array[Dictionary] = []
 
 func bake(network:Network,map:MapRoot,save:Callable,add_collision:Callable,group:Node)->void:
 	net=network
 	write=save
 	collision=add_collision
 	parent=group
+	var surface_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://game/world/subida_al_time/port/surface_landcover.json"))
+	for row: Dictionary in surface_data.polygons:
+		var outline := PackedVector2Array()
+		for point: Array in row.points: outline.append(Network.row_plan(point))
+		coastal_surfaces.append({"kind":row.kind,"outline":outline})
 	for p:Array in net.data.channel.points:
 		channel.append(Network.row_plan(p))
 	# In the original database the only closed water in this 420 m
@@ -138,8 +144,20 @@ func update_tile(node:MeshInstance3D,existing:Dictionary,extra:PackedVector3Arra
 			verts[i]=p
 			moved_ids[i]=Vector3.ZERO
 			changed=true
+		var coastal := ""
+		for area: Dictionary in coastal_surfaces:
+			if Geometry2D.is_point_in_polygon(q,area.outline): coastal=area.kind
 		var floodplain:=s>334 and s<1660 and hit.w<0 and hit.x>5.4 and hit.x<34.0 and v.y<net.deck(hit)+0.3
-		if floodplain or (q.y>495 and q.y<1410 and q.x< -120 and Geometry2D.is_point_in_polygon(q,channel)):
+		if coastal=="volcanic_sand" and v.y+Network.DATUM<10.0:
+			colors[i]=Color("39383b").lerp(Color("56514d"),smoothstep(0.0,5.0,v.y+Network.DATUM))
+			changed=true
+		elif coastal=="marina_concrete":
+			colors[i]=Color("b2aaa0")
+			changed=true
+		elif coastal=="marina_asphalt":
+			colors[i]=Color("535055")
+			changed=true
+		elif floodplain or (q.y>495 and q.y<1410 and q.x< -120 and Geometry2D.is_point_in_polygon(q,channel)):
 			colors[i]=Color("998c7a").lerp(Color("675f57"),0.4+0.23*sin(q.x+q.y))
 			changed=true
 		elif q.x< -820 and Geometry2D.is_point_in_polygon(q,sand):

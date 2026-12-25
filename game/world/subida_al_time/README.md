@@ -314,3 +314,31 @@ aportan contexto del barranco y 09–12 de la iglesia y la plaza. Tienen
 fechas y perspectivas diversas, sin cobertura continua a ras de carretera.
 Las imágenes se mantienen fuera del repositorio. Véase
 [LICENCIAS.md](../../../assets/LICENCIAS.md).
+
+### Independent verification of the port extension
+
+The normal map entry point passed 170 checks, including the complete route
+inventory consumed by the existing minimap. The original LP-1 passed 18,393
+road support checks, 15,330 chassis/tyre clearance checks and its geographic
+source comparison. The port route passed 8,904 road/terrain/obstacle queries
+across the centre and both lanes. The measured maximum sampled longitudinal
+grade is 11.82%. A simulated run with the actual truck and existing physics
+covered 2,218.69 m in 26,530 physics ticks without wall contacts or airborne
+frames, retaining six bunches and 100% condition. This is a controlled static
+map test, not traffic testing or a guarantee at every driving speed.
+
+```powershell
+godot --headless --path . --script res://tests/time_tazacorte_port.gd
+godot --headless --path . --fixed-fps 60 --script res://tests/time_tazacorte_port.gd -- --drive
+```
+
+The 14 PNOA comparison stations were rendered north-up with a 360 m square
+orthographic crop matched to the actual 0.20 m/pixel references. Four additional
+station images around the port are listed in `port/surface_landcover.json`.
+Their observed black volcanic beach, marina surfaces and small roundabout
+paint were used in a visual correction, without changing collision meshes.
+The 14 separate perspective captures are game views, not matched photographs;
+KartaView returned no images at seven sampled stations. Commons views are
+secondary landmark references and do not establish today's exact lane markings.
+Side streets, architecture and parking details remain simplified, and the final
+part of LP-2 uses estimated paved widths rather than field-surveyed sections.

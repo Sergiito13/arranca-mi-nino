@@ -308,6 +308,27 @@ func furniture()->void:
 		fixtures.box(top+arm*1.13,arm*0.44,U*0.084,U.cross(arm)*0.18,CREAM)
 		solids.beam(p,top,0.11,0.11,METAL)
 	var hub:=Network.xyz(net.ring_center,net.circle.points[0].y)
-	fixtures.frustum(hub-U*0.42,4.28,4.16,0.60,24,CREAM)
-	fixtures.frustum(hub+U*0.18,4.05,3.76,0.13,24,Color("739549"))
+	fixtures.frustum(hub-U*0.42,4.28,4.16,0.60,24,Color("56565a"))
+	fixtures.frustum(hub+U*0.18,4.05,3.76,0.13,24,Color("33363c"))
+	# PNOA station 2190: the small port circle has a dark paved refuge
+	# with a white perimeter and repeated swept triangular paint, not grass.
+	# Paint is visual only, a single batch just above its existing cap.
+	var paint_y:=hub.y+0.314
+	var white:=Color("f1eee4")
+	for k:int in range(48):
+		var a:=TAU*float(k)/48.0
+		var b:=TAU*float(k+1)/48.0
+		var inner_a:=Vector3(hub.x+cos(a)*3.49,paint_y,hub.z+sin(a)*3.49)
+		var outer_a:=Vector3(hub.x+cos(a)*3.67,paint_y,hub.z+sin(a)*3.67)
+		var inner_b:=Vector3(hub.x+cos(b)*3.49,paint_y,hub.z+sin(b)*3.49)
+		var outer_b:=Vector3(hub.x+cos(b)*3.67,paint_y,hub.z+sin(b)*3.67)
+		fixtures.quad(inner_a,outer_a,outer_b,inner_b,white,U)
+	for k:int in range(12):
+		var a:=TAU*float(k)/12.0
+		var b:=a+0.19
+		var c:=a+0.10
+		var p:=Vector3(hub.x+cos(a)*3.48,paint_y,hub.z+sin(a)*3.48)
+		var q:=Vector3(hub.x+cos(b)*3.48,paint_y,hub.z+sin(b)*3.48)
+		var tip:=Vector3(hub.x+cos(c-0.18)*2.52,paint_y,hub.z+sin(c-0.18)*2.52)
+		fixtures.triangle(p,q,tip,white,U)
 	solids.frustum(hub-U*0.42,4.27,4.16,0.72,24,CREAM)
