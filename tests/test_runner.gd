@@ -322,7 +322,11 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	_check(title.text == GameText.TIME_ROUTE, "HUD labels the Time map")
 	var hud: Control = session.get_node("CanvasLayer/HUD")
 	var minimap: HudMinimap = hud.get_node("%Minimap") as HudMinimap
-	_check(minimap != null and minimap.route_point_count() == mini(route.curve.point_count, HudMinimap.MAX_ROUTE_POINTS), "Live compass reads the delivered Path3D rather than preview geography")
+	var approach: Path3D = map.get_node_or_null("TrafficRoutes/lp1_approach") as Path3D
+	_check(approach != null and approach.curve != null and approach.curve.point_count > 1, "Parking approach has a real route for the minimap")
+	var expected_points: int = mini(route.curve.point_count, HudMinimap.MAX_ROUTE_POINTS)
+	if approach != null and approach.curve != null: expected_points += mini(approach.curve.point_count, HudMinimap.MAX_ROUTE_POINTS)
+	_check(minimap != null and minimap.route_point_count() == expected_points, "Live compass reads both delivered Path3D routes rather than preview geography")
 	_check(hud.get_node("%Heading").text.ends_with("°"), "Actual heading rendered from vehicle transform")
 	_check(not hud.get_node("%LossAlert").visible and not hud.get_node("%SpeedLimit").visible, "No fictional cargo loss or speed limit emitted in actual game")
 	_check(not hud.get_node("%TempMarker").visible, "Unmodelled engine temperature remains unavailable")

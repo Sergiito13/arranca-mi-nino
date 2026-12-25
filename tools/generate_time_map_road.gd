@@ -94,7 +94,7 @@ func pavement() -> void:
 			normals.append(normal)
 			uv.append(Vector2(s,offset))
 			# Extended white stroke at the exit (#102–103). Limits estimated.
-			section.append(Vector2(h, smoothstep(6097.0,6098.0,s)))
+			section.append(Vector2(h, maxf(smoothstep(6097.0,6098.0,s),1.0-smoothstep(23.0,25.0,s))))
 		if i == 0:
 			continue
 		for k: int in range(4):
