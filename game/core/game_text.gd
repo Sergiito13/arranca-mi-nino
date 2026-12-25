@@ -30,7 +30,7 @@ const SELECT_HELP: String = "Seleccionar"
 const EXIT_HELP: String = "Salir"
 const QUIT_CONFIRM: String = "¿Salir del juego?"
 const CANCEL: String = "Cancelar"
-const CREDITS_BODY: String = "¡Arranca, mi niño! · Prototipo\nDiseño y referencias artísticas: Sergio.\nMapa: © OpenStreetMap contributors (ODbL 1.0).\nElevation data by Open-Meteo.com (CC BY 4.0).\nMás información en assets/LICENCIAS.md."
+const CREDITS_BODY: String = "¡Arranca, mi niño! · Prototipo\nDiseño y referencias artísticas: Sergio.\nMapa: © OpenStreetMap contributors (ODbL 1.0).\nRelieve y ortofotos: PNOA / IGN-CNIG-SCNE (CC BY 4.0).\nCultivos: Gobierno de Canarias (CC BY 4.0).\nReferencias de calle: Mapillary (CC BY-SA 4.0).\nAudio: BigSoundBank y Kenney (CC0).\nMás información en assets/LICENCIAS.md."
 
 const TAB_GAME: String = "JUEGO"
 const TAB_VIDEO: String = "VÍDEO"
