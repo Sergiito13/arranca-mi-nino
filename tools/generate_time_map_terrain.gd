@@ -8,6 +8,8 @@ const EAST := Vector2i.RIGHT
 const NORTH := Vector2i.DOWN
 const DIAG := Vector2i.ONE
 var route: Route
+var local_surface := Callable()
+var local_access := Callable()
 var close: Grid
 var far_grid: Grid
 var fine := {}
@@ -97,6 +99,17 @@ func prepare(r: Route, terrain: Dictionary, horizon: Dictionary) -> void:
 				physics[Vector2i(x,y)] = true
 	print("DEM: ", close.size, " / ", far_grid.size, " refined cells: ", refined.size())
 
+func configure_local_surface(region: Rect2, surface: Callable, access: Callable) -> void:
+	local_surface=surface
+	local_access=access
+	fine.clear()
+	var a:=close.grid(region.position)
+	var b:=close.grid(region.end)
+	for x:int in range(floori(minf(a.x,b.x))-1,ceili(maxf(a.x,b.x))+2):
+		for y:int in range(floori(minf(a.y,b.y))-1,ceili(maxf(a.y,b.y))+2):
+			refined[Vector2i(x,y)]=true
+			physics[Vector2i((Vector2(x,y)/8.0).floor())]=true
+
 func has_physics(p: Vector2) -> bool:
 	return physics.has(Vector2i((close.grid(p)/8.0).floor()))
 
@@ -126,6 +139,7 @@ func fine_height(k: Vector2i) -> float:
 				target = lerpf(target, minf(h, deck-1.05), smoothstep(-2.0,0.0,into))
 				break
 		h = lerpf(target, h, smoothstep(1.95, 5.2, gap))
+	if local_surface.is_valid(): h=local_surface.call(q,h)
 	fine[k] = h
 	return h
 

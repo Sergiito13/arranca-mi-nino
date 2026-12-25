@@ -230,7 +230,7 @@ func roadside(i: int, side: int, s: float, note: Dictionary) -> void:
 	var outside_next := route.rights[i+1]*side
 	var v := p + outside*0.48 - U*0.055
 	var w := q + outside_next*0.48 - U*0.055
-	if entrance:
+	if entrance or (dem.local_access.is_valid() and dem.local_access.call(Route.plan((v+w)*0.5))):
 		return
 	verges.quad(p,q,w,v,Color("8c806a"),U)
 	verges.fence(v,w,-0.25,Color("786955"))
@@ -384,12 +384,6 @@ func landmarks() -> void:
 		prev = top
 	shelter()
 	utility_tower()
-	# Short parking bay delimiters at the two observed surfaces.
-	for s: float in [6061,6064,6067,6070,6096,6099,6102,6105]:
-		var i := route.index(s)
-		var side := -1 if s < 6080 else 1
-		var inner := route.centres[i]+route.rights[i]*(route.widths[i]*0.5+0.6)*side+U*0.022
-		fixtures.beam(inner,route.edge(i,side,-0.25,0.022),0.10,0.015,WHITE)
 
 func shelter() -> void:
 	# The westbound photo #061 shows the shelter ahead, on uphill right.

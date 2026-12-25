@@ -172,3 +172,5 @@ por producto en `manifiesto-mapa.json`. El origen local es REGCAN95 UTM 28N
 La escena, `manifest.tres` y los recursos de `generated/` combinan las mallas
 con geometría y materiales originales del proyecto. Ninguna altura de edificio,
 detalle de fachada ni posición individual de planta procede de un levantamiento.
+
+- Mirador El Time: contornos aproximados de los aparcamientos digitados de IGN/CNIG/SCNE, PNOA Ortofoto máxima actualidad, CC BY 4.0; recorte adicional y referencia reproducible en `game/world/subida_al_time/mirador_layout.json`. Vías de acceso y huella del edificio: OpenStreetMap contributors, ODbL 1.0, IDs del mismo fichero. Decoración y geometría generadas por código; fotos de referencia no incorporadas ni publicadas, sin logos.
