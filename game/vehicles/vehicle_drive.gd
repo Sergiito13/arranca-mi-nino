@@ -17,6 +17,14 @@ const SPEED_SIGNAL_EPSILON: float = 0.1
 const CargoLoad = preload("res://game/vehicles/cargo_load.gd")
 
 var cargo := CargoLoad.new()
+var road_state := VehicleRoadState.new()
+var surface_override: int = VehicleRoadProfile.Surface.AUTO
+var standing_water_m: float = 0.0
+var wind_gust_mps: Vector3 = Vector3.ZERO
+var current_grade: float = 0.0
+var last_surface: int = VehicleRoadProfile.Surface.ASPHALT
+var curb_steps: int = 0
+var last_curb_rise_m: float = 0.0
 var powertrain = preload("res://game/audio/dyna_engine_model.gd").new()
 var tyre_pressure_bar: float = 3.5
 var tyre_wear: float = 0.0
@@ -42,12 +50,31 @@ func set_environment(wetness: float, wind_velocity: Vector3) -> void:
 	road_wetness = clampf(wetness, 0.0, 1.0) if is_finite(wetness) else 0.0
 	wind_mps = wind_velocity.slide(Vector3.UP).limit_length(40.0) if wind_velocity.is_finite() else Vector3.ZERO
 
+## Weather and surface inputs are explicit; no invented daily weather.
+func set_road_conditions(surface: int, water_m: float, gust_mps: Vector3) -> void:
+	surface_override = clampi(surface, VehicleRoadProfile.Surface.AUTO, VehicleRoadProfile.Surface.ICE)
+	standing_water_m = clampf(water_m, 0.0, 1.5) if is_finite(water_m) else 0.0
+	wind_gust_mps = gust_mps.slide(Vector3.UP).limit_length(40.0) if gust_mps.is_finite() else Vector3.ZERO
+
+func attach_trailer(kg: float, braked: bool) -> bool:
+	return road_state.attach_trailer(config.physical.road, kg, braked)
+
+## Workshop integration point. Rescue/reset does not repair punctures or clutch.
+func service_vehicle() -> void:
+	road_state.service()
+	_condition_percent = 100.0
+	set_tyre_condition(config.physical.initial_pressure_bar, config.physical.initial_wear)
+	condition_changed.emit(_condition_percent)
+
+func engine_noise_db() -> float:
+	return road_state.noise_db(config.physical.road, _throttle, current_grade, cargo_percent() / 100.0)
+
 func set_tyre_condition(pressure_bar: float, wear: float) -> void:
 	tyre_pressure_bar = clampf(pressure_bar, 1.0, 8.0) if is_finite(pressure_bar) else config.physical.nominal_pressure_bar
 	tyre_wear = clampf(wear, 0.0, 1.0) if is_finite(wear) else 0.0
 
 func mass_kg() -> float:
-	return config.empty_mass_kg + cargo_mass_kg()
+	return config.empty_mass_kg + cargo_mass_kg() + road_state.trailer_kg
 
 func cargo_mass_kg() -> float:
 	return cargo.count() * config.bunch_mass_kg
@@ -62,11 +89,14 @@ func condition_percent() -> float:
 	return _condition_percent
 
 func engine_condition_factor() -> float:
-	return lerpf(config.damaged_engine_min_factor, 1.0, _condition_percent / 100.0)
+	return lerpf(config.damaged_engine_min_factor, 1.0, _condition_percent / 100.0) * road_state.power_factor(config.physical.road)
 
 # Only discrete incoming wall contacts reach here, not floor facets or sustained pushing.
 func _record_impact(impact_mps: float) -> void:
 	var damage: float = maxf(0.0, impact_mps - config.damage_threshold_mps) * config.damage_percent_per_mps
+	_apply_damage(damage)
+
+func _apply_damage(damage: float) -> void:
 	var remaining: float = maxf(0.0, _condition_percent - damage)
 	if not is_equal_approx(remaining, _condition_percent):
 		_condition_percent = remaining
@@ -82,7 +112,7 @@ func signed_speed_mps() -> float:
 	return (body as CharacterBody3D).get_real_velocity().dot(-body.global_basis.z) if body is CharacterBody3D else 0.0
 
 func is_configured() -> bool:
-	return config != null and body != null
+	return config != null and body != null and config.physical != null and config.physical.road != null
 
 func set_controls(throttle: float, brake: float, steering: float) -> void:
 	_throttle = clampf(throttle, 0.0, 1.0)
@@ -115,6 +145,10 @@ func reset_to(spawn: Transform3D) -> void:
 	tyre_sound_grounded = false
 	tyre_local_velocity = Vector3.ZERO
 	cargo.reset()
+	road_state.reset_transient()
+	curb_steps = 0
+	last_curb_rise_m = 0.0
+	current_grade = 0.0
 	powertrain.configure(config.physical)
 	set_tyre_condition(config.physical.initial_pressure_bar, config.physical.initial_wear)
 	centre_of_mass_m = VehicleDynamics.centre(config.physical, config.empty_mass_kg, config.bunch_mass_kg, cargo.occupied_slots())

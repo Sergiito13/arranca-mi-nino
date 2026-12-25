@@ -18,6 +18,7 @@ var rollover_side: float = 0.0
 var load_drift_m: float = 0.0
 var elapsed_s: float = 0.0
 var _roll_seconds: float = 0.0
+var _roll_direction: float = 0.0
 var _drift_seconds: float = 0.0
 
 func reset_transient() -> void:
@@ -27,6 +28,7 @@ func reset_transient() -> void:
 	rollover_side = 0.0
 	load_drift_m = 0.0
 	_roll_seconds = 0.0
+	_roll_direction = 0.0
 	_drift_seconds = 0.0
 	# Existing rescue resets crash condition; tyre/clutch service is explicit.
 	zone_damage = Vector4.ZERO
@@ -68,7 +70,7 @@ func brake_factor(p: VehicleRoadProfile) -> float:
 
 func power_factor(p: VehicleRoadProfile) -> float:
 	var heat: float = lerpf(1.0, 0.55, smoothstep(p.engine_derate_start_c, maxf(p.engine_derate_start_c + 1, p.engine_derate_full_c), engine_c))
-	return heat * lerpf(1.0, 0.65, clutch_wear) * lerpf(1.0, 0.8, zone_damage[Zone.FRONT] / 100.0)
+	return heat * lerpf(1.0, 0.65, clutch_wear) * lerpf(1.0, 0.8, zone_damage[Zone.FRONT] / 100.0) * lerpf(1.0, 0.85, zone_damage[Zone.UNDERBODY] / 100.0)
 
 func advance_thermal(p: VehicleRoadProfile, dt: float, mass: float, empty_mass: float, speed: float, brake_accel: float, throttle: float, grade: float, rpm_factor: float) -> void:
 	elapsed_s += dt
@@ -98,14 +100,20 @@ func advance_load(p: VehicleRoadProfile, dt: float, lateral_accel: float, side_d
 			_drift_seconds = 0.0
 		_drift_seconds += direction * dt
 		if absf(_drift_seconds) >= p.cargo_drift_delay_s:
-			load_drift_m = clampf(load_drift_m - direction * p.cargo_drift_rate_m_s * dt, -p.cargo_drift_limit_m, p.cargo_drift_limit_m)
+			load_drift_m = clampf(load_drift_m - direction * p.cargo_drift_rate_m_s * (1.0 + zone_damage[Zone.BED] / 100.0) * dt, -p.cargo_drift_limit_m, p.cargo_drift_limit_m)
 	else:
 		_drift_seconds = 0.0
 		if not has_cargo:
 			load_drift_m = 0.0
 	var effective: float = side_degrees + rad_to_deg(atan(lateral_accel / G))
 	var limit: float = p.rollover_degrees * clampf(0.94 / maxf(cg_height, 0.3), 0.72, 1.15)
-	_roll_seconds = _roll_seconds + dt if absf(effective) > limit else 0.0
+	if absf(effective) > limit:
+		if _roll_direction != signf(effective):
+			_roll_seconds = 0.0
+			_roll_direction = signf(effective)
+		_roll_seconds += dt
+	else:
+		_roll_seconds = 0.0
 	if _roll_seconds >= p.rollover_dwell_s and rollover_side == 0.0:
 		rollover_side = signf(effective)
 
@@ -129,6 +137,9 @@ func puncture(p: VehicleRoadProfile, wheel: int, shock_mps: float) -> bool:
 
 func limit_kmh(p: VehicleRoadProfile, normal_limit: float) -> float:
 	return minf(normal_limit, p.puncture_max_kmh) if puncture_mask else normal_limit
+
+static func fog_density(baseline: float, strength: float, altitude: float, start_y: float) -> float:
+	return lerpf(baseline, 0.025, clampf(strength, 0.0, 1.0) * smoothstep(start_y, start_y + 80.0, altitude))
 
 func noise_db(p: VehicleRoadProfile, throttle: float, grade: float, fill: float) -> float:
 	return p.engine_noise_offset_db + p.load_noise_db * throttle * maxf(0.0, grade) * clampf(fill, 0.0, 1.0)
