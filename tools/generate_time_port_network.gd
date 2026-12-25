@@ -120,16 +120,19 @@ func prepare(atlas:Dictionary,source_grid:Dictionary,map:MapRoot)->void:
 	main.right_y=yr
 	register(main)
 	var peak:=0.0
+	var peak_s:=0.0
 	var sum:=0.0
 	var count:=0
 	for row:Array in data.profile:
 		if row[3]<seam_station:
 			continue
 		var delta:=absf(main.pos(row[3]).y+DATUM-row[2])
-		peak=maxf(delta,peak)
+		if delta>peak:
+			peak=delta
+			peak_s=row[3]
 		sum+=delta*delta
 		count+=1
-	print("MDT05 fitted samples ",count," peak |dy| ",peak," m, RMS ",sqrt(sum/count)," m")
+	print("MDT05 fitted samples ",count," peak |dy| ",peak," m at ",peak_s," m, RMS ",sqrt(sum/count)," m")
 	circle=secondary("PortCircle",[895300801],4.9,0,0.0,true)
 	for i:int in range(circle.points.size()-1):
 		ring_center+=plan(circle.points[i])/(circle.points.size()-1)
