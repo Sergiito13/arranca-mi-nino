@@ -83,6 +83,21 @@ func advance_thermal(p: VehicleRoadProfile, dt: float, mass: float, empty_mass: 
 	if absf(speed) < 2.0 and grade > p.rollback_grade and throttle > 0.25:
 		clutch_wear = minf(1.0, clutch_wear + p.clutch_wear_per_s * throttle * grade / p.rollback_grade * mass / maxf(empty_mass, 1.0) * dt)
 
+## Insufficient braking on a descent permits acceleration, not a fictional hold.
+static func braking_speed(speed: float, brake_accel: float, slope_pull: float, dt: float, limit_mps: float) -> float:
+	var net: float = brake_accel + slope_pull
+	if net >= 0.0:
+		return move_toward(speed, 0.0, net * dt)
+	return minf(limit_mps, speed - net * dt)
+
+func rollback_velocity(p: VehicleRoadProfile, grade: float, speed: float, dt: float, forced: bool = false) -> float:
+	if not forced and grade <= p.rollback_grade:
+		return speed
+	return move_toward(speed, -3.0, p.rollback_accel * maxf(0.0, grade) * dt)
+
+func tow_resistance(p: VehicleRoadProfile, empty_mass: float) -> float:
+	return p.tow_drag_mps2 * trailer_kg / maxf(empty_mass, 1.0)
+
 func max_grade(p: VehicleRoadProfile, fill: float) -> float:
 	return lerpf(p.maximum_grade_empty, p.maximum_grade_loaded, clampf(fill, 0.0, 1.0))
 

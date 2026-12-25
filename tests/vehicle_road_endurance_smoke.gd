@@ -177,6 +177,15 @@ func _fields() -> void:
 	r.cargo_drift_limit_m = 0.02
 	b.advance_load(r,1,5,0,0.9,true)
 	_check(absf(b.load_drift_m) <= r.cargo_drift_limit_m + 0.0001, "cargo drift limit")
+	_check(VehicleRoadState.braking_speed(10,1,-2,1,20) > 10 and VehicleRoadState.braking_speed(10,3,-2,1,20) < 10, "insufficient hot/icy braking cannot hold downhill speed")
+	var rollback: float = a.rollback_velocity(q,0.2,0,1)
+	r.rollback_accel *= 2
+	_check(a.rollback_velocity(r,0.2,0,1) < rollback, "rollback acceleration")
+	r.rollback_grade = 0.25
+	_check(a.rollback_velocity(r,0.2,0,1) == 0, "rollback grade threshold")
+	a.attach_trailer(q,1000,true)
+	r.tow_drag_mps2 *= 2
+	_check(a.tow_resistance(r,1270) > a.tow_resistance(q,1270), "trailer drag coefficient")
 
 
 func _floor(label: String, at: Vector3, size: Vector3, angle: float = 0, curb: bool = false) -> StaticBody3D:

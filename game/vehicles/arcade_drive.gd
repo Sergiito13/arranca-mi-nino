@@ -183,7 +183,7 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 	var fill: float = clampf((cargo_mass_kg() + road_state.trailer_kg) / maxf(cargo_capacity_kg(), 1.0), 0.0, 1.0)
 	if _brake <= 0.0 and _throttle > 0.0 and current_grade > 0.0 and not road_state.slope_allowed(road, current_grade, false, fill):
 		_rolling_back = true
-		_speed = move_toward(_speed, -3.0, road.rollback_accel * current_grade * delta)
+		_speed = road_state.rollback_velocity(road, current_grade, _speed, delta, true)
 		return
 	if _brake > 0.0:
 		if _rolling_back and current_grade > road.rollback_grade:
@@ -193,7 +193,7 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 			return
 		if _speed > 0.0:
 			_applied_brake = brake_force * _brake
-			_speed = move_toward(_speed, 0.0, maxf(0.0, _applied_brake + slope_pull) * delta)
+			_speed = VehicleRoadState.braking_speed(_speed, _applied_brake, slope_pull, delta, road_state.limit_kmh(road, config.max_forward_kmh) / MPS_TO_KMH)
 			_reverse_wait = config.reverse_delay_s
 		elif _reverse_wait > 0.0:
 			_reverse_wait = maxf(0.0, _reverse_wait - delta)
@@ -214,7 +214,7 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 			_speed = clampf(_speed + downhill * delta, 0.0, road_state.limit_kmh(road, config.max_forward_kmh) / MPS_TO_KMH)
 		elif _speed < 0.35 and current_grade > road.rollback_grade:
 			_rolling_back = true
-			_speed = maxf(-3.0, _speed - road.rollback_accel * current_grade * delta)
+			_speed = road_state.rollback_velocity(road, current_grade, _speed, delta)
 		else:
 			_speed = move_toward(_speed, 0.0, maxf(0.0, config.coast_mps2 * ratio + retarding + resistance + slope_pull * signf(_speed)) * delta)
 	elif _speed < 0.0:
@@ -231,7 +231,7 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 		var engine: float = config.acceleration_mps2 * ratio * engine_condition_factor() * (1.0 - 0.30 * _speed / top)
 		var drive_load: float = VehicleDynamics.front_load_fraction(p, centre_of_mass_m, engine)
 		var available: float = VehicleDynamics.drive_accel(p, powertrain.rpm, powertrain.gear, mass_kg(), _grip.x, drive_load) * engine_condition_factor()
-		var towing_drag: float = road.tow_drag_mps2 * road_state.trailer_kg / maxf(config.empty_mass_kg, 1.0)
+		var towing_drag: float = road_state.tow_resistance(road, config.empty_mass_kg)
 		var rate: float = maxf(0.0, minf(engine, available) - 3.0 * grade - _air_accel.z - towing_drag) if goal > _speed else config.coast_mps2 * ratio
 		_speed = move_toward(_speed, goal, rate * delta)
 

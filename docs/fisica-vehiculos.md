@@ -33,3 +33,5 @@ El recurso adicional VehicleRoadProfile contiene la calibración por vehículo. 
 
 ### Reproducción
 Godot 4.7.2: godot --headless --path . --fixed-fps 60 --script res://tests/vehicle_road_endurance_smoke.gd. Con GPU añadir -- --capture=RUTA_ABSOLUTA (sin --headless). Carriles de prueba separados, colisiones y camioneta del juego; nada se añade al mapa publicado.
+
+Resultados de referencia del ensayo: bordillo 0,12 m cruzado sin daño, 0,32 m bloqueado, exceso de velocidad provoca daño/pinchazo; diferencia de recorrido por badén unilateral 0,040 m; subida del 24% tras dos segundos, 33,10 km/h vacía frente a 27,99 km/h cargada, temperatura 96,60/98,43 °C al final. Descenso del 24% durante 95 s registró pico de 258,94 °C y mínima eficacia 48% en ejecución headless; 225,31 °C y 51% en la prueba gráfica (pausas para captura). Curva en picón 0,12 m sin ráfagas frente a 0,86 m con ellas. La prueba gráfica contiene ocho capturas por pares; los resultados son del juego, no ensayos del fabricante.
