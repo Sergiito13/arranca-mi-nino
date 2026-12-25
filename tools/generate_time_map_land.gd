@@ -17,6 +17,8 @@ const DRY := Color("b59a58")
 const FRAME := Color("397970")
 const POOL := Color("387d86")
 const CELL := 420.0
+var custom_mirador := false
+var custom_angustias:=false
 var dem: Ground
 var route: Route
 var emit: Callable
@@ -66,6 +68,8 @@ func bake(terrain: Ground, houses: Array, features: Array, parcels: Array, outpu
 		greenhouse(poly)
 		count.osm_additional += 1
 	for item: Dictionary in houses:
+		if custom_mirador and int(item.osm_id)==MIRADOR: continue
+		if custom_angustias and int(item.osm_id)==149165308: continue
 		house(item)
 	for key: Vector2i in groups:
 		var block: Block = groups[key]

@@ -1,0 +1,16 @@
+{
+  "source": "IGN/CNIG/SCNE PNOA Ortofoto máxima actualidad, CC BY 4.0; OSM ODbL 1.0; manual approximate digitization for diorama, not a survey",
+  "ortho_bbox_epsg4083": [212329.870,3174196.557,212494.870,3174451.557],
+  "ortho_size_px": [825,1275],
+  "ortho_sha256": "f29a38ff7dfe027534433f6306736949e7afc4e7b1b9bbf7ee4a1e5cc0888abf",
+  "ortho_url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.1.1&request=GetMap&layers=OI.OrthoimageCoverage&styles=&srs=EPSG%3A4083&bbox=212329.870,3174196.557,212494.870,3174451.557&width=825&height=1275&format=image%2Fpng&transparent=false",
+  "building_osm_id": 131386204,
+  "north_road_osm_ways": [494810532,494810534,79753615],
+  "parking_aisle_osm_way": 838571278,
+  "concrete_polygon_m": [[-493,149],[-489.4,153.4],[-483.0,151],[-477,147],[-470,140],[-467,135],[-470.8,128],[-478,117.6],[-481.6,124.4],[-493.8,146.8]],
+  "gravel_polygon_m": [[-475.4,203],[-462.4,205.4],[-471.2,219],[-482,249.6],[-490.2,275.4],[-497.6,297.4],[-511.5,298],[-504,276],[-489,240],[-479.5,217]],
+  "gravel_entries_m": [[[-481.6,205.0],[-471.8,206.5],[-471.4,214.2],[-478.5,212.2],[-481.9,210.7]],[[-510.0,291.7],[-516.7,291.7],[-520.0,296.5],[-515.2,299.8],[-506.0,298.0],[-506.0,293.0]]],
+  "terrace_polygon_m": [[-522.5,132],[-519.8,120],[-510.8,109],[-501,102.8],[-488,110],[-477.5,116],[-480,120],[-488,112],[-502.4,105.6],[-511.3,123.6],[-516.1,120.3]],
+  "north_end_m": [-520.802,303.64],
+  "notes": "Paved lot outlines from PNOA; north road and parking aisle from OSM. Levels follow MDT05 with flattened drivable grades. Building materials, canopy, railings, bins and bus shelter are visual interpretations of user references, no photo pixels or logos reused."
+}

@@ -2,6 +2,7 @@ extends RefCounted
 const Route = preload("res://tools/generate_time_map_route.gd")
 const Ground = preload("res://tools/generate_time_map_terrain.gd")
 const Meshes = preload("res://tools/generate_time_map_mesh.gd")
+const Cut = preload("res://tools/generate_time_map_cut.gd")
 const U := Vector3.UP
 const STEEL := Color("a6b0b1")
 const ZINC := Color("798992")
@@ -22,17 +23,20 @@ var verges := Meshes.new()
 var cliff_hits := Meshes.new()
 var rails_m := 0.0
 var walls_m := 0.0
-var rng := RandomNumberGenerator.new()
+var cut_plan := Cut.new()
 
-func bake(r: Route, terrain: Ground, output: Callable) -> void:
+var custom_cut:=Vector2i(-1,-1)
+func bake(r: Route, terrain: Ground, output: Callable, replaced:=Vector2i(-1,-1)) -> void:
+	custom_cut=replaced
 	route = r
 	dem = terrain
 	emit = output
-	rng.seed = 40171
+	cut_plan.prepare(route,dem)
 	pavement()
 	approaches()
 	for i: int in range(r.centres.size()-1):
 		var s := (r.stations[i]+r.stations[i+1])*0.5
+		if i>=custom_cut.x and i<custom_cut.y: continue
 		var span := r.bridge_at(s)
 		if span >= 0:
 			deck(i, span)
@@ -49,6 +53,19 @@ func bake(r: Route, terrain: Ground, output: Callable) -> void:
 	landmarks()
 	emit.call("StreetFurniture", fixtures.mesh(), solids.vertices, "Props", "flat", 0.0)
 	print("Approach branches=", r.connections.size(), " rail m=",rails_m," masonry m=",walls_m)
+
+# Reuse the same profiles as the complete bake; no other mesh is touched.
+func bake_cliffs(r: Route, terrain: Ground, output: Callable, replaced:=Vector2i(-1,-1)) -> void:
+	cut_plan.prepare(r,terrain)
+	for i: int in range(r.centres.size()-1):
+		if i>=replaced.x and i<replaced.y:continue
+		for side: int in [-1,1]:
+			cut_plan.append_segment(i,side,cliffs,cliff_hits)
+		if (i+1)%120 == 0 or i == r.centres.size()-2:
+			if not cliffs.vertices.is_empty():
+				output.call("Cut_%d" % i,cliffs.mesh(),cliff_hits.vertices)
+			cliffs = Meshes.new()
+			cliff_hits = Meshes.new()
 
 func flush(i: int) -> void:
 	emit.call("Barriers_%d" % i, fixtures.mesh(), solids.vertices, "Props", "flat", 560.0)
@@ -81,8 +98,8 @@ func pavement() -> void:
 			normals.append(normal)
 			uv.append(Vector2(s,offset))
 			# Extended white stroke at the exit (#102–103). Limits estimated.
-			section.append(Vector2(h, smoothstep(6097.0,6098.0,s)))
-		if i == 0:
+			section.append(Vector2(h, maxf(smoothstep(6097.0,6098.0,s),1.0-smoothstep(23.0,25.0,s))))
+		if i == 0 or (i-1>=custom_cut.x and i-1<custom_cut.y):
 			continue
 		for k: int in range(4):
 			var a := 5*(i-1)+k
@@ -103,6 +120,7 @@ func pavement() -> void:
 	# and surface heights exactly match the tessellated rendered pavement.
 	var faces := PackedVector3Array()
 	for i: int in range(route.stations.size()-1):
+		if i>=custom_cut.x and i<custom_cut.y:continue
 		var a := positions[5*i]
 		var b := positions[5*i+4]
 		var c := positions[5*(i+1)]
@@ -116,6 +134,7 @@ func approaches() -> void:
 	var accesses := Meshes.new()
 	for link: Dictionary in route.connections:
 		var tags: Dictionary = link.tags
+		if custom_cut.x>=0 and tags.get("ref","")=="LP-120":continue
 		var unpaved: bool = tags.highway in ["path","track","footway"] and tags.get("surface") != "asphalt"
 		var tint := Color("ae9369") if unpaved else Color("575961")
 		var half := 1.65
@@ -217,7 +236,7 @@ func roadside(i: int, side: int, s: float, note: Dictionary) -> void:
 	var outside_next := route.rights[i+1]*side
 	var v := p + outside*0.48 - U*0.055
 	var w := q + outside_next*0.48 - U*0.055
-	if entrance:
+	if entrance or (dem.local_access.is_valid() and dem.local_access.call(Route.plan((v+w)*0.5))):
 		return
 	verges.quad(p,q,w,v,Color("8c806a"),U)
 	verges.fence(v,w,-0.25,Color("786955"))
@@ -227,9 +246,7 @@ func roadside(i: int, side: int, s: float, note: Dictionary) -> void:
 		wall(i,side,tags)
 	if "greenhouse_screen" in tags or "green_crop_screen" in tags:
 		screen(i,side,"green_crop_screen" in tags)
-	var photo_notch := (s >= 1251.0 and s <= 1277.0) or (side < 0 and s >= 1951.0 and s < 1965.9)
-	if "rock_cut" in tags or photo_notch:
-		cut(i,side,rail, 21 if s >= 1251.0 and s <= 1277.0 else 34 if photo_notch else int(note.index))
+	cut_plan.append_segment(i,side,cliffs,cliff_hits)
 	if "concrete_parapet" in tags and not rail:
 		fixtures.beam(v+U*0.32,w+U*0.32,0.34,0.73,CONCRETE)
 		solids.beam(v+U*0.32,w+U*0.32,0.34,0.73,CONCRETE)
@@ -290,34 +307,6 @@ func screen(i: int, side: int, green: bool) -> void:
 		fixtures.beam(p,p+U*h,0.075,0.075,ZINC)
 	solids.fence(p,q,h,WHITE)
 
-func cut(i: int, side: int, rail: bool, ref: int) -> void:
-	var end_points := []
-	for j: int in [i,i+1]:
-		var p := route.edge(j,side,1.22 if rail else 0.82,-0.34)
-		var out := route.rights[j]*side
-		var back := dem.ground(Route.plan(route.edge(j,side,6.1)),-0.12)
-		var relief := back.y-p.y
-		var notch := ref in [17,19,20,21,34]
-		if relief < 1.3 and not notch:
-			return
-		var jitter := sin(route.stations[j]*2.38)
-		var h := clampf(relief*0.89,6.1 if notch else 1.28,13.0)
-		if ref == 21 and side < 0: h = minf(h,4.6)
-		if ref == 21:
-			var station := route.stations[j]
-			h *= clampf(minf((station-1248.0)/7.0,(1281.0-station)/7.0),0.15,1.0)
-		elif ref == 34:
-			h *= clampf(minf((route.stations[j]-1948.0)/5.0,(1967.0-route.stations[j])/4.0),0.15,1.0)
-		var crown := p + out*(0.5+0.32*jitter) + U*(h+0.35*jitter)
-		var ledge := p + out*(0.18-0.17*jitter) + U*h*0.45
-		end_points.append([p,ledge,crown,back])
-	var a: Array = end_points[0]
-	var b: Array = end_points[1]
-	for j: int in range(3):
-		cliffs.quad(a[j],b[j],b[j+1],a[j+1],BASALT.lightened(rng.randf()*0.13),
-			U if j == 2 else -route.rights[i]*side)
-	cliff_hits.quad(a[0],b[0],b[2],a[2],BASALT,-route.rights[i]*side)
-
 func landmarks() -> void:
 	# Observations indexed in survey.json, in ascending left/right order.
 	for ref: int in [45,52,53,54,55,60,63,83,94,103]:
@@ -353,6 +342,7 @@ func landmarks() -> void:
 	for sign_item: Dictionary in route.signs:
 		var i := int(sign_item.index)
 		if sign_item.type == "ES:R2":
+			if i>=custom_cut.x and i<=custom_cut.y:continue
 			var loc := dem.ground(sign_item.point,-0.19)
 			var face := (route.centres[i]-loc).normalized()
 			var axis := face.cross(U).normalized()
@@ -401,12 +391,6 @@ func landmarks() -> void:
 		prev = top
 	shelter()
 	utility_tower()
-	# Short parking bay delimiters at the two observed surfaces.
-	for s: float in [6061,6064,6067,6070,6096,6099,6102,6105]:
-		var i := route.index(s)
-		var side := -1 if s < 6080 else 1
-		var inner := route.centres[i]+route.rights[i]*(route.widths[i]*0.5+0.6)*side+U*0.022
-		fixtures.beam(inner,route.edge(i,side,-0.25,0.022),0.10,0.015,WHITE)
 
 func shelter() -> void:
 	# The westbound photo #061 shows the shelter ahead, on uphill right.
