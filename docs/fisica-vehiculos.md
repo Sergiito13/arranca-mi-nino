@@ -7,3 +7,17 @@
 - [Epic, City Sample](https://dev.epicgames.com/documentation/unreal-engine/city-sample-project-unreal-engine-demonstration): separar parámetros de motor, transmisión, ruedas, frenado, suspensión y masa. [Vehicle Debug Commands](https://dev.epicgames.com/documentation/unreal-engine/vehicle-debug-commands-in-unreal-engine): verificar fuerzas y centro de masa con maniobras repetibles.
 
 La escena chibi de 3,2 m y la masa de juego de 1270 kg se conservan; no son las medidas homologadas del Dyna. La carga son seis piñas de 34 kg. No se sustituye CharacterBody3D, no se incorporan fuerzas físicas que puedan lanzar el collider sobre facetas. Los coeficientes de agarre, presión, desgaste, resistencia, CG, inercia, rigidez y recorridos son estimaciones editables para calibración del videojuego, no mediciones Toyota. El radio de giro y la batalla son los comprimidos del juego. Los valores antiguos son el techo arcade aprobado.
+
+## Modelo y uso
+
+Cada VehicleConfig contiene un recurso VehiclePhysicalProfile independiente, sustituible por vehículo. La ficha aplica par interpolado, multiplicación por marcha/diferencial, eficiencia, radio de rodadura, tracción según carga del eje y limitación de fuerza. RPM y marcha se calculan una sola vez por tick y se exponen al HUD y observador sonoro; no hay otro simulador de RPM. La retención del motor y el arrastre aerodinámico se suman al freno de inercia aprobado.
+
+La superficie se deduce de los contactos de suelo de las capas ROAD/TERRAIN (ROAD prevalece en juntas); terreno sin carretera se aproxima a tierra. La humedad [0,1] y viento horizontal en m/s son entradas independientes de sesión (DrivingSession.road_wetness y wind_mps, editables en inspector), o VehicleDrive.set_environment. Por defecto seco y calma. No se simula lluvia visual ni se crean ciclos meteorológicos en esta fase. Presión/desgaste son estado por instancia, no mutaciones de los recursos compartidos; desgaste avanza con distancia/derrape y el reset de prueba devuelve valores iniciales. Sin persistencia de desgaste ni economía/taller todavía.
+
+Se usa el momento de masa por piña realmente presente, desplazamiento suave de carga, transferencia longitudinal amortiguada y limitación de velocidad angular por radio y agarre. La suspensión usa rigidez por eje, recorrido de rueda y compresión limitada por altura libre. Altura libre y batalla son coherentes con las dimensiones de la escena, pero los colliders se mantienen intactos; otras carrocerías necesitarán su propia geometría. El balanceo se representa en la masa suspendida, nunca inclinando el collider de soporte. ABS arcade redistribuye capacidad de frenado sin oscilaciones de bloqueo. Se preserva el límite 61 km/h y la inversión frenada/pausa/marcha atrás.
+
+## Ensayo reproducible local
+Godot 4.7.2, 60 Hz:
+- godot --headless --path . --fixed-fps 60 --script res://tests/vehicle_physics_smoke.gd
+- Para capturas reales: godot --path . --resolution 1000x600 --fixed-fps 60 --script res://tests/vehicle_physics_smoke.gd -- --capture=RUTA_ABSOLUTA
+- No se necesitan datos de mapa para comparar: pista de prueba plana, mismas velocidades de aproximación y entradas, camioneta real. Resultados: 64/64; frenada 61 km/h vacía 13,38 m, seis piñas 15,58 m y seis piñas en mojado 19,12 m. Curva a 40 km/h: 1,14° vacía y 1,68° cargada. Viento lateral de 25 m/s desplazó físicamente 0,73 m durante el ensayo. Estas son mediciones de juego, no ensayos de homologación.

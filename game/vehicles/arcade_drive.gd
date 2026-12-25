@@ -129,7 +129,7 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 		var engine: float = config.acceleration_mps2 * ratio * engine_condition_factor() * (1.0 - 0.30 * _speed / top)
 		var drive_load: float = VehicleDynamics.front_load_fraction(p, centre_of_mass_m, engine)
 		var available: float = VehicleDynamics.drive_accel(p, powertrain.rpm, powertrain.gear, mass_kg(), _grip.x, drive_load) * engine_condition_factor()
-		var rate: float = maxf(0.5, minf(engine, available) - 3.0 * grade - _air_accel.z) if goal > _speed else config.coast_mps2 * ratio
+		var rate: float = maxf(0.0, minf(engine, available) - 3.0 * grade - _air_accel.z) if goal > _speed else config.coast_mps2 * ratio
 		_speed = move_toward(_speed, goal, rate * delta)
 
 func _steer(delta: float, ratio: float) -> void:
