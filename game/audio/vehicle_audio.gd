@@ -1,5 +1,7 @@
 extends Node3D
 ## Passive observer: uses the edited, licensed source recordings only.
+signal engine_telemetry_changed(rpm: float, gear: int)
+
 const Model = preload("res://game/audio/dyna_engine_model.gd")
 const Dynamics = preload("res://game/audio/vehicle_sound_dynamics.gd")
 const IDLE = preload("res://assets/audio/dyna/cuts/idle.wav")
@@ -52,6 +54,7 @@ func _ready() -> void:
 	_start.volume_db = -3.0
 	_horn.volume_db = -5.0
 	_audible = DisplayServer.get_name() != "headless"
+	engine_telemetry_changed.emit(_engine.rpm, _engine.gear)
 	if not _audible:
 		return
 	_idle.play()
@@ -82,6 +85,7 @@ func _physics_process(delta: float) -> void:
 	var signed_speed: float = _drive.signed_speed_mps()
 	var throttle: float = _drive.brake_input() if signed_speed < -0.10 else _drive.throttle_input()
 	_engine.advance(signed_speed, throttle, delta)
+	engine_telemetry_changed.emit(_engine.rpm, _engine.gear)
 	_dynamics.advance(delta, _drive.tyre_local_velocity, _drive.tyre_sound_grounded,
 		_drive.tyre_demand_ratio, _drive.tyre_applied_ratio)
 	_startup_time += delta
@@ -107,6 +111,16 @@ func _physics_process(delta: float) -> void:
 			_skid.play()
 		elif _skid.playing and not _dynamics.sliding and _dynamics.slip_volume < 0.012:
 			_skid.stop()
+
+# Read-only access for integration tests and the presentation boundary.
+func engine_rpm() -> float:
+	return _engine.rpm
+
+func engine_gear() -> int:
+	return _engine.gear
+
+func engine_rpm_limit() -> float:
+	return Model.MAX_RPM
 
 func _amplitude(value: float) -> float:
 	return linear_to_db(maxf(0.00056, value))

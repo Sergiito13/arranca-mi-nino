@@ -80,10 +80,12 @@ const HUD_TILT: String = "Inclinación"
 const HUD_MOTOR: String = "Motor"
 const HUD_RPM_SAMPLE: String = "RPM ×1000 · EJ."
 const HUD_RPM_UNKNOWN: String = "RPM —"
+const HUD_RPM_LIVE: String = "%d RPM"
+const HUD_GEAR_REVERSE: String = "R"
 const HUD_ROUTE_SCHEMATIC: String = "ESQUEMA"
 const HUD_LOCAL_ROUTE: String = "RUMBO LOCAL"
 const HUD_TELEMETRY_PREVIEW: String = "TELEMETRÍA · EJEMPLO"
-const HUD_TELEMETRY_LIVE: String = "POSE REAL · MOTOR PENDIENTE"
+const HUD_TELEMETRY_LIVE: String = "POSE REAL · TEMP. MOTOR N/D"
 
 # Optional development telemetry; unavailable sensors never display estimates.
 const PERF_TITLE: String = "RENDIMIENTO  |  F3"
