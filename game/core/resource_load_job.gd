@@ -50,4 +50,19 @@ func poll() -> Error:
 func packed_scene(path: String) -> PackedScene:
 	if not complete or not path in _paths:
 		return null
-	return ResourceLoader.load_threaded_get(path) as PackedScene
+	var scene := ResourceLoader.load_threaded_get(path) as PackedScene
+	_paths.erase(path)
+	return scene
+
+# Accepted requests must be consumed, including cancellation/failure. Never
+# call the blocking getter while a worker is still loading.
+func drain() -> bool:
+	for i: int in range(_paths.size()-1,-1,-1):
+		var path: String = _paths[i]
+		var status: int = ResourceLoader.load_threaded_get_status(path)
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			continue
+		if status == ResourceLoader.THREAD_LOAD_LOADED or status == ResourceLoader.THREAD_LOAD_FAILED:
+			ResourceLoader.load_threaded_get(path)
+		_paths.remove_at(i)
+	return _paths.is_empty()

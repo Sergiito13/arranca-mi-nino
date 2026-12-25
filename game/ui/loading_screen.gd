@@ -10,11 +10,14 @@ extends Control
 @onready var _percent: Label = %Percent
 @onready var _back: Button = %BackButton
 
-enum Stage {IDLE, PRESENT, REQUEST, POLL, FINISH}
+enum Stage {IDLE, PRESENT, REQUEST, POLL, INSTANTIATE, WARMUP, FINISH}
 
 var _stage: Stage = Stage.IDLE
 var _job: ResourceLoadJob
 var _session: PackedScene
+var _prepared_map: MapRoot
+var _sectors: RefCounted
+const PlantSectors = preload("res://game/world/plant_sector_stream.gd")
 var _fraction: float = 0.0
 var active_card: LoadingCard
 
@@ -54,7 +57,7 @@ func _process(_delta: float) -> void:
 			if _session == null:
 				_fail()
 				return
-			_set_progress(0.5)
+			_set_progress(0.05)
 			_job = ResourceLoadJob.new()
 			if _job.begin([SceneLoader.DEFAULT_MAP_PATH]) != OK:
 				_fail()
@@ -64,19 +67,48 @@ func _process(_delta: float) -> void:
 			if _job == null or _job.poll() != OK:
 				_fail()
 				return
-			_set_progress(0.5 + 0.5 * _job.progress)
+			_set_progress(0.05 + 0.75 * _job.progress)
 			if _job.complete:
+				_stage = Stage.INSTANTIATE
+		Stage.INSTANTIATE:
+			var map_scene: PackedScene = _job.packed_scene(SceneLoader.DEFAULT_MAP_PATH)
+			_job = null
+			if map_scene == null:
+				_fail()
+				return
+			var candidate: Node = map_scene.instantiate()
+			_prepared_map = candidate as MapRoot
+			if _prepared_map == null:
+				candidate.free()
+				_fail()
+				return
+			if not _prepared_map.validation_errors().is_empty():
+				_fail()
+				return
+			_sectors = PlantSectors.new()
+			_sectors.prepare(_prepared_map)
+			_set_progress(0.90)
+			_stage = Stage.WARMUP
+		Stage.WARMUP:
+			# Actual initial cell count, up to eight allocations per frame.
+			var progress: float = _sectors.warmup_step(_prepared_map.player_start().position)
+			_set_progress(0.90 + 0.10 * progress)
+			if progress >= 1.0:
 				_destination.text = tr(GameText.LOADING_READY)
 				_stage = Stage.FINISH
 		Stage.FINISH:
-			# The previous frame displayed the measured 100% state.
-			var map: PackedScene = _job.packed_scene(SceneLoader.DEFAULT_MAP_PATH)
+			# Transfer ownership after completing actual preparation.
 			var session: PackedScene = _session
 			_session = null
-			_job = null
 			_stage = Stage.IDLE
 			set_process(false)
-			if SceneLoader.finish_loading(map, session) != OK:
+			var map: MapRoot = _prepared_map
+			var sectors: RefCounted = _sectors
+			_prepared_map = null
+			_sectors = null
+			if SceneLoader.finish_loading(map, session, sectors) != OK:
+				_prepared_map = map
+				_sectors = sectors
 				_fail()
 func _set_progress(value: float) -> void:
 	_fraction = clampf(value, 0.0, 1.0)
@@ -87,9 +119,21 @@ func _set_progress(value: float) -> void:
 func _move_truck() -> void:
 	_truck.position.x = _bar.size.x * _fraction - _truck.size.x / 2.0
 
+func _release_pending() -> void:
+	if _job != null:
+		SceneLoader.retire_job(_job)
+		_job = null
+	if is_instance_valid(_prepared_map):
+		_prepared_map.free()
+	_prepared_map = null
+	_sectors = null
+
+func _exit_tree() -> void:
+	_release_pending()
+
 func _fail() -> void:
 	_stage = Stage.IDLE
-	_job = null
+	_release_pending()
 	_session = null
 	set_process(false)
 	_destination.text = tr(GameText.LOADING_FAILED)

@@ -15,16 +15,21 @@ var vehicle: VehicleDrive
 var plant_sectors := PlantSectors.new()
 
 func _ready() -> void:
-	var selected: PackedScene = SceneLoader.selected_map
-	if selected == null:
-		_map_error.text = tr(GameText.MAP_ERROR)
-		return
-	var candidate: Node = selected.instantiate()
-	active_map = candidate as MapRoot
-	if active_map == null:
-		candidate.free()
-		_map_error.text = tr(GameText.MAP_ERROR)
-		return
+	var prepared: Dictionary = SceneLoader.take_prepared_map()
+	if prepared.is_empty():
+		var selected: PackedScene = SceneLoader.selected_map
+		if selected == null:
+			_map_error.text = tr(GameText.MAP_ERROR)
+			return
+		var candidate: Node = selected.instantiate()
+		active_map = candidate as MapRoot
+		if active_map == null:
+			candidate.free()
+			_map_error.text = tr(GameText.MAP_ERROR)
+			return
+	else:
+		active_map = prepared["map"] as MapRoot
+		plant_sectors = prepared["sectors"]
 	var errors: PackedStringArray = active_map.validation_errors()
 	if not errors.is_empty():
 		for error: String in errors:
@@ -33,7 +38,8 @@ func _ready() -> void:
 		active_map = null
 		_map_error.text = tr(GameText.MAP_ERROR)
 		return
-	plant_sectors.prepare(active_map)
+	if prepared.is_empty():
+		plant_sectors.prepare(active_map)
 	_map_slot.add_child(active_map)
 	plant_sectors.bind(active_map.player_start().global_position)
 	_hud.set_map_title(GameText.TIME_ROUTE if active_map.manifest.map_id == &"subida_al_time" else GameText.SANDBOX)

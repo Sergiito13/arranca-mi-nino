@@ -32,9 +32,14 @@ func prepare(map: Node) -> void:
 		patch.sector_managed = true
 		var cell := Cell.new()
 		cell.patch = patch
-		# Baked custom bounds are local to the node; all parent transforms
-		# are applied once after entering the world.
-		cell.bounds = patch.custom_aabb
+		# MapRoot uses identity transform; calculate bounds off-tree.
+		var local_to_map: Transform3D = patch.transform
+		var ancestor: Node = patch.get_parent()
+		while ancestor != null and ancestor != map:
+			if ancestor is Node3D:
+				local_to_map = (ancestor as Node3D).transform * local_to_map
+			ancestor = ancestor.get_parent()
+		cell.bounds = local_to_map * patch.custom_aabb
 		var id: int = patch.prototype.get_instance_id()
 		if not _far_cache.has(id):
 			_far_cache[id] = authored_far_mesh(patch.prototype)
@@ -42,9 +47,18 @@ func prepare(map: Node) -> void:
 		_cells.append(cell)
 
 func bind(origin: Vector3) -> void:
-	for cell: Cell in _cells:
-		cell.bounds = cell.patch.global_transform * cell.bounds
 	prime(origin, origin)
+
+func warmup_step(origin: Vector3) -> float:
+	_update(origin, origin, MAX_CHANGES)
+	var required: int = 0
+	var resident: int = 0
+	for cell: Cell in _cells:
+		if cell.distance <= cell.patch.visibility_range_end + PRELOAD_MARGIN_M:
+			required += 1
+			if cell.patch.multimesh != null:
+				resident += 1
+	return float(resident) / required if required > 0 else 1.0
 
 func prime(vehicle: Vector3, camera: Vector3) -> void:
 	# Synchronous prewarm at initial spawn/reset so nearby vegetation is
