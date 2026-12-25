@@ -17,6 +17,7 @@ var _sweep := PhysicsShapeQueryParameters3D.new()
 var _last_sweep: Transform3D = Transform3D.IDENTITY
 var _last_clear: float = 0.0
 var _sweep_cached: bool = false
+var _last_sweep_tick: int = -1
 var _orbiting: bool = false
 var _target: VehicleDrive
 var _heading: float = 0.0
@@ -140,14 +141,16 @@ func _place_camera(delta: float) -> void:
 	# The native arm sweeps on physics ticks. Orbit input and interpolated
 	# poses arrive later, so also sweep the actual view before rendering it.
 	var pose: Transform3D = _arm.global_transform
-	# All camera collision layers are static. Only skip an identical sweep
-	# with no change in pose; moving/orbiting still sweeps per frame.
-	if not _sweep_cached or pose != _last_sweep:
+	# Physics bodies can be inserted or removed even while stationary.
+	# Reuse only an identical sweep within the same physics tick.
+	var tick: int = Engine.get_physics_frames()
+	if not _sweep_cached or tick != _last_sweep_tick or pose != _last_sweep:
 		_sweep.transform = pose
 		_sweep.motion = _arm.global_basis.z * _rest_length
 		var fraction: float = get_world_3d().direct_space_state.cast_motion(_sweep)[0]
 		_last_clear = _rest_length if fraction >= 1.0 else maxf(0.0, _rest_length * fraction - _arm.margin)
 		_last_sweep = pose
+		_last_sweep_tick = tick
 		_sweep_cached = true
 	var clear: float = _last_clear
 	# Retract immediately. Ease only the extension so the next native sweep
