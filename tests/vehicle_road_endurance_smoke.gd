@@ -324,18 +324,27 @@ func _descent() -> void:
 	var peak: float = cold
 	var min_factor: float = 1.0
 	var captured_hot: bool = false
+	var air_ticks: int = 0
+	var air_run: int = 0
+	var max_air_run: int = 0
 	for i: int in range(5700):
 		var speed: float = maxf(0.0,truck.signed_speed_mps())
 		var brake: float = clampf((2.3 + (speed - 10.0) * 2.5) / maxf(0.1,9.13 * truck.road_state.brake_factor(truck.config.physical.road)),0,1)
 		truck.set_controls(0, brake, 0)
 		await physics_frame
+		if not body.is_on_floor():
+			air_ticks += 1
+			air_run += 1
+			max_air_run = maxi(max_air_run, air_run)
+		else:
+			air_run = 0
 		peak = maxf(peak, truck.road_state.brake_c)
 		min_factor = minf(min_factor, truck.road_state.brake_factor(truck.config.physical.road))
-		if min_factor < 0.95 and not captured_hot:
+		if min_factor < 0.55 and not captured_hot:
 			captured_hot = true
 			await _capture("descent-hot", "Bajada del 24%% · frenado sostenido\nFrenos %.1f °C · eficacia %.0f%%" % [truck.road_state.brake_c,100*min_factor], Vector3(-5, 2.3, -3.0))
-	print("DESCENT brake ", cold, " peak=", peak, " final=", truck.road_state.brake_c, " minimum factor=", min_factor, " z=", body.position.z)
-	_check(peak > cold + 90 and min_factor < 0.95 and body.is_on_floor() and captured_hot, "long real downhill heats brakes and fades")
+	print("DESCENT brake ", cold, " peak=", peak, " final=", truck.road_state.brake_c, " minimum factor=", min_factor, " position=", body.position, " air=",air_ticks," max consecutive=",max_air_run," floor=",body.is_on_floor()," capture=",captured_hot)
+	_check(peak > cold + 90 and min_factor < 0.55 and max_air_run <= 2 and absf(body.position.y - 0.24 * body.position.z) < 0.6 and captured_hot, "long real downhill heats brakes and fades")
 
 func _ascent(count: int, name: String) -> Vector2:
 	await _reset(200, 0, count, 0.24)
@@ -418,6 +427,10 @@ func _run() -> void:
 			output = arg.trim_prefix("--capture=")
 	_fields()
 	_setup()
+	if "--descent-only" in OS.get_cmdline_user_args():
+		await _descent()
+		quit(0 if failures == 0 else 1)
+		return
 	await _curb()
 	if "--curb-only" in OS.get_cmdline_user_args():
 		quit(0 if failures == 0 else 1)

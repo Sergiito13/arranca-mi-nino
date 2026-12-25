@@ -96,6 +96,11 @@ func _physics_process(delta: float) -> void:
 			slip += _air_accel.x * delta
 		horizontal = forward * _speed + right * slip
 		_chassis.velocity.y = 0.0
+		# On a sustained steep descent, follow the measured floor tangent.
+		# The small downward bias is collision-resolved, not a position warp.
+		if _grade_sine < -0.07:
+			var floor_normal: Vector3 = _chassis.get_floor_normal()
+			_chassis.velocity.y = minf(0.0, -floor_normal.dot(horizontal) / maxf(floor_normal.y, 0.1) - 0.08)
 	else:
 		_chassis.velocity.y = clampf(_chassis.velocity.y - config.gravity_mps2 * delta, -MAX_GRAVITY_FALL_MPS, 0.0)
 	if grounded and road_state.rollover_side == 0.0:
@@ -121,6 +126,10 @@ func _physics_process(delta: float) -> void:
 	_chassis.velocity.x = horizontal.x
 	_chassis.velocity.z = horizontal.z
 	_chassis.move_and_slide()
+	# Reuse the existing bounded floor snap on a downhill contact transition.
+	# A genuine drop beyond floor_snap_length is still airborne.
+	if grounded and not _chassis.is_on_floor():
+		_chassis.apply_floor_snap()
 	var actual: Vector3 = _chassis.get_real_velocity().slide(Vector3.UP)
 	var impact: float = _blocking_speed(horizontal)
 	var wall: bool = impact > 0.0
