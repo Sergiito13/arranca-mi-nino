@@ -2,6 +2,7 @@ extends RefCounted
 ## Six bed positions, in pairs from the cab to the tailgate. Local +X is right.
 signal lost(slot: int, side: float)
 signal restored
+signal load_changed
 
 const CAPACITY: int = 6
 var _occupied := PackedByteArray()
@@ -13,6 +14,21 @@ func _init() -> void:
 
 func count() -> int:
 	return _occupied.count(1)
+
+func occupied_slots() -> PackedByteArray:
+	return _occupied.duplicate()
+
+func is_occupied(slot: int) -> bool:
+	return slot >= 0 and slot < CAPACITY and _occupied[slot] == 1
+
+## Loading/unloading in a depot does not produce impact or falling bodies.
+func set_count(value: int) -> void:
+	_occupied.resize(CAPACITY)
+	for slot: int in range(CAPACITY):
+		_occupied[slot] = int(slot < clampi(value, 0, CAPACITY))
+	_turn_seconds = 0.0
+	_cooldown = 0.0
+	load_changed.emit()
 
 func reset() -> void:
 	_occupied.resize(CAPACITY)

@@ -12,12 +12,19 @@ var _sound_contact_point: Vector3
 var _sound_contact_normal: Vector3
 var _sound_contact_id: int
 var _sound_contact_tangent: float
+var _grip := Vector2.ONE
+var _air_accel := Vector3.ZERO
+var _cargo_shift := Vector3.ZERO
+var _dirt: bool = false
 
 func is_configured() -> bool:
 	return super.is_configured() and body is CharacterBody3D
 
 func _ready() -> void:
 	_chassis = body as CharacterBody3D
+	if is_configured():
+		powertrain.configure(config.physical)
+		set_tyre_condition(config.physical.initial_pressure_bar, config.physical.initial_wear)
 	set_physics_process(is_configured())
 
 func reset_to(spawn: Transform3D) -> void:
@@ -26,6 +33,9 @@ func reset_to(spawn: Transform3D) -> void:
 	_wheel = 0.0
 	_reverse_wait = 0.0
 	_touching_wall = false
+	_cargo_shift = Vector3.ZERO
+	_grip = Vector2.ONE
+	_dirt = false
 	if _chassis != null:
 		_chassis.velocity = Vector3.ZERO
 
@@ -37,7 +47,17 @@ func _physics_process(delta: float) -> void:
 	var mass_ratio: float = config.empty_mass_kg / mass_kg()
 	var previous_speed: float = _speed
 	var previous: Vector3 = _chassis.velocity.slide(Vector3.UP)
-	_wheel = lerpf(_wheel, _steering, 1.0 - exp(-config.steering_response * delta))
+	var p: VehiclePhysicalProfile = config.physical
+	if grounded:
+		_dirt = _ground_is_dirt()
+	_grip = VehicleDynamics.grip(p, _dirt, road_wetness, tyre_pressure_bar, tyre_wear)
+	var desired_shift := Vector3(-lateral_accel_mps2, 0, longitudinal_accel_mps2) / 9.81 * p.cargo_shift_m
+	_cargo_shift = _cargo_shift.lerp(desired_shift.limit_length(p.cargo_shift_m), 1.0 - exp(-5.0 * delta))
+	centre_of_mass_m = VehicleDynamics.centre(p, config.empty_mass_kg, config.bunch_mass_kg, cargo.occupied_slots(), _cargo_shift)
+	_air_accel = VehicleDynamics.aerodynamic_accel(p, _chassis.global_basis.inverse() * (wind_mps - previous), mass_kg())
+	powertrain.advance(_speed, _brake if _speed < -0.10 else _throttle, delta)
+	var response: float = config.steering_response * VehicleDynamics.yaw_response(p, config.empty_mass_kg, cargo_mass_kg(), centre_of_mass_m)
+	_wheel = lerpf(_wheel, _steering, 1.0 - exp(-response * delta))
 	if grounded:
 		_integrate_speed(delta, mass_ratio)
 		_steer(delta, mass_ratio)
@@ -47,7 +67,10 @@ func _physics_process(delta: float) -> void:
 	# the sideways component, so the brakes control the stopping distance.
 	var horizontal: Vector3 = previous
 	if grounded:
-		var slip: float = previous.dot(right) * exp(-config.grip_per_second * mass_ratio * delta)
+		var slip: float = previous.dot(right) * exp(-config.grip_per_second * mass_ratio * _grip.y * delta)
+		# Stationary tyres hold the truck; rolling tyres can be displaced by crosswind.
+		if absf(_speed) > 0.3:
+			slip += _air_accel.x * delta
 		horizontal = forward * _speed + right * slip
 		_chassis.velocity.y = 0.0
 	else:
@@ -73,10 +96,14 @@ func _physics_process(delta: float) -> void:
 	lateral_accel_mps2 = (horizontal - previous).dot(right) / delta if grounded and not wall else 0.0
 	cargo.advance(delta, config, lateral_accel_mps2, impact if not _touching_wall else 0.0)
 	_touching_wall = wall
+	if grounded:
+		tyre_wear = minf(1.0, tyre_wear + actual.length() * delta / 1000.0 * p.wear_per_km * (1.0 + maxf(0.0, tyre_demand_ratio - 1.0)))
 	_publish_speed(actual.length())
 
 func _integrate_speed(delta: float, ratio: float) -> void:
-	var brake_force: float = config.braking_mps2 * ratio
+	var p: VehiclePhysicalProfile = config.physical
+	var front_load: float = VehicleDynamics.front_load_fraction(p, centre_of_mass_m, -config.braking_mps2 * ratio)
+	var brake_force: float = VehicleDynamics.brake_accel(p, config.braking_mps2 * ratio, _grip.x, front_load)
 	if _brake > 0.0:
 		if _speed > 0.0:
 			_speed = move_toward(_speed, 0.0, brake_force * _brake * delta)
@@ -84,20 +111,25 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 		elif _reverse_wait > 0.0:
 			_reverse_wait = maxf(0.0, _reverse_wait - delta)
 		else:
-			var reverse: float = -config.max_reverse_kmh * _brake / MPS_TO_KMH
-			_speed = move_toward(_speed, reverse, config.reverse_acceleration_mps2 * ratio * engine_condition_factor() * delta)
+			var reverse: float = -minf(config.max_reverse_kmh / MPS_TO_KMH, p.speed_limit_mps(-1)) * _brake
+			var traction: float = VehicleDynamics.drive_accel(p, powertrain.rpm, -1, mass_kg(), _grip.x, front_load)
+			_speed = move_toward(_speed, reverse, minf(config.reverse_acceleration_mps2 * ratio, traction) * engine_condition_factor() * delta)
 		return
 	_reverse_wait = 0.0
 	if _throttle <= 0.0:
-		_speed = move_toward(_speed, 0.0, config.coast_mps2 * ratio * delta)
+		var retarding: float = VehicleDynamics.engine_drag(p, powertrain.rpm, powertrain.gear, mass_kg())
+		var resistance: float = maxf(0.0, _air_accel.z * signf(_speed))
+		_speed = move_toward(_speed, 0.0, (config.coast_mps2 * ratio + retarding + resistance) * delta)
 	elif _speed < 0.0:
 		_speed = move_toward(_speed, 0.0, brake_force * _throttle * delta)
 	else:
-		var top: float = config.max_forward_kmh / MPS_TO_KMH
+		var top: float = minf(config.max_forward_kmh / MPS_TO_KMH, p.speed_limit_mps(maxi(1, p.forward_ratios.size())))
 		var goal: float = top * _throttle
 		var grade: float = _chassis.get_floor_normal().dot(_chassis.global_basis.z)
 		var engine: float = config.acceleration_mps2 * ratio * engine_condition_factor() * (1.0 - 0.30 * _speed / top)
-		var rate: float = maxf(0.5, engine - 3.0 * grade) if goal > _speed else config.coast_mps2 * ratio
+		var drive_load: float = VehicleDynamics.front_load_fraction(p, centre_of_mass_m, engine)
+		var available: float = VehicleDynamics.drive_accel(p, powertrain.rpm, powertrain.gear, mass_kg(), _grip.x, drive_load) * engine_condition_factor()
+		var rate: float = maxf(0.5, minf(engine, available) - 3.0 * grade - _air_accel.z) if goal > _speed else config.coast_mps2 * ratio
 		_speed = move_toward(_speed, goal, rate * delta)
 
 func _steer(delta: float, ratio: float) -> void:
@@ -108,11 +140,30 @@ func _steer(delta: float, ratio: float) -> void:
 	var request: float = _wheel * authority * deg_to_rad(config.steering_degrees_per_second)
 	# The front tyres saturate first. At full lock the turning radius
 	# increases with speed and load, but parking manoeuvres stay agile.
-	var max_rate: float = config.lateral_limit_mps2 * ratio / maxf(speed, 0.1)
+	var lateral_grip: float = _grip.y * lerpf(1.0, 0.78, _brake)
+	var max_rate: float = config.lateral_limit_mps2 * ratio * lateral_grip / maxf(speed, 0.1)
+	var geometric_rate: float = speed / config.physical.steering_radius_m()
+	request = clampf(request, -geometric_rate, geometric_rate)
 	var rate: float = clampf(request, -max_rate, max_rate)
 	tyre_demand_ratio = absf(request) / maxf(max_rate, 0.001)
 	tyre_applied_ratio = absf(rate) / maxf(max_rate, 0.001)
 	_chassis.rotate_y(-rate * signf(_speed) * delta)
+
+## Contact evidence from the existing collider layers: road wins at seams.
+func _ground_is_dirt() -> bool:
+	var terrain: bool = false
+	for i: int in range(_chassis.get_slide_collision_count()):
+		var contact: KinematicCollision3D = _chassis.get_slide_collision(i)
+		for j: int in range(contact.get_collision_count()):
+			if contact.get_normal(j).y < cos(_chassis.floor_max_angle):
+				continue
+			var collider := contact.get_collider(j) as CollisionObject3D
+			if collider == null:
+				continue
+			if collider.collision_layer & WorldLayers.ROAD:
+				return false
+			terrain = terrain or bool(collider.collision_layer & WorldLayers.TERRAIN)
+	return terrain
 
 func inclination_degrees() -> float:
 	if _chassis != null and _chassis.is_on_floor():

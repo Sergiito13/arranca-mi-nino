@@ -57,6 +57,7 @@ extends Resource
 
 @export_group("Steering")
 @export_range(0.3, 8, 0.01) var wheelbase_m: float = 1.43
+@export var axle_midpoint_z_m: float = 0.095
 @export_range(1, 20, 0.1) var minimum_turn_radius_m: float = 2.8
 @export_range(5, 65, 0.5) var max_wheel_angle_degrees: float = 28.0
 
@@ -78,6 +79,9 @@ func ratio_for_gear(gear: int) -> float:
 	if forward_ratios.is_empty():
 		return 1.0
 	return maxf(0.01, forward_ratios[clampi(gear - 1, 0, forward_ratios.size() - 1)])
+
+func speed_limit_mps(gear: int) -> float:
+	return maximum_rpm * TAU * rolling_radius_m / (60.0 * maxf(ratio_for_gear(gear) * final_drive, 0.01))
 
 func steering_radius_m() -> float:
 	return maxf(minimum_turn_radius_m, wheelbase_m / tan(deg_to_rad(max_wheel_angle_degrees)))

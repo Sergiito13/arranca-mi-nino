@@ -32,6 +32,7 @@ var _audible: bool = false
 
 func configure(drive: VehicleDrive) -> void:
 	_drive = drive
+	_engine = drive.powertrain
 
 func _ready() -> void:
 	if not is_instance_valid(_drive):
@@ -84,7 +85,6 @@ func _physics_process(delta: float) -> void:
 		return
 	var signed_speed: float = _drive.signed_speed_mps()
 	var throttle: float = _drive.brake_input() if signed_speed < -0.10 else _drive.throttle_input()
-	_engine.advance(signed_speed, throttle, delta)
 	engine_telemetry_changed.emit(_engine.rpm, _engine.gear)
 	_dynamics.advance(delta, _drive.tyre_local_velocity, _drive.tyre_sound_grounded,
 		_drive.tyre_demand_ratio, _drive.tyre_applied_ratio)
@@ -120,7 +120,7 @@ func engine_gear() -> int:
 	return _engine.gear
 
 func engine_rpm_limit() -> float:
-	return Model.MAX_RPM
+	return _engine.profile.maximum_rpm
 
 func _amplitude(value: float) -> float:
 	return linear_to_db(maxf(0.00056, value))

@@ -17,6 +17,12 @@ const SPEED_SIGNAL_EPSILON: float = 0.1
 const CargoLoad = preload("res://game/vehicles/cargo_load.gd")
 
 var cargo := CargoLoad.new()
+var powertrain = preload("res://game/audio/dyna_engine_model.gd").new()
+var tyre_pressure_bar: float = 3.5
+var tyre_wear: float = 0.0
+var road_wetness: float = 0.0
+var wind_mps: Vector3 = Vector3.ZERO
+var centre_of_mass_m: Vector3 = Vector3.ZERO
 var _condition_percent: float = 100.0
 var longitudinal_accel_mps2: float = 0.0
 var lateral_accel_mps2: float = 0.0
@@ -30,6 +36,15 @@ var _throttle: float = 0.0
 var _brake: float = 0.0
 var _steering: float = 0.0
 var _speed_kmh: float = 0.0
+
+## World-space wind velocity; zero is the default until a weather system sets it.
+func set_environment(wetness: float, wind_velocity: Vector3) -> void:
+	road_wetness = clampf(wetness, 0.0, 1.0) if is_finite(wetness) else 0.0
+	wind_mps = wind_velocity.slide(Vector3.UP).limit_length(40.0) if wind_velocity.is_finite() else Vector3.ZERO
+
+func set_tyre_condition(pressure_bar: float, wear: float) -> void:
+	tyre_pressure_bar = clampf(pressure_bar, 1.0, 8.0) if is_finite(pressure_bar) else config.physical.nominal_pressure_bar
+	tyre_wear = clampf(wear, 0.0, 1.0) if is_finite(wear) else 0.0
 
 func mass_kg() -> float:
 	return config.empty_mass_kg + cargo_mass_kg()
@@ -100,6 +115,9 @@ func reset_to(spawn: Transform3D) -> void:
 	tyre_sound_grounded = false
 	tyre_local_velocity = Vector3.ZERO
 	cargo.reset()
+	powertrain.configure(config.physical)
+	set_tyre_condition(config.physical.initial_pressure_bar, config.physical.initial_wear)
+	centre_of_mass_m = VehicleDynamics.centre(config.physical, config.empty_mass_kg, config.bunch_mass_kg, cargo.occupied_slots())
 	_condition_percent = 100.0
 	condition_changed.emit(_condition_percent)
 	set_controls(0.0, 0.0, 0.0)
