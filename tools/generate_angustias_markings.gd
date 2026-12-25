@@ -93,12 +93,15 @@ func fill(poly:PackedVector2Array,value:=1.0)->void:
 	var lo:=_pixel(poly[0]);var hi:=lo
 	for p:Vector2 in poly:
 		lo=lo.min(_pixel(p));hi=hi.max(_pixel(p))
-	for y:int in range(maxi(0,floori(lo.y)),mini(image.get_height(),ceili(hi.y)+1)):
-		for x:int in range(maxi(0,floori(lo.x)),mini(image.get_width(),ceili(hi.x)+1)):
+	for y:int in range(maxi(0,floori(lo.y)-1),mini(image.get_height(),ceili(hi.y)+2)):
+		for x:int in range(maxi(0,floori(lo.x)-1),mini(image.get_width(),ceili(hi.x)+2)):
 			var p:=REGION.position+(Vector2(x,y)+Vector2(0.5,0.5))/PPM
-			if Geometry2D.is_point_in_polygon(p,poly):_put(x,y,value,road)
-
-
+			var inside:=Geometry2D.is_point_in_polygon(p,poly)
+			var closest:=INF
+			for i:int in range(poly.size()):
+				closest=minf(closest,p.distance_to(Geometry2D.get_closest_point_to_segment(p,poly[i],poly[(i+1)%poly.size()])))
+			var signed_distance:=closest if inside else -closest
+			_put(x,y,value*smoothstep(-0.65/PPM,0.65/PPM,signed_distance),road)
 func inset(path:PackedVector2Array,amount:float)->PackedVector2Array:
 	var result:=PackedVector2Array()
 	var normals:=PackedVector2Array()

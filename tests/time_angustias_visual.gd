@@ -37,7 +37,7 @@ func check_templates()->void:
 	check(ink(maker,Vector2(205.6,20))<0.1,"Arrow extends outside its stencil")
 	maker.yield_mark(Vector2(215,20),Vector2(0,-1))
 	check(ink(maker,Vector2(215,18.45))>0.8 and ink(maker,Vector2(215,20))<0.1,"Yield needs wide base and hollow centre")
-	check(ink(maker,Vector2(215,21.65))>0.8 and ink(maker,Vector2(215,22.0))<0.1,"Yield tip must face approaching driver")
+	check(ink(maker,Vector2(215,21.3))>0.8 and ink(maker,Vector2(215,22.0))<0.1,"Yield tip must face approaching driver")
 	maker.polyline(PackedVector2Array([Vector2(225,10),Vector2(225,30)]),Markings.CENTRE_WIDTH,Markings.CENTRE_DASH,Markings.CENTRE_GAP)
 	check(ink(maker,Vector2(225,11))>0.8 and ink(maker,Vector2(225,15))<0.1 and ink(maker,Vector2(225,18))>0.8,"M-1.3 phase (2 m paint / 5.5 m gap)")
 	var island:=PackedVector2Array([Vector2(232,20),Vector2(238,20),Vector2(238,30),Vector2(232,30)])
