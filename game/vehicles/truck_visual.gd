@@ -41,6 +41,7 @@ func _ready() -> void:
 	if _drive != null:
 		_drive.cargo.lost.connect(_drop_bunch)
 		_drive.cargo.restored.connect(_reset_suspension)
+		_drive.cargo.load_changed.connect(_sync_cargo)
 	_gear.build(self)
 	_road_shadow.name = "RoadContactShadow"
 	add_child(_road_shadow)
@@ -90,7 +91,7 @@ func _physics_process(delta: float) -> void:
 	var signed_speed: float=_body.get_real_velocity().dot(forward)
 	_update_suspension(delta)
 	for wheel: Node3D in _wheels:wheel.rotate_x(-signed_speed/TYRE_RADIUS*delta)
-	_gear.steer(_drive.steering_input(), delta)
+	_gear.steer(_drive.steering_input(), delta, deg_to_rad(_drive.config.physical.max_wheel_angle_degrees))
 	_align_to_road(delta)
 
 func _align_to_road(delta: float) -> void:
@@ -130,17 +131,19 @@ func _align_to_road(delta: float) -> void:
 		var travel: float = 0.0
 		if complete:
 			var foot: Vector3 = transform * Vector3(hub.position.x, 0, hub.position.z)
-			travel = clampf((_heights[i] - foot.y) / basis.y.y, -0.095, 0.06)
+			var max_travel: float = _drive.config.physical.front_travel_m if i < 2 else _drive.config.physical.rear_travel_m
+			travel = clampf((_heights[i] - foot.y) / basis.y.y, -max_travel, max_travel * 0.632)
 		hub.position.y = lerpf(hub.position.y, TYRE_RADIUS + travel, 1.0 - exp(-32.0 * delta))
 	_road_shadow.follow_ground(_hubs, TYRE_RADIUS, complete)
 
 func _update_suspension(delta: float) -> void:
 	var cfg: VehicleConfig = _drive.config
 	var fill: float = float(_drive.cargo.count()) / CargoLoad.CAPACITY
-	var target := Vector2(_drive.longitudinal_accel_mps2, _drive.lateral_accel_mps2) / 9.81
+	var target: Vector2 = VehicleDynamics.suspension_target(cfg.physical, _drive.centre_of_mass_m, _drive.longitudinal_accel_mps2, _drive.lateral_accel_mps2)
 	target *= lerpf(0.72, 1.0, fill)
 	# Exact critically damped spring for a constant target over this tick.
-	var omega: float = cfg.suspension_rate
+	var spring_ratio: float = (cfg.physical.front_spring_n_m + cfg.physical.rear_spring_n_m) / 143000.0
+	var omega: float = cfg.suspension_rate * sqrt(spring_ratio * cfg.empty_mass_kg / _drive.mass_kg())
 	var decay: float = exp(-omega * delta)
 	var offset: Vector2 = _lean - target
 	var step: Vector2 = (_lean_velocity + omega * offset) * delta
@@ -149,7 +152,7 @@ func _update_suspension(delta: float) -> void:
 	_sprung.rotation = Vector3(deg_to_rad(cfg.pitch_degrees) * _lean.x, 0, deg_to_rad(cfg.roll_degrees) * _lean.y)
 	# Unsprung wheels stay planted. Rotate the cab and bed about axle height.
 	var pivot := Vector3.UP * TYRE_RADIUS
-	_sprung.position = pivot - _sprung.basis * pivot - Vector3.UP * (0.014 * fill)
+	_sprung.position = pivot - _sprung.basis * pivot - Vector3.UP * VehicleDynamics.compression_m(cfg.physical, _drive.cargo_mass_kg(), VehicleDynamics.front_load_fraction(cfg.physical, _drive.centre_of_mass_m, 0.0))
 	for i: int in range(_bunches.size()):
 		var bunch: MeshInstance3D = _bunches[i]
 		if not bunch.visible:
@@ -166,9 +169,12 @@ func _update_suspension(delta: float) -> void:
 		else:
 			fallen.set_meta(&"ttl", ttl)
 
-func _drop_bunch(slot: int, side: float) -> void:
-	var fruit: MeshInstance3D = _bunches[slot]
-	fruit.hide()
+func _sync_cargo() -> void:
+	for slot: int in range(_bunches.size()):
+		_bunches[slot].visible = _drive.cargo.is_occupied(slot)
+	_update_straps()
+
+func _update_straps() -> void:
 	# Slack ropes settle on the wood once the adjacent rows are empty.
 	for i: int in range(_straps.size()):
 		var supported: bool = false
@@ -178,6 +184,11 @@ func _drop_bunch(slot: int, side: float) -> void:
 		var stretch: float = 1.0 if supported else 0.12
 		_straps[i].scale.y = stretch
 		_straps[i].position.y = 1.46 * (1.0 - stretch)
+
+func _drop_bunch(slot: int, side: float) -> void:
+	var fruit: MeshInstance3D = _bunches[slot]
+	fruit.hide()
+	_update_straps()
 	if _fallen.size() >= MAX_FALLEN:
 		_remove_fallen(0)
 	var loose := RigidBody3D.new()

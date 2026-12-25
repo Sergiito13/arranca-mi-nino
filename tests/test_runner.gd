@@ -259,7 +259,9 @@ func _test_menu() -> void:
 	_check(current_scene != null and current_scene.name == &"LoadingScreen", "New game enters native loading scene before driving")
 	var saw_loading: bool = current_scene != null and current_scene.name == &"LoadingScreen"
 	var max_progress: float = 0.0
-	for tick: int in range(360):
+	# Threaded map load is IO-bound; count wall time, not render frames.
+	var new_game_deadline: int = Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < new_game_deadline:
 		if current_scene != null and current_scene.name == &"DrivingSession":
 			break
 		if current_scene != null and current_scene.name == &"LoadingScreen":
@@ -292,7 +294,9 @@ func _test_menu() -> void:
 	await process_frame
 	_check(current_scene != null and current_scene.name == &"LoadingScreen", "Continue renders loading before gameplay")
 	var resume_max: float = 0.0
-	for tick: int in range(360):
+	# Threaded map load is IO-bound; count wall time, not render frames.
+	var load_deadline: int = Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < load_deadline:
 		if current_scene != null and current_scene.name == &"DrivingSession": break
 		if current_scene != null and current_scene.name == &"LoadingScreen":
 			resume_max = maxf(resume_max,float(current_scene.get_node("%Progress").value))
