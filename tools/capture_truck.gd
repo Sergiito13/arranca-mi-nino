@@ -38,17 +38,35 @@ func _run() -> void:
 	var pose: Transform3D=truck.vehicle_transform()
 	var forward: Vector3=-pose.basis.z
 	var right: Vector3=pose.basis.x
-	var target: Vector3=pose.origin+Vector3.UP*1.07
-	var angles: Array[Vector3]=[forward*6.7-right*0.35+Vector3.UP*2.65,right*6.2+Vector3.UP*2.25,-forward*6.7-right*0.35+Vector3.UP*2.60]
-	var names: Array[String]=["truck-front","truck-side","truck-rear"]
+	var target: Vector3=pose.origin+Vector3.UP*1.20
+	var angles: Array[Vector3]=[forward*5.7-right*0.32+Vector3.UP*2.35,right*6.0+Vector3.UP*2.35,-forward*5.7-right*0.32+Vector3.UP*2.4,forward*4.6+right*4.15+Vector3.UP*2.7]
+	# Match the model sheet without replacing the road, lighting or vehicle.
+	var sheet: bool = "--sheet" in OS.get_cmdline_user_args()
+	var up := Vector3.UP
+	if sheet:
+		var frame_basis := (truck.body.get_node("Visual") as Node3D).global_basis
+		up = frame_basis.y
+		forward = -frame_basis.z
+		right = frame_basis.x
+		target = truck.body.get_node("Visual").global_position + up * 1.24
+		angles = [forward*4.25 + up*0.10, -right*4.5 + up*0.18,
+			-forward*4.25 + up*0.12, forward*4.25 - right*5.8 + up*0.94]
+	var names: Array[String]=["truck-front","truck-side","truck-rear","truck-three-quarter"]
 	var space: PhysicsDirectSpaceState3D=truck.get_world_3d().direct_space_state
 	for i: int in [2] if _rear_only else range(angles.size()):
 		camera.fov=52.0 if i==2 else 43.0
 		var p: Vector3=pose.origin+angles[i]
 		var floor: Dictionary=space.intersect_ray(PhysicsRayQueryParameters3D.create(p+Vector3.UP*30,p-Vector3.UP*20,WorldLayers.STATIC_MASK))
 		if not floor.is_empty():p.y=maxf(p.y,float(floor["position"].y)+1.4)
+		if sheet:
+			p = target + angles[i]
+			if i < 3:
+				camera.set_orthogonal(2.98, 0.1, 150.0)
+			else:
+				camera.set_perspective(26.0, 0.1, 6000.0)
 		camera.position=p
-		camera.look_at(target)
+		camera.look_at(target, up)
+		camera.reset_physics_interpolation()
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var frame: Image=root.get_texture().get_image()
@@ -74,4 +92,7 @@ func _run() -> void:
 					return
 				print(label, " signed speed ", truck.signed_speed_mps(), " m/s")
 		Input.action_release(&"brake")
+	unload_current_scene()
+	await process_frame
+	await process_frame
 	quit(0)

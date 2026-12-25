@@ -9,6 +9,7 @@ func _capture() -> void:
 	var output_path: String = "user://ui-preview.png"
 	var loading_previews: bool = false
 	var drive_sample: bool = false
+	var performance_panel: bool = false
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--scene="):
 			scene_path = argument.trim_prefix("--scene=")
@@ -18,6 +19,8 @@ func _capture() -> void:
 			loading_previews = true
 		elif argument == "--drive-sample":
 			drive_sample = true
+		elif argument == "--performance-panel":
+			performance_panel = true
 	if not scene_path.begins_with("res://game/") or change_scene_to_file(scene_path) != OK:
 		push_error("Unable to load requested UI scene")
 		quit(1)
@@ -44,6 +47,14 @@ func _capture() -> void:
 			print("Saved Godot viewport %s to %s" % [preview.get_size(), path])
 		quit()
 		return
+	if performance_panel:
+		var action: InputEventAction = InputEventAction.new()
+		action.action = &"toggle_performance"
+		action.pressed = true
+		Input.parse_input_event(action)
+		await process_frame
+		action.pressed = false
+		Input.parse_input_event(action)
 	if drive_sample:
 		if current_scene == null or current_scene.name != &"DrivingSession":
 			push_error("Drive sample requires the real driving session")

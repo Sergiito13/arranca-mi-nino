@@ -1,6 +1,9 @@
 extends SceneTree
 ## Fixed inputs, actual chassis, a flat braking lane and a thin barrier.
 ## Run with --fixed-fps 30/60/120. Physics stays on the project clock.
+const AudioObserver = preload("res://game/audio/vehicle_audio.gd")
+var audio: Node3D
+var sound_contacts: Array[Dictionary] = []
 var truck: VehicleDrive
 var chassis: CharacterBody3D
 var sprung: Node3D
@@ -36,6 +39,7 @@ func _drive(seconds: float, throttle: float, brake: float, steering: float = 0.0
 func _reset(at: Vector3 = Vector3.ZERO) -> void:
 	truck.reset_to(Transform3D(Basis.IDENTITY, at + Vector3.UP * 0.08))
 	losses.clear()
+	sound_contacts.clear()
 	await _drive(0.35, 0.0, 0.0)
 
 func _loose_count() -> int:
@@ -53,6 +57,11 @@ func _run() -> void:
 	root.add_child(truck)
 	chassis = truck.body as CharacterBody3D
 	sprung = chassis.get_node("Visual/Suspension")
+	audio = AudioObserver.new()
+	audio.configure(truck)
+	chassis.add_child(audio)
+	truck.contact_sound_observed.connect(func(id: int, point: Vector3, normal: Vector3, speed: float, tangent: float) -> void:
+		sound_contacts.append({"id": id, "point": point, "normal": normal, "speed": speed, "tangent": tangent}))
 	truck.cargo.lost.connect(func(slot: int, _side: float) -> void: losses.append(slot))
 	await _reset()
 	var stop_lamp: StandardMaterial3D = sprung.get_node("BrakeLamps").material_override
@@ -66,6 +75,7 @@ func _run() -> void:
 	_check(sprung.rotation.x > 0.003, "Acceleration transfers load rearwards")
 	await _drive(3.0, 1, 0)
 	_check(absf(truck.speed_kmh() - truck.config.max_forward_kmh) < 0.2, "Top speed")
+	_check(not audio.get("_dynamics").sliding, "no tyre sound on full-speed straight")
 	var start: float = chassis.position.z
 	truck.set_controls(0, 1, 0)
 	for i: int in range(3 * Engine.physics_ticks_per_second):
@@ -92,6 +102,7 @@ func _run() -> void:
 	var yaw: float = chassis.rotation.y
 	await _drive(0.6, 1, 0, 1)
 	var rate: float = absf(angle_difference(yaw, chassis.rotation.y)) / 0.6
+	_check(audio.get("_dynamics").sliding and audio.get("_dynamics").slip_volume > 0.0, "real saturated corner produces skid sound telemetry")
 	_check(rate > 0.45 and rate < 0.60, "Loaded turn saturates below unrestricted yaw at speed")
 	_check(losses == [4] and truck.cargo.count() == 5, "Right turn releases the outer rear bunch first")
 	_check(not sprung.get_node("Bunch4").visible and _loose_count() == 1, "The released fruit leaves the bed")
@@ -109,8 +120,15 @@ func _run() -> void:
 	_check(is_equal_approx(truck.condition_percent(), 100.0), "Low-speed bump does not damage the chassis")
 	await _reset(Vector3(-60, 0, 0))
 	await _drive(6.5, 1, 0)
-	_check(chassis.position.z > -53.1 and chassis.position.z < -52.5 and chassis.is_on_floor(), "Thin barrier holds without launching the truck")
+	var shape: ConvexPolygonShape3D = (chassis.get_node("Collision") as CollisionShape3D).shape
+	var nose_z: float = INF
+	for point: Vector3 in shape.points:
+		nose_z = minf(nose_z, chassis.to_global(point).z)
+	# Compare the actual front of the collider to the near face of the wall.
+	# Centre position depends on the vehicle's length; contact tolerance does not.
+	_check(absf(nose_z - (-54.95)) < 0.12 and chassis.is_on_floor(), "Thin barrier holds without launching the truck")
 	_check(losses.size() == 1 and _loose_count() == 1, "Single high-speed impact, even while pushing against a wall")
+	_check(sound_contacts.size() == 1 and sound_contacts[0].speed >= 6.0 and sound_contacts[0].point.z < -1.15, "discrete frontal contact has location and intensity")
 	var damaged: float = truck.condition_percent()
 	_check(damaged < 100.0 and damaged > 0.0 and truck.engine_condition_factor() < 1.0, "A real high-speed impact damages the chassis and reduces engine power")
 	await _drive(1.0, 1, 0)

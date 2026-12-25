@@ -21,7 +21,7 @@ el trabajo diario son los protagonistas. Vehículos genéricos, sin marcas reale
    R vuelve a la salida con las seis piñas y Esc vuelve al menú.
    Mantén Q/E/C para mirar a izquierda, derecha o atrás. Para girar la cámara,
    arrastra con el botón derecho del ratón o usa el stick derecho.
-   Al soltar, la cámara vuelve suavemente.
+   Al soltar, la cámara vuelve suavemente. H toca la bocina (LB en mando).
 
 La carga pesa 34 kg por piña en este ajuste de juego (204 kg a plena carga). Una curva fuerte
 sostenida o un golpe frontal pueden soltar una piña. Al perder peso, la

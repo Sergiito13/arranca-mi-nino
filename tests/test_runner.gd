@@ -26,6 +26,7 @@ func _run() -> void:
 	await _test_settings()
 	await _test_loading_previews()
 	await _test_hud_preview()
+	await _test_performance_panel()
 	await _test_menu()
 	print("Phase 0: %d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures else 0)
@@ -312,10 +313,10 @@ func _test_menu() -> void:
 	await _test_drive(current_scene, map)
 
 func _test_time_map(session: Node, map: MapRoot) -> void:
-	_check(map.manifest.map_id == &"subida_al_time" and map.manifest.is_geographic, "Menu selects Muse's real map")
-	_check(is_equal_approx(map.manifest.scale_factor, 0.5), "Runtime scene declares compression factor 0.5")
+	_check(map.manifest.map_id == &"subida_al_time" and map.manifest.is_geographic, "Menu selects the reconstructed geographic map")
+	_check(is_equal_approx(map.manifest.scale_factor, 1.0), "Runtime scene declares measured scale 1:1")
 	var route: Path3D = map.get_node("TrafficRoutes/lp1_principal") as Path3D
-	_check(route != null and route.curve.point_count >= 555, "Resampled geographic route retains source detail")
+	_check(route != null and route.curve.point_count >= 1556, "Resampled geographic route retains source detail")
 	var spawn: Vector3 = map.player_start().global_position
 	var title: Label = session.get_node("CanvasLayer/HUD/Info/Title")
 	_check(title.text == GameText.TIME_ROUTE, "HUD labels the Time map")
@@ -454,3 +455,42 @@ func _test_drive(session: Node, map: MapRoot) -> void:
 	Input.action_release(&"accelerate")
 	_check(drive.vehicle_transform().origin.z < -17.0 and drive.vehicle_transform().origin.z > -21.0 and contacts[0] > 0, "Solid buildings stop the actual moving chassis and report contact")
 	drive.reset_to(spawn)
+func _test_performance_panel() -> void:
+	_check(InputMap.has_action(&"toggle_performance"), "Performance overlay has an independent input action")
+	var events: Array[InputEvent] = InputMap.action_get_events(&"toggle_performance")
+	_check(events.size() == 1 and (events[0] as InputEventKey).physical_keycode == KEY_F3, "F3 toggles the performance panel")
+	var row: Dictionary = PerformanceMetrics.parse_nvidia("RTX Test, 47, 21, 256, 8192\n", "RTX Test")
+	_check(row.get("temperature") == 47 and row.get("usage") == 21, "GPU sensor values parse without estimates")
+	_check(row.get("used_mib") == 256 and row.get("total_mib") == 8192, "GPU memory uses reported MiB")
+	row = PerformanceMetrics.parse_nvidia("RTX Test, N/A, 101, 9000, 8192", "RTX Test")
+	_check(row.get("temperature") == -1 and row.get("usage") == -1 and row.get("used_mib") == -1, "Unavailable or invalid telemetry never becomes a valid measurement")
+	_check(PerformanceMetrics.parse_nvidia("malformed", "").is_empty(), "Malformed tool output is ignored")
+	var multiple: String = "GPU A, 40, 20, 200, 4096\nGPU B, 55, 60, 400, 8192"
+	_check(PerformanceMetrics.parse_nvidia(multiple, "GPU B").get("temperature") == 55, "Matching rendering adapter selected")
+	_check(PerformanceMetrics.parse_nvidia(multiple, "").is_empty(), "Ambiguous GPU selection never guesses")
+	_check(PerformanceMetrics.physical_ram({"physical": 8589934592, "available": 17179869184, "free": 2147483648}) == "6.0 / 8.0 GiB", "Windows virtual availability falls back to actual physical RAM")
+	_check(PerformanceMetrics.physical_ram({"physical": 0, "free": -1}) == GameText.PERF_UNKNOWN, "Unavailable physical memory remains unknown")
+	var preview_panel: PerformancePanel = current_scene.get_node("HUD/PerformancePanel")
+	_check(not preview_panel.visible and not preview_panel.is_processing(), "HUD art preview does not show or sample hardware")
+	var packed: PackedScene = load("res://game/ui/driving_hud.tscn")
+	var hud: Control = packed.instantiate() as Control
+	root.add_child(hud)
+	await process_frame
+	var panel: PerformancePanel = hud.get_node("PerformancePanel")
+	_check(not panel.visible and not panel.is_processing(), "Live driving HUD starts with performance diagnostics hidden")
+	var toggle: InputEventAction = InputEventAction.new()
+	toggle.action = &"toggle_performance"
+	toggle.pressed = true
+	panel._unhandled_input(toggle)
+	await process_frame
+	_check(panel.visible and panel.is_processing(), "F3 enables real performance diagnostics")
+	_check(panel.get_node("%Details").text.contains("FPS") and panel.get_node("%Details").text.contains("N/D"), "Unavailable hardware sensors are labelled N/D")
+	var map_rect: Rect2 = (hud.get_node("%Minimap") as Control).get_global_rect()
+	var panel_rect: Rect2 = panel.get_global_rect()
+	_check(panel_rect.position.x < 20.0 and panel_rect.end.y <= map_rect.position.y, "Visible diagnostics stay on the left above the minimap")
+	panel._unhandled_input(toggle)
+	_check(not panel.visible and not panel.is_processing(), "Hidden panel stops polling")
+	panel._unhandled_input(toggle)
+	_check(panel.visible and panel.is_processing(), "Performance panel can be reopened")
+	hud.queue_free()
+	await process_frame

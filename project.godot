@@ -78,6 +78,16 @@ camera_orbit_down={
 "events": [Object(InputEventJoypadMotion,"axis":3,"axis_value":1.0)]
 }
 
+vehicle_horn={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":72), Object(InputEventJoypadButton,"button_index":9)]
+}
+
+toggle_performance={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194334)]
+}
+
 [physics]
 common/physics_interpolation=true
 

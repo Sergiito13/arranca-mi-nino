@@ -1,5 +1,7 @@
 extends Node3D
 
+const VehicleAudio = preload("res://game/audio/vehicle_audio.gd")
+
 @export var vehicle_scene: PackedScene = preload("res://game/vehicles/white_truck.tscn")
 
 @onready var _map_slot: Node3D = $MapSlot
@@ -44,6 +46,10 @@ func _ready() -> void:
 		return
 	add_child(vehicle)
 	vehicle.reset_to(active_map.player_start().global_transform)
+	var vehicle_audio := VehicleAudio.new()
+	vehicle_audio.name = "VehicleAudio"
+	vehicle_audio.configure(vehicle)
+	vehicle.body.add_child(vehicle_audio)
 	_camera.follow(vehicle)
 	_hud.bind_drive(vehicle)
 	GameState.begin_session()

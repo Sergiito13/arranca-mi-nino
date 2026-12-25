@@ -1,6 +1,6 @@
 extends Node
 
-# No audio asset is included yet; one master-volume control for future CC0 audio.
+# Shared master-volume control; vehicle playback inherits the Master bus.
 var master_volume: float = 1.0
 
 func set_master_volume(value: float) -> void:

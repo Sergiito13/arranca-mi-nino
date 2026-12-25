@@ -1,7 +1,7 @@
 extends SceneTree
 ## Drive the real CharacterBody across the generated route at fixed physics
 ## ticks using the normal control interface. No teleportation after start.
-const LANE: float = 1.9
+var _widths := PackedFloat32Array()
 const MAX_TICKS: int = 100000
 var _curve: Curve3D
 var _truck: VehicleDrive
@@ -14,13 +14,17 @@ func _lane(i: int) -> Vector3:
 	var a: Vector3=_curve.get_point_position(maxi(i-1,0))
 	var b: Vector3=_curve.get_point_position(mini(i+1,_curve.point_count-1))
 	var tangent: Vector3=Vector3(b.x-a.x,0,b.z-a.z).normalized()
-	return _curve.get_point_position(i)+Vector3(-tangent.z,0,tangent.x)*LANE
+	return _curve.get_point_position(i)+Vector3(-tangent.z,0,tangent.x)*(_widths[i]*0.25)
 
 func _run() -> void:
 	var all: bool="--all" in OS.get_cmdline_user_args()
 	var map: MapRoot=(load("res://game/world/subida_al_time/subida_al_time.tscn") as PackedScene).instantiate()
 	root.add_child(map)
-	_curve=(map.get_node("TrafficRoutes/lp1_principal") as Path3D).curve
+	var path: Path3D = map.get_node("TrafficRoutes/lp1_principal") as Path3D
+	_curve = path.curve
+	_widths = path.get_meta(&"road_widths_m", PackedFloat32Array())
+	if _widths.size() != _curve.point_count:
+		push_error("Missing measured route widths"); quit(1); return
 	_truck=(load("res://game/vehicles/white_truck.tscn") as PackedScene).instantiate()
 	root.add_child(_truck)
 	_body=_truck.body as CharacterBody3D
@@ -35,7 +39,18 @@ func _run() -> void:
 		var forward: Vector3=(_lane(index+2)-_lane(index)).normalized()
 		spawn=Transform3D(Basis.looking_at(Vector3(forward.x,0,forward.z)),_lane(index)+Vector3.UP*0.35)
 	_truck.reset_to(spawn)
-	for i: int in range(10):await physics_frame
+	# The test spawns above the real road to let gravity establish contact.
+	# Start the driving measurement only once physically grounded; a failure
+	# to settle within half a second remains a hard test failure.
+	var settled: bool = false
+	for i: int in range(30):
+		await physics_frame
+		if _body.is_on_floor():
+			settled = true
+			print("Initial road contact after %d settling ticks" % (i+1))
+			break
+	if not settled:
+		push_error("Vehicle never settled on the road before the route trial"); quit(1); return
 	var initial: int=index
 	var target: int=_curve.point_count-4
 	var furthest: int=index
@@ -71,7 +86,9 @@ func _run() -> void:
 				var collider: Object=contact.get_collider()
 				if collider is StaticBody3D and collider.collision_layer==WorldLayers.ROAD and absf(contact.get_normal().y)<0.65:
 					road_wall_ticks+=1
-		if not _body.is_on_floor(): airborne_ticks+=1
+		if not _body.is_on_floor():
+			airborne_ticks+=1
+			if airborne_ticks<=12: _log_contact("AIRBORNE",index,tick,speed)
 		if last_speed>=8 and speed<3:
 			dips+=1
 			if dips<=15: _log_contact("DIP",index,tick,speed)

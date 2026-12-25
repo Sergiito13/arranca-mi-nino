@@ -1,81 +1,177 @@
-# Subida al Time: regeneración del diorama
+# Subida al Time · LP-1 a escala 1:1
 
-El manifiesto geográfico `manifiesto-mapa.json` es la fuente; no se
-modifica ni se descarga cartografía durante la generación. El origen,
-escala 0,5 y las atribuciones se conservan en `manifest.tres`. Godot
-4.7.2.stable.official.ed1daf0bf ejecuta los siguientes pasos:
+La escena prehorneada `subida_al_time.tscn` empieza en el puente del Barranco
+de Las Angustias (nodo OSM 294775726) y termina a la salida del Mirador
+(nodo 9329894678). La ruta fuente mide **6.118,119 m** en planta. El eje
+jugable, centrado entre los bordes de paso, mide **6.110,562 m** en planta.
+La diferencia de 7,557 m (0,124 %) proviene del redondeo de vértices y el
+centrado lateral. El factor uniforme es 1,0.
+
+`MapRoot` conserva la transformación identidad y el contrato de
+[`MAP_CONTRACT.md`](../MAP_CONTRACT.md). Los grupos `Geometry/Terrain`,
+`Roads`, `Buildings` y `Props` usan las máscaras de colisión 1, 2, 4 y 8.
+`PlayerStart` está a 7,33 m del inicio sobre el primer tablero, centrado en
+el carril derecho, a 0,21 m del asfalto. Se conservan los ID de recogida y
+entrega. La escena no controla misiones, vehículo, cámara, HUD ni iluminación.
+
+## Regeneración sin red
+
+Desde la raíz del proyecto con Godot 4.7.2 estable en el PATH, en un
+checkout nuevo importa primero para registrar las clases del proyecto.
 
 ```powershell
-$godot = "$env:USERPROFILE\dev-tools\Godot-4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe"
-& $godot --headless --path . --script res://tools/generate_time_map.gd
-& ./tools/validate.ps1
+godot --headless --path . --import
+godot --headless --path . --script res://tools/generate_time_map.gd
 ```
 
-El regenerador escribe `subida_al_time.tscn` y los ArrayMesh y colisiones
-ConcavePolygonShape3D comprimidos de `generated/`. Se versionan los
-recursos para que el proyecto pueda abrirse sin regenerarlos. Los OBJ de
-la entrega anterior quedan en el historial Git. No editar a mano las
-mallas generadas.
+El segundo comando usa exclusivamente los JSON versionados en este
+directorio. Escribe la escena y los `ArrayMesh` y `ConcavePolygonShape3D`
+comprimidos en `generated/`. Se fija la semilla de las distribuciones.
+Los identificadores internos de recursos y nodos de Godot pueden cambiar
+entre guardados aunque las posiciones coincidan. El generador comprueba el
+manifiesto, el límite de pendiente y `MapRoot.validation_errors()` antes de
+guardar la escena. El diagnóstico de salida describe la geometría generada.
+La revisión de conducción y las comparativas fotográficas son independientes.
 
-- 555 puntos fuente, redondeo horizontal local de hasta 1,1 m, 2.525
-  muestras del recorrido de 5.045 m jugables; suavizado vertical y
-  pendiente máxima objetivo del 18 % para corregir saltos de elevación
-  de las muestras originales. Carretera de 8,2 m más arcenes de 1,65 m
-  a cada lado: anchura artística superior a la escala geográfica.
-- DEM original de 41 × 41 muestras, interpolado a una rejilla de 3 m
-  (417 × 593; 492.544 triángulos). Esto añade densidad visual, no precisión
-  topográfica. Fuera de la cobertura norte se mezcla terreno artístico,
-  no datos geográficos medidos. Colores por altura, pendiente y ruido
-  determinista, con una franja de suelo seco junto a la vía. Las alturas y
-  la superficie física de los dos carriles se conservan.
-- 771 de 795 huellas de edificio originales: se omiten 24 que interfieren
-  con la calzada ampliada. Las demás conservan la huella y posición XY;
-  altura, puertas, contraventanas y cubiertas se infieren artísticamente.
-  Las plataneras, pinos y muros también son decoración procedimental, no inventarios
-  georreferenciados. No se incorporan assets descargados.
-- Capa 1 terreno, 2 calzada y arcenes, 3 edificios, 4 parapetos,
-  muros, afloramientos y troncos. Hojas y marcas son decorativas. Las
-  colisiones se derivan de las mismas mallas y admiten contacto en ambas
-  caras. El punto de salida pertenece al carril derecho del punto
-  geográfico 234, dirigido hacia la subida.
-- `tests/time_route_coverage.gd`: consulta física de centro y carriles
-  en todas las muestras y puntos medios (15.147 rayos), además de
-  2.524 consultas volumétricas del chasis real contra obstáculos.
-  No equivale a una conducción humana integral; se complementa con la
-  prueba dinámica desde el inicio de `tests/test_runner.gd`.
-- `tools/capture_time_diorama.gd`: prueba visual en GPU mediante las
-  acciones de entrada reales, desde la salida hasta una horquilla,
-  seguida de cámara independiente del valle y plano cenital. Las
-  capturas van a `.godot/ui-review/` (no se versionan).
+Para actualizar deliberadamente la base desde los productos locales ya
+normalizados se ejecuta primero el importador opcional y luego el horneado.
 
-La entrega no implementa misiones. El HUD conserva su distribución; la inclinación refleja la normal de suelo y los avisos muestran los controles de cámara. El recorte
-del mapa sigue siendo un tramo de prueba; no representa la isla completa.
+```powershell
+godot --headless --path . --script res://tools/generate_time_map_source.gd
+godot --headless --path . --script res://tools/generate_time_map.gd
+```
 
-## Pulido de conducción y arte
+El importador lee `.time-review/geodata/{normalized_map.json,photo_points.json,osm_query.txt}`
+y `.time-review/photo-survey/typed-observations.json`. Usa `road_widths.json`
+en el directorio de geodatos cuando existe, o el objeto integrado
+`road_widths`. Descarta las rutas locales, las imágenes y las referencias
+posteriores a la 103. Para hornear con otro suplemento explícito, añade
+`-- --widths=res://.time-review/geodata/road_widths.json` al comando de
+generación. Sin secciones disponibles el generador advierte y marca en el
+Path3D una estimación de 6,2 m. El horneado entregado usa las 28 secciones.
 
-- El casco convexo biselado evita engancharse en las aristas de las facetas.
-  Los contactos de suelo no se clasifican como impactos de pared; los
-  obstáculos reales conservan sus colisiones y señales. Interpolación física
-  y visual de suspensión, sin desplazar el cuerpo físico artificialmente.
-- Colores, asfalto, roca, agua y cielo son materiales procedurales sin
-  texturas descargadas. La vegetación se divide en celdas de 150 m
-  para descartar las que quedan fuera del encuadre. Los muros se ajustan a
-  la altura local; las terrazas decorativas permanecen fuera del corredor.
-- Los 69 paneles de curva se apoyan en el terreno o sobre el parapeto.
-  Las marcas y la fábrica de piedra usan la distancia a lo largo de la LP-1.
-  Los arbustos y aves del paraíso se almacenan en 57 celdas que crean sus
-  MultiMesh al cargar. El modo sin pantalla de Godot descarta los datos
-  de instancia si se escriben directamente en el búfer durante el horneado.
-  La prueba de cobertura verifica el apoyo de las 5.117 plantas.
-- Conducción fija de extremo a extremo: `./tools/validate.ps1 -FullRoute`.
-  La CI añade esta prueba; el modo local normal comprueba cobertura y cámara.
-- La cámara usa SpringArm3D con esfera de colisión, órbita temporal y recenter
-  suave. Q/E/C: vistas izquierda/derecha/atrás manteniendo la tecla. Botón
-  derecho del ratón + arrastre o stick derecho: órbita y vuelta al soltar.
-- `tools/capture_truck.gd` fotografía el modelo real en una horquilla de
-  inspección, y `tools/capture_drive_camera.gd` captura las vistas durante
-  la conducción con medición de fotogramas. No son escenas de previsualización.
-- Para las fotos de inspección de la costa y el valle, ejecutar
-  `tools/capture_time_diorama.gd` con `-- --landmarks --output=<carpeta>`.
-  Ese modo aparca el vehículo en muestras concretas. La prueba de conducción
-  normal sigue saliendo de PlayerStart.
+## Geometría y límites
+
+- Origen geográfico 28,6625° N, 17,9375° O. REGCAN95 UTM 28N, EPSG:4083,
+  E 212894,8699 m, N 3174126,5569 m, cota interpolada 259,909 m. Las
+  coordenadas de la escena son este local, cota menos el origen y norte
+  local negado. Unidades métricas en los tres ejes.
+- `generate_time_map_route.gd` retiene los 333 nodos OSM en la base y parte
+  de las 1.556 muestras espaciadas como máximo 5 m. Sitúa 3.066 secciones
+  cada 2 m como máximo, incluyendo estaciones de anchura y límites de puente.
+  Redondea en planta con pesos 1, 4, 6, 4, 1 cada 2 m y desplaza el eje al
+  punto medio de los bordes interpolados. Sobre las 1.556 progresivas, la
+  desviación media y máxima antes de centrar son 0,048 y 0,513 m. Después
+  de centrar son 0,339 y 1,550 m.
+- Las elevaciones se filtran con un núcleo gaussiano de desviación 12 m,
+  ajuste local, envolventes de pendiente máxima en ambos sentidos y tres
+  pasadas cortas de suavizado. El límite de diseño es 14,5 %. El máximo
+  generado es 14,495 %. El cambio absoluto frente a las cotas de entrada
+  promedia 0,472 m y alcanza 8,482 m en la progresiva 1.965 m, justo antes
+  del tercer tablero, donde el MDT desciende hacia el cauce. Son diferencias
+  frente a la base, no errores medidos contra una rasante topográfica.
+- `generate_time_map_terrain.gd` indexa los centros originales del MDT05
+  (580 × 1.020, 5 m) y el horizonte (485 × 480, 50 m). Las filas avanzan al
+  norte. Un recorte rectangular y cuatro bandas trianguladas unen los
+  contornos. Se comparten normales y alturas entre teselas. El corredor
+  subdivide 13.701 celdas a 1,25 m por interpolación para recortar las
+  laderas sin sumar resolución topográfica. El ajuste bajo el asfalto deja
+  15 cm de separación y se desvanece entre 1,95 y 5,2 m del borde. En los
+  tableros conserva la caída del MDT. El océano se eleva 14 cm sobre la
+  cota cero para separarlo de las celdas marinas.
+- Resultado de terreno de 127 teselas con 2.054.192 triángulos, más 3.528 en
+  las bandas. Los colisionadores de terreno reúnen 522.528 triángulos en el
+  corredor y dos parcelas pequeñas. El horizonte y el mar son visuales.
+- `generate_time_map_land.gd` extruye 1.138 huellas de edificio y representa
+  342 estanques. El Mirador corresponde a la huella OSM 131386204. Se
+  colorean 2.881 parcelas según sus anillos, incluidas 474 de platanera.
+  Las 98 cubiertas oficiales tienen prioridad sobre OSM, que añade un
+  invernadero sin solapamiento. Las cubiertas se recortan por celdas de
+  12 m. Los accesos y el espacio de la LP-1 tienen prioridad sobre la
+  vegetación y las mallas agrícolas.
+- `generate_time_map_plants.gd` distribuye 19.924 instancias en 279 celdas
+  MultiMesh de 120 m por especie. Plataneras, árboles, frutales y palmeras
+  incluyen dos niveles de detalle. Se conserva `plant_patch.gd` para
+  reconstruir en GPU los lotes guardados con el backend sin interfaz.
+  Las distancias de descarte varían por especie. Densidades, individuos,
+  alturas, materiales, detalles arquitectónicos y colores son artísticos.
+
+## Calzada y referencias
+
+`TrafficRoutes/lp1_principal` usa el centro de paso. Sus metadatos están
+alineados con los puntos de `curve`, en orden de subida.
+
+| Metadato | Contenido en metros |
+|---|---|
+| `road_widths_m` | `PackedFloat32Array` con ancho de paso completo, sin apartaderos |
+| `chainage_m` | `PackedFloat32Array` con progresiva horizontal OSM original |
+| `axis_offsets_m` | `PackedFloat32Array` con desplazamiento de centrado, positivo a la derecha |
+| `extra_pavement_m` | `PackedVector2Array` con asfalto adicional a izquierda y derecha, ambos positivos |
+
+Para obtener cada centro de carril se suma o resta al punto de la curva
+el vector derecho horizontal normalizado multiplicado por
+`road_widths_m[i] / 4`. La derecha es `Vector3(-d.z, 0, d.x).normalized()`
+para la tangente de subida `d`. La distancia 3D horneada por `Curve3D` incluye
+la pendiente y difiere de las progresivas cartográficas.
+
+Las 28 secciones de PNOA son lecturas visuales a 0,20 m/píxel, con
+incertidumbres declaradas de 0,5 a 1,0 m. El pavimento completo observado
+abarca de 5,5 a 12,1 m, mediana 6,4 m. El ancho de paso usado para los dos
+carriles va de 5,5 a 7,1 m. En 110, 360, 1.860, 2.110, 4.110 y 6.100 m se
+interpoló el paso ordinario y se separaron los ensanches asimétricos. Sus
+extensiones longitudinales se estiman localmente. Las referencias 061,
+063, 078, 090 y 100–101 aportan otros apartaderos o explanadas con dimensiones
+estimadas. Los 56 enlaces registrados producen 57 ramales de acceso, usando
+hasta los primeros 24 m de sus vías cartografiadas.
+
+| Vía OSM | Progresivas de tablero (m) | Pavimento aproximado (m) | Cotas ajustadas de extremos (m) |
+|---|---:|---:|---:|
+| 55759320 | 0–22,971 | 6,1 | 78,99–78,42 |
+| 462199828 | 1.284,884–1.303,748 | 6,1 | 168,38–168,41 |
+| 996321854 | 1.966,419–1.985,260 | 6,0 | 219,87–222,60 |
+
+Las cotas parten de interpolar el terreno de aproximación a 8 m de cada
+extremo y se ajustan con el perfil completo. Tableros, pilas, pretiles y
+barandillas son reconstrucciones. Se usa una barandilla neutra en el primer
+puente y azul y blanca en los dos documentados. No hay fotos de los primeros
+181 m. En ese tramo la colocación se apoya en la cartografía.
+
+`generate_time_map_road.gd` combina las presencias del inventario y los
+segmentos de barreras de OSM. Entre fotos usa la observación más próxima
+por progresiva y respeta los lados de subida y las aperturas de los cruces.
+Los límites, alturas de desmontes, detalles de señales, tuberías, poste
+solar y marquesina son aproximaciones. El shader `lp1.gdshader` aplica
+bordes blancos y eje blanco discontinuo a la propia superficie, con un trazo
+prolongado estimado a la salida del Mirador (102–103). No se reproducen
+obras temporales ni vehículos de las referencias.
+
+## Procedencia
+
+El registro completo está en [LICENCIAS.md](../../../assets/LICENCIAS.md).
+Los datos cartográficos se obtuvieron el 24/12/2026. El manifiesto JSON
+conserva consultas, URL, metadatos de origen y hashes de los productos.
+
+- © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+  ODbL 1.0, [Overpass](https://overpass-api.de/api/interpreter). Eje,
+  edificios, barreras, cruces y entorno en `manifiesto-mapa.json`,
+  `buildings.json` y `osm_features.json`.
+- IGN/CNIG/SCNE, PNOA-LiDAR [MDT05 y MDT25](https://servicios.idee.es/wcs-inspire/mdt)
+  bajo CC BY 4.0 en `terrain.json` y `horizon.json`. El MDT25 se promedia
+  por bloques de 2 × 2. [Ortofotos PNOA](https://www.ign.es/wms-inspire/pnoa-ma),
+  CC BY 4.0, secciones y peticiones en `road_widths.json`.
+- Gobierno de Canarias, [Mapa de Cultivos de Canarias, La Palma 2022](https://datos.gob.es/es/catalogo/a05003638-mapa-de-cultivos-de-canarias1),
+  CC BY 4.0, recorte de polígonos y categorías en `cultivos.json`. El año
+  de clasificación limita la correspondencia con las fotos posteriores.
+- Contribuyentes de Mapillary, diciembre de 2025, referencias diurnas
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  `survey.json` contiene las observaciones, progresivas geográficas e
+  identificadores 000–103 de la colección. Se consultan en
+  `https://www.mapillary.com/app/?pKey=<id>`. Sin datos de autor nominal
+  en el índice. No se distribuyen píxeles de las fotos en esta escena.
+
+## Revisión local posterior al horneado
+
+- El asfalto tiene una banda de contacto independiente de las subdivisiones de marcado y dos remates de 20 cm exclusivamente en los extremos; el Path3D geográfico no se alarga. Los apoyos de puente terminan bajo la losa. En la prueba de aristas se comprueban cuatro puntos independientes a 2 cm de cada rayo puntual que falle por precisión de coma flotante; se registran por separado y un fallo de cualquiera de los cuatro sigue siendo un fallo real.
+- Correcciones a partir de las fotos: roca volcánica más oscura, muros no duplicados sobre cortes observados, mallas de invernadero menos saturadas, marquesina delante de la posición de la foto 061 y torre de celosía ilustrativa conforme a foto 002 y bloques de roca localizados antes de los puentes según fotos 021 y 034; posición/altura de estos hitos aproximadas, no medidas topográficamente.
+- Capturas con `tools/capture_time_reference.gd`: rumbo de brújula corregido a rejilla, posición GPS proyectada al mismo punto longitudinal del carril de circulación (se informa el desplazamiento lateral), altura de cámara y FOV estimados, pitch relativo corregido por pendiente. Las imágenes de referencia se consultan localmente, no se incorporan al juego.
+Validación del mapa revisado: 18.393 posiciones de calzada (cuatro juntas confirmadas mediante cuatro rayos a 2 cm), 15.330 consultas de chasis y ruedas sin solapamientos, cero intrusiones de terreno/obstáculos; 609 plantas verificadas. En conducción automatizada a 60 ticks/s, 6.083,3 m recorridos desde la primera sección interior hasta la última, 46.150 ticks, cero tirones, contactos de pared o pérdida de contacto con el suelo tras asentamiento inicial verificado; seis piñas y vehículo al 100 %. 144/144 comprobaciones de fase 0. Se capturaron 21 puntos geográficos, con ajuste medio GPS al carril de 2,54 m (máximo 11,52 m en el punto suplementario 103, menos fiable). Recorte central explícito para igualar el formato de la foto, originales conservados localmente. La cobertura de fotos comienza a 181 m; las formas y texturas de los elementos son interpretaciones low poly, no fotogrametría ni topografía de rasante.

@@ -8,6 +8,10 @@ var _speed: float = 0.0
 var _wheel: float = 0.0
 var _reverse_wait: float = 0.0
 var _touching_wall: bool = false
+var _sound_contact_point: Vector3
+var _sound_contact_normal: Vector3
+var _sound_contact_id: int
+var _sound_contact_tangent: float
 
 func is_configured() -> bool:
 	return super.is_configured() and body is CharacterBody3D
@@ -54,12 +58,15 @@ func _physics_process(delta: float) -> void:
 	var actual: Vector3 = _chassis.get_real_velocity().slide(Vector3.UP)
 	var impact: float = _blocking_speed(horizontal)
 	var wall: bool = impact > 0.0
+	tyre_sound_grounded = grounded and _chassis.is_on_floor() and not wall
+	tyre_local_velocity = _chassis.global_basis.inverse() * actual
 	if wall:
 		# Use the remaining slide velocity, not the pre-contact displacement.
 		_speed = clampf(_chassis.velocity.dot(forward), -config.max_reverse_kmh / MPS_TO_KMH, config.max_forward_kmh / MPS_TO_KMH)
 		if not _touching_wall and impact > CONTACT_EPSILON_MPS:
 			_record_impact(impact)
 			contact_observed.emit(impact)
+			contact_sound_observed.emit(_sound_contact_id, _sound_contact_point, _sound_contact_normal, impact, _sound_contact_tangent)
 	longitudinal_accel_mps2 = clampf((_speed - previous_speed) / delta, -14.0, 14.0)
 	# Measure the tyre force before collision resolution. Road facet seams
 	# and the impulse already handled as an impact must not dislodge cargo.
@@ -103,6 +110,8 @@ func _steer(delta: float, ratio: float) -> void:
 	# increases with speed and load, but parking manoeuvres stay agile.
 	var max_rate: float = config.lateral_limit_mps2 * ratio / maxf(speed, 0.1)
 	var rate: float = clampf(request, -max_rate, max_rate)
+	tyre_demand_ratio = absf(request) / maxf(max_rate, 0.001)
+	tyre_applied_ratio = absf(rate) / maxf(max_rate, 0.001)
 	_chassis.rotate_y(-rate * signf(_speed) * delta)
 
 func inclination_degrees() -> float:
@@ -121,5 +130,11 @@ func _blocking_speed(horizontal: Vector3) -> float:
 				continue
 			# Only the component into a wall counts. A fast scrape along it
 			# cannot be scored like a head-on impact.
-			strongest = maxf(strongest, -normal.dot(horizontal))
+			var incoming := -normal.dot(horizontal)
+			if incoming > strongest:
+				strongest = incoming
+				_sound_contact_id = contact.get_collider_id(j)
+				_sound_contact_point = _chassis.to_local(contact.get_position(j))
+				_sound_contact_normal = _chassis.global_basis.inverse() * normal
+				_sound_contact_tangent = horizontal.slide(normal).length()
 	return strongest
