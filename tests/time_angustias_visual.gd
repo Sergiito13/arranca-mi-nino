@@ -1,6 +1,7 @@
 extends SceneTree
 const DIR:="res://game/world/subida_al_time/"
 const Chunks=preload("res://tools/terrain_visual_chunks.gd")
+const Markings=preload("res://tools/generate_angustias_markings.gd")
 const EXPECTED_TRIANGLES:={"Dem_336_336":107897,"Dem_420_336":68575,"Dem_336_420":65989,"Dem_420_420":14558}
 var failures:=0
 func check(ok:bool,message:String)->void:
@@ -15,8 +16,37 @@ func count_faces(mesh:ArrayMesh,counts:Dictionary,delta:int)->int:
 		if remaining==0:counts.erase(key)
 		else:counts[key]=remaining
 	return ids.size()/3
+func polygon_area(poly:PackedVector2Array)->float:
+	var sum:=0.0
+	for i:int in range(poly.size()):sum+=poly[i].cross(poly[(i+1)%poly.size()])
+	return absf(sum)*0.5
+func ink(maker:RefCounted,p:Vector2)->float:
+	var pixel:=Vector2i(((p-Markings.REGION.position)*Markings.PPM).floor())
+	return maker.image.get_pixel(pixel.x,pixel.y).r
+func check_templates()->void:
+	var arrow:=Markings.straight_arrow()
+	check(is_equal_approx(polygon_area(arrow),1.2),"M-5.2 arrow area must be 1.20 m2")
+	var yield_area:=0.0
+	for part:PackedVector2Array in Markings.yield_shape():yield_area+=polygon_area(part)
+	check(absf(yield_area-1.434)<0.01,"M-6.5 yield area must approximate 1.434 m2")
+	var maker:=Markings.new()
+	var road:=PackedVector2Array([Vector2(190,5),Vector2(245,5),Vector2(245,45),Vector2(190,45)])
+	maker.prepare({"gate":[]},road,road)
+	maker.arrow(Vector2(205,20),Vector2(0,-1))
+	check(ink(maker,Vector2(205,18.3))>0.8 and ink(maker,Vector2(205,22.0))>0.8,"Arrow direction or shaft missing")
+	check(ink(maker,Vector2(205.6,20))<0.1,"Arrow extends outside its stencil")
+	maker.yield_mark(Vector2(215,20),Vector2(0,-1))
+	check(ink(maker,Vector2(215,18.45))>0.8 and ink(maker,Vector2(215,20))<0.1,"Yield needs wide base and hollow centre")
+	check(ink(maker,Vector2(215,21.65))>0.8 and ink(maker,Vector2(215,22.0))<0.1,"Yield tip must face approaching driver")
+	maker.polyline(PackedVector2Array([Vector2(225,10),Vector2(225,30)]),Markings.CENTRE_WIDTH,Markings.CENTRE_DASH,Markings.CENTRE_GAP)
+	check(ink(maker,Vector2(225,11))>0.8 and ink(maker,Vector2(225,15))<0.1 and ink(maker,Vector2(225,18))>0.8,"M-1.3 phase (2 m paint / 5.5 m gap)")
+	var island:=PackedVector2Array([Vector2(232,20),Vector2(238,20),Vector2(238,30),Vector2(232,30)])
+	maker.hatch_island(island,Vector2(0,-1))
+	check(ink(maker,Vector2(235,25))>0.8 and ink(maker,Vector2(235,26.56))<0.1,"M-7.2 chevron band and gap")
+	check(ink(maker,Vector2(231.5,25))<0.1,"Chevron spilled beyond island")
 func _initialize()->void:call_deferred("_run")
 func _run()->void:
+	check_templates()
 	var map:=load(DIR+"subida_al_time.tscn").instantiate() as MapRoot
 	root.add_child(map)
 	var roads:=map.get_node("Geometry/Roads")
