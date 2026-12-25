@@ -29,6 +29,7 @@ Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/ve
 Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/truck_dimensions_smoke.gd')
 Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/time_geodata_smoke.gd')
 Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/time_route_coverage.gd')
+Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/time_tazacorte_port.gd')
 Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/time_cliff_seams.gd')
 Invoke-CheckedGodot @('--headless', '--path', $root, '--script', 'res://tests/time_mirador_access.gd')
 Invoke-CheckedGodot @('--headless', '--path', $root, '--fixed-fps', '60', '--script', 'res://tests/time_bridge_parking.gd')
