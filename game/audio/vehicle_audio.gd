@@ -99,9 +99,10 @@ func _physics_process(delta: float) -> void:
 	_idle.pitch_scale = clampf(rpm / 855.0, 0.82, 1.58)
 	_soft.pitch_scale = clampf(rpm / 1680.0, 0.62, 1.65)
 	_hard.pitch_scale = clampf(rpm / 2940.0, 0.64, 1.45)
-	_idle.volume_db = _amplitude(fade * 0.72 * sqrt(low))
-	_soft.volume_db = _amplitude(fade * 0.54 * sqrt(mid))
-	_hard.volume_db = _amplitude(fade * 0.64 * sqrt(high))
+	var noise_db: float = _drive.engine_noise_db()
+	_idle.volume_db = clampf(_amplitude(fade * 0.72 * sqrt(low)) + noise_db, SILENCE_DB, 0.0)
+	_soft.volume_db = clampf(_amplitude(fade * 0.54 * sqrt(mid)) + noise_db, SILENCE_DB, 0.0)
+	_hard.volume_db = clampf(_amplitude(fade * 0.64 * sqrt(high)) + noise_db, SILENCE_DB, 0.0)
 	if Input.is_action_just_pressed(&"vehicle_horn") and _audible:
 		_horn.play()
 	_skid.pitch_scale = lerpf(0.58, 0.80, smoothstep(25.0, 61.0, _drive.speed_kmh()))

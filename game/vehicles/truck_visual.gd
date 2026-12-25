@@ -27,6 +27,7 @@ var _lean := Vector2.ZERO
 var _lean_velocity := Vector2.ZERO
 var _hubs: Array[Node3D] = []
 var _heights := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
+var _wheel_velocity := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _probe := PhysicsRayQueryParameters3D.new()
 var _wheels: Array[Node3D]=[]
 var _body: CharacterBody3D
@@ -129,11 +130,13 @@ func _align_to_road(delta: float) -> void:
 	for i: int in range(_hubs.size()):
 		var hub: Node3D = _hubs[i]
 		var travel: float = 0.0
+		var max_travel: float = VehicleTerrain.wheel_travel(_drive.config.physical, i, _drive.road_state.zone_damage[VehicleRoadState.Zone.UNDERBODY])
 		if complete:
 			var foot: Vector3 = transform * Vector3(hub.position.x, 0, hub.position.z)
-			var max_travel: float = _drive.config.physical.front_travel_m if i < 2 else _drive.config.physical.rear_travel_m
 			travel = clampf((_heights[i] - foot.y) / basis.y.y, -max_travel, max_travel * 0.632)
-		hub.position.y = lerpf(hub.position.y, TYRE_RADIUS + travel, 1.0 - exp(-32.0 * delta))
+		var spring: Vector2 = VehicleTerrain.wheel_spring(_drive.config.physical.road, hub.position.y - TYRE_RADIUS, _wheel_velocity[i], travel, max_travel, delta)
+		hub.position.y = TYRE_RADIUS + spring.x
+		_wheel_velocity[i] = spring.y
 	_road_shadow.follow_ground(_hubs, TYRE_RADIUS, complete)
 
 func _update_suspension(delta: float) -> void:
@@ -149,7 +152,10 @@ func _update_suspension(delta: float) -> void:
 	var step: Vector2 = (_lean_velocity + omega * offset) * delta
 	_lean = target + (offset + step) * decay
 	_lean_velocity = (_lean_velocity - omega * step) * decay
-	_sprung.rotation = Vector3(deg_to_rad(cfg.pitch_degrees) * _lean.x, 0, deg_to_rad(cfg.roll_degrees) * _lean.y)
+	var roll: float = deg_to_rad(cfg.roll_degrees) * _lean.y
+	if _drive.road_state.rollover_side != 0.0:
+		roll = lerp_angle(_sprung.rotation.z, deg_to_rad(75.0) * _drive.road_state.rollover_side, 1.0 - exp(-4.0 * delta))
+	_sprung.rotation = Vector3(deg_to_rad(cfg.pitch_degrees) * _lean.x, 0, roll)
 	# Unsprung wheels stay planted. Rotate the cab and bed about axle height.
 	var pivot := Vector3.UP * TYRE_RADIUS
 	_sprung.position = pivot - _sprung.basis * pivot - Vector3.UP * VehicleDynamics.compression_m(cfg.physical, _drive.cargo_mass_kg(), VehicleDynamics.front_load_fraction(cfg.physical, _drive.centre_of_mass_m, 0.0))
@@ -225,6 +231,7 @@ func _reset_suspension() -> void:
 		_remove_fallen(_fallen.size() - 1)
 	_lean = Vector2.ZERO
 	_lean_velocity = Vector2.ZERO
+	_wheel_velocity.fill(0.0)
 	transform = Transform3D.IDENTITY
 	_road_shadow.hide()
 	_sprung.transform = Transform3D.IDENTITY
