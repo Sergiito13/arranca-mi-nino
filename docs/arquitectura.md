@@ -188,3 +188,14 @@ cuatro hombros. tools/capture_truck_studio.gd genera vistas ortográficas
 del recurso real a la escala de la hoja (opción --details para primeros planos); tools/capture_truck.gd lo muestra
 en el escenario. La vista de tres cuartos es ilustrativa porque la
 perspectiva exacta del boceto no se conoce.
+
+### Panel de rendimiento (F3)
+
+La sesión de conducción incluye un panel independiente del HUD. F3 alterna su visibilidad.
+Los FPS y el tiempo medio por fotograma se miden con reloj monotónico real; los tiempos de proceso/física provienen de Godot. El promedio
+se calcula en una ventana de 0,5 s. La RAM es el uso físico total del equipo, usando memoria libre cuando el disponible incluye memoria virtual.
+Si está instalado el controlador NVIDIA con `nvidia-smi`, se consulta en un hilo cada 3 s
+la temperatura, ocupación y VRAM del dispositivo (no exclusivamente del juego).
+No se ejecutan consultas de hardware cuando está oculto, en el editor de vistas previas
+o en modo headless. Sensores no disponibles, incluida la temperatura CPU, muestran N/D;
+no requiere permisos de administrador ni instala herramientas.

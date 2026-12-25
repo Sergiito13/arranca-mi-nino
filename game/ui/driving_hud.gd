@@ -23,6 +23,8 @@ const LOSS_DISPLAY_SECONDS: float = 2.0
 
 func _ready() -> void:
 	set_process(false)
+	if not preview_mode:
+		%PerformancePanel.activate()
 	_title.text = tr(GameText.TIME_ROUTE if preview_mode else GameText.SANDBOX)
 	_unit.text = tr(GameText.SPEED_UNIT)
 	_hint.text = tr(GameText.HUD_PREVIEW if preview_mode else GameText.DRIVE_CONTROLS)

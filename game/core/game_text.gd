@@ -84,3 +84,13 @@ const HUD_ROUTE_SCHEMATIC: String = "ESQUEMA"
 const HUD_LOCAL_ROUTE: String = "RUMBO LOCAL"
 const HUD_TELEMETRY_PREVIEW: String = "TELEMETRÍA · EJEMPLO"
 const HUD_TELEMETRY_LIVE: String = "POSE REAL · MOTOR PENDIENTE"
+
+# Optional development telemetry; unavailable sensors never display estimates.
+const PERF_TITLE: String = "RENDIMIENTO  |  F3"
+const PERF_UNKNOWN: String = "N/D"
+const PERF_FRAME: String = "%d FPS  |  Frame %s"
+const PERF_CPU: String = "Proceso: %.1f ms  |  Física %.1f ms"
+const PERF_RAM: String = "RAM física: %s"
+const PERF_GPU: String = "GPU NVIDIA: %s  |  %s"
+const PERF_VRAM: String = "VRAM NVIDIA: %s"
+const PERF_DRAW_CALLS: String = "Draw calls: %d  |  Temp. CPU: N/D"
