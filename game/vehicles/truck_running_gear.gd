@@ -25,8 +25,8 @@ const STEEL := Color("#756e64")
 var _steered: Array[Node3D] = []
 var _angle: float = 0.0
 
-func steer(input: float, delta: float) -> void:
-	_set_angle(lerp_angle(_angle, -input * 0.43, 1.0 - exp(-12.0 * delta)))
+func steer(input: float, delta: float, max_angle: float = 0.43) -> void:
+	_set_angle(lerp_angle(_angle, -input * max_angle, 1.0 - exp(-12.0 * delta)))
 
 func reset_steering() -> void:
 	_set_angle(0.0)
