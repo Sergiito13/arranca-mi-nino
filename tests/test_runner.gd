@@ -325,7 +325,7 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	_check(minimap != null and minimap.route_point_count() == mini(route.curve.point_count, HudMinimap.MAX_ROUTE_POINTS), "Live compass reads the delivered Path3D rather than preview geography")
 	_check(hud.get_node("%Heading").text.ends_with("°"), "Actual heading rendered from vehicle transform")
 	_check(not hud.get_node("%LossAlert").visible and not hud.get_node("%SpeedLimit").visible, "No fictional cargo loss or speed limit emitted in actual game")
-	_check(hud.get_node("%Gear").text == "—" and hud.get_node("%TempValue").text == "— °C" and hud.get_node("%RPMInfo").text == GameText.HUD_RPM_UNKNOWN, "Unsupported telemetry is unavailable rather than fabricated")
+	_check(not hud.get_node("%TempMarker").visible, "Unmodelled engine temperature remains unavailable")
 	_check(hud.get_node("%MissionExample").text == GameText.HUD_MISSION_EXAMPLE and hud.get_node("%StatusExample").text == GameText.HUD_STATUS_LIVE, "Only unfinished mission data remains labelled as an example")
 	_check(hud.get_node("Metrics").scale.is_equal_approx(Vector2(0.77, 0.77)) and hud.get_node("SpeedPanel").scale.is_equal_approx(Vector2(0.77, 0.77)), "Only lower-right dashboard is compacted by 23 percent")
 	var drive: VehicleDrive = session.get_node_or_null("WhiteTruck") as VehicleDrive
@@ -333,6 +333,10 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	if drive == null:
 		return
 	await physics_frame
+	var audio: Node = drive.body.get_node("VehicleAudio")
+	var dial: HudDial = hud.get_node("%Dial") as HudDial
+	_check(hud.get_node("%Gear").text == str(audio.call("engine_gear")) and hud.get_node("%RPMInfo").text == GameText.HUD_RPM_LIVE % roundi(float(audio.call("engine_rpm"))), "Live HUD immediately observes the same engine model as the sound")
+	_check(is_equal_approx(dial.scale_max, 4.0) and is_equal_approx(dial.redline, float(audio.call("engine_rpm_limit")) / 1000.0), "Live tachometer uses the model's limit, not the artwork scale")
 	# Query delivered colliders, not just visual meshes or manifest values.
 	var space: PhysicsDirectSpaceState3D = map.get_world_3d().direct_space_state
 	var ray_from: Vector3 = spawn + Vector3.UP * 30.0
@@ -369,6 +373,8 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	_check(not end_road.is_empty() and absf(end.y - float(end_road["position"].y)) <= 0.45, "Vehicle remains over the road surface after acceleration")
 	_check(end.y >= start.y - 2.0, "Vehicle falls off the map immediately after spawn: %.2f game metres" % (start.y-end.y))
 	_check(Vector2(end.x-start.x, end.z-start.z).length() > 1.0, "Vehicle moves under input in real scene")
+	_check(float(audio.call("engine_rpm")) > 780.0 and hud.get_node("%RPMInfo").text == GameText.HUD_RPM_LIVE % roundi(float(audio.call("engine_rpm"))), "RPM rises with acceleration and agrees with the sound model")
+	_check(hud.get_node("%Gear").text == str(audio.call("engine_gear")) and is_equal_approx(dial.rpm, float(audio.call("engine_rpm")) / 1000.0), "Gear and drawn tachometer match the same telemetry sample")
 	drive.reset_to(map.player_start().global_transform)
 	_check(drive.vehicle_transform().origin.is_equal_approx(spawn), "Real map reset uses declared spawn")
 	_check(hud.get_node("%VehicleValue").text == "100 %" and hud.get_node("%CargoValue").text == "100 %", "Live HUD starts at full vehicle and cargo condition")
@@ -441,6 +447,10 @@ func _test_drive(session: Node, map: MapRoot) -> void:
 		await physics_frame
 	Input.action_release(&"brake")
 	_check((drive.vehicle_transform().origin - reverse_start).dot(reverse_forward) < -0.02, "Brake at rest moves in reverse")
+	var reverse_audio: Node = drive.body.get_node("VehicleAudio")
+	var reverse_hud: Control = session.get_node("CanvasLayer/HUD") as Control
+	_check(int(reverse_audio.call("engine_gear")) == -1 and reverse_hud.get_node("%Gear").text == GameText.HUD_GEAR_REVERSE, "Actual reverse motion displays R")
+	_check(reverse_hud.get_node("%RPMInfo").text == GameText.HUD_RPM_LIVE % roundi(float(reverse_audio.call("engine_rpm"))), "Reverse RPM still comes from the sound engine")
 	var spawn: Transform3D = map.player_start().global_transform
 	drive.reset_to(spawn)
 	_check(drive.vehicle_transform().origin.is_equal_approx(spawn.origin) and is_zero_approx(drive.speed_kmh()), "Reset returns vehicle to its map marker")

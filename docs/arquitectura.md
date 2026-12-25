@@ -199,3 +199,11 @@ la temperatura, ocupación y VRAM del dispositivo (no exclusivamente del juego).
 No se ejecutan consultas de hardware cuando está oculto, en el editor de vistas previas
 o en modo headless. Sensores no disponibles, incluida la temperatura CPU, muestran N/D;
 no requiere permisos de administrador ni instala herramientas.
+
+### Telemetría de motor en el HUD
+
+La sesión enlaza la señal del observador `VehicleAudio` con `DrivingHUD`.
+Ambos comparten la estimación del motor Dyna de cinco marchas basada en velocidad,
+relaciones y acelerador; el HUD no simula un segundo motor ni modifica las físicas.
+La escala se ajusta al límite de revoluciones del modelo, y R indica marcha atrás.
+La temperatura del motor permanece N/D hasta que exista un modelo térmico.
