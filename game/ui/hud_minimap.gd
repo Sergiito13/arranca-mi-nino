@@ -6,8 +6,11 @@ const CREAM: Color = Color(1.0, 0.94, 0.78)
 const GOLD: Color = Color(1.0, 0.82, 0.10)
 const VIEW_RADIUS_M: float = 85.0
 const MAX_ROUTE_POINTS: int = 512
+const SEGMENT_CELL_M: float = 85.0
 
 var _routes: Array[PackedVector2Array] = []
+var _segments: Array[Vector4] = []
+var _cells: Dictionary = {}
 var _player: Vector2 = Vector2.ZERO
 var heading: float = 0.0
 var _preview: bool = false
@@ -15,6 +18,8 @@ var _preview: bool = false
 func bind_map(map: MapRoot) -> void:
 	_preview = false
 	_routes.clear()
+	_segments.clear()
+	_cells.clear()
 	var group: Node = map.get_node_or_null("TrafficRoutes") if map != null else null
 	if group != null:
 		for child: Node in group.get_children():
@@ -29,6 +34,7 @@ func bind_map(map: MapRoot) -> void:
 				points.append(Vector2(world.x, world.z))
 			if points.size() > 1:
 				_routes.append(points)
+	_index_segments()
 	queue_redraw()
 
 func route_point_count() -> int:
@@ -88,16 +94,46 @@ func _draw_arrow(at: Vector2) -> void:
 	points.append(points[0])
 	draw_polyline(points, NAVY, 2.8, true)
 
+func _index_segments() -> void:
+	for route: PackedVector2Array in _routes:
+		for i: int in range(route.size()-1):
+			var a: Vector2 = route[i]
+			var b: Vector2 = route[i+1]
+			var id: int = _segments.size()
+			_segments.append(Vector4(a.x,a.y,b.x,b.y))
+			var first := Vector2i((a.min(b)/SEGMENT_CELL_M).floor())
+			var last := Vector2i((a.max(b)/SEGMENT_CELL_M).floor())
+			for x: int in range(first.x,last.x+1):
+				for y: int in range(first.y,last.y+1):
+					var key := Vector2i(x,y)
+					if not _cells.has(key):
+						_cells[key] = PackedInt32Array()
+					var bucket: PackedInt32Array = _cells[key]
+					bucket.append(id)
+					_cells[key] = bucket
+
+func nearby_segments(position: Vector2) -> Array:
+	var first := Vector2i(((position-Vector2.ONE*VIEW_RADIUS_M)/SEGMENT_CELL_M).floor())
+	var last := Vector2i(((position+Vector2.ONE*VIEW_RADIUS_M)/SEGMENT_CELL_M).floor())
+	var seen: Dictionary = {}
+	for x: int in range(first.x,last.x+1):
+		for y: int in range(first.y,last.y+1):
+			for id: int in _cells.get(Vector2i(x,y),PackedInt32Array()):
+				seen[id] = true
+	var ids: Array = seen.keys()
+	ids.sort() # Preserve original draw order for overlapping roads.
+	return ids
+
 func _draw_live_routes(center: Vector2, radius: float) -> void:
 	var scale: float = radius / VIEW_RADIUS_M
-	for route: PackedVector2Array in _routes:
-		for index: int in range(route.size() - 1):
-			var a: Vector2 = (route[index] - _player) * scale
-			var b: Vector2 = (route[index + 1] - _player) * scale
-			var clipped: PackedVector2Array = HudGeometry.clip_segment(a, b, radius - 3.0)
-			if clipped.size() == 2:
-				draw_line(center + clipped[0], center + clipped[1], Color(0.08, 0.20, 0.14), 9.0, true)
-				draw_line(center + clipped[0], center + clipped[1], GOLD, 4.5, true)
+	for id: int in nearby_segments(_player):
+		var segment: Vector4 = _segments[id]
+		var a: Vector2 = (Vector2(segment.x,segment.y) - _player) * scale
+		var b: Vector2 = (Vector2(segment.z,segment.w) - _player) * scale
+		var clipped: PackedVector2Array = HudGeometry.clip_segment(a, b, radius - 3.0)
+		if clipped.size() == 2:
+			draw_line(center + clipped[0], center + clipped[1], Color(0.08, 0.20, 0.14), 9.0, true)
+			draw_line(center + clipped[0], center + clipped[1], GOLD, 4.5, true)
 
 func _draw_sample_map(center: Vector2, radius: float) -> void:
 	# Decorative sample only, not geographical data.

@@ -28,8 +28,8 @@ fog_enabled = true
 fog_light_color = Color(0.55, 0.68, 0.82, 1)
 fog_light_energy = 0.75
 fog_density = 0.00042
-fog_height = -99.0
-fog_height_density = 0.008
+fog_height = -265.0
+fog_height_density = 0.002
 fog_sun_scatter = 0.08
 fog_sky_affect = 0.0
 

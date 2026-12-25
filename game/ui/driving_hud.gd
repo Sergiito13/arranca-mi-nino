@@ -19,6 +19,8 @@ var _drive: VehicleDrive
 var _pose_elapsed: float = 0.0
 var _geographic: bool = false
 var _loss_remaining: float = 0.0
+var _last_gear: int = -2
+var _last_rounded_rpm: int = -1
 const LOSS_DISPLAY_SECONDS: float = 2.0
 
 func _ready() -> void:
@@ -162,8 +164,13 @@ func configure_engine_dial(redline_rpm: float) -> void:
 func set_engine_telemetry(rpm: float, gear: int) -> void:
 	if preview_mode or not is_finite(rpm) or rpm < 0.0:
 		return
-	%Gear.text = tr(GameText.HUD_GEAR_REVERSE) if gear == -1 else str(gear) if gear > 0 else "-"
-	%RPMInfo.text = tr(GameText.HUD_RPM_LIVE) % roundi(rpm)
+	if gear != _last_gear:
+		_last_gear = gear
+		%Gear.text = tr(GameText.HUD_GEAR_REVERSE) if gear == -1 else str(gear) if gear > 0 else "-"
+	var rounded: int = roundi(rpm)
+	if rounded != _last_rounded_rpm:
+		_last_rounded_rpm = rounded
+		%RPMInfo.text = tr(GameText.HUD_RPM_LIVE) % rounded
 	_dial.set_rpm(rpm / 1000.0)
 
 func _update_speed(kmh: float) -> void:

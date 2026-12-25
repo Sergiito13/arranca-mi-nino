@@ -4,6 +4,7 @@ extends RefCounted
 const Route=preload("res://tools/generate_time_map_route.gd")
 const Meshes=preload("res://tools/generate_time_map_mesh.gd")
 const Parking=preload("res://tools/generate_time_bridge_parking.gd")
+const RoadMarkings=preload("res://tools/generate_angustias_markings.gd")
 const U:=Vector3.UP
 const REGION:=Rect2(180,-5,250,155)
 const WHITE:=Color("f6f1dc")
@@ -21,7 +22,7 @@ var start_index:int
 var end_index:int
 var plaza_base:float
 var pavement:=Meshes.new()
-var paint:=Meshes.new()
+var sign_mesh:=Meshes.new()
 var masonry:=Meshes.new()
 var furniture:=Meshes.new()
 var solid:=Meshes.new()
@@ -144,12 +145,11 @@ func bake(output:Callable,parent:Node3D)->void:
 	_tessellate(road,height,ASPHALT)
 	_tessellate(gravel,gravel_height,Color("998c73"))
 	_tessellate(plaza,plaza_height,Color("aaa89c"))
-	_markings()
 	_walls_and_fence()
 	_church()
 	_plants()
-	output.call("AngustiasPavement",pavement.mesh(),pavement.vertices,"Roads","flat",0.0)
-	output.call("AngustiasPaint",paint.mesh(),PackedVector3Array(),"Roads","flat",0.0)
+	output.call("AngustiasPavement",pavement.mesh(),pavement.vertices,"Roads","angustias",0.0)
+	output.call("AngustiasSigns",sign_mesh.mesh(),PackedVector3Array(),"Props","angustias_sign",0.0)
 	output.call("AngustiasWalls",masonry.mesh(),masonry.vertices,"Props","masonry",0.0)
 	output.call("AngustiasFurniture",furniture.mesh(),solid.vertices,"Props","flat",0.0)
 	output.call("AngustiasChurch",church.mesh(),church.vertices,"Buildings","flat",0.0)
@@ -165,7 +165,7 @@ func bake(output:Callable,parent:Node3D)->void:
 		label.modulate=item.get("color",WHITE)
 		label.position=item.position
 		label.basis=Basis.looking_at(-item.face,U)
-		label.shaded=true
+		label.shaded=false
 		parent.add_child(label);label.owner=parent.owner
 
 func _tessellate(poly:PackedVector2Array,h:Callable,tint:Color)->void:
@@ -184,84 +184,23 @@ func _tessellate(poly:PackedVector2Array,h:Callable,tint:Color)->void:
 						col=Color("8f8878").lerp(Color("ac9b78"),mix_factor)
 					pavement.triangle(a,b,c,col,U)
 
-func stripe(a:Vector2,b:Vector2,width:=0.13,edge_mark:=false)->void:
-	var side:=(b-a).normalized().orthogonal()*width*0.5
-	if a.distance_squared_to(b)<0.0001:return
-	var n:=maxi(1,ceili(a.distance_to(b)))
-	for j:int in range(n):
-		var p:=a.lerp(b,float(j)/n);var q:=a.lerp(b,float(j+1)/n)
-		# Only render on the digitised road; clip ends at the physical boundary.
-		if not Geometry2D.is_point_in_polygon((p+q)*0.5,road):continue
-		if edge_mark and Geometry2D.is_point_in_polygon((p+q)*0.5,pts(data.gate)) and j%2==1:continue
-		paint.quad(at(p-side,0.025),at(q-side,0.025),at(q+side,0.025),at(p+side,0.025),WHITE,U)
+func road_material()->ShaderMaterial:
+	var maker:=RoadMarkings.new()
+	maker.prepare(data,road,plaza)
+	var mask:=maker.generate(Route.plan(route.centres[start_index]),Route.plan(route.centres[end_index]))
+	var material:=ShaderMaterial.new()
+	material.shader=preload("res://game/world/subida_al_time/angustias_surface.gdshader")
+	material.set_shader_parameter("marking_mask",mask)
+	return material
 
-func line(points:PackedVector2Array,dashed:=false,width:=0.13)->void:
-	var d:=0.0
-	for i:int in range(points.size()-1):
-		var a:=points[i];var b:=points[i+1]
-		var n:=maxi(1,ceili(a.distance_to(b)/0.4))
-		for j:int in range(n):
-			var p:=a.lerp(b,float(j)/n);var q:=a.lerp(b,float(j+1)/n)
-			if not dashed or fmod(d,5.0)<2.2:stripe(p,q,width)
-			d+=p.distance_to(q)
-
-func outline(poly:PackedVector2Array)->void:
-	for i:int in range(poly.size()):stripe(poly[i],poly[(i+1)%poly.size()],0.16)
-
-func arrow(p:Vector2,dir:Vector2)->void:
-	var f:=dir.normalized()
-	stripe(p-f*1.35,p+f*1.05,0.18)
-	paint.triangle(at(p+f*1.45,0.025),at(p+f*0.45+f.orthogonal()*0.43,0.025),at(p+f*0.45-f.orthogonal()*0.43,0.025),WHITE,U)
-
-func stop_text(center:Vector2,forward:Vector2)->void:
-	var f:=forward.normalized();var right:=f.orthogonal()
-	var letters:=["ba96785210","9ab a741","0369ab85210","0369ab876"]
-	# Monoline road stencil, 0.65 m wide by 1.15 m tall per letter.
-	for i:int in range(4):
-		var origin:=center+right*((i-1.5)*0.73)-f*0.57
-		for stroke:String in letters[i].split(" "):
-			var previous:=Vector2(INF,INF)
-			for letter:String in stroke:
-				var k:="0123456789ab".find(letter)
-				if k<0:continue
-				var p:=origin+right*((k%3)*0.22-0.22)+f*(floorf(k/3.0)*0.36)
-				if is_finite(previous.x):stripe(previous,p,0.11)
-				previous=p
-
-func _markings()->void:
-	# Edge paint lies just inside the traced kerbs. Intersection central
-	# markings are explicit instead of the generic principal-road shader.
-	for i:int in range(road.size()-1):
-		if i in [data.south_west_edge.size(),data.south_west_edge.size()+data.branch_north_edge.size()+1]:continue
-		var a:=road[i];var b:=road[i+1];var v:=(b-a).normalized().orthogonal()*0.13
-		if not Geometry2D.is_point_in_polygon((a+b)*0.5+v,road):v=-v
-		stripe(a+v,b+v,0.13,true)
-	line(pts(data.branch_dashes),true)
-	line(pts(data.main_center),false)
-	line(pts(data.main_merge),true)
-	outline(pts(data.island))
-	for h:Array in data.hatch_lines:line(pts(h),false,0.30)
-	for h:Array in data.yield_markings:outline(pts(h))
-	var stop:=pts(data.stop_line)
-	stripe(stop[0],stop[1],0.30)
-	var dir:=Vector2(0.70,-0.70)
-	stop_text((stop[0]+stop[1])*0.5-dir*1.3,dir)
-	for p:Vector2 in [Vector2(398.7,46.6),Vector2(383.0,41.5),Vector2(391.3,22.0)]:arrow(p,Vector2(-0.75,-0.66))
-	arrow(Vector2(366.0,44.2),Vector2(-0.7,0.7))
-	# Pavement joints on the church plaza, to match the observed square grid.
-	var box:=Rect2(plaza[0],Vector2.ZERO)
-	for p:Vector2 in plaza:box=box.expand(p)
-	for x:int in range(ceili(box.position.x/3)*3,ceili(box.end.x),3):
-		for z:int in range(floori(box.position.y),ceili(box.end.y)):
-			var p:=Vector2(x,z);var q:=p+Vector2.DOWN
-			if Geometry2D.is_point_in_polygon(p,plaza) and Geometry2D.is_point_in_polygon(q,plaza):
-				paint.quad(on(p-Vector2.RIGHT*0.035,plaza_height,0.018),on(q-Vector2.RIGHT*0.035,plaza_height,0.018),on(q+Vector2.RIGHT*0.035,plaza_height,0.018),on(p+Vector2.RIGHT*0.035,plaza_height,0.018),Color("c9c4b1"),U)
-	for z:int in range(ceili(box.position.y/3)*3,ceili(box.end.y),3):
-		for x:int in range(floori(box.position.x),ceili(box.end.x)):
-			var p:=Vector2(x,z);var q:=p+Vector2.RIGHT
-			if Geometry2D.is_point_in_polygon(p,plaza) and Geometry2D.is_point_in_polygon(q,plaza):
-				paint.quad(on(p-Vector2.DOWN*0.035,plaza_height,0.018),on(q-Vector2.DOWN*0.035,plaza_height,0.018),on(q+Vector2.DOWN*0.035,plaza_height,0.018),on(p+Vector2.DOWN*0.035,plaza_height,0.018),Color("c9c4b1"),U)
-
+func sign_material()->StandardMaterial3D:
+	var material:=StandardMaterial3D.new()
+	material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.disable_fog=true
+	material.vertex_color_use_as_albedo=true
+	material.vertex_color_is_srgb=true
+	material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	return material
 func _walls_and_fence()->void:
 	for edge:PackedVector2Array in [PackedVector2Array([road[0],road[1],road[2]]),PackedVector2Array([road[-1],road[-2],road[-3]])]:
 		for i:int in range(edge.size()-1):
@@ -313,8 +252,8 @@ func _stop_sign(p:Vector2,face2:Vector2,name:String)->void:
 	for i:int in range(8):
 		var a:=r*cos((i+0.5)*TAU/8)+U*sin((i+0.5)*TAU/8)
 		var b:=r*cos((i+1.5)*TAU/8)+U*sin((i+1.5)*TAU/8)
-		furniture.triangle(c,c+a*0.41,c+b*0.41,WHITE,f)
-		furniture.triangle(c+f*0.012,c+a*0.37+f*0.012,c+b*0.37+f*0.012,Color("ac201e"),f)
+		sign_mesh.triangle(c,c+a*0.41,c+b*0.41,WHITE,f)
+		sign_mesh.triangle(c+f*0.012,c+a*0.37+f*0.012,c+b*0.37+f*0.012,Color("ac201e"),f)
 	signs.append({"name":name,"text":"STOP","face":f,"position":c+f*0.025})
 
 func _church()->void:

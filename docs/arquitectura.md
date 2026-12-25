@@ -207,3 +207,7 @@ Ambos comparten la estimación del motor Dyna de cinco marchas basada en velocid
 relaciones y acelerador; el HUD no simula un segundo motor ni modifica las físicas.
 La escala se ajusta al límite de revoluciones del modelo, y R indica marcha atrás.
 La temperatura del motor permanece N/D hasta que exista un modelo térmico.
+
+### Rendimiento y exportación
+
+El diseño de celdas, carga progresiva, LOD conservador, benchmark y preset de exportación se documenta en [rendimiento.md](rendimiento.md). Los datos geográficos y las colisiones originales se conservan; el diagnóstico no inicia misiones.

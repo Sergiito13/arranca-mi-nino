@@ -17,6 +17,8 @@ func _lane(i: int) -> Vector3:
 	return _curve.get_point_position(i)+Vector3(-tangent.z,0,tangent.x)*(_widths[i]*0.25)
 
 func _run() -> void:
+	# Fixed-tick headless tests must not inherit the player's wall-time FPS cap.
+	if DisplayServer.get_name() == "headless": Engine.max_fps = 0
 	var all: bool="--all" in OS.get_cmdline_user_args()
 	var map: MapRoot=(load("res://game/world/subida_al_time/subida_al_time.tscn") as PackedScene).instantiate()
 	root.add_child(map)

@@ -7,6 +7,7 @@ const Land = preload("res://tools/generate_time_map_land.gd")
 const Mirador = preload("res://tools/generate_time_map_mirador.gd")
 const BridgeParking = preload("res://tools/generate_time_bridge_parking.gd")
 const Angustias=preload("res://tools/generate_time_angustias.gd")
+const TerrainChunks=preload("res://tools/terrain_visual_chunks.gd")
 const Plants = preload("res://tools/generate_time_map_plants.gd")
 const Meshes = preload("res://tools/generate_time_map_mesh.gd")
 const PlantPatch = preload("res://game/world/subida_al_time/plant_patch.gd")
@@ -75,6 +76,23 @@ func generate() -> void:
 	bridge_parking.prepare(route,terrain,read_data("bridge_parking_layout"))
 	var angustias:=Angustias.new()
 	angustias.prepare(route,terrain,read_data("angustias_layout"),houses)
+	materials.angustias=angustias.road_material()
+	# Refresh only the marking mask on the existing pavement after a visual
+	# correction; the full bake remains the canonical geometry generator.
+	if "--angustias-markings-only" in OS.get_cmdline_user_args():
+		var path:=OUT+"angustias_pavement.res"
+		var mesh:=load(path) as ArrayMesh
+		if mesh==null:
+			map.free();quit(1);return
+		mesh.surface_set_material(0,materials.angustias)
+		var error:=ResourceSaver.save(mesh,path,ResourceSaver.FLAG_COMPRESS)
+		var sign_path:=OUT+"angustias_signs.res"
+		var sign_mesh:=load(sign_path) as ArrayMesh
+		if error==OK and sign_mesh!=null:
+			sign_mesh.surface_set_material(0,angustias.sign_material())
+			error=ResourceSaver.save(sign_mesh,sign_path,ResourceSaver.FLAG_COMPRESS)
+		map.free();quit(0 if error==OK else 1);return
+	materials.angustias_sign=angustias.sign_material()
 	var height_at:=func(p:Vector2,h:float)->float:return angustias.terrain_height(p,bridge_parking.terrain_height(p,mirador.terrain_height(p,h)))
 	var access_at:=func(p:Vector2)->bool:return angustias.open_access(p) or bridge_parking.open_access(p) or mirador.open_access(p)
 	terrain.configure_local_surface(Mirador.REGION,height_at,access_at)
@@ -182,12 +200,25 @@ func add_mesh(label: String, mesh: ArrayMesh, faces: PackedVector3Array, categor
 	if far_m > 0.0:
 		instance.visibility_range_end = far_m
 		instance.visibility_range_end_margin = 24
-	if label.begins_with("Horizon") or material == "ocean":
+	if label.begins_with("Horizon") or material in ["ocean","angustias","angustias_sign"]:
 		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	attach(parent,instance,label if faces.is_empty() else "Mesh")
 
 func terrain_tile(label: String, mesh: ArrayMesh, faces: PackedVector3Array) -> void:
-	add_mesh(label,mesh,faces,"Terrain","terrain",0.0)
+	if label not in TerrainChunks.TARGETS:
+		add_mesh(label,mesh,faces,"Terrain","terrain",0.0)
+		return
+	var parent:Node=groups.Terrain
+	if not faces.is_empty():parent=add_collision(parent,label,WorldLayers.TERRAIN,faces)
+	else:parent=folder(parent,label)
+	var chunks:=TerrainChunks.split(mesh)
+	for name:String in chunks:
+		var part:ArrayMesh=chunks[name]
+		part.surface_set_material(0,materials.terrain)
+		save(part,label+"_"+name)
+		var instance:=MeshInstance3D.new()
+		instance.mesh=part
+		attach(parent,instance,name)
 
 func add_plants(label: String, mesh: ArrayMesh, cells: Dictionary, far_m: float) -> void:
 	mesh.surface_set_material(0,materials.flat)

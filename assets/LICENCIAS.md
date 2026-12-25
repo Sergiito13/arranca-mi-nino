@@ -175,3 +175,29 @@ detalle de fachada ni posición individual de planta procede de un levantamiento
 
 - Mirador El Time: contornos aproximados de los aparcamientos digitados de IGN/CNIG/SCNE, PNOA Ortofoto máxima actualidad, CC BY 4.0; recorte adicional y referencia reproducible en `game/world/subida_al_time/mirador_layout.json`. Vías de acceso y huella del edificio: OpenStreetMap contributors, ODbL 1.0, IDs del mismo fichero. Decoración y geometría generadas por código; fotos de referencia no incorporadas ni publicadas, sin logos.- Aparcamiento de inicio y acceso sur al primer puente: contornos digitados a partir de PNOA máxima actualidad (IGN/CNIG/SCNE, CC BY 4.0), URL, recorte y SHA-256 en `game/world/subida_al_time/bridge_parking_layout.json`. Vías de referencia OSM (ODbL 1.0) identificadas en el mismo archivo. Geometría generada; no se incluyen ortofotos ni capturas de Street View.
 - Cruce LP-1/LP-120 y Santuario de Las Angustias: IGN/CNIG/SCNE PNOA máxima actualidad CC BY 4.0, recorte, URL y hash en `game/world/subida_al_time/angustias_layout.json`. Vías y huella del templo OSM, ODbL 1.0. Arquitectura interpretada por código usando referencias públicas y aportadas, sin incorporar imágenes originales.
+
+## Las Angustias – Puerto de Tazacorte · 25/12/2026
+
+`game/world/subida_al_time/port/atlas.json` contiene datos locales en metros.
+`port/sources.json` registra la consulta, URL, identificadores, autoría,
+licencias y huellas SHA-256 de los insumos. Las mallas de `port/generated/`
+son reconstrucciones del proyecto. No se redistribuyen fotos ni teselas WMS.
+
+- © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+  ODbL 1.0. Ejes, sentidos, huellas y elementos costeros de la consulta
+  Overpass del 25/12/2026 reproyectados en UTM 28N y recortados. La base
+  derivada OSM del atlas se ofrece bajo ODbL 1.0.
+- IGN/CNIG/SCNE, PNOA-LiDAR [MDT05](https://servicios.idee.es/wcs-inspire/mdt)
+  y [PNOA Ortofotos de máxima actualidad](https://www.ign.es/wms-inspire/pnoa-ma),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cotas bilineales y
+  20 lecturas visuales de bordes a 0,20 m/píxel, con incertidumbre declarada.
+- La base agrícola de La Palma 2022 del Gobierno de Canarias coincide con la
+  ya atribuida al Time, incluida su huella SHA-256. Se reutilizan los anillos.
+- [Callejero IDECanarias, GRAFCAN](https://idecan2.grafcan.es/ServicioWMS/Callejero),
+  seis consultas EPSG:32628 como referencia visual para interpretar los cruces.
+  No se incorpora la cartografía del servicio ni se atribuye una licencia libre.
+- Wikimedia Commons, referencias de Falk2, Frank Vincentz y Mike Peel
+  (www.mikepeel.net), consultadas el 25/12/2026. En `port/sources.json` se
+  incluyen para cada fotografía su página de origen, fecha, autor y enlace a
+  su licencia. Se consultan para interpretar formas, colores y arquitectura.
+  No representan posiciones de cámara coincidentes con la carretera completa.

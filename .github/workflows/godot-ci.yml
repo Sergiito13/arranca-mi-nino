@@ -47,10 +47,16 @@ jobs:
           checked_godot --headless --path . --script res://tests/truck_dimensions_smoke.gd
           checked_godot --headless --path . --script res://tests/time_geodata_smoke.gd
           checked_godot --headless --path . --script res://tests/time_route_coverage.gd
+          checked_godot --headless --path . --script res://tests/time_tazacorte_port.gd
+          checked_godot --headless --path . --script res://tests/world_streaming_smoke.gd
+          checked_godot --headless --path . --script res://tests/terrain_lod_smoke.gd
+          checked_godot --headless --path . --script res://tests/world_lifecycle_smoke.gd
+          checked_godot --headless --path . --script res://tests/hud_index_smoke.gd
           checked_godot --headless --path . --script res://tests/time_cliff_seams.gd
           checked_godot --headless --path . --script res://tests/time_mirador_access.gd
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/time_bridge_parking.gd
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/time_angustias_access.gd
+          checked_godot --headless --path . --fixed-fps 60 --script res://tests/time_angustias_visual.gd
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/time_mirador_drive.gd
           for fps in 30 60 120; do
             checked_godot --headless --path . --fixed-fps "$fps" --script res://tests/camera_smoke.gd

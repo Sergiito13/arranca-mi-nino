@@ -326,9 +326,13 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	_check(approach != null and approach.curve != null and approach.curve.point_count > 1, "Parking approach has a real route for the minimap")
 	var angustias: Path3D = map.get_node_or_null("TrafficRoutes/lp120_angustias") as Path3D
 	_check(angustias != null and angustias.curve != null and angustias.curve.point_count > 100, "Las Angustias access has geographical minimap data")
-	var expected_points: int = mini(route.curve.point_count, HudMinimap.MAX_ROUTE_POINTS)
-	if approach != null and approach.curve != null: expected_points += mini(approach.curve.point_count, HudMinimap.MAX_ROUTE_POINTS)
-	if angustias != null and angustias.curve != null: expected_points += mini(angustias.curve.point_count, HudMinimap.MAX_ROUTE_POINTS)
+	var port: Path3D = map.get_node_or_null("TrafficRoutes/lp120_puerto") as Path3D
+	_check(port != null and port.curve != null and port.curve.get_baked_length() > 2100.0, "Puerto de Tazacorte route reaches the marina")
+	var expected_points: int = 0
+	for child: Node in map.get_node("TrafficRoutes").get_children():
+		var path := child as Path3D
+		if path != null and path.curve != null and path.curve.point_count > 1:
+			expected_points += mini(path.curve.point_count, HudMinimap.MAX_ROUTE_POINTS)
 	_check(minimap != null and minimap.route_point_count() == expected_points, "Live compass reads all delivered Path3D routes rather than preview geography")
 	_check(hud.get_node("%Heading").text.ends_with("°"), "Actual heading rendered from vehicle transform")
 	_check(not hud.get_node("%LossAlert").visible and not hud.get_node("%SpeedLimit").visible, "No fictional cargo loss or speed limit emitted in actual game")

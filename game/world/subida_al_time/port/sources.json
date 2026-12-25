@@ -1,0 +1,292 @@
+{
+  "retrieved": "2026-12-25",
+  "osm_timestamp": "2026-12-25T12:31:02Z",
+  "osm": {
+    "license": "ODbL 1.0",
+    "credit": "© OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/copyright",
+    "query": "[out:json][timeout:90];(way[\"highway\"](28.640,-17.968,28.680,-17.929);way[\"building\"](28.640,-17.968,28.680,-17.929);nwr[\"landuse\"~\"farmland|orchard|greenhouse_horticulture|farmyard|basin|reservoir\"](28.640,-17.968,28.680,-17.929);nwr[\"natural\"~\"water|cliff|scrub|wood\"](28.640,-17.968,28.680,-17.929);nwr[\"barrier\"](28.640,-17.968,28.680,-17.929);nwr[\"traffic_sign\"](28.640,-17.968,28.680,-17.929);nwr[\"amenity\"=\"parking\"](28.640,-17.968,28.680,-17.929);nwr[\"man_made\"~\"pier|breakwater\"](28.640,-17.968,28.680,-17.929);way[\"natural\"=\"coastline\"](28.640,-17.968,28.680,-17.929););out geom;",
+    "sha256": "738c2a01ad93ae55d8e4dc33ac20ff026864f31b66f836648a727713ea5d6e1d"
+  },
+  "dem": {
+    "credit": "IGN/CNIG/SCNE PNOA-LiDAR MDT05",
+    "license": "CC BY 4.0",
+    "url": "https://servicios.idee.es/wcs-inspire/mdt",
+    "epsg": 4083,
+    "bbox": [
+      208500,
+      3171000,
+      214500,
+      3175500
+    ],
+    "step": 5,
+    "sha256": "d3a1a5e61da05065a604fd5f625616eb146d723ab15072d07589f429c0df61fc"
+  },
+  "crops": {
+    "title": "Mapa de Cultivos de Canarias, La Palma 2022, Gobierno de Canarias",
+    "license": "CC BY 4.0 under Canarias Datos Abiertos terms",
+    "url": "https://datos.gob.es/es/catalogo/a05003638-mapa-de-cultivos-de-canarias1",
+    "download": "https://opendata.sitcan.es/upload/medio-rural/gobcan_mapa-cultivos_lp_shp.zip",
+    "license_url": "https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso",
+    "date": "2026-12-24",
+    "transformation": "crop to DEM bbox and transform polygon coordinates from WGS84 UTM28 to source metres; source classifications retained, not current field survey",
+    "sha256": "9887b0abfaaaabba7edda3f569151cb70c26ec50b0b3dfc297abe2109991fb27"
+  },
+  "pnoa": {
+    "credit": "IGN/CNIG/SCNE PNOA máxima actualidad",
+    "license": "CC BY 4.0",
+    "pixel_m": 0.2,
+    "requests": [
+      {
+        "name": "ortho_00.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=213075.128493784%2C3173907.499752199%2C213435.128493784%2C3174267.499752199&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "76e22ba98aa97540a49a2371a2083566108fc46b74a9f1deb8709806ec0bd20a"
+      },
+      {
+        "name": "ortho_01.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=213002.9634174618%2C3173857.914990764%2C213362.9634174618%2C3174217.914990764&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "821cee9d25e78925d8477584b1b7d52a526d5f0390697c5337e8cbc4ecd3299a"
+      },
+      {
+        "name": "ortho_02.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212922.47065384264%2C3173830.4308447344%2C213282.47065384264%2C3174190.4308447344&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "5f447e755d9a8b062891f072ccbfe321df56062da48312268817a52917a73e8d"
+      },
+      {
+        "name": "ortho_03.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212851.38258531966%2C3173776.872414658%2C213211.38258531966%2C3174136.872414658&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "3a3f1d74b3eeeb8101ead2bb5df9e8757beeacee782429f046143f9387912908"
+      },
+      {
+        "name": "ortho_04.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212791.8141301857%2C3173711.032191241%2C213151.8141301857%2C3174071.032191241&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "5de0b6f3fd5e3311940a2599c24d021cf2a9df27191cec18232111690837a0e1"
+      },
+      {
+        "name": "ortho_05.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212734.55771554538%2C3173642.9317665766%2C213094.55771554538%2C3174002.9317665766&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "7f4ec4eeb86f864b986143c632f3150260355183d8d6483aeffe694884b9a6e8"
+      },
+      {
+        "name": "ortho_06.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212683.3783404012%2C3173570.100016438%2C213043.3783404012%2C3173930.100016438&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "e28dece6d2d55b354caa5b2b5dc853a646293da2d448e3be4d00849d81b7efc4"
+      },
+      {
+        "name": "ortho_07.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212631.90315039307%2C3173497.4771714644%2C212991.90315039307%2C3173857.4771714644&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "cb2a98ce6823f8116cb85eb16828c681b733ac4ae59977203849c2f43ace97be"
+      },
+      {
+        "name": "ortho_08.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212567.3358768301%2C3173438.1994100194%2C212927.3358768301%2C3173798.1994100194&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "136344b1fa3ef9203a890d9eeaa3a2056166626788cd6eaca4541c9d0fcd3901"
+      },
+      {
+        "name": "ortho_09.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212493.83732512177%2C3173387.984184411%2C212853.83732512177%2C3173747.984184411&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "33e9af4560a5d6f93d7aa52ca8475fdea1804c86d2e93f9bd3fcd3e292536081"
+      },
+      {
+        "name": "ortho_10.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212439.89817533604%2C3173321.6280408897%2C212799.89817533604%2C3173681.6280408897&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "d7c5cd5c928d6edee7fb24b43973c5826e1c0bdc8699f1dae58a7714242f4ceb"
+      },
+      {
+        "name": "ortho_11.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212408.92226002004%2C3173238.1757494966%2C212768.92226002004%2C3173598.1757494966&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "ef80cad0be5291bd318424aeab4531583e0a6b073e266c8d352d54436fc5720e"
+      },
+      {
+        "name": "ortho_12.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212377.96510338743%2C3173154.71650531%2C212737.96510338743%2C3173514.71650531&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "34de9645820f29732f6709631dd6f538e8fce62b0f15372332f3595691848a93"
+      },
+      {
+        "name": "ortho_13.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212345.14800257713%2C3173072.0545068583%2C212705.14800257713%2C3173432.0545068583&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "33c4d80a6cce2a7ea8839c2c45be196736627737cc8c167e9890cbe7e385d460"
+      },
+      {
+        "name": "ortho_14.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212299.5080573658%2C3172995.8027816867%2C212659.5080573658%2C3173355.8027816867&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "f8f5e0368665fbb2142ef61a697286a5781461bdd75b0ed844ebd7a1dd581f05"
+      },
+      {
+        "name": "ortho_15.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212237.76577434991%2C3172931.935680049%2C212597.76577434991%2C3173291.935680049&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "31f205e2e973e1323609bef5733c70d6c7939eb6a788dd6bc6fb25d322dfa43f"
+      },
+      {
+        "name": "ortho_16.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212173.8249897904%2C3172870.0086543187%2C212533.8249897904%2C3173230.0086543187&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "c5f4f1e0a1cfd3db13b1a488a7a6d1c80a41b4bd9b223b46adee492f2b58e5c9"
+      },
+      {
+        "name": "ortho_17.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212108.11192992143%2C3172809.969527932%2C212468.11192992143%2C3173169.969527932&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "882b16f7c796988ca790ad608997bf0f996d08dd29ac6b2490d957e1e2dd22a0"
+      },
+      {
+        "name": "ortho_18.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212043.07631520636%2C3172749.193502749%2C212403.07631520636%2C3173109.193502749&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "e0f35fa0fcd5bd5787476047f6132e75eb86183ae265a1fa0c79effb8d49a240"
+      },
+      {
+        "name": "ortho_19.jpg",
+        "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=211978.56858971535%2C3172687.8542871126%2C212338.56858971535%2C3173047.8542871126&WIDTH=1800&HEIGHT=1800&FORMAT=image%2Fjpeg",
+        "sha256": "15267680d5bc258992430f33007b5acb0497f490e84e9fd54e5f33b547c26bd2"
+      }
+    ]
+  },
+  "official": {
+    "credit": "GRAFCAN / IDECanarias Callejero, visual reference only",
+    "epsg": 32628,
+    "service": "https://idecan2.grafcan.es/ServicioWMS/Callejero",
+    "references": [
+      {
+        "station": 0,
+        "sha256": "ddca12891a5656df56834f6596eb8b2685489f00ac7ab79bcec31e52761b1eea"
+      },
+      {
+        "station": 4,
+        "sha256": "1b8cddbdb1834a5dec7d2db3fd32b6dfe4c64ec09315c57958d57572fd159c2c"
+      },
+      {
+        "station": 8,
+        "sha256": "175f103e98d81ff3becec8519839426e406301b0d42ea036d54c9693b3efc17c"
+      },
+      {
+        "station": 12,
+        "sha256": "fc054c2e590aa72882c845495036fbd51b9f9ec3e5b195101f225b89b90e3718"
+      },
+      {
+        "station": 16,
+        "sha256": "04697c5524ca945f8abb46a4537539b8d40cd4dbf74176e5479e5dc6187609d9"
+      },
+      {
+        "station": 19,
+        "sha256": "01c8ee05a8a0cbf8bfd962137c5f45f9603943db2949975bb62c1d450580aa56"
+      }
+    ]
+  },
+  "commons": [
+    {
+      "file": "commons_00.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:I08_902_Barranco_de_las_Angustias.jpg",
+      "date": "2012-02-21 15:08",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Falk2",
+      "sha256": "15fc91a22db1f6de29afc1f008788854da1a854028ec8c8aeeeaf95af63a1c22"
+    },
+    {
+      "file": "commons_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:I08_903_Barranco_de_las_Angustias.jpg",
+      "date": "2012-02-21 15:16",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Falk2",
+      "sha256": "6e6dad4d1ced35e80097333238a49ba7ee8996ece85fe8e4cc28f7315e99b26f"
+    },
+    {
+      "file": "commons_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:La_Palma_-_Tazacorte_-_El_Puerto-Tarajal_-_Barranco_de_las_Angustias_%2B_Avenida_Taburiente_01_ies.jpg",
+      "date": null,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Frank Vincentz",
+      "sha256": "68d5c8809ee08a4b5c4deba3416d201a99770505017c71083e70b790cc9d278b"
+    },
+    {
+      "file": "commons_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:La_Palma_-_Tazacorte_-_El_Puerto-Tarajal_-_Barranco_de_las_Angustias_%2B_Avenida_Taburiente_02_ies.jpg",
+      "date": null,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Frank Vincentz",
+      "sha256": "83cec6cea3ff3fde164b62ca27e055ec23365ef1111e3293f8ae2400abaab6dc"
+    },
+    {
+      "file": "commons_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:La_Palma_-_Tazacorte_-_LP-120_%2B_Barranco_de_Las_Angustias_(LP-1_in_Tijarafe)_01_ies.jpg",
+      "date": "2015-03-26 18:43:09",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Frank Vincentz",
+      "sha256": "3c4599acd6a4eb49aeeb5acb64c69a0d76c1e1cb81926f1d82beb4e690dbc67d"
+    },
+    {
+      "file": "commons_05.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:At_La_Palma_2021_0890.jpg",
+      "date": "2021-12-04",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Photograph by Mike Peel (www.mikepeel.net).",
+      "sha256": "67e7d4c32da2be8b48f962d12c5ec03b00afe9c5d8631b0064caa262f3ae6646"
+    },
+    {
+      "file": "commons_06.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:At_La_Palma_2021_0891.jpg",
+      "date": "2021-12-04",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Photograph by Mike Peel (www.mikepeel.net).",
+      "sha256": "dfbea15cdbb6248def49c82fdadd1febe9dd05857c4ee2ff764c4a2509b3d2da"
+    },
+    {
+      "file": "commons_07.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:At_La_Palma_2021_0892.jpg",
+      "date": "2021-12-04",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Photograph by Mike Peel (www.mikepeel.net).",
+      "sha256": "e8c5de28cf67f09d697901eb0c5afa2753b5681116ad0ca6ec17f284ddf4886f"
+    },
+    {
+      "file": "commons_08.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:At_La_Palma_2021_1900.jpg",
+      "date": "2021-12-04 16:47:33",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Photograph by Mike Peel (www.mikepeel.net).",
+      "sha256": "449f90e583906ba1ff92b6cc5d65fefc9fe2c20b4f16af5b32e7966162d694ba"
+    },
+    {
+      "file": "commons_09.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:La_Palma_-_Tazacorte_-_El_Puerto_-_Plaza_de_Canarias_%2B_Iglesia_de_Nuestra_Se%C3%B1ora_del_Carmen_01_ies.jpg",
+      "date": "2015-04-06 15:53:33",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Frank Vincentz",
+      "sha256": "4ecfbcc5a66eb50e3d0aa805788e96213230e905181393ed7a8725588f2f5f49"
+    },
+    {
+      "file": "commons_10.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:La_Palma_-_Tazacorte_-_El_Puerto_-_Plaza_de_Canarias_%2B_Iglesia_de_Nuestra_Se%C3%B1ora_del_Carmen_02_ies.jpg",
+      "date": "2015-04-06 15:53:37",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Frank Vincentz",
+      "sha256": "ef748e1260d3a4fc78ce4f51fcfbdb415faa01297c6bf067729bcc459c3b8c6a"
+    },
+    {
+      "file": "commons_11.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:La_Palma_-_Tazacorte_-_El_Puerto_-_Plaza_de_Canarias_%2B_Iglesia_de_Nuestra_Se%C3%B1ora_del_Carmen_03_ies.jpg",
+      "date": "2015-04-06 15:54:11",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Frank Vincentz",
+      "sha256": "0dbc917d547b19e26a22f6a039c9827558df9bd5d33e405f41af4c847d96afd5"
+    },
+    {
+      "file": "commons_12.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:La_Palma_-_Tazacorte_-_El_Puerto_-_Plaza_de_Canarias_01_ies.jpg",
+      "date": "2015-04-06 15:52:13",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Frank Vincentz",
+      "sha256": "db73d0bd0bd7c012c88349119f801b76eb365182a16cf7e5735911426c62e0e8"
+    }
+  ]
+}

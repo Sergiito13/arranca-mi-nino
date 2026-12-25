@@ -1,18 +1,18 @@
-# Subida al Time · LP-1 a escala 1:1
+# Subida al Time y Puerto de Tazacorte a escala 1:1
 
-La escena prehorneada `subida_al_time.tscn` empieza en el puente del Barranco
+El eje LP-1 de `subida_al_time.tscn` empieza en el puente del Barranco
 de Las Angustias (nodo OSM 294775726) y termina a la salida del Mirador
 (nodo 9329894678). La ruta fuente mide **6.118,119 m** en planta. El eje
 jugable, centrado entre los bordes de paso, mide **6.110,562 m** en planta.
 La diferencia de 7,557 m (0,124 %) proviene del redondeo de vértices y el
-centrado lateral. El factor uniforme es 1,0.
+centrado lateral. El factor uniforme es 1,0. El ramal de la LP-120 enlaza el cruce
+con la playa, la Plaza de Canarias y el muelle del Puerto de Tazacorte.
 
 `MapRoot` conserva la transformación identidad y el contrato de
 [`MAP_CONTRACT.md`](../MAP_CONTRACT.md). Los grupos `Geometry/Terrain`,
 `Roads`, `Buildings` y `Props` usan las máscaras de colisión 1, 2, 4 y 8.
-`PlayerStart` está a 7,33 m del inicio sobre el primer tablero, centrado en
-el carril derecho, a 0,21 m del asfalto. Se conservan los ID de recogida y
-entrega. La escena no controla misiones, vehículo, cámara, HUD ni iluminación.
+`PlayerStart` conserva la posición de la explanada de acceso al puente.
+Los identificadores de recogida y entrega se mantienen. La escena no controla misiones, vehículo, cámara, HUD ni iluminación.
 
 ## Regeneración sin red
 
@@ -22,9 +22,11 @@ checkout nuevo importa primero para registrar las clases del proyecto.
 ```powershell
 godot --headless --path . --import
 godot --headless --path . --script res://tools/generate_time_map.gd
+godot --headless --path . --script res://tools/generate_time_port.gd
 ```
 
-El segundo comando usa exclusivamente los JSON versionados en este
+El tercer comando añade el Puerto y se puede ejecutar por separado sobre la
+escena versionada. El segundo reconstruye la base y usa exclusivamente los JSON versionados en este
 directorio. Escribe la escena y los `ArrayMesh` y `ConcavePolygonShape3D`
 comprimidos en `generated/`. Se fija la semilla de las distribuciones.
 Los identificadores internos de recursos y nodos de Godot pueden cambiar
@@ -186,10 +188,157 @@ El generador `tools/generate_time_map_mirador.gd` se integra en `tools/generate_
 
 El nuevo punto de salida está en una plaza de la explanada anterior al puente LP-1 (trazado OSM 218015868, vías del aparcamiento 288717957 y 288717980; puente 55759320). `bridge_parking_layout.json` registra el recorte de ortofoto PNOA IGN/CNIG/SCNE CC BY 4.0, las coordenadas proyectadas en metros del juego, el hash y los contornos digitados. La anchura de asfalto resultante en las secciones del ensanche ronda 10,1–17,1 m (incluye carriles auxiliares y aparcamiento, no es una medición topográfica); el puente conserva los 6,1 m observados. Se representan diez plazas delimitadas por once líneas, doble línea blanca, separaciones discontinuas, flechas, acera, palmeras, bancos y pretil. La rasante estimada del acceso llega a la losa existente sin escalón. El eje `lp1_approach` se añade al minimapa sin modificar el eje `lp1_principal` de 6,11 km. El límite sur sigue siendo el límite del mapa; no se ha creado una segunda ruta de misión ni tráfico.
 
-La prueba `tests/time_bridge_parking.gd` comprueba anchura utilizable, apoyo y volumen del vehículo y conduce desde `PlayerStart` al otro lado del puente con controles normales. El capturador `tools/capture_time_bridge_parking.gd` permite inspeccionar la escena sin alterar la partida. Toda la geometría se regenera con `tools/generate_time_map.gd`; las capturas de calle son referencias visuales privadas, no assets.
+La prueba `tests/time_bridge_parking.gd` comprueba anchura utilizable, apoyo y volumen del vehículo y conduce desde `PlayerStart` al otro lado del puente con controles normales. El capturador `tools/capture_time_bridge_parking.gd` permite inspeccionar la escena sin alterar la partida. El aparcamiento se regenera con `tools/generate_time_map.gd`; las capturas de calle son referencias visuales privadas, no assets.
 
 ## Cruce LP-1 / LP-120 y Santuario de Las Angustias
 
 `angustias_layout.json` conserva el recorte de ortofoto oficial PNOA (IGN/CNIG/SCNE, CC BY 4.0, EPSG:4083, 0,125 m/píxel, hash y URL), contornos, líneas digitizadas y los IDs de las vías de OpenStreetMap ODbL 1.0. El cruce triangular incluye cebreado, trazos de prioridad, líneas discontinuas y continuas, flechas, STOP y acceso a la parcela cercada. Se sustituyen únicamente las secciones de LP-1 entre 32,86 y 100,11 m conservando el eje, alturas de ambos carriles y empalmes; la rama LP-120 se añade al minimapa. El acceso al descampado es transitable con la camioneta. La huella del santuario (OSM 149165308), la plaza, palmeras y árboles son una interpretación low poly sobre la ortofoto; los detalles de fachada se contrastan con [Caminos Naturales, Santuario de Las Angustias](https://caminosnaturales.es/es/red-de-caminos-naturales/poi-detalle/ID.07.01.05.03/15c51126-da1c-48b3-9ba1-4d45148d76d6). No son una reproducción fotogramétrica ni se distribuyen píxeles de Street View o PNOA.
 
-`tests/time_angustias_access.gd` valida las superficies, obstáculos y dos recorridos con física real: hacia el santuario y hacia el descampado. Las nuevas mallas se generan mediante `tools/generate_time_map.gd`; el capturador `tools/capture_time_angustias.gd` permite inspeccionar cada punto. El límite de este ramal termina pasado el santuario, sin crear misiones ni tráfico.
+`tests/time_angustias_access.gd` valida las superficies, obstáculos y dos recorridos con física real: hacia el santuario y hacia el descampado. Las nuevas mallas se generan mediante `tools/generate_time_map.gd`; el capturador `tools/capture_time_angustias.gd` permite inspeccionar cada punto. La ampliación al Puerto continúa este ramal desde el borde sur del pavimento.
+
+### Marcas viales y carga grafica local
+
+Las marcas se generan desde `angustias_layout.json` en una mascara R8 de 6000 x 3720 (24 texeles/m), recortada al pavimento, con mipmaps y perfiles suavizados en pantalla. El asfalto conserva una sola superficie: no hay cintas de pintura superpuestas, colisiones adicionales ni sombras de las marcas. Bordes, discontinuas, isleta, cebreado, triangulos de ceda el paso y flechas se contrastan con PNOA. La senal vertical STOP conserva su ubicacion y se renderiza sin iluminacion dependiente del sol. La ortofoto no se distribuye. Para cambiar solamente la pintura: `godot --headless --path . --script res://tools/generate_time_map.gd -- --angustias-markings-only`.
+
+Cuatro teselas visuales DEM cercanas al cruce se subdividen espacialmente en celdas de 105 m; la camara no necesita dibujar todas las caras lejanas de una tesela grande. Se verifico el multiconjunto exacto de las 257.019 caras originales antes de retirar las mallas sustituidas. Las colisiones originales permanecen byte a byte; no se cambia fisica ni relieve. `tests/time_angustias_visual.gd` protege el contrato, numero de triangulos y material de marcas. Las pruebas de acceso validaron 1.638 rayos y dos recorridos con 0 contactos, 0 fotogramas sin apoyo, 6/6 pinas y vehiculo al 100%; cobertura LP-1: 18.393 comprobaciones sin errores y 15.330 consultas de volumen sin solapes.
+
+Medicion local reproducible: `godot --path . --script res://tools/benchmark_time_angustias.gd -- --mode=final --output=...`, Godot 4.7.2 Compatibility, RTX 3070 Ti Laptop, 2560 x 1440, VSync desactivado; seis vistas estaticas, 1,5 s de calentamiento y 3,5 s de muestras cada una. En el cruce 3.438.660 -> 2.532.475 primitivas por fotograma (-26,35 %); FPS medios 283 -> 312; p95 4,25 -> 5,38 ms. El intercambio es mas draw calls por mejor recorte espacial; el p95 no mejoro en esta pasada. No equivale a una medicion en conduccion ni demuestra eliminacion de todos los tirones. Tras la medicion solo se corrigieron las posiciones de unas marcas en la misma mascara/material.
+#### Plantillas de señalización españolas
+
+La versión de pintura usa como referencia visual la [Norma 8.2-IC](https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/12_equipamiento_vial/8_2ic1987fomento1.pdf) y el [catálogo de marcas del Reglamento General de Circulación actualizado en 2025](https://www.boe.es/eli/es/rd/2025/06/10/465). Se reproducen las plantillas para vías de hasta 60 km/h como criterio artístico del juego, no como certificación de velocidad, diseño o señalización de la LP-1 real. M-1.3: trazo de 2 m y vano de 5,5 m, ancho 0,10 m; M-4.1: línea transversal de 0,40 m, M-4.2: 0,80/0,40 m con ancho 0,40 m; M-5.2: flecha de frente de 5 m, fuste 0,15 m; M-6.5: triángulo de 1,20 x 3,60 m, punta hacia el conductor; M-6.4: inscripción STOP estilizada de 2,09 x 1,6 m; M-7.2B: cheurones 2:1, bandas de 0,40 m y huecos de 1 m recortados al contorno PNOA. Se suavizan los vértices de las líneas y las marcas de giro quedan orientadas con su carril. El acceso de tierra conserva su señal vertical, sin inventar pintura sobre tierra. Las colocaciones son interpretaciones de la ortofoto; no se distribuyen imágenes del catálogo. La prueba visual valida áreas y muestras de la máscara en metros, huecos, orientación y recorte. Nada cambia en la geometría, los materiales de fuera del cruce ni la física.
+
+## Las Angustias → Puerto de Tazacorte
+
+En la misma escena, `TrafficRoutes/lp120_puerto` parte del cruce con la LP-1,
+desciende por la LP-120 y continúa por la LP-2 junto a la playa hasta el acceso
+rodado al puerto. El mapa conserva el origen REGCAN95 UTM 28N (EPSG:4083),
+la escala 1:1 y la transformación identidad. Las cotas usan el mismo origen
+de 259,909 m. X apunta al este y Z al sur.
+
+### Horneado incremental
+
+Con la escena versionada y Godot 4.7.2, basta este comando desde la raíz
+después de importar por primera vez las clases del proyecto.
+
+```powershell
+godot --headless --path . --script res://tools/generate_time_port.gd
+```
+
+La pasada reutiliza la escena del Time con el cruce ya construido. Sustituye
+los grupos `Puerto` de las cuatro categorías de geometría y las once rutas
+que enumera `PATHS`. Para modificar una tesela, recupera su recurso base desde
+`port_original`. Guarda las variantes y colisiones en `port/generated/`.
+Mantiene el océano, el horizonte, los fragmentos de 105 m del cruce, la
+máscara de pintura de Angustias, los prototipos vegetales, los edificios y
+los invernaderos originales. Descarta plantas que invadirían el nuevo vial.
+El horneado completo de la base con `generate_time_map.gd` requiere ejecutar
+a continuación la pasada del Puerto.
+
+El atlas se distribuye en [port/atlas.json](port/atlas.json). Godot solo
+necesita los datos versionados. Para actualizar el atlas deliberadamente
+desde los productos de adquisición archivados en `.time-review/port-geodata/`,
+ejecuta `node tools/normalize_time_port.mjs` antes de hornear. El importador
+trabaja sin red. Comprueba el hash de los cultivos, los recortes PNOA y la
+proyección de los nodos frente a las coordenadas de adquisición.
+
+### Ejes y medidas
+
+| Ruta | Función | Longitud en planta de referencia |
+| --- | --- | ---: |
+| `lp120_puerto` | Cruce, LP-120, LP-2 y entrada al puerto | 2.226,65 m |
+| `lp120_retorno` | Sentido de vuelta por la isleta de Taburiente | 71,17 m |
+| `plaza_acceso`, `plaza_entrada`, `plaza_salida` | Accesos a la glorieta urbana | 17,52 / 61,46 / 63,83 m |
+| `plaza_giro`, `plaza_aparcamiento` | Giro y vial de aparcamiento | 31,38 / 91,58 m |
+| `puerto_glorieta` | Anillo de circulación del puerto | 43,92 m |
+| `puerto_muelle`, `puerto_retorno`, `puerto_salida` | Ramales del muelle y salida | 170,84 / 16,71 / 69,64 m |
+
+Los 1.548 puntos de la ruta principal incluyen 141 muestras de la rama
+preexistente `lp120_angustias` en sentido inverso. La unión se apoya en los
+bordes del pavimento anterior a 205,37 m del cruce. En esa zona manda la
+geometría del cruce existente, con su ensanche y sus marcas. Los accesos
+menores son bocas parciales de vías OSM. El paseo peatonal queda fuera
+de la red. La longitud de referencia se mide en el trazado fuente, antes
+del suavizado y de los ajustes de centrado.
+
+- `chainage_m` contiene la distancia acumulada en planta. Para la LP-120 se
+  usan 53 nodos fuente hasta 1.691,298 m y un perfil MDT05 de 363 muestras
+  con separación máxima de 5 m.
+- `road_widths_m` recoge el ancho de circulación y `axis_offsets_m` el
+  desplazamiento del centro ya aplicado. Derecha positiva mirando al puerto.
+  En `atlas.widths` cada fila guarda estación, borde izquierdo negativo,
+  borde derecho positivo, incertidumbre, nota e índice de ortofoto. Las 20
+  secciones visuales a 0,20 m/píxel dan 6,4–7,6 m con incertidumbre de
+  0,6–1,0 m. La interpolación se aplica desde la unión tras una transición
+  de 13 m. En los primeros 205 m los anchos son orientativos y se conserva
+  el eje de Angustias.
+- `extra_pavement_m` separa el espacio adicional izquierdo y derecho,
+  incluido el aparcamiento longitudinal estimado en 2,05 m. Tras la última
+  sección PNOA se estiman anchos según el tipo y sentido de la vía. La LP-2
+  se interpreta con 6,7 m y la entrada al puerto con 4,5 m. Las aceras y
+  pretiles pertenecen a objetos separados.
+- El ajuste vertical suaviza cotas bilineales con pesos triangulares y limita
+  el cambio de altura entre muestras al 11,6 % en el eje nuevo. En 315
+  muestras MDT05 de la LP-120 desde la unión, el valor cuadrático medio
+  de las diferencias de cota es 0,70 m y el máximo absoluto es 3,48 m a los
+  223,64 m. Los tableros OSM 56002880 y 997799245 ocupan las estaciones
+  1.854,88–1.897,17 y 2.124,71–2.136,27 m. Su altura se estima a partir
+  de las aproximaciones. El recorte del relieve respeta la caída inferior.
+
+### Paisaje, fuentes y límites
+
+El horneado modifica 12 fragmentos visuales de terreno y añade 8.225
+triángulos de colisión terrestre en el corredor de 23 m alrededor de los
+ejes. Mantiene la triangulación original del MDT05. El polígono OSM
+239193217 está marcado como río intermitente. La pasada omite el antiguo
+estanque aislado `Ponds_28_32` de la escena y usa el contorno para pintar y
+poblar el lecho pedregoso seco. Conserva los depósitos agrícolas restantes.
+
+La ampliación incorpora 95 huellas nuevas, 169 elementos portuarios y
+1.114 plantas agrupadas en 41 celdas MultiMesh. La silueta blanca de
+Nuestra Señora del Carmen respeta la huella OSM 183191626. Se interpretan
+el campanario abierto, las celosías, el frontón, la plaza y las pérgolas.
+Las alturas sin etiqueta, las fachadas, los postes, las luces, las
+protecciones, la pintura y el mobiliario se aproximan con formas propias.
+Los puntos de referencia para revisar son el empalme, la curva de entrada
+al núcleo en 1.691 m, el STOP junto a 1.748 m, los dos puentes y las
+conexiones de la glorieta con el muelle. La validación de contrato del
+horneado es independiente de las pruebas de conducción y visibilidad.
+
+[port/sources.json](port/sources.json) registra la adquisición del
+25 de diciembre de 2026, consultas, URL, autores y huellas de archivo.
+Se usan © OpenStreetMap contributors (ODbL 1.0), IGN/CNIG/SCNE MDT05 y
+ortofotos PNOA (CC BY 4.0), y el Mapa de Cultivos de Canarias 2022
+(CC BY 4.0). Se consultaron seis hojas del callejero IDECanarias GRAFCAN
+en EPSG:32628 y trece fotografías de Wikimedia Commons. Las vistas 00–04
+aportan contexto del barranco y 09–12 de la iglesia y la plaza. Tienen
+fechas y perspectivas diversas, sin cobertura continua a ras de carretera.
+Las imágenes se mantienen fuera del repositorio. Véase
+[LICENCIAS.md](../../../assets/LICENCIAS.md).
+
+### Independent verification of the port extension
+
+The normal map entry point passed 170 checks, including the complete route
+inventory consumed by the existing minimap. The original LP-1 passed 18,393
+road support checks, 15,330 chassis/tyre clearance checks and its geographic
+source comparison. The port route passed 8,904 road/terrain/obstacle queries
+across the centre and both lanes. The measured maximum sampled longitudinal
+grade is 11.82%. A simulated run with the actual truck and existing physics
+covered 2,218.69 m in 26,530 physics ticks without wall contacts or airborne
+frames, retaining six bunches and 100% condition. This is a controlled static
+map test, not traffic testing or a guarantee at every driving speed.
+
+```powershell
+godot --headless --path . --script res://tests/time_tazacorte_port.gd
+godot --headless --path . --fixed-fps 60 --script res://tests/time_tazacorte_port.gd -- --drive
+```
+
+The 14 PNOA comparison stations were rendered north-up with a 360 m square
+orthographic crop matched to the actual 0.20 m/pixel references. Four additional
+station images around the port are listed in `port/surface_landcover.json`.
+Their observed black volcanic beach, marina surfaces and small roundabout
+paint were used in a visual correction, without changing collision meshes.
+The 14 separate perspective captures are game views, not matched photographs;
+KartaView returned no images at seven sampled stations. Commons views are
+secondary landmark references and do not establish today's exact lane markings.
+Side streets, architecture and parking details remain simplified, and the final
+part of LP-2 uses estimated paved widths rather than field-surveyed sections.

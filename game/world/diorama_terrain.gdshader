@@ -3,6 +3,9 @@ render_mode diffuse_burley, specular_disabled;
 
 varying vec3 world_position;
 varying vec3 world_normal;
+// Optional measured port road island, disabled for all ordinary tiles.
+uniform int hatch_count = 0;
+uniform vec2 hatch_outline[12];
 
 float hash31(vec3 p) {
 	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -30,6 +33,10 @@ void vertex() {
 	world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 
+float segment_distance(vec2 p, vec2 a, vec2 b) {
+	vec2 d = b - a;
+	return length(p - a - d * clamp(dot(p-a,d)/max(dot(d,d), 0.0001),0.0,1.0));
+}
 void fragment() {
 	vec3 p = world_position;
 	float slope = 1.0 - abs(normalize(world_normal).y);
@@ -48,6 +55,26 @@ void fragment() {
 	basalt *= (0.48 + 0.86 * facets + 0.33 * ledge);
 	vec3 land = COLOR.rgb * (0.75 + 0.29 * mass + 0.19 * strata + 0.065 * facets);
 	ALBEDO = mix(land, basalt, rock * 0.87);
+	if (hatch_count >= 3) {
+		bool inside = false;
+		float perimeter = 10000.0;
+		for (int i=0; i<12; i++) {
+			if (i>=hatch_count) { break; }
+			vec2 a=hatch_outline[i]; vec2 b=hatch_outline[(i+1)%hatch_count];
+			perimeter=min(perimeter,segment_distance(p.xz,a,b));
+			if ((a.y>p.z)!=(b.y>p.z)) {
+				float crossing=a.x+(b.x-a.x)*(p.z-a.y)/(b.y-a.y);
+				if (p.x<crossing) { inside=!inside; }
+			}
+		}
+		if (inside) {
+			float aa=clamp(length(fwidth(p.xz))*0.6,0.005,0.20);
+			float diagonal=abs(mod(dot(p.xz,vec2(0.55,0.835)),1.4)-0.7);
+			float stripe=1.0-smoothstep(0.20-aa,0.20+aa,diagonal);
+			float border=1.0-smoothstep(0.10-aa,0.10+aa,perimeter);
+			ALBEDO=mix(vec3(0.108,0.123,0.148),vec3(0.89,0.88,0.83),max(stripe,border));
+		}
+	}
 
 	// Vary the lighting of the cut faces without moving the collision surface.
 	vec3 relief = VERTEX + NORMAL * (0.42 * strata + 0.115 * fissure);
