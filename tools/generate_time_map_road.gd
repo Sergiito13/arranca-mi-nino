@@ -2,6 +2,7 @@ extends RefCounted
 const Route = preload("res://tools/generate_time_map_route.gd")
 const Ground = preload("res://tools/generate_time_map_terrain.gd")
 const Meshes = preload("res://tools/generate_time_map_mesh.gd")
+const Cut = preload("res://tools/generate_time_map_cut.gd")
 const U := Vector3.UP
 const STEEL := Color("a6b0b1")
 const ZINC := Color("798992")
@@ -22,13 +23,13 @@ var verges := Meshes.new()
 var cliff_hits := Meshes.new()
 var rails_m := 0.0
 var walls_m := 0.0
-var rng := RandomNumberGenerator.new()
+var cut_plan := Cut.new()
 
 func bake(r: Route, terrain: Ground, output: Callable) -> void:
 	route = r
 	dem = terrain
 	emit = output
-	rng.seed = 40171
+	cut_plan.prepare(route,dem)
 	pavement()
 	approaches()
 	for i: int in range(r.centres.size()-1):
@@ -49,6 +50,18 @@ func bake(r: Route, terrain: Ground, output: Callable) -> void:
 	landmarks()
 	emit.call("StreetFurniture", fixtures.mesh(), solids.vertices, "Props", "flat", 0.0)
 	print("Approach branches=", r.connections.size(), " rail m=",rails_m," masonry m=",walls_m)
+
+# Reuse the same profiles as the complete bake; no other mesh is touched.
+func bake_cliffs(r: Route, terrain: Ground, output: Callable) -> void:
+	cut_plan.prepare(r,terrain)
+	for i: int in range(r.centres.size()-1):
+		for side: int in [-1,1]:
+			cut_plan.append_segment(i,side,cliffs,cliff_hits)
+		if (i+1)%120 == 0 or i == r.centres.size()-2:
+			if not cliffs.vertices.is_empty():
+				output.call("Cut_%d" % i,cliffs.mesh(),cliff_hits.vertices)
+			cliffs = Meshes.new()
+			cliff_hits = Meshes.new()
 
 func flush(i: int) -> void:
 	emit.call("Barriers_%d" % i, fixtures.mesh(), solids.vertices, "Props", "flat", 560.0)
@@ -227,9 +240,7 @@ func roadside(i: int, side: int, s: float, note: Dictionary) -> void:
 		wall(i,side,tags)
 	if "greenhouse_screen" in tags or "green_crop_screen" in tags:
 		screen(i,side,"green_crop_screen" in tags)
-	var photo_notch := (s >= 1251.0 and s <= 1277.0) or (side < 0 and s >= 1951.0 and s < 1965.9)
-	if "rock_cut" in tags or photo_notch:
-		cut(i,side,rail, 21 if s >= 1251.0 and s <= 1277.0 else 34 if photo_notch else int(note.index))
+	cut_plan.append_segment(i,side,cliffs,cliff_hits)
 	if "concrete_parapet" in tags and not rail:
 		fixtures.beam(v+U*0.32,w+U*0.32,0.34,0.73,CONCRETE)
 		solids.beam(v+U*0.32,w+U*0.32,0.34,0.73,CONCRETE)
@@ -289,34 +300,6 @@ func screen(i: int, side: int, green: bool) -> void:
 	if i%2 == 0:
 		fixtures.beam(p,p+U*h,0.075,0.075,ZINC)
 	solids.fence(p,q,h,WHITE)
-
-func cut(i: int, side: int, rail: bool, ref: int) -> void:
-	var end_points := []
-	for j: int in [i,i+1]:
-		var p := route.edge(j,side,1.22 if rail else 0.82,-0.34)
-		var out := route.rights[j]*side
-		var back := dem.ground(Route.plan(route.edge(j,side,6.1)),-0.12)
-		var relief := back.y-p.y
-		var notch := ref in [17,19,20,21,34]
-		if relief < 1.3 and not notch:
-			return
-		var jitter := sin(route.stations[j]*2.38)
-		var h := clampf(relief*0.89,6.1 if notch else 1.28,13.0)
-		if ref == 21 and side < 0: h = minf(h,4.6)
-		if ref == 21:
-			var station := route.stations[j]
-			h *= clampf(minf((station-1248.0)/7.0,(1281.0-station)/7.0),0.15,1.0)
-		elif ref == 34:
-			h *= clampf(minf((route.stations[j]-1948.0)/5.0,(1967.0-route.stations[j])/4.0),0.15,1.0)
-		var crown := p + out*(0.5+0.32*jitter) + U*(h+0.35*jitter)
-		var ledge := p + out*(0.18-0.17*jitter) + U*h*0.45
-		end_points.append([p,ledge,crown,back])
-	var a: Array = end_points[0]
-	var b: Array = end_points[1]
-	for j: int in range(3):
-		cliffs.quad(a[j],b[j],b[j+1],a[j+1],BASALT.lightened(rng.randf()*0.13),
-			U if j == 2 else -route.rights[i]*side)
-	cliff_hits.quad(a[0],b[0],b[2],a[2],BASALT,-route.rights[i]*side)
 
 func landmarks() -> void:
 	# Observations indexed in survey.json, in ascending left/right order.
