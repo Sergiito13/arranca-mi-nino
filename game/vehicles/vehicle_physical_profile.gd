@@ -1,5 +1,7 @@
 class_name VehiclePhysicalProfile
 extends Resource
+
+@export var road: VehicleRoadProfile = VehicleRoadProfile.new()
 ## SI units except pressure (bar); coefficients are dimensionless arcade calibration.
 
 @export_group("Engine")
