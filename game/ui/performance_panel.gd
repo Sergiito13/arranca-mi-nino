@@ -23,12 +23,8 @@ func _ready() -> void:
 
 func activate() -> void:
 	_enabled = true
-	# Do not wake the GPU or run host commands in CI/headless mode.
-	if DisplayServer.get_name() != "headless":
-		_nvidia = PerformanceMetrics.nvidia_tool()
-		_adapter = RenderingServer.get_video_adapter_name()
 	set_process_unhandled_input(true)
-	_set_open(true)
+	_set_open(false)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _enabled and event.is_action_pressed(&"toggle_performance", false):
@@ -41,6 +37,10 @@ func _set_open(open: bool) -> void:
 	_frames = 0
 	_next_gpu_usec = 0
 	if open:
+		# Discover sensors only when requested, never in CI/headless mode.
+		if DisplayServer.get_name() != "headless":
+			_nvidia = PerformanceMetrics.nvidia_tool()
+			_adapter = RenderingServer.get_video_adapter_name()
 		_gpu.clear()
 		_refresh(0, 0.0)
 	# If hidden while sampling, finish collecting exactly that request.

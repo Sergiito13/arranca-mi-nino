@@ -191,7 +191,7 @@ perspectiva exacta del boceto no se conoce.
 
 ### Panel de rendimiento (F3)
 
-La sesión de conducción incluye un panel independiente del HUD. F3 alterna su visibilidad.
+La sesión de conducción incluye un panel independiente del HUD. Permanece oculto al entrar; F3 lo muestra u oculta sobre el minimapa.
 Los FPS y el tiempo medio por fotograma se miden con reloj monotónico real; los tiempos de proceso/física provienen de Godot. El promedio
 se calcula en una ventana de 0,5 s. La RAM es el uso físico total del equipo, usando memoria libre cuando el disponible incluye memoria virtual.
 Si está instalado el controlador NVIDIA con `nvidia-smi`, se consulta en un hilo cada 3 s

@@ -477,11 +477,17 @@ func _test_performance_panel() -> void:
 	root.add_child(hud)
 	await process_frame
 	var panel: PerformancePanel = hud.get_node("PerformancePanel")
-	_check(panel.visible and panel.is_processing(), "Live driving HUD displays the performance panel")
-	_check(panel.get_node("%Details").text.contains("FPS") and panel.get_node("%Details").text.contains("N/D"), "Unavailable hardware sensors are labelled N/D")
+	_check(not panel.visible and not panel.is_processing(), "Live driving HUD starts with performance diagnostics hidden")
 	var toggle: InputEventAction = InputEventAction.new()
 	toggle.action = &"toggle_performance"
 	toggle.pressed = true
+	panel._unhandled_input(toggle)
+	await process_frame
+	_check(panel.visible and panel.is_processing(), "F3 enables real performance diagnostics")
+	_check(panel.get_node("%Details").text.contains("FPS") and panel.get_node("%Details").text.contains("N/D"), "Unavailable hardware sensors are labelled N/D")
+	var map_rect: Rect2 = (hud.get_node("%Minimap") as Control).get_global_rect()
+	var panel_rect: Rect2 = panel.get_global_rect()
+	_check(panel_rect.position.x < 20.0 and panel_rect.end.y <= map_rect.position.y, "Visible diagnostics stay on the left above the minimap")
 	panel._unhandled_input(toggle)
 	_check(not panel.visible and not panel.is_processing(), "Hidden panel stops polling")
 	panel._unhandled_input(toggle)
