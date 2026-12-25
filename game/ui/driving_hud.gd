@@ -155,5 +155,16 @@ func _update_pose() -> void:
 	_tilt_bar.value = _drive.inclination_degrees()
 	_tilt.text = "%d°" % roundi(_drive.inclination_degrees())
 
+func configure_engine_dial(redline_rpm: float) -> void:
+	if not preview_mode and redline_rpm > 0.0:
+		_dial.set_scale_range(ceilf(redline_rpm / 1000.0), redline_rpm / 1000.0)
+
+func set_engine_telemetry(rpm: float, gear: int) -> void:
+	if preview_mode or not is_finite(rpm) or rpm < 0.0:
+		return
+	%Gear.text = tr(GameText.HUD_GEAR_REVERSE) if gear == -1 else str(gear) if gear > 0 else "-"
+	%RPMInfo.text = tr(GameText.HUD_RPM_LIVE) % roundi(rpm)
+	_dial.set_rpm(rpm / 1000.0)
+
 func _update_speed(kmh: float) -> void:
 	_speed.text = str(roundi(kmh))

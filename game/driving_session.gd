@@ -49,6 +49,8 @@ func _ready() -> void:
 	var vehicle_audio := VehicleAudio.new()
 	vehicle_audio.name = "VehicleAudio"
 	vehicle_audio.configure(vehicle)
+	_hud.configure_engine_dial(vehicle_audio.engine_rpm_limit())
+	vehicle_audio.engine_telemetry_changed.connect(_hud.set_engine_telemetry)
 	vehicle.body.add_child(vehicle_audio)
 	_camera.follow(vehicle)
 	_hud.bind_drive(vehicle)
