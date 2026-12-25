@@ -324,9 +324,12 @@ func _test_time_map(session: Node, map: MapRoot) -> void:
 	var minimap: HudMinimap = hud.get_node("%Minimap") as HudMinimap
 	var approach: Path3D = map.get_node_or_null("TrafficRoutes/lp1_approach") as Path3D
 	_check(approach != null and approach.curve != null and approach.curve.point_count > 1, "Parking approach has a real route for the minimap")
+	var angustias: Path3D = map.get_node_or_null("TrafficRoutes/lp120_angustias") as Path3D
+	_check(angustias != null and angustias.curve != null and angustias.curve.point_count > 100, "Las Angustias access has geographical minimap data")
 	var expected_points: int = mini(route.curve.point_count, HudMinimap.MAX_ROUTE_POINTS)
 	if approach != null and approach.curve != null: expected_points += mini(approach.curve.point_count, HudMinimap.MAX_ROUTE_POINTS)
-	_check(minimap != null and minimap.route_point_count() == expected_points, "Live compass reads both delivered Path3D routes rather than preview geography")
+	if angustias != null and angustias.curve != null: expected_points += mini(angustias.curve.point_count, HudMinimap.MAX_ROUTE_POINTS)
+	_check(minimap != null and minimap.route_point_count() == expected_points, "Live compass reads all delivered Path3D routes rather than preview geography")
 	_check(hud.get_node("%Heading").text.ends_with("°"), "Actual heading rendered from vehicle transform")
 	_check(not hud.get_node("%LossAlert").visible and not hud.get_node("%SpeedLimit").visible, "No fictional cargo loss or speed limit emitted in actual game")
 	_check(not hud.get_node("%TempMarker").visible, "Unmodelled engine temperature remains unavailable")

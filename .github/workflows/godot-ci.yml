@@ -50,6 +50,7 @@ jobs:
           checked_godot --headless --path . --script res://tests/time_cliff_seams.gd
           checked_godot --headless --path . --script res://tests/time_mirador_access.gd
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/time_bridge_parking.gd
+          checked_godot --headless --path . --fixed-fps 60 --script res://tests/time_angustias_access.gd
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/time_mirador_drive.gd
           for fps in 30 60 120; do
             checked_godot --headless --path . --fixed-fps "$fps" --script res://tests/camera_smoke.gd

@@ -25,7 +25,9 @@ var rails_m := 0.0
 var walls_m := 0.0
 var cut_plan := Cut.new()
 
-func bake(r: Route, terrain: Ground, output: Callable) -> void:
+var custom_cut:=Vector2i(-1,-1)
+func bake(r: Route, terrain: Ground, output: Callable, replaced:=Vector2i(-1,-1)) -> void:
+	custom_cut=replaced
 	route = r
 	dem = terrain
 	emit = output
@@ -34,6 +36,7 @@ func bake(r: Route, terrain: Ground, output: Callable) -> void:
 	approaches()
 	for i: int in range(r.centres.size()-1):
 		var s := (r.stations[i]+r.stations[i+1])*0.5
+		if i>=custom_cut.x and i<custom_cut.y: continue
 		var span := r.bridge_at(s)
 		if span >= 0:
 			deck(i, span)
@@ -52,9 +55,10 @@ func bake(r: Route, terrain: Ground, output: Callable) -> void:
 	print("Approach branches=", r.connections.size(), " rail m=",rails_m," masonry m=",walls_m)
 
 # Reuse the same profiles as the complete bake; no other mesh is touched.
-func bake_cliffs(r: Route, terrain: Ground, output: Callable) -> void:
+func bake_cliffs(r: Route, terrain: Ground, output: Callable, replaced:=Vector2i(-1,-1)) -> void:
 	cut_plan.prepare(r,terrain)
 	for i: int in range(r.centres.size()-1):
+		if i>=replaced.x and i<replaced.y:continue
 		for side: int in [-1,1]:
 			cut_plan.append_segment(i,side,cliffs,cliff_hits)
 		if (i+1)%120 == 0 or i == r.centres.size()-2:
@@ -95,7 +99,7 @@ func pavement() -> void:
 			uv.append(Vector2(s,offset))
 			# Extended white stroke at the exit (#102–103). Limits estimated.
 			section.append(Vector2(h, maxf(smoothstep(6097.0,6098.0,s),1.0-smoothstep(23.0,25.0,s))))
-		if i == 0:
+		if i == 0 or (i-1>=custom_cut.x and i-1<custom_cut.y):
 			continue
 		for k: int in range(4):
 			var a := 5*(i-1)+k
@@ -116,6 +120,7 @@ func pavement() -> void:
 	# and surface heights exactly match the tessellated rendered pavement.
 	var faces := PackedVector3Array()
 	for i: int in range(route.stations.size()-1):
+		if i>=custom_cut.x and i<custom_cut.y:continue
 		var a := positions[5*i]
 		var b := positions[5*i+4]
 		var c := positions[5*(i+1)]
@@ -129,6 +134,7 @@ func approaches() -> void:
 	var accesses := Meshes.new()
 	for link: Dictionary in route.connections:
 		var tags: Dictionary = link.tags
+		if custom_cut.x>=0 and tags.get("ref","")=="LP-120":continue
 		var unpaved: bool = tags.highway in ["path","track","footway"] and tags.get("surface") != "asphalt"
 		var tint := Color("ae9369") if unpaved else Color("575961")
 		var half := 1.65
@@ -336,6 +342,7 @@ func landmarks() -> void:
 	for sign_item: Dictionary in route.signs:
 		var i := int(sign_item.index)
 		if sign_item.type == "ES:R2":
+			if i>=custom_cut.x and i<=custom_cut.y:continue
 			var loc := dem.ground(sign_item.point,-0.19)
 			var face := (route.centres[i]-loc).normalized()
 			var axis := face.cross(U).normalized()
