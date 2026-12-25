@@ -169,8 +169,10 @@ func _stage() -> void:
 	light.shadow_enabled = true
 	root.add_child(light)
 	camera = Camera3D.new()
-	root.add_child(camera)
+	body.add_child(camera)
 	camera.current = true
+	camera.set_orthogonal(4.5, 0.1, 150.0)
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var ui := CanvasLayer.new()
 	root.add_child(ui)
 	caption = Label.new()
@@ -205,11 +207,18 @@ func _reach(kmh: float) -> void:
 func _capture(name: String, title: String, offset: Vector3) -> void:
 	if output.is_empty():
 		return
-	camera.position = body.global_position + body.global_basis * offset
-	camera.look_at(body.global_position + Vector3.UP * 1.0)
+	camera.position = offset
+	camera.basis = Basis.looking_at(Vector3.UP - offset)
+	camera.reset_physics_interpolation()
 	caption.text = title
+	# Hold the measured tick during the render; do not advance the physical trial.
+	truck.set_physics_process(false)
+	body.get_node("Visual").set_physics_process(false)
+	await process_frame
 	await RenderingServer.frame_post_draw
 	_check(root.get_texture().get_image().save_png(output.path_join(name + ".png")) == OK, "capture " + name)
+	body.get_node("Visual").set_physics_process(true)
+	truck.set_physics_process(true)
 
 func _braking(load_count: int, wet: float, name: String) -> float:
 	await _reset(load_count, wet)
