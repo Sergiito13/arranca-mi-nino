@@ -1,6 +1,8 @@
 class_name VehicleConfig
 extends Resource
 
+@export var physical: VehiclePhysicalProfile = VehiclePhysicalProfile.new()
+
 @export_range(1.0, 150.0, 1.0) var max_forward_kmh: float = 65.0
 @export_range(1.0, 40.0, 1.0) var max_reverse_kmh: float = 18.0
 @export_range(0.1, 15.0, 0.1) var acceleration_mps2: float = 5.2

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="VehiclePhysicalProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/vehicles/vehicle_physical_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+torque_curve_nm = PackedVector2Array(780, 170, 1200, 300, 3200, 300, 3400, 298)
+idle_rpm = 780.0
+maximum_rpm = 3400.0
+engine_braking_nm = 48.0
+forward_ratios = PackedFloat32Array(4.313, 2.33, 1.436, 1, 0.838)
+reverse_ratio = 4.22
+final_drive = 3.727
+rear_drive_fraction = 1.0
+rolling_radius_m = 0.327
+dry_grip = Vector2(1, 1)
+wet_grip = Vector2(0.68, 0.64)
+dirt_grip = Vector2(0.78, 0.72)
+nominal_pressure_bar = 3.5
+initial_pressure_bar = 3.5
+initial_wear = 0.0
+empty_centre_m = Vector3(0, 0.83, -0.12)
+yaw_inertia_kg_m2 = 2100.0
+clearance_m = 0.35
+frontal_area_m2 = 3.5
+side_area_m2 = 5.2
+drag_coefficient = 0.68
+side_drag_coefficient = 1.0
+front_spring_n_m = 65000.0
+rear_spring_n_m = 78000.0
+front_travel_m = 0.095
+rear_travel_m = 0.095
+roll_compliance = 1.0
+front_brake_fraction = 0.64
+arcade_abs = true
+cargo_centre_m = Vector3(0, 1.65, 0.72)
+cargo_slot_spacing_m = Vector2(0.4, 0.42)
+cargo_shift_m = 0.10
+wheelbase_m = 1.43
+minimum_turn_radius_m = 2.8
+max_wheel_angle_degrees = 28.0

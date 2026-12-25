@@ -1,0 +1,9 @@
+# Física arcade con fundamentos físicos
+
+## Referencias y alcance
+
+- [Ficha Toyota Suiza, Dyna 100/150, pp. 6–10](https://toyotamendrisio.ch/schede/Dyna_Lisitno.pdf): variante 3.0 de 106 kW/144 CV a 3400 rpm, 300 Nm entre 1200 y 3200 rpm, cinco marchas, tracción trasera, diferencial, neumáticos 195/70R15C, ABS y disco delantero/tambor trasero. El Dyna 150 SWB de esta ficha tiene batalla de 2,545 m, diámetro de giro de 11 m y masa de chasis-cabina 1770 kg. El de 2007 [Toyota UK](https://media.toyota.co.uk/toyota-delivers-a-finer-dyna/) tenía 109 CV a 3000 rpm y 286 Nm; no mezclamos la curva de ambas versiones. No se conoce el régimen de corte exacto: 3400 es nuestro límite de juego. El catálogo no atribuye retardador de escape al 150; retención normal del diésel aproximada.
+- [Just Cause 4, Vehicle Physics and Tire Dynamics, GDC](https://www.gdcvault.com/play/1026035/Vehicle-Physics-and-Tire-Dynamics): reducir parámetros del neumático y ajustar para diversión en lugar de copiar una simulación compleja.
+- [Epic, City Sample](https://dev.epicgames.com/documentation/unreal-engine/city-sample-project-unreal-engine-demonstration): separar parámetros de motor, transmisión, ruedas, frenado, suspensión y masa. [Vehicle Debug Commands](https://dev.epicgames.com/documentation/unreal-engine/vehicle-debug-commands-in-unreal-engine): verificar fuerzas y centro de masa con maniobras repetibles.
+
+La escena chibi de 3,2 m y la masa de juego de 1270 kg se conservan; no son las medidas homologadas del Dyna. La carga son seis piñas de 34 kg. No se sustituye CharacterBody3D, no se incorporan fuerzas físicas que puedan lanzar el collider sobre facetas. Los coeficientes de agarre, presión, desgaste, resistencia, CG, inercia, rigidez y recorridos son estimaciones editables para calibración del videojuego, no mediciones Toyota. El radio de giro y la batalla son los comprimidos del juego. Los valores antiguos son el techo arcade aprobado.
