@@ -28,10 +28,10 @@ enum Surface { AUTO, ASPHALT, DIRT, GRAVEL, PICON, ICE }
 @export_range(0.1, 2, 0.05) var rollover_dwell_s: float = 0.65
 
 @export_group("Thermal and clutch")
-@export_range(1000, 100000, 100) var brake_heat_capacity_j_c: float = 6000.0
+@export_range(1000, 100000, 100) var brake_heat_capacity_j_c: float = 3000.0
 @export_range(0.001, 0.15, 0.001) var brake_cooling_rate: float = 0.012
-@export_range(60, 350, 5) var brake_fade_start_c: float = 160.0
-@export_range(100, 600, 5) var brake_fade_full_c: float = 300.0
+@export_range(60, 350, 5) var brake_fade_start_c: float = 145.0
+@export_range(100, 600, 5) var brake_fade_full_c: float = 240.0
 @export_range(0.05, 3, 0.05) var engine_heat_c_s: float = 0.42
 @export_range(0.001, 0.15, 0.001) var engine_cooling_rate: float = 0.022
 @export_range(90, 150, 1) var engine_derate_start_c: float = 110.0

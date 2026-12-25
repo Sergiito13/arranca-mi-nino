@@ -11,6 +11,7 @@ const PlantSectors = preload("res://game/world/plant_sector_stream.gd")
 @export_range(0.0, 1.0, 0.01) var summit_fog: float = 0.0
 @export var fog_start_y: float = 200.0
 var _fog_baseline: float
+var _fog_height_baseline: float
 var _environment: Environment
 @export var vehicle_scene: PackedScene = preload("res://game/vehicles/white_truck.tscn")
 
@@ -71,6 +72,7 @@ func _ready() -> void:
 	_environment = world_environment.environment.duplicate() as Environment
 	world_environment.environment = _environment
 	_fog_baseline = _environment.fog_density
+	_fog_height_baseline = _environment.fog_height_density
 	var vehicle_audio := VehicleAudio.new()
 	vehicle_audio.name = "VehicleAudio"
 	vehicle_audio.configure(vehicle)
@@ -95,7 +97,11 @@ func _physics_process(_delta: float) -> void:
 	vehicle.set_environment(road_wetness, wind_mps)
 	vehicle.set_road_conditions(road_surface, standing_water_m, wind_gust_mps)
 	if _environment != null:
-		_environment.fog_density = VehicleRoadState.fog_density(_fog_baseline, summit_fog, vehicle.vehicle_transform().origin.y, fog_start_y)
+		var altitude: float = vehicle.vehicle_transform().origin.y
+		var density: float = VehicleRoadState.fog_density(_fog_baseline, summit_fog, altitude, fog_start_y)
+		if not is_equal_approx(_environment.fog_density, density):
+			_environment.fog_density = density
+			_environment.fog_height_density = lerpf(_fog_height_baseline, 0.0, summit_fog * smoothstep(fog_start_y, fog_start_y + 80.0, altitude))
 	vehicle.set_controls(
 		Input.get_action_strength(&"accelerate"),
 		Input.get_action_strength(&"brake"),

@@ -20,6 +20,9 @@ var _applied_brake: float = 0.0
 var _crest_blocked: bool = false
 var _crest_tick: int = 0
 var _step_collider: Object
+var _curb_probe := PhysicsRayQueryParameters3D.new()
+var _curb_contact_id: int = 0
+var _rolling_back: bool = false
 
 func is_configured() -> bool:
 	return super.is_configured() and body is CharacterBody3D
@@ -42,6 +45,8 @@ func reset_to(spawn: Transform3D) -> void:
 	_crest_blocked = false
 	_crest_tick = 0
 	_grade_sine = 0.0
+	_curb_contact_id = 0
+	_rolling_back = false
 	if _chassis != null:
 		_chassis.velocity = Vector3.ZERO
 
@@ -93,6 +98,26 @@ func _physics_process(delta: float) -> void:
 		_chassis.velocity.y = 0.0
 	else:
 		_chassis.velocity.y = clampf(_chassis.velocity.y - config.gravity_mps2 * delta, -MAX_GRAVITY_FALL_MPS, 0.0)
+	if grounded and road_state.rollover_side == 0.0:
+		var curb: Dictionary = VehicleTerrain.curb_ahead(_chassis, horizontal * delta, p, _curb_probe)
+		if curb.is_empty():
+			_curb_contact_id = 0
+		else:
+			var curb_id: int = curb.id
+			var height: float = curb.height
+			var approach_kmh: float = absf(_speed) * MPS_TO_KMH
+			if height > road.curb_height_m + 0.008 or approach_kmh > road.curb_safe_kmh:
+				if approach_kmh > road.curb_safe_kmh and _curb_contact_id != curb_id:
+					var shock: float = maxf(0.0, absf(_speed) - road.curb_safe_kmh / MPS_TO_KMH) * 2.0
+					road_state.record_damage(road, VehicleRoadState.Zone.UNDERBODY, shock * 2.0)
+					_apply_damage(shock * 2.0)
+					road_state.puncture(road, 0 if _wheel <= 0.0 else 1, absf(_speed))
+				_speed = 0.0
+				horizontal = Vector3.ZERO
+			elif _curb_contact_id != curb_id:
+				last_curb_rise_m = height
+				curb_steps += 1
+			_curb_contact_id = curb_id
 	_chassis.velocity.x = horizontal.x
 	_chassis.velocity.z = horizontal.z
 	_chassis.move_and_slide()
@@ -105,7 +130,8 @@ func _physics_process(delta: float) -> void:
 		if step > 0.0:
 			_chassis.global_position += horizontal * delta + Vector3.UP * step
 			last_curb_rise_m = step
-			curb_steps += 1
+			if _curb_contact_id == 0:
+				curb_steps += 1
 			wall = false
 			impact = 0.0
 		elif step < 0.0 and not _touching_wall:
@@ -156,9 +182,15 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 	var slope_pull: float = (9.81 if _grade_sine < -0.07 else 3.0) * _grade_sine
 	var fill: float = clampf((cargo_mass_kg() + road_state.trailer_kg) / maxf(cargo_capacity_kg(), 1.0), 0.0, 1.0)
 	if _brake <= 0.0 and _throttle > 0.0 and current_grade > 0.0 and not road_state.slope_allowed(road, current_grade, false, fill):
+		_rolling_back = true
 		_speed = move_toward(_speed, -3.0, road.rollback_accel * current_grade * delta)
 		return
 	if _brake > 0.0:
+		if _rolling_back and current_grade > road.rollback_grade:
+			_applied_brake = brake_force * _brake
+			_speed = move_toward(_speed, 0.0, maxf(0.0, _applied_brake - slope_pull) * delta)
+			_reverse_wait = config.reverse_delay_s
+			return
 		if _speed > 0.0:
 			_applied_brake = brake_force * _brake
 			_speed = move_toward(_speed, 0.0, maxf(0.0, _applied_brake + slope_pull) * delta)
@@ -181,12 +213,16 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 			var downhill: float = -9.81 * _grade_sine - retarding - resistance - 0.4
 			_speed = clampf(_speed + downhill * delta, 0.0, road_state.limit_kmh(road, config.max_forward_kmh) / MPS_TO_KMH)
 		elif _speed < 0.35 and current_grade > road.rollback_grade:
+			_rolling_back = true
 			_speed = maxf(-3.0, _speed - road.rollback_accel * current_grade * delta)
 		else:
 			_speed = move_toward(_speed, 0.0, maxf(0.0, config.coast_mps2 * ratio + retarding + resistance + slope_pull * signf(_speed)) * delta)
 	elif _speed < 0.0:
 		_speed = move_toward(_speed, 0.0, brake_force * _throttle * delta)
+		if _speed == 0.0:
+			_rolling_back = false
 	else:
+		_rolling_back = false
 		var top: float = maxf(0.1, minf(road_state.limit_kmh(road, config.max_forward_kmh) / MPS_TO_KMH, p.speed_limit_mps(maxi(1, p.forward_ratios.size()))))
 		if _crest_blocked:
 			top = minf(top, road.curb_safe_kmh / MPS_TO_KMH)

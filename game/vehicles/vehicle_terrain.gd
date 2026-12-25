@@ -19,7 +19,7 @@ static func contact_surface(collider: CollisionObject3D) -> int:
 			return Surface.GRAVEL
 		if "picon" in label or "picón" in label:
 			return Surface.PICON
-		if "ice" in label or "hielo" in label:
+		if label.begins_with("ice") or "ice_" in label or "hielo" in label:
 			return Surface.ICE
 		node = node.get_parent()
 	if collider.collision_layer & WorldLayers.ROAD:
@@ -38,6 +38,36 @@ static func is_step(collider: Object) -> bool:
 			return true
 		node = node.get_parent()
 	return false
+
+## Detect a tagged curb lip even when a rounded tyre would climb it naturally.
+## The scan is shorter than the overhang and uses the actual motion direction.
+static func curb_ahead(body: CharacterBody3D, motion: Vector3, physical: VehiclePhysicalProfile, query: PhysicsRayQueryParameters3D) -> Dictionary:
+	if motion.length_squared() < 0.000001:
+		return {}
+	var travel: Vector3 = motion.normalized()
+	var space := body.get_world_3d().direct_space_state
+	query.collision_mask = WorldLayers.ROAD | WorldLayers.TERRAIN | WorldLayers.PROPS
+	query.from = body.global_position + Vector3.UP * 0.06
+	query.to = query.from + travel * (physical.wheelbase_m * 0.5 + physical.rolling_radius_m + physical.clearance_m * 2.15 + motion.length())
+	var hit: Dictionary = space.intersect_ray(query)
+	if hit.is_empty() or not is_step(hit.collider):
+		return {}
+	var sample: Vector3 = hit.position + travel * 0.07
+	query.from = sample + Vector3.UP * 0.8
+	query.to = sample - Vector3.UP * 0.15
+	var top: Dictionary = space.intersect_ray(query)
+	if top.is_empty() or top.collider != hit.collider:
+		return {}
+	# Measure from the pavement immediately before the lip, not the offset hull origin.
+	var foot: Vector3 = hit.position - travel * 0.08
+	query.from = foot + Vector3.UP * 0.3
+	query.to = foot - Vector3.UP * 0.7
+	var ground: Dictionary = space.intersect_ray(query)
+	var base_y: float = ground.position.y if not ground.is_empty() and ground.collider != hit.collider else body.global_position.y
+	var rise: float = top.position.y - base_y
+	if rise < 0.025:
+		return {}
+	return {"id": hit.collider_id, "height": rise}
 
 ## Returns positive rise on traversable step; negative rise on too-fast impact.
 static func step_rise(body: CharacterBody3D, motion: Vector3, profile: VehicleRoadProfile, speed_kmh: float) -> float:

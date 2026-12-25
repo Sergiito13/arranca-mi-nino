@@ -21,6 +21,7 @@ var _reverse_light: StandardMaterial3D
 var _metal=Builder.new()
 var _sprung := Node3D.new()
 var _bunches: Array[MeshInstance3D] = []
+var _bunch_origins: Array[Vector3] = []
 var _straps: Array[MeshInstance3D] = []
 var _fallen: Array[RigidBody3D] = []
 var _lean := Vector2.ZERO
@@ -49,6 +50,8 @@ func _ready() -> void:
 	_road_shadow.build()
 	Cab.new().build(self)
 	Cargo.new().build(self)
+	for bunch: MeshInstance3D in _bunches:
+		_bunch_origins.append(bunch.position)
 	_emit(_trim, "RubberAndTrim", _sprung, 0.86)
 	_emit(_metal, "SteelAndRims", _sprung, 0.52, 0.15)
 
@@ -163,6 +166,7 @@ func _update_suspension(delta: float) -> void:
 		var bunch: MeshInstance3D = _bunches[i]
 		if not bunch.visible:
 			continue
+		bunch.position.x = _bunch_origins[i].x + _drive.road_state.load_drift_m * 0.6
 		var sway: float = 0.11 + 0.017 * float(i % 3)
 		var rest: float = -0.07 if i % 2 == 0 else 0.07
 		bunch.rotation.x = lerpf(bunch.rotation.x, _lean.x * sway, 1.0 - exp(-(7.0 + i) * delta))
@@ -235,8 +239,10 @@ func _reset_suspension() -> void:
 	transform = Transform3D.IDENTITY
 	_road_shadow.hide()
 	_sprung.transform = Transform3D.IDENTITY
-	for fruit: MeshInstance3D in _bunches:
+	for slot: int in range(_bunches.size()):
+		var fruit: MeshInstance3D = _bunches[slot]
 		fruit.rotation = Vector3.ZERO
+		fruit.position = _bunch_origins[slot]
 		fruit.show()
 	for strap: MeshInstance3D in _straps:
 		strap.transform = Transform3D.IDENTITY
