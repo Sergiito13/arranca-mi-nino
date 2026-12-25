@@ -30,21 +30,32 @@ void fragment(){
 			through*=band(mod(s,2.0)-0.5,0.48,b);
 			if(edge>0.0) { through=max(through,band(mod(s,5.5)-2.75,0.05,b)); }
 		}
-		float zebra=min(abs(s-1355.0),abs(s-stop_m-51.0));
+		float zebra=min(abs(s-1531.0),min(abs(s-1354.6),abs(s-stop_m-51.0)));
 		float axis=mode==3 ? band(t,0.054,a)*dash : 0.0;
 		if(zebra<10.0 && mode==3) { axis=band(t,0.054,a); }
 		if(zebra<2.0 && mode==3 && t<w-0.28) {
 			axis=band(mod(x+0.5,1.0)-0.5,0.245,a);
 		}
 		if (abs(s-stop_m)<4.3 || abs(s-quay_m)<5.0) { axis=0.0; through=0.0; }
-		if (mode==4) { axis=max(axis,band(s-stop_m+5.1,0.19,b)); }
+		if (mode==4) {
+			axis=max(axis,band(s-stop_m+4.95,0.20,b));
+			// The single lane into the LP-2 and the forward arrow on 19.
+			float tip=stop_m-10.1-s;
+			if(tip>0.0 && tip<5.0) {
+				float radius=tip<2.0 ? tip*0.305 : 0.075;
+				axis=max(axis,band(t,radius,a));
+			}
+		}
 		white=max(through,axis)*(1.0-COLOR.g);
 	} else if (mode==1) {
 		white=max(through,band(t,0.052,a)*dash);
 	} else if(mode==2 || mode==6) {
 		white=through;
 	} else if(mode==5) {
-		white=band(s-5.0,0.16,b)*band(mod(x,0.8)-0.4,0.21,a);
+		white=band(s-5.9,0.20,b)*band(mod(x,1.2)-0.6,0.40,a);
+		if (s>2.35 && s<5.2) {
+			white=max(white,max(band(t-(s-2.35)*0.191,0.074,a),band(s-5.1,0.09,b)*band(t,0.54,a)));
+		}
 	}
 	float gravel=speckle(floor(UV*vec2(28.0,32.0)))*(1.0-smoothstep(0.02,0.09,max(a,b)));
 	float wear=band(abs(t-0.5*w)-0.72,0.14,0.14);

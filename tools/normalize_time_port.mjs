@@ -45,8 +45,8 @@ const tags = w=>Object.fromEntries(Object.entries(w.tags||{}).filter(([k])=>
 const pt = g=>{const [x,z]=project(g); return [x,z,height(x,z)]}
 const roadIds = [183191639,183191637,56347637,985533064,56002880,56002879,56346204,997799245,1231178149,
   26205705,1356167703,56347636,26205385,35813804,895300801,895300805,895300809,895300811,1009329780,
-  1011315326,249825756,996321858,996164231,34857569,670823162,244433153,183191633,55986054,55986053,
-  967064261,103362472,56346208]
+  1011315326,249825756,996321858,996164231,34857569,670823162,244433153,183191633,55986054,
+  967064261,103362472,1157881168,183191638,56002882,80194638,199372517,1194684331,56002881,56002883,245089452]
 const roads = {}
 for(const id of roadIds) {
   const w=ways.get(id)
@@ -58,6 +58,21 @@ const route = routes.map(t=>{
   assert(Math.hypot(x-(t.easting-E),z-(N-t.northing))<0.003)
   return [x,z,y,round(t.chainage_m),t.node,t.way_id]
 })
+// Retain measured elevations on long OSM chords. Raw centreline DEM
+// samples and the original 53 junction nodes are stored separately.
+const profile=[]
+for(let i=0;i<route.length-1;i++){
+  const [x,z,,s]=route[i], [u,v,,t]=route[i+1]
+  const steps=Math.ceil((t-s)/5)
+  for(let k=0;k<steps;k++){
+    const f=k/steps, px=x+(u-x)*f,pz=z+(v-z)*f
+    profile.push([round(px),round(pz),height(px,pz),round(s+(t-s)*f)])
+  }
+}
+profile.push(route.at(-1).slice(0,4))
+const river=ways.get(239193217)
+assert.equal(river.tags.intermittent,"yes")
+const channel={id:river.id,intermittent:true,points:river.geometry.map(project)}
 const buildings=[],lines=[],signs=[]
 const present=new Set(read('buildings',base).map(w=>w.osm_id))
 for(const w of ways.values()) {
@@ -102,7 +117,7 @@ assert.equal(sources.crops.sha256,manifest.sources.files['cultivos_lp.zip'].sha2
 assert.equal(widths.records.length,20)
 assert.equal(route.length,53)
 const atlas={origin:manifest.origin,order:'local east, local -north, absolute MDT05 elevation (metres); LP-120 adds chainage, OSM node and incoming way',
-  route,roads,widths:widths.records.map(({chainage_m,left_edge_m,right_edge_m,uncertainty_m,notes,index})=>
+  route,profile,channel,roads,widths:widths.records.map(({chainage_m,left_edge_m,right_edge_m,uncertainty_m,notes,index})=>
     [round(chainage_m),left_edge_m,right_edge_m,uncertainty_m,notes,index]),buildings,lines,signs}
 mkdirSync(out,{recursive:true})
 writeFileSync(out+'atlas.json',JSON.stringify(atlas)+'\n')

@@ -208,19 +208,25 @@ func roadside(i:int,s:float)->void:
 			fixtures.beam(a+edge+out*0.11,b+edge+out2*0.11,0.21,0.025,CREAM)
 		else:
 			curb.quad(a,b,b+out2*0.34-U*0.05,a+out*0.34-U*0.05,Color("91826d"),U)
-			curb.fence(a+out*0.34-U*0.05,b+out2*0.34-U*0.05,-0.42,Color("80705e"))
+			curb.fence(a+out*0.34-U*0.05,b+out2*0.34-U*0.05,-1.17,Color("80705e"))
 		# Ravine is on the left looking downstream. Low open parapets
 		# upstream and a blue and cream rail beside the pedestrian pavement.
-		if side<0 and (s<985 or (s>1183 and s<1682)):
-			var off:=0.54+pavement
+		if side<0 and s<334:
+			var p:=a+out*0.55
+			var q:=b+out2*0.55
+			fixtures.beam(p+U*0.31,q+U*0.31,0.31,0.74,CREAM)
+			solids.fence(p,q,0.72,CREAM)
+		if side<0 and ((s>=334 and s<985) or (s>1183 and s<1682)):
+			var off:=0.30+pavement
 			var p:=a+out*off
 			var q:=b+out2*off
-			var h:=clampf(p.y-net.dem(Network.plan(p+out*3.5))+0.7,0.64,7.0)
+			var h:=clampf(p.y-net.dem(Network.plan(p+out*3.5))+0.84,1.2,7.0)
 			walls.quad(p-U*h,q-U*h,q+U*0.13,p+U*0.13,CREAM,out)
 			fixtures.beam(p+U*0.18,q+U*0.18,0.34,0.27,CREAM)
 			fixtures.beam(p+U*0.88,q+U*0.88,0.16,0.15,CREAM)
 			if s>1183:
 				fixtures.beam(p+U*0.57,q+U*0.57,0.08,0.065,BLUE)
+				fixtures.beam(p+U*0.36,q+U*0.36,0.065,0.065,Color("c26145"))
 			if i%2==0:
 				fixtures.beam(p,p+U*0.96,0.16,0.16,CREAM)
 			solids.beam(p+U*0.46,q+U*0.46,0.26,1.0,CREAM)

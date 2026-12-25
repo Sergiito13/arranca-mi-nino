@@ -23,7 +23,6 @@ var circle: Strip
 var ring_center := Vector2.ZERO
 var old_curve: Curve3D
 var previous_count := 0
-var street_intervals: Array[Vector3] = []
 
 class Strip:
 	var label: String
@@ -104,7 +103,7 @@ func prepare(atlas:Dictionary,source_grid:Dictionary,map:MapRoot)->void:
 	var b:=row_plan(data.route[19])
 	seam_station=data.route[18][3]+(SEAM-a).dot((b-a).normalized())
 	var trace:Array=[[SEAM.x,SEAM.y,seam_y+DATUM,seam_station]]
-	for row:Array in data.route:
+	for row:Array in data.profile:
 		if row[3]>seam_station:
 			trace.append(row.slice(0,4))
 	extend_trace(trace,183191639)
@@ -120,18 +119,33 @@ func prepare(atlas:Dictionary,source_grid:Dictionary,map:MapRoot)->void:
 	main.left_y=yl
 	main.right_y=yr
 	register(main)
+	var peak:=0.0
+	var sum:=0.0
+	var count:=0
+	for row:Array in data.profile:
+		if row[3]<seam_station:
+			continue
+		var delta:=absf(main.pos(row[3]).y+DATUM-row[2])
+		peak=maxf(delta,peak)
+		sum+=delta*delta
+		count+=1
+	print("MDT05 fitted samples ",count," peak |dy| ",peak," m, RMS ",sqrt(sum/count)," m")
 	circle=secondary("PortCircle",[895300801],4.9,0,0.0,true)
 	for i:int in range(circle.points.size()-1):
 		ring_center+=plan(circle.points[i])/(circle.points.size()-1)
 	secondary("TaburienteReturn",[26205705,1356167703],5.25,2)
 	secondary("YieldLink",[56347636],3.8,0)
 	secondary("TownAccess",[26205385],5.8,1)
+	secondary("PlazaArrival",[1157881168,183191638,56002882],4.8,2)
+	secondary("PlazaReturn",[80194638,199372517,1194684331],5.15,2)
+	secondary("PlazaTurn",[56002881,56002883],4.6,2)
+	secondary("PlazaParking",[245089452],3.85,0)
 	secondary("LP2East",[-1231178149],6.6,1,62.0,false,1935581147)
 	secondary("PortExit",[895300805],4.4,2)
 	secondary("QuayAccess",[895300809,-895300811],6.2,1)
 	secondary("QuayReturn",[1009329780],4.2,0)
 	secondary("RavineLoop",[670823162],4.4,0)
-	for id:int in [-1011315326,-249825756,-996321858,996164231,34857569,-244433153,-183191633,55986054,55986053,-967064261,-103362472,56346208]:
+	for id:int in [-1011315326,-249825756,-996321858,996164231,34857569,-244433153,-183191633,55986054,-967064261,-103362472]:
 		var tags:Dictionary=data.roads[str(absi(id))].tags
 		var width:=3.3 if tags.highway=="track" else 4.2 if tags.get("oneway")=="yes" else 4.7
 		secondary("Access%d"%absi(id),[id],width,0,24.0)
@@ -230,7 +244,16 @@ func make_strip(label:String,trace:Array,width:float,mode:int,loop:=false)->Stri
 		var a:=sample(trace,s)
 		var radius:=minf(minf(s-start,finish-s),5.5 if is_main and s>1692 else 3.1 if is_main else 1.35)
 		if radius>0.0 and not loop:
-			a=(sample(trace,s-radius)+a*2.0+sample(trace,s+radius))*0.25
+			# Ease the near right angle at the LP-2 stop. A sliding mean
+			# avoids folding the inside edge into the next road section.
+			if is_main and absf(s-stop_station)<16.0:
+				var curve:=Vector3.ZERO
+				for j:int in range(-8,9):
+					curve+=sample(trace,s+j)
+				var smooth:=(sample(trace,s-radius)+a*2.0+sample(trace,s+radius))*0.25
+				a=(curve/17.0).lerp(smooth,smoothstep(9,16,absf(s-stop_station)))
+			else:
+				a=(sample(trace,s-radius)+a*2.0+sample(trace,s+radius))*0.25
 		axis.append(a)
 		var w:=width
 		var shift:=0.0
@@ -238,7 +261,7 @@ func make_strip(label:String,trace:Array,width:float,mode:int,loop:=false)->Stri
 		if is_main:
 			var pair:=section(s)
 			var entry:=smoothstep(start,start+13,s)
-			var diverge:=smoothstep(1681,1703,s)
+			var diverge:=smoothstep(float(data.route[-1][3]),1708,s)
 			var merge:=smoothstep(stop_station-9,stop_station+12,s)
 			var harbor:=smoothstep(quay_station-5,quay_station+10,s)
 			w=lerpf(SEAM_L.distance_to(SEAM_R),pair.y-pair.x,entry)
