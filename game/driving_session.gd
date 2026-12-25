@@ -1,6 +1,7 @@
 extends Node3D
 
 const VehicleAudio = preload("res://game/audio/vehicle_audio.gd")
+const PlantSectors = preload("res://game/world/plant_sector_stream.gd")
 
 @export var vehicle_scene: PackedScene = preload("res://game/vehicles/white_truck.tscn")
 
@@ -11,6 +12,7 @@ const VehicleAudio = preload("res://game/audio/vehicle_audio.gd")
 
 var active_map: MapRoot
 var vehicle: VehicleDrive
+var plant_sectors := PlantSectors.new()
 
 func _ready() -> void:
 	var selected: PackedScene = SceneLoader.selected_map
@@ -31,7 +33,9 @@ func _ready() -> void:
 		active_map = null
 		_map_error.text = tr(GameText.MAP_ERROR)
 		return
+	plant_sectors.prepare(active_map)
 	_map_slot.add_child(active_map)
+	plant_sectors.bind(active_map.player_start().global_position)
 	_hud.set_map_title(GameText.TIME_ROUTE if active_map.manifest.map_id == &"subida_al_time" else GameText.SANDBOX)
 	_hud.bind_map(active_map)
 	if vehicle_scene == null:
@@ -65,9 +69,17 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed(&"reset_vehicle"):
 		vehicle.reset_to(active_map.player_start().global_transform)
 		_camera.snap_to_target()
+		plant_sectors.prime(vehicle.vehicle_transform().origin, vehicle.vehicle_transform().origin)
 		return
 	vehicle.set_controls(
 		Input.get_action_strength(&"accelerate"),
 		Input.get_action_strength(&"brake"),
 		Input.get_axis(&"steer_left", &"steer_right")
 	)
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(vehicle):
+		return
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	var vehicle_position: Vector3 = vehicle.vehicle_transform().origin
+	plant_sectors.tick(delta, vehicle_position, camera.global_position if camera != null else vehicle_position)
