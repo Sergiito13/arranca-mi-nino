@@ -14,6 +14,8 @@ var occupied:={}
 var sand:=PackedVector2Array()
 var channel:=PackedVector2Array()
 var coastal_surfaces: Array[Dictionary] = []
+var hatch_outline := PackedVector2Array()
+var hatch_bounds := Rect2()
 
 func bake(network:Network,map:MapRoot,save:Callable,add_collision:Callable,group:Node)->void:
 	net=network
@@ -24,7 +26,11 @@ func bake(network:Network,map:MapRoot,save:Callable,add_collision:Callable,group
 	for row: Dictionary in surface_data.polygons:
 		var outline := PackedVector2Array()
 		for point: Array in row.points: outline.append(Network.row_plan(point))
-		coastal_surfaces.append({"kind":row.kind,"outline":outline})
+		if row.kind=="marina_hatch":
+			hatch_outline=outline
+			hatch_bounds=Rect2(outline[0],Vector2.ZERO)
+			for q:Vector2 in outline: hatch_bounds=hatch_bounds.expand(q)
+		else: coastal_surfaces.append({"kind":row.kind,"outline":outline})
 	for p:Array in net.data.channel.points:
 		channel.append(Network.row_plan(p))
 	# In the original database the only closed water in this 420 m
@@ -133,6 +139,9 @@ func update_tile(node:MeshInstance3D,existing:Dictionary,extra:PackedVector3Arra
 	var colors:PackedColorArray=arrays[Mesh.ARRAY_COLOR]
 	var idx:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
 	var changed:=false
+	var visual_bounds:=source.get_aabb()
+	var has_hatch:=Rect2(Network.plan(visual_bounds.position),Network.plan(visual_bounds.size)).intersects(hatch_bounds)
+	changed=changed or has_hatch
 	var moved_ids:={}
 	for i:int in range(verts.size()):
 		var v:=verts[i]
@@ -185,7 +194,14 @@ func update_tile(node:MeshInstance3D,existing:Dictionary,extra:PackedVector3Arra
 	arrays[Mesh.ARRAY_COLOR]=colors
 	var mesh:=ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-	mesh.surface_set_material(0,source.surface_get_material(0))
+	var material:=source.surface_get_material(0)
+	if has_hatch:
+		var local_material:=material.duplicate() as ShaderMaterial
+		local_material.set_shader_parameter("hatch_count",hatch_outline.size())
+		var padded:=hatch_outline.duplicate();padded.resize(12)
+		local_material.set_shader_parameter("hatch_outline",padded)
+		material=local_material
+	mesh.surface_set_material(0,material)
 	write.call(mesh,label)
 	node.set_meta("port_original",source.resource_path)
 	node.mesh=mesh
