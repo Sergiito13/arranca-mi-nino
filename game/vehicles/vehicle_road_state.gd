@@ -103,12 +103,12 @@ func max_grade(p: VehicleRoadProfile, fill: float) -> float:
 
 func slope_allowed(p: VehicleRoadProfile, grade: float, reversing: bool, fill: float) -> bool:
 	var angle: float = rad_to_deg(atan(absf(grade)))
-	return angle <= (p.departure_degrees if reversing else p.approach_degrees) and absf(grade) <= max_grade(p, fill)
+	return (p.geometry_angles_are_transition_limits or angle <= (p.departure_degrees if reversing else p.approach_degrees)) and absf(grade) <= max_grade(p, fill)
 
 func wade_factor(p: VehicleRoadProfile, water_m: float) -> float:
 	return lerpf(1.0, 0.0, smoothstep(p.wading_depth_m * 0.5, maxf(0.01, p.wading_depth_m), water_m))
 
-func advance_load(p: VehicleRoadProfile, dt: float, lateral_accel: float, side_degrees: float, cg_height: float, has_cargo: bool) -> void:
+func advance_load(p: VehicleRoadProfile, dt: float, lateral_accel: float, side_degrees: float, cg_height: float, has_cargo: bool, reference_cg_height: float = 0.94) -> void:
 	var direction: float = signf(lateral_accel)
 	if has_cargo and absf(lateral_accel) > 3.5:
 		if signf(_drift_seconds) != direction:
@@ -120,8 +120,8 @@ func advance_load(p: VehicleRoadProfile, dt: float, lateral_accel: float, side_d
 		_drift_seconds = 0.0
 		if not has_cargo:
 			load_drift_m = 0.0
-	var effective: float = side_degrees + rad_to_deg(atan(lateral_accel / G))
-	var limit: float = p.rollover_degrees * clampf(0.94 / maxf(cg_height, 0.3), 0.72, 1.15)
+	var effective: float = side_degrees + rad_to_deg(atan(lateral_accel / G)) * p.rollover_lateral_weight
+	var limit: float = p.rollover_degrees * clampf(reference_cg_height / maxf(cg_height, 0.3), 0.72, 1.15)
 	if absf(effective) > limit:
 		if _roll_direction != signf(effective):
 			_roll_seconds = 0.0

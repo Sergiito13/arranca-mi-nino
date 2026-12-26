@@ -84,6 +84,7 @@ func _ready() -> void:
 		# Do not assign diesel recordings to petrol cars or the bus.
 		_hud.configure_engine_dial(vehicle.config.physical.maximum_rpm)
 		vehicle.engine_telemetry_changed.connect(_hud.set_engine_telemetry)
+		vehicle.cargo.load_changed.connect(_hud._on_cargo_restored)
 	_camera.follow(vehicle)
 	_hud.bind_drive(vehicle)
 	GameState.begin_session()

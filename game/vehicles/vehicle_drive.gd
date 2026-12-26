@@ -108,6 +108,24 @@ func _apply_damage(damage: float) -> void:
 		_condition_percent = remaining
 		condition_changed.emit(_condition_percent)
 
+func try_load_count(units: int) -> bool:
+	if units < 0 or units > config.load_capacity_units:
+		return false
+	var p: VehiclePhysicalProfile = config.physical
+	var mass: float = config.empty_mass_kg + units * config.bunch_mass_kg
+	if config.max_gross_mass_kg > 0.0 and mass > config.max_gross_mass_kg:
+		return false
+	var occupied := PackedByteArray()
+	occupied.resize(config.load_capacity_units)
+	for slot: int in range(units):
+		occupied[slot] = 1
+	var cg: Vector3 = VehicleDynamics.centre(p, config.empty_mass_kg, config.bunch_mass_kg, occupied, Vector3.ZERO, config.load_positions_m)
+	var front: float = VehicleDynamics.front_load_fraction(p,cg,0.0) * mass
+	if (config.max_front_axle_kg > 0.0 and front > config.max_front_axle_kg) or (config.max_rear_axle_kg > 0.0 and mass - front > config.max_rear_axle_kg):
+		return false
+	cargo.set_count(units)
+	return true
+
 func set_doors(open: bool) -> bool:
 	if not config.door_interlock or (open and speed_kmh() > 0.3):
 		return false

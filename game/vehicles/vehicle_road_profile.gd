@@ -8,6 +8,8 @@ enum Surface { AUTO, ASPHALT, DIRT, GRAVEL, PICON, ICE }
 @export_range(1, 35, 0.5) var curb_safe_kmh: float = 11.0
 @export_range(5, 65, 1) var approach_degrees: float = 32.0
 @export_range(5, 65, 1) var departure_degrees: float = 28.0
+# Real attack/departure angles describe abrupt transitions, not a steady hill.
+@export var geometry_angles_are_transition_limits: bool = false
 @export_range(5, 70, 1) var breakover_degrees: float = 30.0
 @export_range(0.05, 0.8, 0.01) var wading_depth_m: float = 0.28
 ## FL, FR, RL, RR; multiplies axle travel, not the collision mesh.
@@ -24,7 +26,8 @@ enum Surface { AUTO, ASPHALT, DIRT, GRAVEL, PICON, ICE }
 @export_range(0.1, 1, 0.01) var aquaplaning_grip: float = 0.40
 @export_range(0.2, 10, 0.1) var gust_period_s: float = 2.8
 @export_range(0, 3, 0.05) var gust_response: float = 1.0
-@export_range(25, 75, 1) var rollover_degrees: float = 53.0
+@export_range(10, 75, 1) var rollover_degrees: float = 53.0
+@export_range(0.1, 1, 0.05) var rollover_lateral_weight: float = 1.0
 @export_range(0.1, 2, 0.05) var rollover_dwell_s: float = 0.65
 
 @export_group("Thermal and clutch")

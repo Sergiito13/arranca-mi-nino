@@ -30,6 +30,10 @@ extends Resource
 @export_range(0, 5, 1) var door_count: int = 0
 @export var door_interlock: bool = false
 @export_range(0, 0.2, 0.01) var kneeling_m: float = 0.0
+# Optional legal static load ceilings (0 = not specified by the game profile).
+@export var max_gross_mass_kg: float = 0.0
+@export var max_front_axle_kg: float = 0.0
+@export var max_rear_axle_kg: float = 0.0
 @export_range(1, 25, 0.1) var steering_response: float = 12.0
 @export_range(1, 20, 0.1) var lateral_limit_mps2: float = 10.2
 @export_range(1, 10, 0.1) var reverse_acceleration_mps2: float = 3.2

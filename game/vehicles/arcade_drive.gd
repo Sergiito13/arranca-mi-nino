@@ -69,7 +69,7 @@ func _physics_process(delta: float) -> void:
 		current_grade = _grade_sine / sqrt(1.0 - _grade_sine * _grade_sine)
 		_crest_tick = (_crest_tick + 1) % 6
 		if _crest_tick == 0:
-			_crest_blocked = absf(_speed) > 0.5 and VehicleTerrain.crest_under_body(_chassis, p, road)
+			_crest_blocked = absf(_speed) > 0.5 and VehicleTerrain.crest_under_body(_chassis, p, road, _speed < 0.0)
 	var wet: float = maxf(road_wetness, 1.0 if standing_water_m >= road.aquaplaning_depth_m else 0.0)
 	_grip = road_state.grip(road, p, last_surface, wet, standing_water_m, absf(_speed) * MPS_TO_KMH, tyre_pressure_bar, tyre_wear)
 	_applied_brake = 0.0
@@ -179,7 +179,7 @@ func _physics_process(delta: float) -> void:
 	var roll_before: float = road_state.rollover_side
 	if grounded:
 		var local_normal: Vector3 = _chassis.global_basis.inverse() * _chassis.get_floor_normal()
-		road_state.advance_load(road, delta, lateral_accel_mps2, rad_to_deg(atan2(-local_normal.x, local_normal.y)), centre_of_mass_m.y, cargo.count() > 0)
+		road_state.advance_load(road, delta, lateral_accel_mps2, rad_to_deg(atan2(-local_normal.x, local_normal.y)), centre_of_mass_m.y, cargo.count() > 0, 0.94 if config.vehicle_id == &"dyna" else p.empty_centre_m.y)
 	if roll_before == 0.0 and road_state.rollover_side != 0.0:
 		road_state.record_damage(road, VehicleRoadState.Zone.UNDERBODY, 25.0)
 		_apply_damage(25.0)
