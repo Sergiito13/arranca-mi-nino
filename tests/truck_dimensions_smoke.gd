@@ -13,6 +13,12 @@ func _near(value: float, expected: float, label: String) -> void:
 		failures += 1
 		push_error("%s measured %.4f, expected %.4f" % [label,value,expected])
 
+func _range(value: float, lower: float, upper: float, label: String) -> void:
+	checks += 1
+	if value < lower or value > upper:
+		failures += 1
+		push_error("%s measured %.4f, sheet range %.4f..%.4f" % [label,value,lower,upper])
+
 func _bounds(node: Node, path: NodePath) -> AABB:
 	return (node.get_node(path) as MeshInstance3D).mesh.get_aabb()
 
@@ -46,18 +52,18 @@ func _run() -> void:
 	var bed_mesh: MeshInstance3D = sprung.get_node("WoodBed")
 	var bed: AABB=bed_mesh.transform * bed_mesh.mesh.get_aabb()
 	var glass: AABB=_bounds(sprung,"WindshieldGlass")
-	_near(cab.size.x,1.6701,"cab width without mirrors")
-	_near(cab.size.z,1.4892,"cab length")
+	_range(cab.size.x,1.48,1.63,"new sheet cab width without mirrors")
+	_range(cab.size.z,1.30,1.46,"new sheet cab length")
 	_near(cab.end.y,2.20,"cab roof height")
 	_near(cab.position.y,0.35,"cab ground clearance")
-	_near(bed.size.x,1.6701,"wood bed width")
-	_near(bed.size.z,1.6758,"wood bed length")
+	_range(bed.size.x,1.55,1.74,"new sheet wood bed width")
+	_range(bed.size.z,1.60,1.75,"new sheet wood bed length")
 	_near(bed.position.y,0.87,"bed board bottom")
-	_near(bed.end.y,1.472,"wood bed top")
-	_near(bed.size.y,0.602,"board height")
-	_near(bed.end.z-cab.position.z,3.20,"overall body length")
-	_near(glass.size.x,1.3765,"windscreen width")
-	_near(glass.size.y,0.90,"windscreen height in front projection")
+	_range(bed.end.y,1.48,1.63,"new sheet wood bed top")
+	_range(bed.size.y,0.61,0.75,"new sheet board height")
+	_range(bed.end.z-cab.position.z,2.95,3.20,"new sheet body length within retained physical hull")
+	_range(glass.size.x,1.20,1.40,"new sheet windscreen width")
+	_range(glass.size.y,0.64,0.76,"new sheet windscreen height in front projection")
 	var front: Node3D=visual.get_node("FrontLeft")
 	var rear: Node3D=visual.get_node("RearLeft")
 	_near(rear.position.z-front.position.z,1.43,"wheelbase")
@@ -71,7 +77,7 @@ func _run() -> void:
 		var side := signf(hub.position.x)
 		var edge := absf(hub.position.x) + tyre.size.x * 0.5
 		_near(edge, 0.925, label + " track outer edge")
-		_near(edge - cab.size.x * 0.5, 0.08995, label + " tyre overhang")
+		_range(edge - cab.size.x * 0.5, 0.10, 0.20, label + " new sheet tyre overhang")
 		var patch := _hull_bounds(truck.body.get_node("Tyre" + label))
 		_near(patch.size.x, tyre.size.x, label + " tyre collision width")
 		_near(Vector2(patch.get_center().x, patch.get_center().z).distance_to(Vector2(hub.position.x, hub.position.z)), 0.0, label + " horizontal contact alignment")
@@ -129,7 +135,8 @@ func _run() -> void:
 		cargo_bounds = bounds if i == 0 else cargo_bounds.merge(bounds)
 		cargo_triangles += bunch.mesh.surface_get_array_len(0) / 3
 	_near(float(cargo_bounds.size.x <= 1.95),1.0,"cargo stays within lateral loading envelope")
-	_near(float(cargo_bounds.end.y >= 2.28 and cargo_bounds.end.y <= 2.50),1.0,"cargo crest stays within approved loading envelope")
+	_range(cargo_bounds.end.y,1.95,2.25,"new sheet cargo crest below or near cab roof")
+	_range(cargo_bounds.size.z,1.25,1.75,"new sheet cargo fills bed length")
 	_near(float(cargo_triangles <= 28000),1.0,"cargo triangle budget")
 	print("Cargo actual: envelope ",cargo_bounds,"; triangles ",cargo_triangles,"; slots ",cargo_slots.size())
 	# Steering changes the exposed tyre shoulder, never the rear patch or body.
