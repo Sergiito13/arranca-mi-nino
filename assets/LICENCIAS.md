@@ -201,3 +201,7 @@ son reconstrucciones del proyecto. No se redistribuyen fotos ni teselas WMS.
   incluyen para cada fotografía su página de origen, fecha, autor y enlace a
   su licencia. Se consultan para interpretar formas, colores y arquitectura.
   No representan posiciones de cámara coincidentes con la carretera completa.
+
+## Flota chibi — 26/12/2026
+
+Geometría, llantas, rotulación y materiales generados por código en game/vehicles. Las cuatro hojas privadas suministradas por el usuario son referencias visuales y no se incorporan como texturas ni archivos al repositorio. Los emblemas de fabricantes se estilizan; las denominaciones y rotulaciones históricas/de operadores se representan como referencias visuales, sin atribuirles licencia libre ni respaldo de sus titulares. Revisar uso de marcas antes de distribuir. No se incorporan nuevos recursos descargados ni sonido.

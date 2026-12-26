@@ -12,7 +12,9 @@ const MAX_PITCH: float = 0.06
 @onready var _arm: SpringArm3D = $SpringArm
 @onready var _camera: Camera3D = $SpringArm/Camera3D
 @onready var _rest_fov: float = _camera.fov
-@onready var _rest_length: float = _arm.spring_length
+@onready var _base_length: float = _arm.spring_length
+@onready var _base_height: float = _arm.position.y
+@onready var _rest_length: float = _base_length
 var _sweep := PhysicsShapeQueryParameters3D.new()
 var _last_sweep: Transform3D = Transform3D.IDENTITY
 var _last_clear: float = 0.0
@@ -30,6 +32,8 @@ var _previous_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 
 func follow(target: VehicleDrive) -> void:
 	_target = target
+	_rest_length = _base_length * target.config.camera_distance_scale
+	_arm.position.y = _base_height + target.config.camera_height_offset_m
 	snap_to_target()
 
 func snap_to_target() -> void:

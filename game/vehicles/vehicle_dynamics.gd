@@ -14,13 +14,15 @@ static func grip(p: VehiclePhysicalProfile, dirt: bool, wetness: float, pressure
 	var pressure_factor: float = clampf(1.0 - 0.35 * absf(pressure / maxf(p.nominal_pressure_bar, 0.1) - 1.0), 0.55, 1.0)
 	return surface.clamp(Vector2(0.1, 0.1), Vector2(2.0, 2.0)) * pressure_factor * lerpf(1.0, 0.65, clampf(wear, 0.0, 1.0))
 
-static func centre(p: VehiclePhysicalProfile, empty_mass: float, bunch_mass: float, occupied: PackedByteArray, shift: Vector3 = Vector3.ZERO) -> Vector3:
+static func centre(p: VehiclePhysicalProfile, empty_mass: float, bunch_mass: float, occupied: PackedByteArray, shift: Vector3 = Vector3.ZERO, positions: PackedVector3Array = PackedVector3Array()) -> Vector3:
 	var moment: Vector3 = p.empty_centre_m * empty_mass
 	var mass: float = empty_mass
 	for slot: int in range(occupied.size()):
 		if not occupied[slot]:
 			continue
 		var placement := p.cargo_centre_m + Vector3((float(slot % 2) - 0.5) * 2.0 * p.cargo_slot_spacing_m.x, 0, (floorf(float(slot) / 2.0) - 1.0) * p.cargo_slot_spacing_m.y)
+		if slot < positions.size():
+			placement = positions[slot]
 		moment += (placement + shift) * bunch_mass
 		mass += bunch_mass
 	return moment / maxf(mass, 1.0)
@@ -34,6 +36,7 @@ static func front_load_fraction(p: VehiclePhysicalProfile, cg: Vector3, accelera
 static func drive_accel(p: VehiclePhysicalProfile, rpm: float, gear: int, mass: float, grip_long: float, front_load: float) -> float:
 	var torque: float = p.torque_nm(rpm) * p.ratio_for_gear(gear) * p.final_drive * p.transmission_efficiency
 	var traction: float = lerpf(front_load, 1.0 - front_load, p.rear_drive_fraction)
+	traction = minf(1.0, traction + p.differential_lock * (1.0 - traction) * 0.10)
 	var tyre_limit: float = G * grip_long * traction * 2.0
 	return maxf(0.0, minf(torque / maxf(p.rolling_radius_m * mass, 1.0) * p.arcade_power_assist, tyre_limit))
 

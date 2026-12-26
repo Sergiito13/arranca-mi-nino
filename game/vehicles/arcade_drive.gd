@@ -23,6 +23,7 @@ var _step_collider: Object
 var _curb_probe := PhysicsRayQueryParameters3D.new()
 var _curb_contact_id: int = 0
 var _rolling_back: bool = false
+var _hill_hold: float = 0.0
 
 func is_configured() -> bool:
 	return super.is_configured() and body is CharacterBody3D
@@ -31,6 +32,7 @@ func _ready() -> void:
 	_chassis = body as CharacterBody3D
 	if is_configured():
 		powertrain.configure(config.physical)
+		cargo.configure(config.load_capacity_units, config.default_load_units)
 		set_tyre_condition(config.physical.initial_pressure_bar, config.physical.initial_wear)
 	set_physics_process(is_configured())
 
@@ -47,6 +49,7 @@ func reset_to(spawn: Transform3D) -> void:
 	_grade_sine = 0.0
 	_curb_contact_id = 0
 	_rolling_back = false
+	_hill_hold = 0.0
 	if _chassis != null:
 		_chassis.velocity = Vector3.ZERO
 
@@ -66,19 +69,23 @@ func _physics_process(delta: float) -> void:
 		current_grade = _grade_sine / sqrt(1.0 - _grade_sine * _grade_sine)
 		_crest_tick = (_crest_tick + 1) % 6
 		if _crest_tick == 0:
-			_crest_blocked = absf(_speed) > 0.5 and VehicleTerrain.crest_under_body(_chassis, p, road)
+			_crest_blocked = absf(_speed) > 0.5 and VehicleTerrain.crest_under_body(_chassis, p, road, _speed < 0.0)
 	var wet: float = maxf(road_wetness, 1.0 if standing_water_m >= road.aquaplaning_depth_m else 0.0)
 	_grip = road_state.grip(road, p, last_surface, wet, standing_water_m, absf(_speed) * MPS_TO_KMH, tyre_pressure_bar, tyre_wear)
 	_applied_brake = 0.0
 	var desired_shift := Vector3(-lateral_accel_mps2, 0, longitudinal_accel_mps2) / 9.81 * p.cargo_shift_m
 	_cargo_shift = _cargo_shift.lerp(desired_shift.limit_length(p.cargo_shift_m), 1.0 - exp(-5.0 * delta))
-	centre_of_mass_m = VehicleDynamics.centre(p, config.empty_mass_kg, config.bunch_mass_kg, cargo.occupied_slots(), _cargo_shift + Vector3.RIGHT * road_state.load_drift_m)
+	centre_of_mass_m = VehicleDynamics.centre(p, config.empty_mass_kg, config.bunch_mass_kg, cargo.occupied_slots(), _cargo_shift + Vector3.RIGHT * road_state.load_drift_m, config.load_positions_m)
 	_air_accel = VehicleDynamics.aerodynamic_accel(p, _chassis.global_basis.inverse() * (road_state.gust(road, wind_mps, wind_gust_mps) - previous), mass_kg())
 	powertrain.advance(_speed, _brake if _speed < -0.10 else _throttle, delta)
+	engine_telemetry_changed.emit(powertrain.rpm, powertrain.gear)
 	var response: float = config.steering_response * VehicleDynamics.yaw_response(p, config.empty_mass_kg, cargo_mass_kg(), centre_of_mass_m)
 	_wheel = lerpf(_wheel, _steering, 1.0 - exp(-response * delta))
 	if grounded:
-		if road_state.rollover_side != 0.0:
+		if doors_open:
+			_speed = move_toward(_speed, 0.0, 9.0 * delta)
+			_wheel = 0.0
+		elif road_state.rollover_side != 0.0:
 			_speed = move_toward(_speed, 0.0, 8.0 * delta)
 			_wheel = 0.0
 		else:
@@ -168,10 +175,11 @@ func _physics_process(delta: float) -> void:
 	lateral_accel_mps2 = (horizontal - previous).dot(right) / delta if grounded and not wall else 0.0
 	cargo.advance(delta, config, lateral_accel_mps2 * (1.0 + road_state.zone_damage[VehicleRoadState.Zone.BED] / 200.0), impact if not _touching_wall else 0.0)
 	_touching_wall = wall
+	advance_comfort(delta)
 	var roll_before: float = road_state.rollover_side
 	if grounded:
 		var local_normal: Vector3 = _chassis.global_basis.inverse() * _chassis.get_floor_normal()
-		road_state.advance_load(road, delta, lateral_accel_mps2, rad_to_deg(atan2(-local_normal.x, local_normal.y)), centre_of_mass_m.y, cargo.count() > 0)
+		road_state.advance_load(road, delta, lateral_accel_mps2, rad_to_deg(atan2(-local_normal.x, local_normal.y)), centre_of_mass_m.y, cargo.count() > 0, 0.94 if config.vehicle_id == &"dyna" else p.empty_centre_m.y)
 	if roll_before == 0.0 and road_state.rollover_side != 0.0:
 		road_state.record_damage(road, VehicleRoadState.Zone.UNDERBODY, 25.0)
 		_apply_damage(25.0)
@@ -189,6 +197,15 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 	if road_state.trailer_braked:
 		brake_force += config.braking_mps2 * road_state.trailer_kg / mass_kg() * 0.55 * _grip.x * road_state.brake_factor(road)
 	var slope_pull: float = (9.81 if _grade_sine < -0.07 else 3.0) * _grade_sine
+	if p.hill_hold_s > 0.0:
+		if _brake > 0.0 and absf(_speed) < 0.35 and current_grade > road.rollback_grade:
+			_hill_hold = p.hill_hold_s
+		elif _throttle > 0.0:
+			_hill_hold = 0.0
+		elif _hill_hold > 0.0:
+			_hill_hold = maxf(0.0, _hill_hold - delta)
+			_speed = 0.0
+			return
 	var fill: float = clampf((cargo_mass_kg() + road_state.trailer_kg) / maxf(cargo_capacity_kg(), 1.0), 0.0, 1.0)
 	if _brake <= 0.0 and _throttle > 0.0 and current_grade > 0.0 and not road_state.slope_allowed(road, current_grade, false, fill):
 		_rolling_back = true
@@ -232,7 +249,7 @@ func _integrate_speed(delta: float, ratio: float) -> void:
 			_rolling_back = false
 	else:
 		_rolling_back = false
-		var top: float = maxf(0.1, minf(road_state.limit_kmh(road, config.max_forward_kmh) / MPS_TO_KMH, p.speed_limit_mps(maxi(1, p.forward_ratios.size()))))
+		var top: float = maxf(0.1, minf(road_state.limit_kmh(road, config.max_forward_kmh) / MPS_TO_KMH, p.speed_limit_mps(maxi(1, powertrain.gear) if p.manual_sequential else maxi(1, p.forward_ratios.size()))))
 		if _crest_blocked:
 			top = minf(top, road.curb_safe_kmh / MPS_TO_KMH)
 		var goal: float = top * _throttle * road_state.wade_factor(road, standing_water_m)
@@ -250,6 +267,7 @@ func _steer(delta: float, ratio: float) -> void:
 	var authority: float = minf(1.0, speed / config.steering_reference_mps)
 	authority *= lerpf(1.0, config.high_speed_steering_factor, relative)
 	var request: float = _wheel * authority * deg_to_rad(config.steering_degrees_per_second)
+	request *= 1.0 - config.physical.stability_assist * relative * 0.15
 	# The front tyres saturate first. At full lock the turning radius
 	# increases with speed and load, but parking manoeuvres stay agile.
 	var lateral_grip: float = _grip.y * lerpf(1.0, 0.78, _brake)
@@ -257,6 +275,9 @@ func _steer(delta: float, ratio: float) -> void:
 	var geometric_rate: float = speed / config.physical.steering_radius_m()
 	request = clampf(request, -geometric_rate, geometric_rate)
 	var rate: float = clampf(request, -max_rate, max_rate)
+	# A rear-driven rally profile allows a bounded amount of power oversteer.
+	if config.physical.oversteer_gain > 0.0 and _throttle > 0.5 and speed > 5.0:
+		rate += signf(request) * minf(absf(request), max_rate) * config.physical.oversteer_gain * _throttle * clampf(1.0 - _grip.y / 2.0, 0.0, 1.0)
 	tyre_demand_ratio = absf(request) / maxf(max_rate, 0.001)
 	tyre_applied_ratio = absf(rate) / maxf(max_rate, 0.001)
 	_chassis.rotate_y(-rate * signf(_speed) * delta)

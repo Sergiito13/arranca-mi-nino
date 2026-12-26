@@ -107,7 +107,7 @@ static func crest_blocks(physical: VehiclePhysicalProfile, profile: VehicleRoadP
 	var intrusion: float = middle_y - (front_y + rear_y) * 0.5
 	return intrusion > physical.clearance_m or angle > profile.breakover_degrees
 
-static func crest_under_body(body: CharacterBody3D, physical: VehiclePhysicalProfile, profile: VehicleRoadProfile) -> bool:
+static func crest_under_body(body: CharacterBody3D, physical: VehiclePhysicalProfile, profile: VehicleRoadProfile, reversing: bool = false) -> bool:
 	var query := PhysicsRayQueryParameters3D.new()
 	query.collision_mask = WorldLayers.ROAD | WorldLayers.TERRAIN
 	var heights := PackedFloat32Array()
@@ -119,7 +119,15 @@ static func crest_under_body(body: CharacterBody3D, physical: VehiclePhysicalPro
 		if hit.is_empty():
 			return false
 		heights.append(hit.position.y)
-	return crest_blocks(physical, profile, heights[0], heights[1], heights[2])
+	return crest_blocks(physical, profile, heights[0], heights[1], heights[2]) or transition_blocks(physical, profile, heights[0], heights[1], heights[2], reversing)
+
+static func transition_blocks(physical: VehiclePhysicalProfile, profile: VehicleRoadProfile, front_y: float, middle_y: float, rear_y: float, reversing: bool) -> bool:
+	if not profile.geometry_angles_are_transition_limits:
+		return false
+	var half: float = physical.wheelbase_m * 0.5
+	var front: float = rad_to_deg(atan((front_y - middle_y) / half))
+	var rear: float = rad_to_deg(atan((middle_y - rear_y) / half))
+	return absf(front - rear) > (profile.departure_degrees if reversing else profile.approach_degrees)
 
 ## Semi-implicit substeps keep rebound stable even with a stiff profile.
 static func wheel_travel(physical: VehiclePhysicalProfile, wheel: int, underbody_damage: float = 0.0) -> float:

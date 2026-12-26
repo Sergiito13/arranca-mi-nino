@@ -3,19 +3,19 @@ extends RefCounted
 ## so there is no painted panel behind the glass or coincident door skin.
 const Builder = preload("res://game/vehicles/truck_mesh_builder.gd")
 const Dimensions = preload("res://game/vehicles/truck_dimensions.gd")
-const WHITE := Color("#eeece3")
-const EDGE := Color("#d7d4cb")
+const WHITE := Color("#fff3df")
+const EDGE := Color("#d6bfa3")
 const FOLD := Color("#767779")
 const SEAL := Color("#1b2024")
 const RUBBER := Color("#232529")
 const GROOVE_COLOR := Color("#232323")
 const SLATE := Color("#343c44")
 const BRIGHT := Color("#b2b5b1")
-const AMBER := Color("#c7762c")
+const AMBER := Color("#f18b22")
 const RED := Color("#aa2320")
-const BELT := 1.035
+const BELT := 1.217
 const HEADER := 2.044
-const FRONT := -1.55
+const FRONT := -1.427
 const BACK := 0.1
 const FENDER_Z := -0.48128
 const AXLE := 0.395
@@ -46,7 +46,7 @@ func build(truck) -> void:
 		_mirror(side)
 		_lighting(side)
 	for builder: Builder in [_paint, _trim, _steel, _glass, _windscreen, _lamps, _lens, _tail_lens, _reflector, _indicators, _mirror_faces, _stops, _reverse, _interior]:
-		builder.reshape(Dimensions.CAB_SCALE, Dimensions.CAB_OFFSET, Dimensions.BED_SCALE, Dimensions.BED_OFFSET)
+		builder.reshape(Dimensions.CAB_SCALE * Vector3(0.94,1,1), Dimensions.CAB_OFFSET, Dimensions.BED_SCALE, Dimensions.BED_OFFSET)
 	truck._emit(_trim, "CabTrim", truck._sprung, 0.86)
 	truck._emit(_steel, "CabMetal", truck._sprung, 0.52, 0.15)
 	var skin: MeshInstance3D = truck._emit(_paint, "CabAndPaint", truck._sprung, 0.6)
@@ -78,10 +78,10 @@ func build(truck) -> void:
 	truck._reverse_light = truck._lamp_material(_reverse, "ReverseLamps", Color("#fff5d8"), 0.0)
 
 func _front(y: float) -> float:
-	return FRONT + maxf(0.0, y - BELT) * 0.30
+	return FRONT + clampf(y - 0.82, 0.0, BELT - 0.82) * 0.19 + maxf(0.0, y - BELT) * 0.245
 
 func _half(y: float) -> float:
-	return 0.932 - maxf(0.0, y - BELT) * 0.046
+	return 0.932 - maxf(0.0, y - BELT) * 0.038
 
 func _section(y: float, w: float, z: float, end: float) -> PackedVector3Array:
 	return PackedVector3Array([
@@ -93,14 +93,14 @@ func _section(y: float, w: float, z: float, end: float) -> PackedVector3Array:
 
 func _shell() -> void:
 	var rows: Array[PackedVector3Array] = []
-	for y: float in [0.585, BELT, HEADER]:
+	for y: float in [0.585, 0.82, BELT, HEADER]:
 		rows.append(_section(y, _half(y), _front(y), BACK))
-	rows.append(_section(2.114, 0.863, -1.21, 0.081))
-	rows.append(_section(2.174, 0.805, -1.158, 0.024))
-	rows.append(_section(2.20, 0.709, -1.071, -0.068))
+	rows.append(_section(2.114, 0.863, -1.127, 0.081))
+	rows.append(_section(2.174, 0.805, -1.081, 0.024))
+	rows.append(_section(2.20, 0.709, -1.025, -0.068))
 	for i: int in range(rows.size()-1):
 		for j: int in range(rows[i].size()):
-			if (i <= 1 and j in [3, 7]) or (i == 1 and j == 0):
+			if (i <= 2 and j in [3, 7]) or (i == 2 and j in [0, 5]):
 				continue
 			var k := (j + 1) % rows[i].size()
 			var a := rows[i][j]
@@ -108,13 +108,29 @@ func _shell() -> void:
 			var normal := Vector3.UP.cross(b - a)
 			_paint.quad(a, b, rows[i+1][k], rows[i+1][j], WHITE, normal)
 	_paint.face(rows[-1], WHITE, Vector3.UP)
-	_interior.face(rows[2], SLATE, Vector3.DOWN)
-	_interior.face(rows[1], SLATE, Vector3.UP)
+	_interior.face(rows[3], SLATE, Vector3.DOWN)
+	_interior.face(rows[2], SLATE, Vector3.UP)
 	_interior.face(rows[0], SLATE, Vector3.DOWN)
-	_interior.box(Vector3(0, 1.548, 0.040), Vector3(1.63, 1.016, 0.068), Color("#46505a"))
-	# The gasket on the rear wall and high brake light sit in the cab-to-bed gap.
-	_trim.bevel_box(Vector3(0, 1.94, 0.112), Vector3(0.30, 0.058, 0.037), 0.01, SEAL)
-	_stops.box(Vector3(0, 1.94, 0.134), Vector3(0.262, 0.033, 0.011), RED)
+	# Opposite the windscreen, a wide sliding light frames the bananas.
+	var wall := PackedVector3Array()
+	var rubber := PackedVector3Array()
+	var pane := PackedVector3Array()
+	for sign_y: int in [-1, 1]:
+		var y := BELT if sign_y < 0 else HEADER
+		for sign_x: int in [-sign_y, sign_y]:
+			wall.append(Vector3(sign_x * (_half(y) - 0.082), y, BACK))
+			rubber.append(Vector3(sign_x * 0.634, 1.674 + sign_y * 0.233, BACK))
+			pane.append(Vector3(sign_x * 0.607, 1.674 + sign_y * 0.206, BACK - 0.012))
+	_paint.strip(wall, rubber, Vector3.BACK, WHITE)
+	_interior.strip(wall, rubber, Vector3.FORWARD, SLATE)
+	_trim.strip(rubber, pane, Vector3.BACK, RUBBER)
+	_trim.strip(rubber, pane, Vector3.FORWARD, RUBBER)
+	_glass.face(pane, Color.WHITE, Vector3.BACK)
+	_trim.bevel_box(Vector3(0, 1.963, 0.112), Vector3(0.30, 0.058, 0.037), 0.01, SEAL)
+	_stops.box(Vector3(0, 1.963, 0.134), Vector3(0.262, 0.033, 0.011), RED)
+	for s: int in [-1, 1]:
+		_paint.rod(Vector3(s*0.588,2.178,-1.067), Vector3(s*0.588,2.178,0.006), 0.009, EDGE)
+		_trim.rod(Vector3(s*0.903,HEADER,-1.015),Vector3(s*0.903,HEADER,0.018),0.006,FOLD)
 
 # Front points use (x,y), door points use (z,y). Offset follows the outward axis.
 func _panel(points: PackedVector2Array, side: int, offset: float = 0.0) -> PackedVector3Array:
@@ -150,48 +166,44 @@ func _front_window() -> void:
 		Vector2(-0.67, BELT), Vector2(0.67, BELT), Vector2(w, BELT),
 		Vector2(t, HEADER), Vector2(0.67, HEADER), Vector2(-0.67, HEADER),
 		Vector2(-t, HEADER), Vector2(-w, BELT)], [
-		Vector2(-0.701, 1.065), Vector2(0.701, 1.065), Vector2(0.816, 1.122),
-		Vector2(0.778, 1.978), Vector2(0.689, 2.030), Vector2(-0.689, 2.030),
-		Vector2(-0.778, 1.978), Vector2(-0.816, 1.122)], [
-		Vector2(-0.689, 1.099), Vector2(0.689, 1.099), Vector2(0.783, 1.142),
-		Vector2(0.747, 1.959), Vector2(0.672, 1.999), Vector2(-0.672, 1.999),
-		Vector2(-0.747, 1.959), Vector2(-0.783, 1.142)], 0)
-	# Centre pivot, angled metal arm and the short rubber blade on the sheet.
-	_trim.rod(Vector3(0.06, 1.026, -1.547), Vector3(0.06, 1.026, -1.588), 0.023, SEAL, 10)
-	_trim.rod(Vector3(0.06, 1.026, -1.584), Vector3(-0.429, 1.192, -1.518), 0.013, RUBBER)
-	_trim.rod(Vector3(-0.109, 1.184, -1.521), Vector3(-0.706, 1.210, -1.514), 0.009, SEAL)
-	_trim.rod(Vector3(-0.295, 1.192, -1.528), Vector3(-0.596, 1.205, -1.522), 0.007, SLATE)
+		Vector2(-0.772, 1.273), Vector2(0.772, 1.273), Vector2(0.824, 1.304),
+		Vector2(0.791, 1.983), Vector2(0.711, 2.024), Vector2(-0.711, 2.024),
+		Vector2(-0.791, 1.983), Vector2(-0.824, 1.304)], [
+		Vector2(-0.760, 1.305), Vector2(0.760, 1.305), Vector2(0.788, 1.325),
+		Vector2(0.759, 1.961), Vector2(0.702, 1.991), Vector2(-0.702, 1.991),
+		Vector2(-0.759, 1.961), Vector2(-0.788, 1.325)], 0)
+	for x: float in [-0.675, 0.034]:
+		var pivot := Vector3(x, 1.238, _front(1.238)-0.02)
+		_trim.rod(pivot, pivot + Vector3.BACK * 0.032, 0.021, SEAL, 8)
+		_trim.rod(pivot, Vector3(x+0.288,1.357,_front(1.357)-0.014),0.012,RUBBER)
+		_seam([Vector2(x+0.025,1.354),Vector2(x+0.312,1.372),Vector2(x+0.648,1.366)],0,0.012,SEAL,0.01)
 
 func _door(side: int) -> void:
 	var f := FRONT + 0.130
 	var r := BACK - 0.082
 	var top := _front(HEADER) + 0.130
-	# Corresponding vertices let the door wrap the stepped lower window sill
-	# without filling it. Keep the low observation corner ahead of the elbow.
 	_window([
-		Vector2(f, BELT), Vector2(-0.965, BELT), Vector2(-0.9, BELT),
-		Vector2(-0.69, BELT), Vector2(-0.61, BELT), Vector2(-0.1, BELT),
-		Vector2(r, BELT), Vector2(r, HEADER), Vector2(-0.12, HEADER),
-		Vector2(-0.92, HEADER), Vector2(top, HEADER), Vector2(_front(1.217)+0.130, 1.217)], [
-		Vector2(-1.346, 1.139), Vector2(-1.081, 1.139), Vector2(-1.043, 1.154),
-		Vector2(-0.817, 1.350), Vector2(-0.775, 1.363), Vector2(-0.159, 1.363),
-		Vector2(-0.119, 1.399), Vector2(-0.119, 1.939), Vector2(-0.157, 1.978),
-		Vector2(-0.994, 1.978), Vector2(-1.082, 1.925), Vector2(-1.346, 1.217)], [
-		Vector2(-1.317, 1.168), Vector2(-1.096, 1.168), Vector2(-1.06, 1.181),
-		Vector2(-0.835, 1.374), Vector2(-0.783, 1.391), Vector2(-0.177, 1.391),
-		Vector2(-0.148, 1.414), Vector2(-0.148, 1.925), Vector2(-0.175, 1.949),
-		Vector2(-0.989, 1.949), Vector2(-1.058, 1.906), Vector2(-1.317, 1.215)], side)
-	_seam([Vector2(-0.320, 1.387), Vector2(-0.320, 1.956)], side, 0.011, SEAL, -0.024)
-	_seam([Vector2(-0.319, 1.598), Vector2(-0.142, 1.598)], side, 0.007, SLATE, -0.025)
+		Vector2(_front(BELT)+0.13,BELT), Vector2(-0.975,BELT), Vector2(-0.89,BELT),
+		Vector2(-0.69,BELT), Vector2(-0.61,BELT), Vector2(-0.31,BELT),
+		Vector2(r,BELT), Vector2(r,HEADER), Vector2(-0.22,HEADER),
+		Vector2(-0.88,HEADER), Vector2(top,HEADER), Vector2(_front(1.36)+0.13,1.36)], [
+		Vector2(-1.154,1.246), Vector2(-0.963,1.246), Vector2(-0.92,1.262),
+		Vector2(-0.718,1.414), Vector2(-0.674,1.429), Vector2(-0.245,1.445),
+		Vector2(-0.204,1.476), Vector2(-0.204,1.918), Vector2(-0.239,1.95),
+		Vector2(-0.913,1.95), Vector2(-0.992,1.896), Vector2(-1.154,1.348)], [
+		Vector2(-1.121,1.277), Vector2(-0.972,1.277), Vector2(-0.935,1.29),
+		Vector2(-0.731,1.441), Vector2(-0.684,1.46), Vector2(-0.256,1.475),
+		Vector2(-0.237,1.493), Vector2(-0.237,1.901), Vector2(-0.253,1.921),
+		Vector2(-0.906,1.921), Vector2(-0.964,1.875), Vector2(-1.121,1.351)], side)
 	var arch := PackedVector2Array()
 	var lip := PackedVector2Array()
 	var fold := PackedVector2Array()
 	for i: int in range(13):
 		var angle := PI * float(i) / 12.0
 		var ray := Vector2(-cos(angle), sin(angle))
-		arch.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.523, 0.442))
-		lip.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.548, 0.465))
-		fold.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.575, 0.491))
+		arch.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.513, 0.455))
+		lip.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.539, 0.484))
+		fold.append(Vector2(FENDER_Z, AXLE) + ray * Vector2(0.563, 0.507))
 	var normal := Vector3.RIGHT * side
 	var a := _panel(arch, side, 0.017)
 	var b := _panel(lip, side, 0.018)
@@ -206,54 +218,30 @@ func _door(side: int) -> void:
 	_paint.strip(b, c, normal + Vector3.UP, WHITE, false)
 	for i: int in range(a.size()-1):
 		_trim.quad(a[i], a[i+1], lining[i+1], lining[i], RUBBER, Vector3(0, AXLE, FENDER_Z)-a[i])
-	# The step cutout aft of the front wheel leaves the tank and footplate visible.
-	var start_y := AXLE + 0.491 * sqrt(maxf(0.0, 1.0 - pow((f - FENDER_Z) / 0.575, 2.0)))
-	var edge := PackedVector2Array([Vector2(f, maxf(0.585, start_y))])
-	for point: Vector2 in fold:
-		if point.x > f and point.x < -0.16 and point.y > 0.585:
-			edge.append(point)
-	edge.append(Vector2(-0.16, 0.675))
-	edge.append(Vector2(r, 0.675))
-	for i: int in range(edge.size() - 1):
-		var lower_a := edge[i]
-		var lower_b := edge[i+1]
-		var panel := _panel([lower_a, lower_b, Vector2(lower_b.x, BELT), Vector2(lower_a.x, BELT)], side)
-		_paint.face(panel, WHITE, normal)
-	# Close the beam-to-cab return: the bumper and the wheel opening are
-	# part of the same lower side pressing, not two disconnected shells.
-	_paint.face(_panel([Vector2(-1.47, 0.585), Vector2(f, 0.585),
-		Vector2(fold[0].x, 0.585), Vector2(fold[0].x, AXLE),
-		Vector2(-1.47, 0.395)], side, -0.004), WHITE, normal)
-	_paint.face(_panel([Vector2(-1.46, 0.56), Vector2(fold[0].x, 0.56),
-		Vector2(fold[0].x, 0.73), Vector2(-1.46, 0.73)], side, -0.025), WHITE, normal)
-	# Inner splash panel hides the body seam behind the tyre from oblique views.
-	_trim.box(Vector3(side * 0.62, 0.56, -1.13), Vector3(0.20, 0.40, 0.55), RUBBER)
-	_trim.bevel_box(Vector3(0.760*side, 0.625, -0.077), Vector3(0.28, 0.35, 0.23), 0.025, Color("#353430"))
-	_steel.bevel_box(Vector3(0.807*side, 0.398, -0.085), Vector3(0.265, 0.082, 0.24), 0.018, FOLD)
-	for i: int in range(4):
-		_trim.box(Vector3((0.79+0.04*i)*side, 0.446, -0.085), Vector3(0.022, 0.014, 0.21), RUBBER)
-	_seam([Vector2(f+0.008, 0.621), Vector2(f+0.008, 1.087), Vector2(-1.145, 1.930),
-		Vector2(-1.107, 1.983), Vector2(-1.047, 2.026), Vector2(-0.104, 2.026),
-		Vector2(-0.050, 1.982), Vector2(-0.050, 0.971), Vector2(-0.105, 0.924),
-		Vector2(-0.52, 0.924), Vector2(-0.685, 0.91), Vector2(-0.858, 0.846),
-		Vector2(-0.981, 0.740), Vector2(-1.064, 0.621), Vector2(f+0.008, 0.621)],
-		side, 0.0048, Color("#69685f"), 0.004)
-	_trim.bevel_box(Vector3(0.933*side, 1.056, -0.240), Vector3(0.034, 0.085, 0.227), 0.014, SEAL)
-	_trim.bevel_box(Vector3(0.951*side, 1.067, -0.240), Vector3(0.024, 0.036, 0.202), 0.009, SLATE)
-	_steel.rod(Vector3(0.93*side, 0.985, -0.158), Vector3(0.94*side, 0.985, -0.158), 0.014, FOLD, 8)
-	# Recessed ribbed tread below the leading edge of each door.
-	_trim.bevel_box(Vector3(0.931*side, 0.458, -1.225), Vector3(0.031, 0.151, 0.303), 0.01, Color("#403c35"))
-	_steel.bevel_box(Vector3(0.93*side, 0.388, -1.225), Vector3(0.13, 0.032, 0.31), 0.009, Color("#756e64"))
-	for rail: int in range(3):
-		_trim.box(Vector3((0.951+rail*0.017)*side, 0.406, -1.225), Vector3(0.009, 0.007, 0.295), RUBBER)
-	# Lock cylinder, recessed handle and the two small exposed hinge seams.
-	_steel.rod(Vector3(0.935*side, 0.985, -0.158), Vector3(0.946*side, 0.985, -0.158), 0.012, BRIGHT, 8)
-	_trim.rod(Vector3(0.947*side, 0.985, -0.163), Vector3(0.947*side, 0.985, -0.153), 0.002, SEAL, 4)
-	for y: float in [0.79, 1.18]:
-		var hinge_z := _front(y) + 0.145
-		_trim.bevel_box(Vector3(side * (_half(y) - 0.004), y, hinge_z), Vector3(0.020, 0.069, 0.047), 0.005, FOLD)
-		_steel.rod(Vector3(side * (_half(y) + 0.007), y - 0.026, hinge_z), Vector3(side * (_half(y) + 0.007), y + 0.026, hinge_z), 0.007, FOLD, 8)
-	_seam([Vector2(-1.28, 1.193), Vector2(-1.17, 1.65), Vector2(-1.11, 1.90)], side, 0.006, SEAL, -0.014)
+	# Continue the stamped wing behind the tyre into the recessed step.
+	var edge := PackedVector2Array([Vector2(f,0.585),Vector2(fold[0].x,0.585)])
+	for p: Vector2 in fold:
+		if p.x > fold[0].x and p.x < r and p.y > 0.585:
+			edge.append(p)
+	edge.append(Vector2(r,0.594))
+	edge.append(Vector2(r,BELT))
+	edge.append(Vector2(_front(BELT)+0.13,BELT))
+	edge.append(Vector2(f,0.82))
+	_paint.polygon(_panel(edge,side),normal,WHITE)
+	_paint.face(_panel([Vector2(f,0.585),Vector2(fold[0].x,0.585),
+		Vector2(fold[0].x,AXLE),Vector2(f,AXLE)],side),WHITE,normal)
+	_paint.face(_panel([Vector2(fold[0].x,0.585),fold[0],fold[1],fold[2]],side),WHITE,normal)
+	_trim.bevel_box(Vector3(0.73*side,0.592,-0.05),Vector3(0.29,0.31,0.204),0.024,RUBBER)
+	_steel.bevel_box(Vector3(0.818*side,0.396,-1.151),Vector3(0.266,0.065,0.278),0.014,FOLD)
+	_seam([Vector2(-1.261,0.623),Vector2(-1.261,0.817),Vector2(-1.18,1.217),
+		Vector2(-1.036,1.875),Vector2(-0.995,1.962),Vector2(-0.94,1.995),
+		Vector2(-0.141,1.995),Vector2(-0.122,1.962),Vector2(-0.122,0.92),
+		Vector2(-0.537,0.92),Vector2(-0.759,0.857),Vector2(-0.931,0.743),
+		Vector2(-1.01,0.623),Vector2(-1.261,0.623)],side,0.0048,Color("#907c68"),0.004)
+	_seam([Vector2(-1.19,1.041),Vector2(-0.47,1.055)],side,0.005,EDGE)
+	_trim.bevel_box(Vector3(side*0.938,1.051,-0.301),Vector3(0.036,0.096,0.194),0.013,SEAL)
+	_trim.bevel_box(Vector3(side*0.96,1.058,-0.301),Vector3(0.024,0.033,0.167),0.007,SLATE)
+	_steel.rod(Vector3(side*0.93,0.974,-0.246),Vector3(side*0.949,0.974,-0.246),0.013,BRIGHT,8)
 
 func _seam(points: PackedVector2Array, side: int, radius: float, color: Color, depth: float = 0.001) -> void:
 	var line := _panel(points, side, depth)
@@ -261,24 +249,19 @@ func _seam(points: PackedVector2Array, side: int, radius: float, color: Color, d
 		_trim.rod(line[i-1], line[i], radius, color)
 
 func _mirror(side: int) -> void:
-	for y: float in [1.207, 1.710]:
-		var z := -1.381 if y < 1.5 else -1.238
-		var x := _half(y) * side
-		_trim.bevel_box(Vector3(x, y, z), Vector3(0.055, 0.099, 0.063), 0.013, RUBBER)
-		var lower := y < 1.5
-		var mount := Vector3(1.069*side, y, -1.34)
-		_trim.rod(Vector3(x, y, z), mount, 0.012, SEAL)
-		_trim.rod(mount, Vector3(1.069*side, 1.40 if lower else 1.52, -1.34), 0.012, SEAL)
-	_trim.bevel_box(Vector3(1.069*side, 1.455, -1.326), Vector3(0.183, 0.326, 0.114), 0.030, RUBBER)
-	_trim.rod(Vector3(1.069*side, 1.296, -1.38), Vector3(1.069*side, 1.480, -1.38), 0.016, SEAL)
-	_steel.bevel_box(Vector3(1.069*side, 1.455, -1.268), Vector3(0.146, 0.275, 0.012), 0.008, Color("#40494b"))
-	_mirror_faces.bevel_box(Vector3(1.069*side, 1.455, -1.260), Vector3(0.132, 0.258, 0.008), 0.010, Color("#a8becb"))
-	_mirror_faces.box(Vector3(1.069*side, 1.520, -1.255), Vector3(0.109, 0.07, 0.002), Color("#c4d2d7"))
+	var foot := Vector3(side*0.94,1.175,-1.134)
+	var elbow := Vector3(side*1.12,1.226,-1.151)
+	_trim.bevel_box(foot,Vector3(0.043,0.108,0.072),0.01,SEAL)
+	_trim.rod(foot,elbow,0.017,RUBBER)
+	_trim.rod(elbow,Vector3(side*1.12,1.435,-1.151),0.016,SEAL)
+	var p := Vector3(side*1.16,1.453,-1.093)
+	_trim.bevel_box(p,Vector3(0.13,0.296,0.117),0.027,RUBBER)
+	_mirror_faces.bevel_box(p+Vector3.BACK*0.06,Vector3(0.11,0.256,0.008),0.003,Color("#a8becb"))
 
 func _dashboard() -> void:
 	var dash := Color("#343c43")
 	var upholstery := Color("#404951")
-	_interior.bevel_box(Vector3(0, 1.102, -1.227), Vector3(1.727, 0.163, 0.467), 0.035, dash)
+	_interior.bevel_box(Vector3(0, 1.102, -1.071), Vector3(1.65, 0.163, 0.426), 0.035, dash)
 	_interior.bevel_box(Vector3(-0.41, 1.201, -1.161), Vector3(0.457, 0.116, 0.232), 0.043, RUBBER)
 	for side: int in [-1, 1]:
 		var x := 0.432 * side
@@ -288,7 +271,7 @@ func _dashboard() -> void:
 		for pin: float in [-0.105, 0.105]:
 			_interior.rod(Vector3(x+pin, 1.568, -0.243), Vector3(x+pin, 1.694, -0.243), 0.012, BRIGHT)
 		_interior.bevel_box(Vector3(x, 1.703, -0.234), Vector3(0.329, 0.168, 0.137), 0.041, upholstery)
-		_interior.bevel_box(Vector3(x, 1.996, -1.149), Vector3(0.511, 0.085, 0.049), 0.016, SLATE)
+		_interior.bevel_box(Vector3(x, 1.996, -1.035), Vector3(0.511, 0.085, 0.049), 0.016, SLATE)
 		_interior.bevel_box(Vector3(side * 0.823, 1.090, -0.637), Vector3(0.126, 0.304, 0.749), 0.04, dash)
 	var centre := Vector3(-0.414, 1.315, -0.911)
 	var u := Vector3.RIGHT
@@ -303,8 +286,8 @@ func _dashboard() -> void:
 		_interior.rod(a, b, 0.015, SEAL, 7)
 		if i in [0, 10, 15]:
 			_interior.rod(centre, a, 0.016, RUBBER)
-	_interior.rod(Vector3(0, 2.035, -1.132), Vector3(0, 1.923, -1.123), 0.009, RUBBER)
-	_interior.bevel_box(Vector3(0, 1.923, -1.123), Vector3(0.220, 0.063, 0.035), 0.012, SEAL)
+	_interior.rod(Vector3(0, 2.035, -1.036), Vector3(0, 1.923, -1.043), 0.009, RUBBER)
+	_interior.bevel_box(Vector3(0, 1.923, -1.043), Vector3(0.220, 0.063, 0.035), 0.012, SEAL)
 
 # Small trapezoids in the face of the pressed-metal nose.
 func _recess(centre: float, y: float, width: float, height: float, taper: float, z: float,
@@ -323,84 +306,86 @@ func _recess(centre: float, y: float, width: float, height: float, taper: float,
 	body.face(inner, color, Vector3.FORWARD)
 
 func _fascia() -> void:
-	# Two radiator openings split by a painted rib. The inset dark return and
-	# thin horizontal louvres remain inside the bumper's foremost plane.
-	for row: int in range(2):
-		var y := 0.696 + row * 0.087
-		var width := 0.764 + row * 0.075
-		_recess(0, y, width, 0.072, 0.022, -1.557, Color("#101319"), FOLD, _trim)
-		_trim.box(Vector3(0, y-0.008, -1.561), Vector3(width-0.079, 0.011, 0.005), RUBBER)
-	_seam([Vector2(-0.799, 0.847), Vector2(0, 0.833), Vector2(0.799, 0.847)], 0, 0.004, FOLD)
-	for side: int in [-1, 1]:
-		_seam([Vector2(side*0.794, 0.610), Vector2(side*0.794, BELT),
-			Vector2(side*0.702, 1.065)], 0, 0.004, FOLD)
-		_seam([Vector2(0.439*side, 0.599), Vector2(0.502*side, 0.807),
-			Vector2(0.797*side, 0.815)], 0, 0.004, FOLD)
-		_trim.rod(Vector3(0.799*side, 0.847, -1.551), Vector3(0.889*side, 0.847, -1.508), 0.004, FOLD)
-		_trim.rod(Vector3(0.889*side, 0.847, -1.508), Vector3(0.933*side, 0.847, -1.420), 0.004, FOLD)
-	# Body-coloured bumper with rolled corners, a narrow seam and blank plate.
-	_paint.bevel_box(Vector3(0, 0.548, -1.466), Vector3(1.82, 0.126, 0.148), 0.015, WHITE)
-	_trim.bevel_box(Vector3(0, 0.586, -1.504), Vector3(1.821, 0.04, 0.115), 0.015, SEAL)
-	_paint.bevel_box(Vector3(0, 0.464, -1.495), Vector3(1.90, 0.228, 0.176), 0.035, WHITE)
-	_paint.bevel_box(Vector3(0, 0.454, -1.589), Vector3(0.492, 0.151, 0.022), 0.005, EDGE)
-	for side: int in [-1, 1]:
-		_trim.rod(Vector3(side*0.769, 0.381, -1.583), Vector3(side*0.769, 0.547, -1.583), 0.003, FOLD)
-		_steel.rod(Vector3(side*0.215, 0.483, -1.599), Vector3(side*0.215, 0.483, -1.6005), 0.005, BRIGHT)
+	_recess(0,0.706,0.876,0.142,0.037,-1.436,Color("#111316"),FOLD,_trim)
+	for row: int in range(3):
+		_trim.box(Vector3(0,0.669+row*0.036,-1.448),Vector3(0.784+row*0.024,0.012,0.013),Color("#353335"))
+	# Open lozenge with a forked centre in a bright oval bezel.
+	var silver := Color("#e0d9ce")
+	for i: int in range(18):
+		var a := TAU*i/18.0
+		var b := TAU*(i+1)/18.0
+		_steel.rod(Vector3(0.124*cos(a),0.707+0.069*sin(a),-1.465),
+			Vector3(0.124*cos(b),0.707+0.069*sin(b),-1.465),0.009,silver)
+	for s: int in [-1,1]:
+		_steel.rod(Vector3(s*0.066,0.761,-1.468),Vector3(0,0.697,-1.47),0.009,silver)
+		_steel.rod(Vector3(s*0.108,0.721,-1.468),Vector3(0,0.697,-1.47),0.007,silver)
+		_seam([Vector2(0.512*s,0.818),Vector2(0.576*s,1.207),Vector2(0.747*s,1.272)],0,0.005,EDGE)
+	_steel.rod(Vector3(0,0.697,-1.47),Vector3(0,0.641,-1.47),0.012,silver)
+	_seam([Vector2(-0.835,0.823),Vector2(0,0.809),Vector2(0.835,0.823)],0,0.005,FOLD)
+	_trim.bevel_box(Vector3(0,0.591,-1.385),Vector3(1.829,0.043,0.138),0.012,SEAL)
+	_paint.bevel_box(Vector3(0,0.469,-1.389),Vector3(1.91,0.247,0.218),0.034,WHITE)
+	_recess(0,0.475,0.879,0.127,0.028,-1.501,SEAL,FOLD,_trim)
+	for i: int in range(3):
+		_trim.box(Vector3(0,0.448+i*0.029,-1.508),Vector3(0.79,0.009,0.01),SLATE)
+	for s: int in [-1,1]:
+		_recess(s*0.683,0.479,0.215,0.114,0.011,-1.501,Color("#bd691c"),EDGE,_indicators)
+		_indicators.box(Vector3(s*0.683,0.452,-1.506),Vector3(0.165,0.014,0.005),Color("#f5a942"))
+	_steel.bevel_box(Vector3(0,0.39,-1.519),Vector3(0.463,0.098,0.023),0.009,Color("#857562"))
 
 func _corner_indicator(side: int) -> void:
 	# Follow the pressed cab corner, rather than putting a box on top of it.
-	var curve := PackedVector2Array([Vector2(0.790,-1.562),Vector2(0.837,-1.562),
-		Vector2(0.887,-1.518),Vector2(0.936,-1.424)])
+	var curve := PackedVector2Array([Vector2(0.790,-1.439),Vector2(0.837,-1.439),
+		Vector2(0.887,-1.395),Vector2(0.936,-1.301)])
 	var normal := Vector3.FORWARD + Vector3.RIGHT * side * 0.5
 	for i: int in range(curve.size()-1):
 		var a := curve[i]
 		var b := curve[i+1]
-		_trim.quad(Vector3(side*a.x,0.666,a.y),Vector3(side*b.x,0.666,b.y),
-			Vector3(side*b.x,0.794,b.y),Vector3(side*a.x,0.794,a.y),FOLD,normal)
-		var lower := 0.683
-		var upper := 0.775
+		_trim.quad(Vector3(side*a.x,0.615,a.y),Vector3(side*b.x,0.615,b.y),
+			Vector3(side*b.x,0.806,b.y),Vector3(side*a.x,0.806,a.y),FOLD,normal)
+		var lower := 0.632
+		var upper := 0.795
 		_indicators.quad(Vector3(side*a.x,lower,a.y-0.003),Vector3(side*b.x,lower,b.y-0.003),
 			Vector3(side*b.x,upper,b.y-0.003),Vector3(side*a.x,upper,a.y-0.003),
 			AMBER.lightened(0.035*float(i)),normal)
 		for j: int in range(4):
-			var y := 0.692 + 0.023*j
+			var y := 0.639 + 0.021*j
 			_indicators.quad(Vector3(side*a.x,y,a.y-0.004),Vector3(side*b.x,y,b.y-0.004),
 				Vector3(side*b.x,y+0.003,b.y-0.004),Vector3(side*a.x,y+0.003,a.y-0.004),
 				Color("#dc944b"),normal)
 func _lighting(side: int) -> void:
 	# Glass flutes, reflector and amber corner lens wrap around the front corner.
 	var x := side * 0.639
-	_recess(x, 0.716, 0.297, 0.177, -0.006, -1.555, FOLD, SLATE, _steel)
+	_recess(x, 0.716, 0.313, 0.196, -0.006, -1.432, FOLD, SLATE, _steel)
 	# Shallow plated reflector bowl, individual bulb and clear fluted lens.
-	var rim := PackedVector3Array([Vector3(x-0.125,0.65,-1.574),Vector3(x+0.125,0.65,-1.574),Vector3(x+0.125,0.78,-1.574),Vector3(x-0.125,0.78,-1.574)])
-	var bowl := PackedVector3Array([Vector3(x-0.047,0.69,-1.560),Vector3(x+0.047,0.69,-1.560),Vector3(x+0.047,0.74,-1.560),Vector3(x-0.047,0.74,-1.560)])
-	_reflector.strip(rim, bowl, Vector3.FORWARD, Color("#b9b7a9"))
-	_reflector.face(bowl, Color("#8d9496"), Vector3.FORWARD)
-	_lamps.bevel_box(Vector3(x, 0.716, -1.574), Vector3(0.035, 0.030, 0.016), 0.008, Color("#bab7a3"))
+	var rim := PackedVector3Array([Vector3(x-0.125,0.65,-1.451),Vector3(x+0.125,0.65,-1.451),Vector3(x+0.125,0.78,-1.451),Vector3(x-0.125,0.78,-1.451)])
+	var bowl := PackedVector3Array([Vector3(x-0.047,0.69,-1.437),Vector3(x+0.047,0.69,-1.437),Vector3(x+0.047,0.74,-1.437),Vector3(x-0.047,0.74,-1.437)])
+	_reflector.strip(rim, bowl, Vector3.FORWARD, Color("#ede5cd"))
+	_reflector.face(bowl, Color("#c1ccce"), Vector3.FORWARD)
+	_lamps.bevel_box(Vector3(x, 0.716, -1.451), Vector3(0.035, 0.030, 0.016), 0.008, Color("#fff7db"))
 	for i: int in range(13):
 		var rib_x := x+0.019*(i-6)
-		_lens.box(Vector3(rib_x, 0.715, -1.589), Vector3(0.003, 0.123, 0.003), Color("#e4e6df"))
-	_lens.bevel_box(Vector3(x, 0.715, -1.585), Vector3(0.254, 0.140, 0.006), 0.003, Color("#d9e3df"))
+		_lens.box(Vector3(rib_x, 0.715, -1.466), Vector3(0.003, 0.123, 0.003), Color("#e4e6df"))
+	_lens.bevel_box(Vector3(x, 0.715, -1.462), Vector3(0.254, 0.140, 0.006), 0.003, Color("#d9e3df"))
 	_corner_indicator(side)
-	_steel.bevel_box(Vector3(side*0.927, 0.731, -1.38), Vector3(0.019, 0.107, 0.118), 0.007, FOLD)
-	_indicators.bevel_box(Vector3(side*0.934, 0.729, -1.384), Vector3(0.015, 0.091, 0.096), 0.007, AMBER)
+	_steel.bevel_box(Vector3(side*0.927, 0.731, -1.257), Vector3(0.019, 0.107, 0.118), 0.007, FOLD)
+	_indicators.bevel_box(Vector3(side*0.934, 0.729, -1.261), Vector3(0.015, 0.091, 0.096), 0.007, AMBER)
 	# Individual rear lamp housings hang below the wooden tailgate.
-	_trim.bevel_box(Vector3(side*0.728, 0.718, 1.546), Vector3(0.346, 0.190, 0.075), 0.015, SEAL)
-	_steel.bevel_box(Vector3(side*0.728, 0.622, 1.546), Vector3(0.363, 0.032, 0.101), 0.009, FOLD)
-	_stops.bevel_box(Vector3(side*0.722, 0.720, 1.588), Vector3(0.169, 0.124, 0.024), 0.011, RED)
-	_reverse.bevel_box(Vector3(side*0.609, 0.720, 1.586), Vector3(0.046, 0.121, 0.022), 0.008, BRIGHT)
-	_indicators.bevel_box(Vector3(side*0.846, 0.720, 1.586), Vector3(0.063, 0.121, 0.024), 0.008, AMBER)
-	_tail_lens.bevel_box(Vector3(side*0.722,0.720,1.606),Vector3(0.166,0.121,0.003),0.001,Color("#de5547"))
-	_tail_lens.bevel_box(Vector3(side*0.609,0.720,1.604),Vector3(0.044,0.118,0.003),0.001,Color("#cfd8d7"))
-	_tail_lens.bevel_box(Vector3(side*0.846,0.720,1.606),Vector3(0.061,0.118,0.003),0.001,Color("#ec9a48"))
+	_trim.bevel_box(Vector3(side*0.728, 0.718, 1.5100), Vector3(0.346, 0.190, 0.075), 0.015, SEAL)
+	_steel.bevel_box(Vector3(side*0.728, 0.622, 1.5100), Vector3(0.363, 0.032, 0.101), 0.009, FOLD)
+	_stops.bevel_box(Vector3(side*0.722, 0.720, 1.5520), Vector3(0.169, 0.124, 0.024), 0.011, RED)
+	_reverse.bevel_box(Vector3(side*0.609, 0.720, 1.5500), Vector3(0.046, 0.121, 0.022), 0.008, BRIGHT)
+	_indicators.bevel_box(Vector3(side*0.846, 0.720, 1.5500), Vector3(0.063, 0.121, 0.024), 0.008, AMBER)
+	_tail_lens.bevel_box(Vector3(side*0.722,0.720,1.5700),Vector3(0.166,0.121,0.003),0.001,Color("#de5547"))
+	_tail_lens.bevel_box(Vector3(side*0.609,0.720,1.5680),Vector3(0.044,0.118,0.003),0.001,Color("#cfd8d7"))
+	_tail_lens.bevel_box(Vector3(side*0.846,0.720,1.5700),Vector3(0.061,0.118,0.003),0.001,Color("#ec9a48"))
 	for i: int in range(4):
-		_stops.box(Vector3(side*0.722, 0.682+i*0.024, 1.601), Vector3(0.145, 0.006, 0.004), Color("#b5352c"))
-		_reverse.box(Vector3(side*0.609, 0.682+i*0.024, 1.598), Vector3(0.038, 0.005, 0.003), Color("#aebdbc"))
-		_indicators.box(Vector3(side*0.846, 0.682+i*0.024, 1.600), Vector3(0.050, 0.005, 0.003), Color("#e8a34c"))
+		_stops.box(Vector3(side*0.722, 0.682+i*0.024, 1.5650), Vector3(0.145, 0.006, 0.004), Color("#b5352c"))
+		_reverse.box(Vector3(side*0.609, 0.682+i*0.024, 1.5620), Vector3(0.038, 0.005, 0.003), Color("#aebdbc"))
+		_indicators.box(Vector3(side*0.846, 0.682+i*0.024, 1.5640), Vector3(0.050, 0.005, 0.003), Color("#e8a34c"))
 
 	# Vertical prisms cross the horizontal ribs on the insides of the rear lenses.
 	for i: int in range(13):
 		var rib_x := 0.652 + 0.0115 * i
-		_tail_lens.box(Vector3(side * rib_x, 0.720, 1.608), Vector3(0.002, 0.097, 0.0015), Color("#ff8c76"))
+		_tail_lens.box(Vector3(side * rib_x, 0.720, 1.5720), Vector3(0.002, 0.097, 0.0015), Color("#ff8c76"))
 	for x_offset: float in [0.568, 0.889]:
-		_steel.rod(Vector3(side*x_offset, 0.72, 1.582), Vector3(side*x_offset, 0.72, 1.59), 0.007, FOLD, 6)
+		_steel.rod(Vector3(side*x_offset, 0.72, 1.5460), Vector3(side*x_offset, 0.72, 1.59), 0.007, FOLD, 6)

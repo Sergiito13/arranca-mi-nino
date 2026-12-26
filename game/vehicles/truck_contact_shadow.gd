@@ -6,11 +6,11 @@ const SHADER = preload("res://game/vehicles/truck_contact_shadow.gdshader")
 var _body_shadow: MeshInstance3D
 var _tyre_shadows: Array[MeshInstance3D] = []
 
-func build() -> void:
-	_body_shadow = _patch(Vector2(2.10, 3.25), 0.53)
+func build(body_size: Vector2 = Vector2(2.10, 3.25), tyre_size: Vector2 = Vector2(0.58, 0.88)) -> void:
+	_body_shadow = _patch(body_size, 0.53)
 	_body_shadow.position.y = 0.018
 	for i: int in range(4):
-		_tyre_shadows.append(_patch(Vector2(0.58, 0.88), 0.82))
+		_tyre_shadows.append(_patch(tyre_size, 0.82))
 	hide()
 
 func follow_ground(hubs: Array[Node3D], radius: float, grounded: bool) -> void:

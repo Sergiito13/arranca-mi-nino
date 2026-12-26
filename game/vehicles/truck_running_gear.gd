@@ -11,12 +11,12 @@ const REAR := Dimensions.REAR_AXLE
 # Original sectional drawing, enlarged in _point without scaling contact nodes.
 const PROFILE_RADIUS := 0.425
 const PROFILE_HALF_WIDTH := 0.225
-const STEPS := 24
+const STEPS := 20
 const STEP := TAU / STEPS
-const RUBBER := Color("#393735")
-const GROOVE := Color("#252321")
-const ENAMEL := Color("#f1e8d8")
-const SHADOW := Color("#968b7e")
+const RUBBER := Color("#37312e")
+const GROOVE := Color("#201c1a")
+const ENAMEL := Color("#dccab6")
+const SHADOW := Color("#8d7b6f")
 const FRAME := Color("#393531")
 const STEEL := Color("#756e64")
 
@@ -44,10 +44,10 @@ func build(truck) -> void:
 	plate.name = "RearRegistration"
 	plate.text = "LP  001"
 	plate.font_size = 24
-	plate.pixel_size = 0.0037
+	plate.pixel_size = 0.0031
 	plate.outline_size = 0
 	plate.modulate = Color("#2f3030")
-	plate.position = Vector3(0,0.807,1.602) * Dimensions.BODY_SCALE
+	plate.position = Vector3(0,0.702,1.588) * Dimensions.BODY_SCALE
 	truck._sprung.add_child(plate)
 	var tyre := Builder.new()
 	var rim := Builder.new()
@@ -109,9 +109,9 @@ func _casing(tyre: RefCounted) -> void:
 		for side: int in [-1, 1]:
 			var t := STEP * i
 			var start := _point(side * 0.006, PROFILE_RADIUS, t)
-			var corner := _point(side * 0.149, PROFILE_RADIUS, t - STEP * 0.26)
+			var corner := _point(side * 0.149, PROFILE_RADIUS, t - STEP * 0.32)
 			var edge := _point(side * 0.218, 0.344, t - STEP * 0.29)
-			var sweep := Basis(Vector3.RIGHT, STEP * 0.78)
+			var sweep := Basis(Vector3.RIGHT, STEP * 0.815)
 			var color := RUBBER.lightened(0.012 * (i % 3))
 			var normal := _radial(t + STEP * 0.27)
 			tyre.quad(start, corner, sweep * corner, sweep * start, color, normal)
@@ -156,15 +156,15 @@ func _underframe(trim: RefCounted, metal: RefCounted) -> void:
 		trim.box(Vector3(x, 0.84, 0.88), Vector3(0.17, 0.116, 1.35), FRAME)
 		_guard(trim, metal, side, -1)
 		_guard(trim, metal, side, 1)
-		trim.box(Vector3(side * 0.782, 0.6, 1.46), Vector3(0.31, 0.265, 0.035), GROOVE)
-		metal.box(Vector3(side * 0.782, 0.68, 1.486), Vector3(0.33, 0.038, 0.021), STEEL)
+		trim.box(Vector3(side * 0.782, 0.534, 1.407), Vector3(0.31, 0.336, 0.035), GROOVE)
+		metal.box(Vector3(side * 0.782, 0.599, 1.436), Vector3(0.33, 0.038, 0.021), STEEL)
 		_tank(trim, metal, side)
 	# Rear crossmember, two bolted brackets and lower protective rail.
 	trim.box(Vector3(0, 0.696, 1.343), Vector3(1.09, 0.439, 0.38), FRAME)
-	metal.box(Vector3(0, 0.622, 1.561), Vector3(0.85, 0.105, 0.055), STEEL)
+	metal.box(Vector3(0, 0.569, 1.561), Vector3(0.85, 0.105, 0.055), STEEL)
 	for x: float in [-0.38, 0.38]:
 		trim.box(Vector3(x, 0.698, 1.549), Vector3(0.062, 0.408, 0.026), GROOVE)
-		metal.rod(Vector3(x, 0.62, 1.58), Vector3(x, 0.62, 1.598), 0.021, SHADOW)
+		metal.rod(Vector3(x, 0.57, 1.58), Vector3(x, 0.57, 1.596), 0.021, SHADOW)
 
 	# Visible exhaust, silencer, strap and open rolled tail pipe beneath bed.
 	metal.rod(Vector3(-0.43, 0.48, 0.10), Vector3(-0.43, 0.48, 0.65), 0.047, STEEL, 10)
@@ -172,18 +172,20 @@ func _underframe(trim: RefCounted, metal: RefCounted) -> void:
 	metal.tube(PackedVector3Array([Vector3(-0.43,0.48,1.11),Vector3(-0.43,0.43,1.43),Vector3(-0.43,0.402,1.585)]),PackedFloat32Array([0.045,0.043,0.053]),Color("#90887a"),12,false)
 	trim.rod(Vector3(-0.43,0.402,1.58),Vector3(-0.43,0.402,1.586),0.041,GROOVE,12)
 	# Fictional, unbranded registration plate and lamp across the tail frame.
-	metal.bevel_box(Vector3(0,0.807,1.571),Vector3(0.38,0.132,0.041),0.009,Color("#262525"))
-	metal.bevel_box(Vector3(0,0.807,1.596),Vector3(0.344,0.108,0.008),0.003,Color("#d9d4c6"))
-	metal.box(Vector3(0,0.885,1.59),Vector3(0.14,0.035,0.022),Color("#393531"))
-	metal.bevel_box(Vector3(0,0.882,1.604),Vector3(0.118,0.024,0.012),0.004,Color("#d6dac4"))
+	metal.bevel_box(Vector3(0,0.702,1.557),Vector3(0.38,0.132,0.041),0.009,Color("#262525"))
+	metal.bevel_box(Vector3(0,0.702,1.582),Vector3(0.344,0.108,0.008),0.003,Color("#d9d4c6"))
+	metal.box(Vector3(0,0.78,1.568),Vector3(0.14,0.035,0.022),Color("#393531"))
+	metal.bevel_box(Vector3(0,0.777,1.582),Vector3(0.118,0.024,0.012),0.004,Color("#d6dac4"))
 	for x: float in [-0.035, 0.035]:
-		metal.box(Vector3(x,0.873,1.609),Vector3(0.035,0.008,0.004),Color("#f0e2b9"))
+		metal.box(Vector3(x,0.768,1.587),Vector3(0.035,0.008,0.004),Color("#f0e2b9"))
 
 func _guard(trim: RefCounted, metal: RefCounted, side: int, end: int) -> void:
 	# Folded diagonal splash guard, tucked under the bed at both ends.
-	var a := Vector3(side * 0.94, 0.88, REAR / Dimensions.BODY_SCALE.z + end * 0.253)
-	var b := Vector3(side * 0.94, 0.59, REAR / Dimensions.BODY_SCALE.z + end * 0.51)
-	var inner := Vector3.LEFT * side * 0.13
+	var a := Vector3(side * 0.94, 0.852, REAR / Dimensions.BODY_SCALE.z + end * 0.253)
+	var b := Vector3(side * 0.94, 0.636, REAR / Dimensions.BODY_SCALE.z + end * 0.51)
+	var inner := Vector3.LEFT * side * 0.33
+	if end == 1:
+		trim.box(Vector3(side*0.775,0.844,REAR),Vector3(0.33,0.041,0.544),FRAME)
 	var lip := Vector3.BACK * end * 0.035
 	trim.quad(a, b, b + inner, a + inner, FRAME, Vector3.DOWN)
 	trim.quad(a + lip, b + lip, b + inner + lip, a + inner + lip, FRAME, Vector3.UP)
@@ -191,7 +193,7 @@ func _guard(trim: RefCounted, metal: RefCounted, side: int, end: int) -> void:
 	metal.quad(b, b + inner, b + inner + lip, b + lip, STEEL, Vector3.DOWN)
 
 func _tank(trim: RefCounted, metal: RefCounted, side: int) -> void:
-	var center := Vector3(side * 0.728, 0.628, 0.258)
+	var center := Vector3(side * 0.728, 0.597, 0.155)
 	var axis := Vector3.BACK
 	metal.tube(PackedVector3Array([center - axis * 0.216, center - axis * 0.194,
 		center + axis * 0.194, center + axis * 0.216]),
