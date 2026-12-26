@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/vehicles/arcade_drive.gd" id="1"]
+[ext_resource type="Resource" path="res://game/vehicles/lancia_037.tres" id="2"]
+[ext_resource type="Script" path="res://game/vehicles/fleet_visual.gd" id="3"]
+[ext_resource type="Script" path="res://game/vehicles/fleet_art/lancia_art.gd" id="4"]
+[ext_resource type="Script" path="res://game/vehicles/fleet_art/fleet_wheel_art.gd" id="5"]
+
+[sub_resource type="ConvexPolygonShape3D" id="BodyShape"]
+points = PackedVector3Array(-0.731, 0.12, -1.552, -0.66521, 0.6665, -1.552, 0.731, 0.12, -1.552, 0.66521, 0.6665, -1.552, -0.833, 0.12, -1.04, -0.75803, 0.9765, -1.04, 0.833, 0.12, -1.04, 0.75803, 0.9765, -1.04, -0.833, 0.12, -0.352, -0.75803, 1.519, -0.352, 0.833, 0.12, -0.352, 0.75803, 1.519, -0.352, -0.833, 0.12, 0.688, -0.75803, 1.519, 0.688, 0.833, 0.12, 0.688, 0.75803, 1.519, 0.688, -0.833, 0.12, 1.408, -0.75803, 1.085, 1.408, 0.833, 0.12, 1.408, 0.75803, 1.085, 1.408, -0.731, 0.12, 1.552, -0.66521, 0.8215, 1.552, 0.731, 0.12, 1.552, 0.66521, 0.8215, 1.552)
+
+[sub_resource type="ConvexPolygonShape3D" id="TyreShape"]
+margin = 0.002
+points = PackedVector3Array(-0.2328, 0.4137, 0, 0.2328, 0.4137, 0, -0.2328, 0.38221, 0.15832, 0.2328, 0.38221, 0.15832, -0.2328, 0.29253, 0.29253, 0.2328, 0.29253, 0.29253, -0.2328, 0.15832, 0.38221, 0.2328, 0.15832, 0.38221, -0.2328, 0, 0.4137, 0.2328, 0, 0.4137, -0.2328, -0.15832, 0.38221, 0.2328, -0.15832, 0.38221, -0.2328, -0.29253, 0.29253, 0.2328, -0.29253, 0.29253, -0.2328, -0.38221, 0.15832, 0.2328, -0.38221, 0.15832, -0.2328, -0.4074, 0, 0.2328, -0.4074, 0, -0.2328, -0.38221, -0.15832, 0.2328, -0.38221, -0.15832, -0.2328, -0.29253, -0.29253, 0.2328, -0.29253, -0.29253, -0.2328, -0.15832, -0.38221, 0.2328, -0.15832, -0.38221, -0.2328, 0, -0.4137, 0.2328, 0, -0.4137, -0.2328, 0.15832, -0.38221, 0.2328, 0.15832, -0.38221, -0.2328, 0.29253, -0.29253, 0.2328, 0.29253, -0.29253, -0.2328, 0.38221, -0.15832, 0.2328, 0.38221, -0.15832)
+
+[node name="Lancia037" type="Node3D" node_paths=PackedStringArray("body")]
+script = ExtResource("1")
+config = ExtResource("2")
+body = NodePath("Chassis")
+
+[node name="Chassis" type="CharacterBody3D" parent="."]
+collision_layer = 16
+collision_mask = 31
+floor_snap_length = 0.65
+floor_constant_speed = true
+floor_block_on_wall = false
+max_slides = 8
+safe_margin = 0.002
+
+[node name="Collision" type="CollisionShape3D" parent="Chassis"]
+shape = SubResource("BodyShape")
+
+[node name="TyreFrontLeft" type="CollisionShape3D" parent="Chassis"]
+position = Vector3(-0.84, 0.42, -0.99)
+shape = SubResource("TyreShape")
+
+[node name="TyreFrontRight" type="CollisionShape3D" parent="Chassis"]
+position = Vector3(0.84, 0.42, -0.99)
+shape = SubResource("TyreShape")
+
+[node name="TyreRearLeft" type="CollisionShape3D" parent="Chassis"]
+position = Vector3(-0.84, 0.42, 0.99)
+shape = SubResource("TyreShape")
+
+[node name="TyreRearRight" type="CollisionShape3D" parent="Chassis"]
+position = Vector3(0.84, 0.42, 0.99)
+shape = SubResource("TyreShape")
+
+[node name="Visual" type="Node3D" parent="Chassis"]
+script = ExtResource("3")
+art_script = ExtResource("4")
+wheel_art_script = ExtResource("5")
+style = "lancia"
+body_length_m = 3.2
+body_width_m = 1.7
+body_height_m = 1.55
+front_z = -0.99
+rear_z = 0.99
+track_center = 0.84
+wheel_radius = 0.42
+wheel_half_width = 0.24
