@@ -83,6 +83,15 @@ vehicle_horn={
 "events": [Object(InputEventKey,"physical_keycode":72), Object(InputEventJoypadButton,"button_index":9)]
 }
 
+vehicle_shift_up={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":88)]
+}
+vehicle_shift_down={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":90)]
+}
+
 toggle_performance={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":4194334)]

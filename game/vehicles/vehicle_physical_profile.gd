@@ -8,7 +8,8 @@ extends Resource
 @export var torque_curve_nm := PackedVector2Array([Vector2(780, 170), Vector2(1200, 300), Vector2(3200, 300), Vector2(3400, 298)])
 @export_range(300, 2000, 1) var idle_rpm: float = 780.0
 @export_range(1000, 9000, 1) var maximum_rpm: float = 3400.0
-@export_range(0, 300, 1) var engine_braking_nm: float = 48.0
+@export_range(0, 700, 1) var engine_braking_nm: float = 48.0
+@export_range(0.5, 1, 0.01) var accessory_power_factor: float = 1.0
 @export_range(0.1, 4, 0.05) var arcade_power_assist: float = 1.65
 
 @export_group("Transmission")
@@ -19,31 +20,36 @@ extends Resource
 @export_range(0.1, 1, 0.001) var rolling_radius_m: float = 0.327
 @export_range(0.1, 1, 0.01) var transmission_efficiency: float = 0.90
 @export_range(1000, 8000, 1) var upshift_rpm: float = 2850.0
-@export_range(500, 5000, 1) var downshift_rpm: float = 1330.0
+@export_range(500, 8000, 1) var downshift_rpm: float = 1330.0
+@export var manual_sequential: bool = false
+@export_range(0, 1, 0.05) var differential_lock: float = 0.0
+@export_range(0, 1, 0.05) var stability_assist: float = 0.0
+@export_range(0, 0.35, 0.01) var oversteer_gain: float = 0.0
+@export_range(0, 3, 0.1) var hill_hold_s: float = 0.0
 
 @export_group("Tyres")
 ## Vector2(longitudinal, lateral), relative to proven dry arcade grip.
 @export var dry_grip := Vector2(1.0, 1.0)
 @export var wet_grip := Vector2(0.68, 0.64)
 @export var dirt_grip := Vector2(0.78, 0.72)
-@export_range(1, 8, 0.1) var nominal_pressure_bar: float = 3.5
-@export_range(1, 8, 0.1) var initial_pressure_bar: float = 3.5
+@export_range(1, 12, 0.1) var nominal_pressure_bar: float = 3.5
+@export_range(1, 12, 0.1) var initial_pressure_bar: float = 3.5
 @export_range(0, 1, 0.01) var initial_wear: float = 0.0
 @export_range(0, 0.01, 0.000001) var wear_per_km: float = 0.0002
 
 @export_group("Body")
 # Coordinates follow the scene: +Y up, +Z towards tailgate.
 @export var empty_centre_m := Vector3(0, 0.83, -0.12)
-@export_range(100, 15000, 1) var yaw_inertia_kg_m2: float = 2100.0
+@export_range(100, 60000, 1) var yaw_inertia_kg_m2: float = 2100.0
 @export_range(0.05, 0.7, 0.01) var clearance_m: float = 0.35
 @export_range(0.5, 15, 0.1) var frontal_area_m2: float = 3.5
-@export_range(0.5, 20, 0.1) var side_area_m2: float = 5.2
+@export_range(0.5, 60, 0.1) var side_area_m2: float = 5.2
 @export_range(0.1, 2, 0.01) var drag_coefficient: float = 0.68
 @export_range(0.1, 2, 0.01) var side_drag_coefficient: float = 1.0
 
 @export_group("Suspension")
-@export_range(10000, 300000, 1000) var front_spring_n_m: float = 65000.0
-@export_range(10000, 300000, 1000) var rear_spring_n_m: float = 78000.0
+@export_range(10000, 750000, 1000) var front_spring_n_m: float = 65000.0
+@export_range(10000, 750000, 1000) var rear_spring_n_m: float = 78000.0
 @export_range(0.01, 0.4, 0.005) var front_travel_m: float = 0.095
 @export_range(0.01, 0.4, 0.005) var rear_travel_m: float = 0.095
 @export_range(0.1, 3, 0.05) var roll_compliance: float = 1.0

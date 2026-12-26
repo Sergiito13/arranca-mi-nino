@@ -73,12 +73,17 @@ func _ready() -> void:
 	world_environment.environment = _environment
 	_fog_baseline = _environment.fog_density
 	_fog_height_baseline = _environment.fog_height_density
-	var vehicle_audio := VehicleAudio.new()
-	vehicle_audio.name = "VehicleAudio"
-	vehicle_audio.configure(vehicle)
-	_hud.configure_engine_dial(vehicle_audio.engine_rpm_limit())
-	vehicle_audio.engine_telemetry_changed.connect(_hud.set_engine_telemetry)
-	vehicle.body.add_child(vehicle_audio)
+	if vehicle.config.uses_dyna_audio:
+		var vehicle_audio := VehicleAudio.new()
+		vehicle_audio.name = "VehicleAudio"
+		vehicle_audio.configure(vehicle)
+		_hud.configure_engine_dial(vehicle_audio.engine_rpm_limit())
+		vehicle_audio.engine_telemetry_changed.connect(_hud.set_engine_telemetry)
+		vehicle.body.add_child(vehicle_audio)
+	else:
+		# Do not assign diesel recordings to petrol cars or the bus.
+		_hud.configure_engine_dial(vehicle.config.physical.maximum_rpm)
+		vehicle.engine_telemetry_changed.connect(_hud.set_engine_telemetry)
 	_camera.follow(vehicle)
 	_hud.bind_drive(vehicle)
 	GameState.begin_session()
@@ -102,6 +107,10 @@ func _physics_process(_delta: float) -> void:
 		if not is_equal_approx(_environment.fog_density, density):
 			_environment.fog_density = density
 			_environment.fog_height_density = lerpf(_fog_height_baseline, 0.0, summit_fog * smoothstep(fog_start_y, fog_start_y + 80.0, altitude))
+	if Input.is_action_just_pressed(&"vehicle_shift_up"):
+		vehicle.shift_gear(1)
+	if Input.is_action_just_pressed(&"vehicle_shift_down"):
+		vehicle.shift_gear(-1)
 	vehicle.set_controls(
 		Input.get_action_strength(&"accelerate"),
 		Input.get_action_strength(&"brake"),

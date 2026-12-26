@@ -2,8 +2,12 @@ class_name VehicleConfig
 extends Resource
 
 @export var physical: VehiclePhysicalProfile = VehiclePhysicalProfile.new()
+@export var vehicle_id: StringName = &"dyna"
+@export var uses_dyna_audio: bool = true
+@export_range(0, 0.9, 0.05) var camera_height_offset_m: float = 0.0
+@export_range(1, 2, 0.05) var camera_distance_scale: float = 1.0
 
-@export_range(1.0, 150.0, 1.0) var max_forward_kmh: float = 65.0
+@export_range(1.0, 220.0, 1.0) var max_forward_kmh: float = 65.0
 @export_range(1.0, 40.0, 1.0) var max_reverse_kmh: float = 18.0
 @export_range(0.1, 15.0, 0.1) var acceleration_mps2: float = 5.2
 @export_range(0.1, 30.0, 0.1) var braking_mps2: float = 10.5
@@ -15,8 +19,17 @@ extends Resource
 @export_range(1.0, 30.0, 0.5) var gravity_mps2: float = 16.0
 
 @export_group("Mass and handling")
-@export_range(500, 3000, 10) var empty_mass_kg: float = 1270.0
-@export_range(1, 60, 1) var bunch_mass_kg: float = 34.0
+@export_range(500, 20000, 10) var empty_mass_kg: float = 1270.0
+@export_range(1, 150, 1) var bunch_mass_kg: float = 34.0
+# Legacy bunch_mass_kg is the mass of one load unit (fruit, person or luggage).
+@export_range(1, 80, 1) var load_capacity_units: int = 6
+@export var default_load_units: int = 6
+@export var load_can_spill: bool = true
+@export var load_positions_m := PackedVector3Array()
+@export_range(1, 12, 0.1) var comfort_limit_mps2: float = 5.0
+@export_range(0, 5, 1) var door_count: int = 0
+@export var door_interlock: bool = false
+@export_range(0, 0.2, 0.01) var kneeling_m: float = 0.0
 @export_range(1, 25, 0.1) var steering_response: float = 12.0
 @export_range(1, 20, 0.1) var lateral_limit_mps2: float = 10.2
 @export_range(1, 10, 0.1) var reverse_acceleration_mps2: float = 3.2

@@ -6,6 +6,9 @@ signal speed_changed(kmh: float)
 signal contact_observed(speed_mps: float)
 signal contact_sound_observed(collider_id: int, point: Vector3, normal: Vector3, normal_mps: float, tangent_mps: float)
 signal condition_changed(percent: float)
+signal engine_telemetry_changed(rpm: float, gear: int)
+signal passenger_discomfort(severity: float)
+signal doors_changed(open: bool)
 
 const MPS_TO_KMH: float = 3.6
 const SPEED_SIGNAL_EPSILON: float = 0.1
@@ -25,7 +28,10 @@ var current_grade: float = 0.0
 var last_surface: int = VehicleRoadProfile.Surface.ASPHALT
 var curb_steps: int = 0
 var last_curb_rise_m: float = 0.0
-var powertrain = preload("res://game/audio/dyna_engine_model.gd").new()
+var powertrain = preload("res://game/vehicles/vehicle_transmission.gd").new()
+var comfort_score: float = 100.0
+var doors_open: bool = false
+var _comfort_cooldown: float = 0.0
 var tyre_pressure_bar: float = 3.5
 var tyre_wear: float = 0.0
 var road_wetness: float = 0.0
@@ -70,7 +76,7 @@ func engine_noise_db() -> float:
 	return road_state.noise_db(config.physical.road, _throttle, current_grade, cargo_percent() / 100.0)
 
 func set_tyre_condition(pressure_bar: float, wear: float) -> void:
-	tyre_pressure_bar = clampf(pressure_bar, 1.0, 8.0) if is_finite(pressure_bar) else config.physical.nominal_pressure_bar
+	tyre_pressure_bar = clampf(pressure_bar, 1.0, 12.0) if is_finite(pressure_bar) else config.physical.nominal_pressure_bar
 	tyre_wear = clampf(wear, 0.0, 1.0) if is_finite(wear) else 0.0
 
 func mass_kg() -> float:
@@ -80,16 +86,16 @@ func cargo_mass_kg() -> float:
 	return cargo.count() * config.bunch_mass_kg
 
 func cargo_capacity_kg() -> float:
-	return CargoLoad.CAPACITY * config.bunch_mass_kg
+	return config.load_capacity_units * config.bunch_mass_kg
 
 func cargo_percent() -> float:
-	return 100.0 * float(cargo.count()) / float(CargoLoad.CAPACITY)
+	return 100.0 * float(cargo.count()) / maxf(float(config.load_capacity_units), 1.0)
 
 func condition_percent() -> float:
 	return _condition_percent
 
 func engine_condition_factor() -> float:
-	return lerpf(config.damaged_engine_min_factor, 1.0, _condition_percent / 100.0) * road_state.power_factor(config.physical.road)
+	return lerpf(config.damaged_engine_min_factor, 1.0, _condition_percent / 100.0) * road_state.power_factor(config.physical.road) * config.physical.accessory_power_factor
 
 # Only discrete incoming wall contacts reach here, not floor facets or sustained pushing.
 func _record_impact(impact_mps: float) -> void:
@@ -101,6 +107,27 @@ func _apply_damage(damage: float) -> void:
 	if not is_equal_approx(remaining, _condition_percent):
 		_condition_percent = remaining
 		condition_changed.emit(_condition_percent)
+
+func set_doors(open: bool) -> bool:
+	if not config.door_interlock or (open and speed_kmh() > 0.3):
+		return false
+	doors_open = open
+	doors_changed.emit(open)
+	return true
+
+func shift_gear(direction: int) -> bool:
+	return powertrain.shift(direction)
+
+func advance_comfort(delta: float) -> void:
+	if config.load_can_spill or cargo.count() == 0:
+		return
+	var stress: float = maxf(absf(lateral_accel_mps2), absf(longitudinal_accel_mps2))
+	_comfort_cooldown = maxf(0.0, _comfort_cooldown - delta)
+	if stress > config.comfort_limit_mps2:
+		comfort_score = maxf(0.0, comfort_score - (stress - config.comfort_limit_mps2) * delta)
+		if _comfort_cooldown <= 0.0:
+			_comfort_cooldown = 2.0
+			passenger_discomfort.emit(stress)
 
 func throttle_input() -> float:
 	return _throttle
@@ -115,6 +142,10 @@ func is_configured() -> bool:
 	return config != null and body != null and config.physical != null and config.physical.road != null
 
 func set_controls(throttle: float, brake: float, steering: float) -> void:
+	if doors_open:
+		throttle = 0.0
+		brake = 1.0
+		steering = 0.0
 	_throttle = clampf(throttle, 0.0, 1.0)
 	_brake = clampf(brake, 0.0, 1.0)
 	_steering = clampf(steering, -1.0, 1.0)
@@ -145,13 +176,16 @@ func reset_to(spawn: Transform3D) -> void:
 	tyre_sound_grounded = false
 	tyre_local_velocity = Vector3.ZERO
 	cargo.reset()
+	comfort_score = 100.0
+	_comfort_cooldown = 0.0
+	doors_open = false
 	road_state.reset_transient()
 	curb_steps = 0
 	last_curb_rise_m = 0.0
 	current_grade = 0.0
 	powertrain.configure(config.physical)
 	set_tyre_condition(config.physical.initial_pressure_bar, config.physical.initial_wear)
-	centre_of_mass_m = VehicleDynamics.centre(config.physical, config.empty_mass_kg, config.bunch_mass_kg, cargo.occupied_slots())
+	centre_of_mass_m = VehicleDynamics.centre(config.physical, config.empty_mass_kg, config.bunch_mass_kg, cargo.occupied_slots(), Vector3.ZERO, config.load_positions_m)
 	_condition_percent = 100.0
 	condition_changed.emit(_condition_percent)
 	set_controls(0.0, 0.0, 0.0)
