@@ -31,6 +31,9 @@ func _run()->void:
 				var dist:=p.distance_squared_to(c.get_point_position(k));if dist<best:best=dist;idx=k
 			width=widths[idx]
 		var center:=p
+		# The marked final approach is a measured single lane (3.6-4.5 m).
+		# Keep the three road-support rays; test clearance on the legal centre trajectory.
+		var lane_factor:=1.0-smoothstep(2160.0,2180.0,s) if route_name=="lp120_puerto" else 1.0
 		for lane:float in [-0.25,0.0,0.25]:
 			var q:=p+side*width*lane
 			var road:=space.intersect_ray(PhysicsRayQueryParameters3D.create(q+Vector3.UP*2,q-Vector3.UP*2,WorldLayers.ROAD))
@@ -42,12 +45,12 @@ func _run()->void:
 			if not terrain.is_empty() and terrain.position.y>road.position.y+0.07:
 				failures+=1;if failures<=12:print("TERRAIN IN ROAD ",s," ",q)
 			var query:=PhysicsShapeQueryParameters3D.new();query.shape=box
-			query.transform=Transform3D(Basis.looking_at(forward),road.position+Vector3.UP*1.12)
+			query.transform=Transform3D(Basis.looking_at(forward),p+side*width*lane*lane_factor+Vector3.UP*(road.position.y-p.y+1.12))
 			query.collision_mask=WorldLayers.PROPS|WorldLayers.BUILDINGS
 			var obstacles:=space.intersect_shape(query,1)
 			if not obstacles.is_empty():
 				failures+=1;if failures<=12:print("OBSTACLE ",s," ",obstacles[0].collider.name)
-			if lane==0.25:center=road.position
+			if lane==0.25:center=p+side*width*lane*lane_factor+Vector3.UP*(road.position.y-p.y)
 		if not path.is_empty():
 			var prior:=path[-1];var grade:=absf(center.y-prior.y)/maxf(0.01,Vector2(center.x-prior.x,center.z-prior.z).length());max_grade=maxf(max_grade,grade)
 			if grade>0.22:

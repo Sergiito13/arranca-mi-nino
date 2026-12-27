@@ -288,5 +288,14 @@
       "author": "Frank Vincentz",
       "sha256": "db73d0bd0bd7c012c88349119f801b76eb365182a16cf7e5735911426c62e0e8"
     }
-  ]
+  ],
+  "revision": {
+    "retrieved": "2026-12-27",
+    "details": "survey_20261227.json",
+    "osm_timestamp": "2026-12-27T01:33:14Z",
+    "section_count": 83,
+    "quay_section_count": 8,
+    "imagery": "2024-05",
+    "sha256": "ecb17f7317d8745a6ec6cd86c59e71d5146465f0c9b0d3879c84ea7249509a30"
+  }
 }

@@ -80,10 +80,12 @@ func save(resource:Resource,label:String)->void:
 func output(label:String,mesh:Variant,faces:Variant,category:String,material:String,far_m:float)->void:
 	if category=="Label":
 		var sign:=Label3D.new()
-		sign.text="STOP"
+		sign.text=material if not material.is_empty() else "STOP"
 		sign.position=mesh
 		sign.basis=Basis.looking_at(-faces,Vector3.UP)
-		sign.pixel_size=0.005
+		sign.pixel_size=far_m if far_m>0.0 else 0.005
+		if material in ["40","50"]:
+			sign.modulate=Color("34373a") if material=="40" else Color("767877")
 		sign.font_size=42
 		sign.outline_size=0
 		sign.double_sided=false

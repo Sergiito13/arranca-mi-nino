@@ -32,6 +32,7 @@ class Strip:
 	var widths := PackedFloat32Array()
 	var shift := PackedFloat32Array()
 	var parking := PackedFloat32Array()
+	var left_apron := PackedFloat32Array()
 	var left_y := 0.0
 	var right_y := 0.0
 	var mode := 0
@@ -45,7 +46,7 @@ class Strip:
 		return i if station[i]-s < s-station[i-1] else i-1
 
 	func outer(i:int,side:int)->float:
-		return widths[i]*0.5 + (parking[i] if side>0 else 0.0)
+		return widths[i]*0.5 + (parking[i] if side>0 else left_apron[i])
 
 	func edge(i:int,side:int,gap:=0.0,up:=0.0)->Vector3:
 		var p := points[i]+right[i]*side*(outer(i,side)+gap)+Vector3.UP*up
@@ -82,9 +83,44 @@ func dem(q:Vector2)->float:
 	var v:Array=grid.elevations_m
 	return lerpf(lerpf(v[k],v[k+1],x-i),lerpf(v[k+w],v[k+w+1],x-i),y-j)-DATUM
 
-func section(s:float)->Vector2:
-	var prior:Array=data.widths[0]
-	for row:Array in data.widths:
+# Extent of the coastal walk. Offsets read in pn10–12 out to the walls
+# (249078175/174/172/168/170). Interpolate the outside edge, not the axis.
+func seafront(s:float)->float:
+	var marks:=[Vector2(1897,4.6),Vector2(1919,9.5),Vector2(1932,11.8),
+		Vector2(1965,10.5),Vector2(1991,5.7),Vector2(2015,6.1),Vector2(2034,5.6),
+		Vector2(2080,8.2),Vector2(2101,10.0),Vector2(2119,4.2),Vector2(2125,3.8)]
+	var a:Vector2=marks[0]
+	for b:Vector2 in marks:
+		if s<=a.x:
+			return a.y
+		if b.x>s and b.x>a.x:
+			return lerpf(a.y,b.y,clampf(inverse_lerp(a.x,b.x,s),0,1))
+		a=b
+	return a.y
+
+func verge(s:float)->float:
+	# Hard margin to farm walls, then the gravel flare at the town board.
+	if s<843:
+		return 0.34+0.48*smoothstep(282,310,s)*(1.0-smoothstep(390,432,s))
+	return 0.34+1.35*smoothstep(843,856,s)*(1.0-smoothstep(861,869,s))
+
+func terrace_height(i:int)->float:
+	var q:=main.edge(i,1,verge(main.station[i])+4.5)
+	var rise:=dem(plan(q))-q.y
+	# MDT05 includes both the terrace and the steep slope beyond. The
+	# enclosure drops to a low plinth in the final openwork stretch.
+	return clampf(rise,0.52,4.1)*lerpf(1.0,0.25,smoothstep(646,700,main.station[i]))
+
+func apron_at(s:float,side:int)->float:
+	for band:Array in data.aprons:
+		if int(band[0])==side and s>band[1] and s<band[4]:
+			return float(band[5])*smoothstep(band[1],band[2],s)*(1.0-smoothstep(band[3],band[4],s))
+	return 0.0
+
+func section(s:float,quay:=false)->Vector2:
+	var rows:Array=data.quay_widths if quay else data.widths
+	var prior:Array=rows[0]
+	for row:Array in rows:
 		if row[0]>=s:
 			var f:=clampf((s-prior[0])/maxf(0.001,row[0]-prior[0]),0,1)
 			return Vector2(prior[1],prior[2]).lerp(Vector2(row[1],row[2]),f)
@@ -139,10 +175,10 @@ func prepare(atlas:Dictionary,source_grid:Dictionary,map:MapRoot)->void:
 	secondary("TaburienteReturn",[26205705,1356167703],5.25,2)
 	secondary("YieldLink",[56347636],3.8,0)
 	secondary("TownAccess",[26205385],5.8,1)
-	secondary("PlazaArrival",[1157881168,183191638,56002882],4.8,2)
-	secondary("PlazaReturn",[80194638,199372517,1194684331],5.15,2)
-	secondary("PlazaTurn",[56002881,56002883],4.6,2)
-	secondary("PlazaParking",[245089452],3.85,0)
+	secondary("PlazaArrival",[183191638,1597774865,56002882],4.8,2)
+	secondary("PlazaReturn",[80194638,1597774862,199372517,1194684331],5.15,2)
+	secondary("PlazaTurn",[56002881],4.6,2)
+	secondary("PlazaParking",[1597774863,245089452,1597774864],3.85,0)
 	secondary("LP2East",[-1231178149],6.6,1,62.0,false,1935581147)
 	secondary("PortExit",[895300805],4.4,2)
 	secondary("QuayAccess",[895300809,-895300811],6.2,1)
@@ -232,9 +268,12 @@ func make_strip(label:String,trace:Array,width:float,mode:int,loop:=false)->Stri
 	var finish:float=trace[-1][3]
 	var anchors:Array[float]=[start,finish]
 	if is_main:
-		for w:Array in data.widths:
-			if w[0]>start:
-				anchors.append(w[0])
+		# Keep the original sampling grid for the elevation filter and the
+		# road chunks. Survey stations drive interpolation independently.
+		for k:int in range(1,20):
+			var anchor:=snappedf(float(data.route[-1][3])*k/19.0,0.001)
+			if anchor>start:
+				anchors.append(anchor)
 		anchors.append_array([stop_station,quay_station])
 		anchors.sort()
 	strip.station.append(start)
@@ -264,17 +303,21 @@ func make_strip(label:String,trace:Array,width:float,mode:int,loop:=false)->Stri
 		if is_main:
 			var pair:=section(s)
 			var entry:=smoothstep(start,start+13,s)
-			var diverge:=smoothstep(float(data.route[-1][3]),1708,s)
-			var merge:=smoothstep(stop_station-9,stop_station+12,s)
-			var harbor:=smoothstep(quay_station-5,quay_station+10,s)
-			w=lerpf(SEAM_L.distance_to(SEAM_R),pair.y-pair.x,entry)
-			w=lerpf(w,4.6,diverge)
-			w=lerpf(w,6.7,merge)
-			w=lerpf(w,4.5,harbor)
-			shift=(pair.y+pair.x)*0.5*entry*(1.0-diverge)
-			extra=2.05*smoothstep(1196,1210,s)*(1.0-smoothstep(1715,1730,s))
-			if s>stop_station and s<stop_station+108:
-				extra=1.85*smoothstep(1795,1805,s)*(1.0-smoothstep(1823,1830,s))
+			# The STOP corner and exits have no single measurable normal.
+			# Blend into the existing tight turn and preserve network ties.
+			var turn:=absf(s-stop_station)
+			var fit:=smoothstep(8.0,18.0,turn)*(1.0-smoothstep(2216.0,finish,s))
+			var junction:=lerpf(4.6,6.7,smoothstep(stop_station-9,stop_station+12,s))
+			junction=lerpf(junction,4.5,smoothstep(quay_station-5,quay_station+10,s))
+			w=lerpf(SEAM_L.distance_to(SEAM_R),lerpf(junction,pair.y-pair.x,fit),entry)
+			shift=(pair.y+pair.x)*0.5*entry*fit
+			extra=apron_at(s,1)
+		elif label=="QuayAccess":
+			var pair:=section(s,true)
+			var fit:=smoothstep(17.0,29.0,s)
+			w=lerpf(width,pair.y-pair.x,fit)
+			shift=(pair.y+pair.x)*0.5*fit
+		strip.left_apron.append(apron_at(s,-1) if is_main else 0.0)
 		strip.widths.append(w)
 		strip.shift.append(shift)
 		strip.parking.append(extra)
@@ -303,6 +346,11 @@ func make_strip(label:String,trace:Array,width:float,mode:int,loop:=false)->Stri
 				strip.points[i].y=clampf(strip.points[i].y,prev.y-delta,prev.y+delta)
 	for i:int in range(strip.points.size()):
 		var right:=CurveTools.right_at(strip.points,i)
+		# Broaden the tangent stencil across the tight farm spur. Only the
+		# section normal changes, so the OSM centre and width remain fixed.
+		if label=="Access996164231" and i>=3 and i+3<strip.points.size():
+			var chord:=strip.points[i+3]-strip.points[i-3]
+			right=Vector3(-chord.z,0,chord.x).normalized()
 		if is_main:
 			right=xyz((SEAM_R-SEAM_L).normalized(),0).lerp(right,smoothstep(start,start+12,strip.station[i])).normalized()
 		if loop and (i==0 or i==strip.points.size()-1):
@@ -409,7 +457,7 @@ func path(line:Strip)->Path3D:
 		widths.append(line.widths[i])
 		distances.append(line.station[i])
 		offsets.append(line.shift[i])
-		apron.append(Vector2(0,line.parking[i]))
+		apron.append(Vector2(line.left_apron[i],line.parking[i]))
 	node.curve=curve
 	node.set_meta("road_widths_m",widths)
 	node.set_meta("chainage_m",distances)
@@ -417,6 +465,9 @@ func path(line:Strip)->Path3D:
 	node.set_meta("extra_pavement_m",apron)
 	if line==main:
 		node.set_meta("existing_angustias_samples",previous_count)
-		node.set_meta("measured_end_m",float(data.route[-1][3]))
-		node.set_meta("width_source","PNOA approximate through 1691.298 m; existing junction retained; LP-2 and port estimated")
+		node.set_meta("measured_end_m",float(data.widths[-1][0]))
+		node.set_meta("width_source","PNOA 2024-05, survey_20261227.json. Approximate, seam and STOP turn constrained")
+	elif line.label=="QuayAccess":
+		node.set_meta("measured_end_m",float(data.quay_widths[-1][0]))
+		node.set_meta("width_source","PNOA 2024-05, pn13. Approximate from 29 m, roundabout connection retained")
 	return node
