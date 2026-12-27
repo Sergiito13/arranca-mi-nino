@@ -3,9 +3,9 @@ import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Deform only existing Thrixel pieces. Other mesh buffers, materials, UVs,
+// Polish existing Thrixel pieces. All unrelated mesh buffers, UVs,
 // pivots, topology and plate texture are retained byte-for-byte. The existing
-// door lettering receives only a palette/one-pixel contrast treatment.
+// door lettering receives only a palette and three-pixel contrast treatment.
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const original = path.join(root, 'game/vehicles/corsa_cicar_thrixel.glb');
 const output = path.join(root, 'game/vehicles/corsa_cicar_thrixel_polished.glb');
@@ -32,14 +32,14 @@ function displacement(front, trim, x, y, z) {
   const envelope = smooth(.125,.22,y) * (1-smooth(height-.10,height,y));
   const shoulder = 1-.22*smooth(.46,.625,ax);
   const creaseCenter = front ? .355 : .365;
-  const crease = .014*bell(creaseCenter,.065,y)-.007*bell(creaseCenter+.058,.035,y);
+  const crease = .018*bell(creaseCenter,.062,y)-.009*bell(creaseCenter+.059,.035,y);
   const plateLow = front ? .31 : .205;
   const plateHigh = front ? .465 : .36;
   const plate = (1-smooth(.185,.265,ax))*smooth(plateLow-.045,plateLow,y)*(1-smooth(plateHigh,plateHigh+.055,y));
   const lower = front ? .009*bell(.17,.055,y) : .015*bell(.18,.08,y);
   const reveal = trim ? .024*(1-smooth(.25,.32,y))*(1-smooth(.46,.60,ax)) : 0;
   const darkOpening=(1-smooth(.43,.50,ax))*(1-smooth(front?.235:.20,front?.31:.27,y));
-  return (front?1:-1)*(blend*(.055*envelope*shoulder+crease+lower)*(1-.99*plate)*(1-.68*darkOpening)+reveal);
+  return (front?1:-1)*(blend*(.062*envelope*shoulder+crease+lower)*(1-.99*plate)*(1-.68*darkOpening)+reveal);
 }
 
 function vectorAccessor(index) {
@@ -135,11 +135,20 @@ function enhanceDoorTexture(png) {
   const blue=0x07788e,flower=0xf07414,paint=0xffce05;
   for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
     const k=y*row+x*3,c=pixels.readUIntBE(k,3);
-    const nearBlue = c===paint && ((x>0&&pixels.readUIntBE(k-3,3)===blue)||(x+1<w&&pixels.readUIntBE(k+3,3)===blue)||(y>0&&pixels.readUIntBE(k-row,3)===blue)||(y+1<h&&pixels.readUIntBE(k+row,3)===blue));
-    if(c===blue||nearBlue)out.writeUIntBE(0x005466,k,3);
-    else if(c===flower)out.writeUIntBE(0xce5b0d,k,3);
+        let nearBlue=false;
+    if(c===paint&&x>=3&&x<w-3&&y>=3&&y<h-3){
+      // Three source pixels make the existing thin glyphs readable without
+      // replacing their font, size or layout.
+      for(let d=-3;d<=3&&!nearBlue;d++) {
+        const extent=Math.floor(Math.sqrt(9-d*d));
+        for(let e=-extent;e<=extent;e++) if(pixels.readUIntBE(k+d*row+e*3,3)===blue){nearBlue=true;break;}
+      }
+    }
+    if(c===blue||nearBlue)out.writeUIntBE(0x00485c,k,3);
+    else if(c===flower)out.writeUIntBE(0xd3600c,k,3);
+    else if(c===paint)out.writeUIntBE(0xe4b333,k,3);
   }
-  // RGB filter 0. Leave all untouched yellow pixels and the original motif.
+  // RGB filter 0. Match the body paint and retain the original printed motif.
   const scan=Buffer.alloc((row+1)*h);
   for(let y=0;y<h;y++)out.copy(scan,y*(row+1)+1,y*row,(y+1)*row);
   return Buffer.concat([png.subarray(0,8),pngChunk('IHDR',png.subarray(16,29)),pngChunk('IDAT',zlib.deflateSync(scan,{level:9})),pngChunk('IEND',Buffer.alloc(0))]);
@@ -151,6 +160,80 @@ const newDoor=enhanceDoorTexture(bin.subarray(doorOffset,doorOffset+doorView.byt
 doorView.byteOffset=bin.length;doorView.byteLength=newDoor.length;
 bin=Buffer.concat([bin,newDoor,Buffer.alloc((4-newDoor.length%4)%4)]);
 doc.buffers[0].byteLength=bin.length;
+// Source mesh/material IDs remain intact. Modify PBR parameters only, and
+// give rear lettering a dedicated darker chrome instead of changing wheel alloy.
+const linear = value => {
+  const x = value/255;
+  return x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4;
+};
+const color = hex => [16,8,0].map(shift => linear((hex>>shift)&255)).concat(1);
+function finish(prefix, hex, metal, rough) {
+  const matches = doc.materials.filter(m=>m.name.startsWith(prefix));
+  if(matches.length!==1) throw Error('Expected material '+prefix);
+  const p=matches[0].pbrMetallicRoughness;
+  if(hex!==null)p.baseColorFactor=color(hex);
+  p.metallicFactor=metal;p.roughnessFactor=rough;
+  return matches[0];
+}
+finish('01 •',0xe4b333,.065,.45);
+finish('02 •',0xb47c14,.055,.51);
+finish('03 •',0x654311,0,.62);
+finish('Canarias_Door',null,.065,.45);
+finish('04 •',0x171b23,.13,.39);
+finish('05 •',0x13181f,.04,.48);
+finish('06 •',0x293744,.15,.32);
+finish('07 •',0x20232b,.10,.53);
+finish('08 •',0x0c0e12,0,.84);
+finish('09 •',0x242529,0,.94);
+finish('10 •',0x141519,0,.90);
+finish('11 •',0xbac0c9,.78,.28);
+finish('12 •',0x686f7b,.73,.36);
+finish('13 •',0xe1e5eb,.86,.24);
+finish('14 •',0x353a43,.62,.40);
+finish('15 •',0x283544,.27,.32);
+finish('16 •',0x91a9be,.67,.24);
+const daylight=finish('17 •',0xdae9f4,.12,.27);
+if(daylight.extensions?.KHR_materials_emissive_strength)
+  daylight.extensions.KHR_materials_emissive_strength.emissiveStrength=.70;
+daylight.emissiveFactor=[.24,.38,.55];
+finish('18 •',0x4c1021,.10,.38);
+finish('19 •',0xc20c25,.10,.30);
+const tailLight=finish('20 •',0xe41928,.10,.31);
+tailLight.emissiveFactor=[.19,.006,.009];
+finish('CICAR_Plates',null,0,.60);
+const rearLetters=doc.nodes.find(node=>node.name==='CORSA');
+const lettering=doc.meshes[rearLetters.mesh].primitives[0];
+const chrome=structuredClone(doc.materials[lettering.material]);
+chrome.name='CORSA | graphite chrome';
+chrome.pbrMetallicRoughness.baseColorFactor=color(0x48515b);
+chrome.pbrMetallicRoughness.metallicFactor=.62;
+chrome.pbrMetallicRoughness.roughnessFactor=.37;
+lettering.material=doc.materials.length;
+doc.materials.push(chrome);
+
+// Both mirror assemblies share neither their position nor normal buffers.
+// Flatten the cap into a more swept shape while retaining the inner mount.
+function reshapeMirror(node) {
+  const sign=node.name==='mirror_L'?1:-1;
+  const anchor=-sign*.101;
+  for(const primitive of doc.meshes[node.mesh].primitives) {
+    const pi=primitive.attributes.POSITION,ni=primitive.attributes.NORMAL;
+    if(owners.get(pi)?.size!==1||owners.get(ni)?.size!==1) throw Error('Shared mirror geometry');
+    const pos=vectorAccessor(pi), normals=vectorAccessor(ni);
+    const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+    const scale=[.90,.73,.88];
+    for(let i=0;i<pos.a.count;i++){
+      const p=pos.read(i),n=normals.read(i);
+      pos.write(i,[anchor+(p[0]-anchor)*scale[0],p[1]*scale[1],p[2]*scale[2]]);
+      const v=n.map((x,k)=>x/scale[k]),len=Math.hypot(...v);
+      normals.write(i,len>1e-8?v.map(x=>x/len):n);
+      pos.read(i).forEach((x,k)=>{lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x);});
+    }
+    pos.a.min=lo;pos.a.max=hi;
+  }
+}
+for(const node of doc.nodes.filter(n=>n.name==='mirror_L'||n.name==='mirror_R')) reshapeMirror(node);
+
 // CICAR plate texture and all unrelated accessors stay byte-identical.
 
 const json=Buffer.from(JSON.stringify(doc));
@@ -160,4 +243,4 @@ header.writeUInt32LE(20+json.length+jsonPad.length+8+bin.length,8);
 header.writeUInt32LE(json.length+jsonPad.length,12);header.write('JSON',16);
 const chunk=Buffer.alloc(8);chunk.writeUInt32LE(bin.length);chunk.write('BIN\0',4,'ascii');
 fs.writeFileSync(output,Buffer.concat([header,json,jsonPad,chunk,bin]));
-console.log('Edited named original parts:', [...targets].join(', '), '; all other binary data unchanged.');
+console.log('Edited named original parts:', [...targets].join(', '), '; mirror caps, PBR finishes and existing door ink polished.');
