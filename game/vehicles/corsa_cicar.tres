@@ -82,7 +82,7 @@ nominal_pressure_bar = 2.3
 initial_pressure_bar = 2.3
 initial_wear = 0
 wear_per_km = 0.00018
-empty_centre_m = Vector3(0, 0.55, -0.186)
+empty_centre_m = Vector3(0, 0.55, -0.147799)
 yaw_inertia_kg_m2 = 1350
 clearance_m = 0.14
 frontal_area_m2 = 2.2
@@ -99,9 +99,9 @@ arcade_abs = true
 cargo_centre_m = Vector3(0, 0.67, 0.18)
 cargo_slot_spacing_m = Vector2(0.37, 0.45)
 cargo_shift_m = 0.09
-wheelbase_m = 1.86
+wheelbase_m = 1.477985
 axle_midpoint_z_m = 0
-minimum_turn_radius_m = 3.78
+minimum_turn_radius_m = 3.003647
 max_wheel_angle_degrees = 40
 
 [resource]

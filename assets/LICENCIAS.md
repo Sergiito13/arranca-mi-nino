@@ -205,3 +205,14 @@ son reconstrucciones del proyecto. No se redistribuyen fotos ni teselas WMS.
 ## Flota chibi — 26/12/2026
 
 Geometría, llantas, rotulación y materiales generados por código en game/vehicles. Las cuatro hojas privadas suministradas por el usuario son referencias visuales y no se incorporan como texturas ni archivos al repositorio. Los emblemas de fabricantes se estilizan; las denominaciones y rotulaciones históricas/de operadores se representan como referencias visuales, sin atribuirles licencia libre ni respaldo de sus titulares. Revisar uso de marcas antes de distribuir. No se incorporan nuevos recursos descargados ni sonido.
+
+## Corsa CICAR Thrixel - 26/12/2026
+
+Modelo original aportado por Sergio desde Thrixel: `game/vehicles/corsa_cicar_thrixel.glb`,
+commit 8b14706, SHA-256 31a132c5e9462e540fb3ecf206b49b97edf858698c855af32983cfda1786897.
+Se conserva sin modificar. El derivado `corsa_cicar_thrixel_polished.glb` se genera
+con `node tools/polish_corsa_thrixel.mjs`: solo deformacion de los parachoques,
+rejillas y difusor originales, y contraste de la rotulacion de puerta existente.
+No se añaden modelos, fotografias ni marcas nuevas. Dos texturas incrustadas.
+La licencia de redistribucion de Thrixel y las marcas comerciales no estan
+verificadas: revisar antes de cualquier distribucion externa o release.
