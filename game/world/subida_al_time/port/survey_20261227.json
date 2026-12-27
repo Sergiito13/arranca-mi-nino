@@ -1,0 +1,1518 @@
+{
+  "sources": {
+    "retrieved": "2026-12-27",
+    "osm": {
+      "credit": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "retrieved": "2026-12-27",
+      "osm_timestamp": "2026-12-27T01:33:14Z",
+      "query": "[out:json][timeout:60];nw[~\"^(highway|building|building:part|landuse|natural|barrier|traffic_sign|traffic_calming|man_made|crop|trees|amenity|crossing|road_marking|waterway|bridge|traffic_sign:forward|traffic_sign:backward)$\"~\".\"](poly:\"28.6630 -17.9340 28.6624 -17.9359 28.6580 -17.9410 28.6550 -17.9423 28.6523 -17.9452 28.6517 -17.9464 28.6490 -17.9467 28.6448 -17.9455 28.6448 -17.9431 28.6470 -17.9413 28.6482 -17.9413 28.6497 -17.9432 28.6508 -17.9430 28.6537 -17.9400 28.6569 -17.9384 28.6609 -17.9344 28.6619 -17.9330\");out geom;",
+      "sha256": "b11cc74170b1724ef4017312f8e4ff5cd522f3affa4c230dfc602e9f26c00d6c",
+      "count": 843
+    },
+    "mdt05": {
+      "credit": "IGN/CNIG/SCNE PNOA-LiDAR MDT05",
+      "license": "CC BY 4.0",
+      "url": "https://servicios.idee.es/wcs-inspire/mdt?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=Elevacion4083_5&FORMAT=application%2Fasc&SUBSET=x(211940,213390)&SUBSET=y(3172140,3174210)",
+      "sha256": "8650538c6c474af0af21e456a1d086bbb302ea4269c9a2b5e4c69cff06cb157c"
+    },
+    "pnoa": {
+      "credit": "OrtoPNOA © Instituto Geográfico Nacional / SCNE",
+      "license": "CC BY 4.0",
+      "crs": "EPSG:4083",
+      "mosaic": "2024-05",
+      "native_m": 0.2,
+      "request_m": 0.125,
+      "info": [
+        {
+          "name": "mosaic0.json",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=OI.MosaicElement&STYLES=&CRS=EPSG%3A4083&BBOX=212965%2C3173892%2C213085%2C3174012&WIDTH=120&HEIGHT=120&FORMAT=image%2Fjpeg&QUERY_LAYERS=OI.MosaicElement&INFO_FORMAT=application%2Fjson&I=60&J=60",
+          "sha256": "035cdafff2005d607cc01e95128c549a67aa1208d00143693d108e85d516d527"
+        },
+        {
+          "name": "mosaic1.json",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=OI.MosaicElement&STYLES=&CRS=EPSG%3A4083&BBOX=212439%2C3173145%2C212559%2C3173265&WIDTH=120&HEIGHT=120&FORMAT=image%2Fjpeg&QUERY_LAYERS=OI.MosaicElement&INFO_FORMAT=application%2Fjson&I=60&J=60",
+          "sha256": "035cdafff2005d607cc01e95128c549a67aa1208d00143693d108e85d516d527"
+        },
+        {
+          "name": "mosaic2.json",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=OI.MosaicElement&STYLES=&CRS=EPSG%3A4083&BBOX=212144%2C3172487%2C212264%2C3172607&WIDTH=120&HEIGHT=120&FORMAT=image%2Fjpeg&QUERY_LAYERS=OI.MosaicElement&INFO_FORMAT=application%2Fjson&I=60&J=60",
+          "sha256": "035cdafff2005d607cc01e95128c549a67aa1208d00143693d108e85d516d527"
+        }
+      ],
+      "tiles": [
+        {
+          "name": "pn00.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=213057%2C3173965%2C213303%2C3174135&WIDTH=1968&HEIGHT=1360&FORMAT=image%2Fjpeg",
+          "sha256": "0b4fba63ac25b46b44d706075952eaff1c498ba08dcaf2b30b9f2a36035934e7"
+        },
+        {
+          "name": "pn01.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212928%2C3173848%2C213152%2C3174060&WIDTH=1792&HEIGHT=1696&FORMAT=image%2Fjpeg",
+          "sha256": "f56abe0ce83bd1e1ab4fe52c1e9ca1b53e16f09d6c47acfc1d9716abdef7b4a7"
+        },
+        {
+          "name": "pn02.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212821%2C3173710%2C213023%2C3173943&WIDTH=1616&HEIGHT=1864&FORMAT=image%2Fjpeg",
+          "sha256": "ff56943f5a6e37c76976d0b4ea59adcbab8cfb353838f708f2160d3faf3ba39d"
+        },
+        {
+          "name": "pn03.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212710%2C3173578%2C212916%2C3173805&WIDTH=1648&HEIGHT=1816&FORMAT=image%2Fjpeg",
+          "sha256": "11503dad61d4f1a069eda86c62963fc463a86fea0958834f65474ca52456dc9e"
+        },
+        {
+          "name": "pn04.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212578%2C3173468%2C212805%2C3173673&WIDTH=1816&HEIGHT=1640&FORMAT=image%2Fjpeg",
+          "sha256": "59f6c999d81e3733675645bffd33dc47775d2ac89171b44947c6765fec861825"
+        },
+        {
+          "name": "pn05.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212517%2C3173304%2C212673%2C3173563&WIDTH=1248&HEIGHT=2072&FORMAT=image%2Fjpeg",
+          "sha256": "793cf92f7a73b7932c96fdfb1e303c48514973b040e9f6e28797228c6c215f7e"
+        },
+        {
+          "name": "pn06.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212444%2C3173146%2C212612%2C3173399&WIDTH=1344&HEIGHT=2024&FORMAT=image%2Fjpeg",
+          "sha256": "838361ce07e5b951c2b44c111bdbcdd85a4fa7795fb9c1bca871570f7727f61f"
+        },
+        {
+          "name": "pn07.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212324%2C3173019%2C212539%2C3173241&WIDTH=1720&HEIGHT=1776&FORMAT=image%2Fjpeg",
+          "sha256": "6f0f01a8822ee55b4091c11af6904f9664ae643e528c6fb50c9547214ac589d8"
+        },
+        {
+          "name": "pn08.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212195%2C3172900%2C212419%2C3173114&WIDTH=1792&HEIGHT=1712&FORMAT=image%2Fjpeg",
+          "sha256": "81ce9c9430c45483ddbe705ddfdddadad0980b6766cb5764e6d8d69e6729ae38"
+        },
+        {
+          "name": "pn09.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212058%2C3172812%2C212290%2C3172995&WIDTH=1856&HEIGHT=1464&FORMAT=image%2Fjpeg",
+          "sha256": "5dfd526deaf90c25c663a41c680898fc34c7ac1a7c65a053f5e3d1c90b3f120a"
+        },
+        {
+          "name": "pn10.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212029%2C3172653%2C212155%2C3172910&WIDTH=1008&HEIGHT=2056&FORMAT=image%2Fjpeg",
+          "sha256": "0053f380623817b359d6a874920001074fc65bf625c933473446ffe4dc012401"
+        },
+        {
+          "name": "pn11.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212057%2C3172507%2C212246%2C3172748&WIDTH=1512&HEIGHT=1928&FORMAT=image%2Fjpeg",
+          "sha256": "7b64393e1d6945b7ccc3e320b0d85fe9067c9cef3432811ff686bfa6bf3006e3"
+        },
+        {
+          "name": "pn12.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212151%2C3172393%2C212276%2C3172602&WIDTH=1000&HEIGHT=1672&FORMAT=image%2Fjpeg",
+          "sha256": "6d3950a1ef6619fed79c5f1bb892b7553d6ef60833630139b321bab76781fdde"
+        },
+        {
+          "name": "pn13.jpg",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A4083&BBOX=212106%2C3172226%2C212257%2C3172482&WIDTH=1208&HEIGHT=2048&FORMAT=image%2Fjpeg",
+          "sha256": "52639c5967aa03f019de35e0ddc9ad973a6500007baa5342602a5cd5c4259f0f"
+        }
+      ]
+    },
+    "idecanarias": {
+      "credit": "GRAFCAN / IDECanarias",
+      "use": "Solo referencia visual. Acceso libre, uso comercial y descarga masiva prohibidos. Sin derivar geometría ni redistribuir imágenes.",
+      "crs": "EPSG:32628",
+      "views": [
+        {
+          "name": "MTI.png",
+          "url": "https://idecan2.grafcan.es/ServicioWMS/MTI?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=WMS_MTI&STYLES=&CRS=EPSG%3A32628&BBOX=212210%2C3172840%2C212720%2C3173490&WIDTH=1020&HEIGHT=1300&FORMAT=image%2Fpng",
+          "sha256": "4a5b141225813be6ffd70e597ed14ff7c7bcad59fd2ae339c279fcc3e9567ba3"
+        },
+        {
+          "name": "Cultivos.png",
+          "url": "https://idecan2.grafcan.es/ServicioWMS/Cultivos?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=WMS_MapaCultivos&STYLES=&CRS=EPSG%3A32628&BBOX=212400%2C3173300%2C213310%2C3174160&WIDTH=910&HEIGHT=860&FORMAT=image%2Fpng",
+          "sha256": "350805262f171b4abbaf3994146b394c6534d63facd3871c8ed13bd44820dbfd"
+        },
+        {
+          "name": "Callejero.png",
+          "url": "https://idecan2.grafcan.es/ServicioWMS/Callejero?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=WMS_CA&STYLES=&CRS=EPSG%3A32628&BBOX=211940%2C3172200%2C212560%2C3173160&WIDTH=1240&HEIGHT=1920&FORMAT=image%2Fpng",
+          "sha256": "17ee19a7a383a6800bde69138e4fbefc9d5a5a9966bc4c9569f96de253c198c2"
+        }
+      ]
+    },
+    "cabildo": {
+      "credit": "Cabildo Insular de La Palma. Palmeras: Gobierno de Canarias, Bejeque Medio Ambiente y Diseño SLL, FEDER de la Unión Europea.",
+      "license": "CC BY 4.0",
+      "terms": "https://lapalmasmart-open.lapalma.es/datosabiertos/terminos-y-licencias",
+      "crs": "EPSG:32628",
+      "Palmeras_edited": "2020-10-05",
+      "carreteras_edited": "2020-09-19",
+      "requests": [
+        {
+          "name": "Palmeras_layer.json",
+          "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/Palmeras/FeatureServer/1?f=json",
+          "sha256": "0ebb142337d8e5d4b18426810c1b0695e3c449d570e42cebed603a0d098f3caa"
+        },
+        {
+          "name": "Palmeras0.json",
+          "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/Palmeras/FeatureServer/1/query?f=json&geometry=212850%2C3173700%2C213330%2C3174190&geometryType=esriGeometryEnvelope&inSR=32628&outSR=32628&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+          "sha256": "34264782cdf53b42bcb0c655c04e6c0c8c6510180cde8e07ba66c52385185ed2"
+        },
+        {
+          "name": "Palmeras1.json",
+          "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/Palmeras/FeatureServer/1/query?f=json&geometry=212380%2C3173220%2C212955%2C3173850&geometryType=esriGeometryEnvelope&inSR=32628&outSR=32628&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+          "sha256": "75b53f1e20d537e758d15335ed9ef254452ee00670cf1a5b92ecbddb439f7459"
+        },
+        {
+          "name": "Palmeras2.json",
+          "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/Palmeras/FeatureServer/1/query?f=json&geometry=212040%2C3172730%2C212500%2C3173360&geometryType=esriGeometryEnvelope&inSR=32628&outSR=32628&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+          "sha256": "8ab9f47803fa0214d0601475d29dcda15e1e9e883b93641dcbb20277bd6305dc"
+        },
+        {
+          "name": "Palmeras3.json",
+          "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/Palmeras/FeatureServer/1/query?f=json&geometry=211990%2C3172210%2C212295%2C3172830&geometryType=esriGeometryEnvelope&inSR=32628&outSR=32628&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+          "sha256": "500bf47ee613ef014987b2090418371b35bd7675c3e3009a7fe0a02904ab6ab5"
+        },
+        {
+          "name": "carreteras_layer.json",
+          "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/carreteras/FeatureServer/1?f=json",
+          "sha256": "0af4d16afcaee48a0010b15b5d09ce83431127c45ede09f0e3c815f42fa5ee3d"
+        },
+        {
+          "name": "carreteras0.json",
+          "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/carreteras/FeatureServer/1/query?f=json&geometry=212850%2C3173700%2C213330%2C3174190&geometryType=esriGeometryEnvelope&inSR=32628&outSR=32628&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+          "sha256": "e1b40fa180986f4a7bc21abd48ccba57a2450fc69a2be30cdc03a8b29f213ba3"
+        },
+        {
+          "name": "carreteras1.json",
+          "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/carreteras/FeatureServer/1/query?f=json&geometry=212380%2C3173220%2C212955%2C3173850&geometryType=esriGeometryEnvelope&inSR=32628&outSR=32628&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+          "sha256": "a059d843f65dcb1c575da28fdf0c58af18be807be98b23946e5355a33d576b3e"
+        },
+        {
+          "name": "carreteras2.json",
+          "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/carreteras/FeatureServer/1/query?f=json&geometry=212040%2C3172730%2C212500%2C3173360&geometryType=esriGeometryEnvelope&inSR=32628&outSR=32628&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+          "sha256": "a14af079c25f850df327935cf33715c6fe2a9f003cf9a513cd20e293e6c876c3"
+        },
+        {
+          "name": "carreteras3.json",
+          "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/carreteras/FeatureServer/1/query?f=json&geometry=211990%2C3172210%2C212295%2C3172830&geometryType=esriGeometryEnvelope&inSR=32628&outSR=32628&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+          "sha256": "d1c86e3f693e9575f7d7e5a47ca0ff87754b201554f9b8e901ee08822ab48c29"
+        }
+      ]
+    },
+    "panoramax": {
+      "source": "Panoramax · OpenStreetMap France",
+      "credit": "mcliquid (EXIF) / motocultrice and mcliquid (providers)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "retrieved": "2026-12-27",
+      "precision": "4 m horizontal (publisher). view:azimuth degrees clockwise from north. Camera projected onto route in EPSG:4083. Not a surveyed object position.",
+      "records": "README.md#referencias-a-nivel-de-calle",
+      "sequences": [
+        "73444387-7129-4d39-be35-0a98224d0b5b",
+        "77dc363e-29d3-4e66-b388-fa97ff061af0"
+      ]
+    }
+  },
+  "osm": {
+    "checks": {
+      "routeIds": [
+        199372511,
+        1460095238,
+        1425526213,
+        1425526212,
+        1425526210,
+        1425526211,
+        1425526209,
+        915770398,
+        183191594
+      ],
+      "priorNodes": 53,
+      "checkedBuildings": 52,
+      "existingBuildings": 48,
+      "checkedLines": 215,
+      "checkedSigns": 14,
+      "channel": 239193217
+    },
+    "routeNode": [
+      -733.442,
+      1255.844,
+      10.346,
+      1687.255,
+      14524007743,
+      183191594
+    ],
+    "profileTail": [
+      [
+        -681.817,
+        1206.787,
+        13.759,
+        1616.041
+      ],
+      [
+        -685.259,
+        1210.057,
+        13.579,
+        1620.789
+      ],
+      [
+        -688.7,
+        1213.328,
+        13.629,
+        1625.536
+      ],
+      [
+        -692.142,
+        1216.598,
+        13.431,
+        1630.284
+      ],
+      [
+        -695.584,
+        1219.869,
+        13.254,
+        1635.031
+      ],
+      [
+        -699.025,
+        1223.139,
+        13.147,
+        1639.779
+      ],
+      [
+        -702.467,
+        1226.41,
+        12.976,
+        1644.527
+      ],
+      [
+        -705.909,
+        1229.68,
+        12.782,
+        1649.274
+      ],
+      [
+        -709.35,
+        1232.951,
+        12.691,
+        1654.022
+      ],
+      [
+        -712.792,
+        1236.221,
+        12.468,
+        1658.769
+      ],
+      [
+        -716.234,
+        1239.492,
+        12.26,
+        1663.517
+      ],
+      [
+        -719.675,
+        1242.762,
+        12.086,
+        1668.265
+      ],
+      [
+        -723.117,
+        1246.033,
+        11.374,
+        1673.012
+      ],
+      [
+        -726.559,
+        1249.303,
+        11.163,
+        1677.76
+      ],
+      [
+        -730,
+        1252.574,
+        10.394,
+        1682.507
+      ],
+      [
+        -733.442,
+        1255.844,
+        10.346,
+        1687.255
+      ],
+      [
+        -736.301,
+        1258.703,
+        10.318,
+        1691.298
+      ]
+    ],
+    "removeRoads": [
+      56002883,
+      1157881168
+    ],
+    "roads": {
+      "26205385": {
+        "tags": {
+          "highway": "unclassified",
+          "lanes": "2",
+          "lit": "yes",
+          "sidewalk": "left",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          304988265,
+          418725634,
+          304988266
+        ],
+        "points": [
+          [
+            -789.501,
+            1262.094,
+            7.396
+          ],
+          [
+            -791.836,
+            1256.013,
+            7.408
+          ],
+          [
+            -796.77,
+            1246.173,
+            7.465
+          ]
+        ]
+      },
+      "26205705": {
+        "tags": {
+          "highway": "secondary",
+          "lanes": "2",
+          "lit": "yes",
+          "oneway": "yes",
+          "ref": "LP-120",
+          "sidewalk": "right",
+          "surface": "asphalt",
+          "turn:lanes": "left|through"
+        },
+        "nodes": [
+          7141841499,
+          9238812721,
+          286947649,
+          286947650
+        ],
+        "points": [
+          [
+            -793.672,
+            1299.076,
+            6.813
+          ],
+          [
+            -786.521,
+            1297.988,
+            7.314
+          ],
+          [
+            -780.657,
+            1295.126,
+            7.508
+          ],
+          [
+            -759.048,
+            1276.357,
+            9.247
+          ]
+        ]
+      },
+      "56002881": {
+        "tags": {
+          "highway": "unclassified",
+          "junction": "circular",
+          "lanes": "1",
+          "lit": "yes",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          702973320,
+          11329589605,
+          702973321,
+          11329589604,
+          702973323,
+          11329589603,
+          1123945948,
+          418725636
+        ],
+        "points": [
+          [
+            -814.261,
+            1223.744,
+            7.374
+          ],
+          [
+            -809.562,
+            1224.436,
+            7.458
+          ],
+          [
+            -806.012,
+            1224.546,
+            7.587
+          ],
+          [
+            -802.388,
+            1223.593,
+            7.798
+          ],
+          [
+            -799.066,
+            1221.811,
+            7.963
+          ],
+          [
+            -795.984,
+            1218.659,
+            8.159
+          ],
+          [
+            -794.76,
+            1213.875,
+            8.362
+          ],
+          [
+            -794.528,
+            1207.668,
+            8.533
+          ]
+        ]
+      },
+      "56002882": {
+        "tags": {
+          "highway": "unclassified",
+          "junction": "circular",
+          "lane_markings": "no",
+          "lit": "yes",
+          "oneway": "yes",
+          "sidewalk": "right",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          418725636,
+          702973322
+        ],
+        "points": [
+          [
+            -794.528,
+            1207.668,
+            8.533
+          ],
+          [
+            -807.762,
+            1194.34,
+            8.519
+          ]
+        ]
+      },
+      "80194638": {
+        "tags": {
+          "highway": "unclassified",
+          "junction": "circular",
+          "lanes": "1",
+          "lit": "yes",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          702973322,
+          935605953,
+          935605816,
+          935605903,
+          11329589608,
+          935605947
+        ],
+        "points": [
+          [
+            -807.762,
+            1194.34,
+            8.519
+          ],
+          [
+            -810.715,
+            1196.619,
+            8.382
+          ],
+          [
+            -814.214,
+            1200.016,
+            8.197
+          ],
+          [
+            -817.95,
+            1206.303,
+            7.909
+          ],
+          [
+            -819.551,
+            1211.277,
+            7.568
+          ],
+          [
+            -819.19,
+            1217.676,
+            7.389
+          ]
+        ]
+      },
+      "183191638": {
+        "tags": {
+          "highway": "unclassified",
+          "lanes": "1",
+          "lit": "yes",
+          "oneway": "yes",
+          "sidewalk": "right",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          304988266,
+          29035203,
+          11329589607,
+          11329589606,
+          1123945791,
+          6281966417
+        ],
+        "points": [
+          [
+            -796.77,
+            1246.173,
+            7.465
+          ],
+          [
+            -798.457,
+            1240.385,
+            7.527
+          ],
+          [
+            -799.099,
+            1236.664,
+            7.599
+          ],
+          [
+            -798.366,
+            1233.51,
+            7.731
+          ],
+          [
+            -796.401,
+            1227.634,
+            7.958
+          ],
+          [
+            -792.497,
+            1221.33,
+            8.236
+          ]
+        ]
+      },
+      "183191639": {
+        "tags": {
+          "highway": "secondary",
+          "lane_markings": "no",
+          "lit": "yes",
+          "oneway": "yes",
+          "ref": "LP-120",
+          "sidewalk": "right",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          1935581168,
+          418725631,
+          706744476,
+          418725632,
+          11329589611,
+          11329589610,
+          11329589609,
+          1935581167,
+          304988265
+        ],
+        "points": [
+          [
+            -736.301,
+            1258.703,
+            10.318
+          ],
+          [
+            -752.569,
+            1265.634,
+            9.991
+          ],
+          [
+            -759.686,
+            1266.945,
+            9.59
+          ],
+          [
+            -765.648,
+            1266.631,
+            9.28
+          ],
+          [
+            -770.13,
+            1265.866,
+            8.974
+          ],
+          [
+            -774.794,
+            1264.098,
+            8.605
+          ],
+          [
+            -782.261,
+            1259.776,
+            8.027
+          ],
+          [
+            -784.941,
+            1260.132,
+            7.778
+          ],
+          [
+            -789.501,
+            1262.094,
+            7.396
+          ]
+        ]
+      },
+      "199372517": {
+        "tags": {
+          "highway": "residential",
+          "lane_markings": "no",
+          "lit": "yes",
+          "oneway": "yes",
+          "sidewalk": "right",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          702973320,
+          12908973591,
+          11088710587
+        ],
+        "points": [
+          [
+            -814.261,
+            1223.744,
+            7.374
+          ],
+          [
+            -812.939,
+            1225.307,
+            7.376
+          ],
+          [
+            -808.185,
+            1230.916,
+            7.45
+          ]
+        ]
+      },
+      "245089452": {
+        "tags": {
+          "highway": "service",
+          "lit": "yes",
+          "oneway": "yes",
+          "service": "parking_aisle",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          6281966419,
+          14524007748,
+          6281966420,
+          6281966421,
+          6281966422,
+          6281966423,
+          1935581178,
+          2523410527
+        ],
+        "points": [
+          [
+            -782.898,
+            1227.28,
+            9.125
+          ],
+          [
+            -777.279,
+            1232.765,
+            9.077
+          ],
+          [
+            -763.577,
+            1246.138,
+            10.016
+          ],
+          [
+            -760.908,
+            1247.036,
+            10.172
+          ],
+          [
+            -758.599,
+            1246.261,
+            10.267
+          ],
+          [
+            -757.624,
+            1244.443,
+            10.289
+          ],
+          [
+            -757.814,
+            1242.619,
+            10.345
+          ],
+          [
+            -779.34,
+            1222.298,
+            8.833
+          ]
+        ]
+      },
+      "997799245": {
+        "tags": {
+          "bridge": "yes",
+          "highway": "primary",
+          "lanes": "2",
+          "lit": "yes",
+          "oneway": "no",
+          "ref": "LP-2",
+          "shoulder": "both",
+          "sidewalk:both": "separate",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          8354907017,
+          706743684
+        ],
+        "points": [
+          [
+            -673.733,
+            1599.999,
+            5.831
+          ],
+          [
+            -680.837,
+            1590.883,
+            5.775
+          ]
+        ]
+      },
+      "1194684331": {
+        "tags": {
+          "highway": "unclassified",
+          "lanes": "1",
+          "lit": "yes",
+          "oneway": "yes",
+          "sidewalk": "right",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          11088710587,
+          304988266
+        ],
+        "points": [
+          [
+            -808.185,
+            1230.916,
+            7.45
+          ],
+          [
+            -796.77,
+            1246.173,
+            7.465
+          ]
+        ]
+      },
+      "1231178149": {
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "lit": "yes",
+          "oneway": "no",
+          "ref": "LP-2",
+          "shoulder": "both",
+          "sidewalk:left": "no",
+          "sidewalk:right": "separate",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          11418085646,
+          11418085630,
+          2565334367,
+          9309713256,
+          295038236,
+          9309713280,
+          295038393,
+          9309693008,
+          1123945812,
+          295038238,
+          9309692966,
+          9309692964,
+          702973315,
+          8322109675,
+          8322109663,
+          8322109664,
+          1935581147,
+          8354907017
+        ],
+        "points": [
+          [
+            -443.015,
+            1688.618,
+            21.839
+          ],
+          [
+            -457.216,
+            1680.758,
+            21.261
+          ],
+          [
+            -465.126,
+            1676.503,
+            20.516
+          ],
+          [
+            -482.302,
+            1668.271,
+            18.754
+          ],
+          [
+            -491.461,
+            1664.662,
+            18.231
+          ],
+          [
+            -499.416,
+            1662.646,
+            17.504
+          ],
+          [
+            -508.007,
+            1661.414,
+            17.213
+          ],
+          [
+            -531.645,
+            1659.633,
+            14.846
+          ],
+          [
+            -543.187,
+            1657.829,
+            13.502
+          ],
+          [
+            -568.679,
+            1651.865,
+            13.035
+          ],
+          [
+            -606.249,
+            1640.833,
+            9.65
+          ],
+          [
+            -631.759,
+            1632.45,
+            7.967
+          ],
+          [
+            -639.139,
+            1629.328,
+            7.397
+          ],
+          [
+            -650.034,
+            1622.737,
+            6.846
+          ],
+          [
+            -653.233,
+            1620.295,
+            6.667
+          ],
+          [
+            -658.952,
+            1615.694,
+            6.405
+          ],
+          [
+            -670.168,
+            1604.669,
+            6.032
+          ],
+          [
+            -673.733,
+            1599.999,
+            5.831
+          ]
+        ]
+      },
+      "1597774862": {
+        "tags": {
+          "highway": "unclassified",
+          "junction": "circular",
+          "lane_markings": "no",
+          "lit": "yes",
+          "oneway": "yes",
+          "sidewalk": "right",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          935605947,
+          702973320
+        ],
+        "points": [
+          [
+            -819.19,
+            1217.676,
+            7.389
+          ],
+          [
+            -814.261,
+            1223.744,
+            7.374
+          ]
+        ]
+      },
+      "1597774863": {
+        "tags": {
+          "highway": "service",
+          "lit": "yes",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          6281966417,
+          6281966418,
+          6281966419
+        ],
+        "points": [
+          [
+            -792.497,
+            1221.33,
+            8.236
+          ],
+          [
+            -785.333,
+            1224.857,
+            8.632
+          ],
+          [
+            -782.898,
+            1227.28,
+            9.125
+          ]
+        ]
+      },
+      "1597774864": {
+        "tags": {
+          "highway": "service",
+          "lit": "yes",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          2523410527,
+          2557603726,
+          6281966416,
+          1123946034
+        ],
+        "points": [
+          [
+            -779.34,
+            1222.298,
+            8.833
+          ],
+          [
+            -781.042,
+            1220.669,
+            8.733
+          ],
+          [
+            -785.634,
+            1216.429,
+            8.583
+          ],
+          [
+            -789.81,
+            1212.366,
+            8.564
+          ]
+        ]
+      },
+      "1597774865": {
+        "tags": {
+          "highway": "unclassified",
+          "lanes": "1",
+          "lit": "yes",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "nodes": [
+          6281966417,
+          1123945744,
+          1123946034,
+          418725636
+        ],
+        "points": [
+          [
+            -792.497,
+            1221.33,
+            8.236
+          ],
+          [
+            -791.174,
+            1217.668,
+            8.339
+          ],
+          [
+            -789.81,
+            1212.366,
+            8.564
+          ],
+          [
+            -794.528,
+            1207.668,
+            8.533
+          ]
+        ]
+      }
+    },
+    "buildings": [
+      {
+        "id": 131387417,
+        "points": [
+          [
+            -775.716,
+            1216.985
+          ],
+          [
+            -773.787,
+            1214.98
+          ],
+          [
+            -761.134,
+            1201.836
+          ],
+          [
+            -729.345,
+            1232.15
+          ],
+          [
+            -741.998,
+            1245.283
+          ],
+          [
+            -743.937,
+            1247.299
+          ]
+        ],
+        "tags": {
+          "building": "apartments",
+          "building:levels": "5"
+        }
+      }
+    ],
+    "lines": [],
+    "signs": [
+      {
+        "id": 1123945948,
+        "type": "ES:R1",
+        "point": [
+          -794.76,
+          1213.875
+        ],
+        "ways": [
+          56002881
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 1935581166,
+        "type": "ES:R1",
+        "point": [
+          -758.391,
+          1270.371
+        ],
+        "ways": [
+          56347636
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 1935581167,
+        "type": "ES:R2",
+        "point": [
+          -784.941,
+          1260.132
+        ],
+        "ways": [
+          183191639
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 2563672102,
+        "type": "ES:R1",
+        "point": [
+          -698.602,
+          1747.004
+        ],
+        "ways": [
+          35813805
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 6281966415,
+        "type": "ES:R1",
+        "point": [
+          -824.393,
+          1211.602
+        ],
+        "ways": [
+          56002878
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 6281966416,
+        "type": "ES:R1",
+        "point": [
+          -785.634,
+          1216.429
+        ],
+        "ways": [
+          1597774864
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 8322108256,
+        "type": "ES:R1",
+        "point": [
+          -683.137,
+          1680.593
+        ],
+        "ways": [
+          35813804
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 8322109689,
+        "type": "ES:R1",
+        "point": [
+          -683.208,
+          1700.115
+        ],
+        "ways": [
+          1009329780
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 8322109690,
+        "type": "ES:R1",
+        "point": [
+          -675.926,
+          1709.99
+        ],
+        "ways": [
+          895300812,
+          1009329807
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 9309713250,
+        "type": "ES:R2",
+        "point": [
+          -656.547,
+          1624.939
+        ],
+        "ways": [
+          895300805
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 9312686300,
+        "type": "ES:R2",
+        "point": [
+          -704.142,
+          1758.549
+        ],
+        "ways": [
+          1009329782
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 9312686423,
+        "type": "ES:R1",
+        "point": [
+          -668.275,
+          1683.455
+        ],
+        "ways": [
+          895300807
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 11327875620,
+        "type": "ES:R1",
+        "point": [
+          -670.55,
+          1703.489
+        ],
+        "ways": [
+          245106549
+        ],
+        "direction": "forward"
+      },
+      {
+        "id": 11327875621,
+        "type": "ES:R1",
+        "point": [
+          -666.16,
+          1670.295
+        ],
+        "ways": [
+          895300808
+        ],
+        "direction": "forward"
+      }
+    ],
+    "crossings": [
+      {
+        "id": 702773653,
+        "way": 56346204,
+        "point": [
+          -694.493,
+          1574.372
+        ],
+        "markings": "zebra"
+      },
+      {
+        "id": 2093767234,
+        "way": 56347637,
+        "point": [
+          -800.085,
+          1311.12
+        ],
+        "markings": "zebra"
+      },
+      {
+        "id": 2563744259,
+        "way": 183191594,
+        "point": [
+          -491.203,
+          1027.949
+        ],
+        "markings": "zebra"
+      },
+      {
+        "id": 9312686296,
+        "way": 895300811,
+        "point": [
+          -699.926,
+          1732.439
+        ],
+        "markings": "zebra"
+      }
+    ]
+  },
+  "section_fields": [
+    "s_m",
+    "left_m",
+    "right_m",
+    "uncertainty_m",
+    "note",
+    "tile",
+    "E",
+    "N",
+    "grid_bearing_deg"
+  ],
+  "LP120": [
+    [0.0, -3.0, 3.8, 1.0, "Cruce, junto a isleta", 0, 213255.13, 3174087.5, 230.5],
+    [89.016, -3.3, 3.2, 1.0, "Apertura de plaza", 0, 213182.96, 3174037.91, 267.37],
+    [178.031, -3.3, 3.0, 0.6, "Pretil de la finca", 1, 213102.47, 3174010.43, 225.5],
+    [224.0, -3.2, 2.9, 0.5, "Pilastras, muro", 1, 213065.81, 3173982.72, 233.1],
+    [242.0, -3.5, 2.6, 0.5, "Mampostería", 1, 213051.41, 3173971.91, 233.1],
+    [267.047, -3.8, 2.4, 0.6, "Antes de acceso", 1, 213031.38, 3173956.87, 233.1],
+    [288.0, -3.0, 3.1, 0.5, "Comienzo de pretil modular", 1, 213016.12, 3173942.7, 220.61],
+    [322.0, -3.0, 3.2, 0.5, "Antes del tubo elevado", 1, 212993.99, 3173916.89, 220.61],
+    [356.063, -2.9, 3.1, 0.5, "Dos líneas de borde", 2, 212971.81, 3173891.03, 220.62],
+    [380.0, -2.9, 3.1, 0.6, "Lindero de finca", 2, 212956.23, 3173872.86, 220.62],
+    [404.0, -3.1, 3.0, 0.5, "Barranco", 2, 212940.61, 3173854.64, 220.61],
+    [445.078, -3.1, 3.2, 0.6, "Después de la obra transversal", 2, 212914.56, 3173822.93, 215.1],
+    [492.0, -2.7, 3.3, 0.5, "Borde en sombra", 2, 212887.58, 3173784.54, 215.1],
+    [534.094, -2.8, 3.4, 0.5, "Plataneras", 3, 212863.38, 3173750.1, 215.1],
+    [580.0, -2.8, 3.1, 0.5, "Estrechamiento", 3, 212836.85, 3173712.63, 215.36],
+    [623.11, -3.0, 3.1, 0.5, "Dos líneas de borde", 3, 212811.9, 3173677.48, 215.36],
+    [668.0, -3.1, 3.0, 0.5, "Curva", 3, 212783.83, 3173643.01, 235.79],
+    [695.0, -3.0, 3.0, 0.5, "Antes del acceso", 3, 212761.5, 3173627.83, 235.79],
+    [733.0, -3.2, 2.9, 0.6, "Celosía", 4, 212730.07, 3173606.46, 235.79],
+    [780.0, -3.2, 2.9, 0.5, "Pretil frente a finca", 4, 212691.21, 3173580.04, 235.79],
+    [801.141, -2.9, 3.1, 0.5, "Recta, muro", 4, 212673.84, 3173567.98, 235.06],
+    [838.0, -3.5, 3.4, 0.7, "Curva, fin de plataneras", 4, 212643.62, 3173546.88, 235.06],
+    [856.0, -3.9, 3.4, 0.8, "Inicio de sobreancho, sin incorporar tierra", 4, 212631.78, 3173533.65, 200.36],
+    [870.0, -3.2, 3.6, 0.6, "Límite municipal", 4, 212626.91, 3173520.53, 200.36],
+    [890.157, -2.9, 3.9, 0.6, "Antes de la palmera", 5, 212619.9, 3173501.63, 200.36],
+    [906.0, -2.9, 4.0, 0.6, "Recinto cercado", 5, 212614.38, 3173486.78, 200.36],
+    [950.0, -2.9, 4.1, 0.7, "Nave", 5, 212599.07, 3173445.53, 200.36],
+    [967.0, -2.9, 4.0, 0.7, "Salida de recinto", 5, 212593.16, 3173429.59, 200.36],
+    [1016.0, -3.3, 4.0, 0.5, "Aceras rojas", 5, 212576.11, 3173383.65, 200.37],
+    [1044.0, -3.4, 3.9, 0.5, "Entre entradas", 5, 212566.37, 3173357.4, 200.31],
+    [1068.188, -3.4, 3.8, 0.5, "Aceras separadas", 6, 212557.97, 3173334.72, 200.37],
+    [1106.0, -3.5, 3.8, 0.6, "Junto a acceso", 6, 212544.82, 3173299.26, 199.74],
+    [1117.0, -3.5, 3.8, 0.6, "Previo a desvío", 6, 212541.1, 3173288.91, 199.74],
+    [1150.0, -4.1, 2.9, 0.8, "Curva bajo copa", 6, 212528.4, 3173258.48, 206.87],
+    [1176.0, -4.4, 2.6, 0.8, "Borde derecho parcialmente oculto", 6, 212516.65, 3173235.29, 206.87],
+    [1194.0, -3.5, 3.2, 0.8, "Inicio de banda de estacionamiento", 6, 212508.42, 3173219.28, 213.63],
+    [1214.0, -3.5, 3.2, 0.6, "Sin incluir plazas", 6, 212497.35, 3173202.63, 213.63],
+    [1240.0, -3.1, 3.8, 0.6, "Antes del acceso", 7, 212482.95, 3173180.98, 213.63],
+    [1263.0, -3.4, 3.5, 0.6, "Isleta de aparcamiento", 7, 212468.87, 3173162.83, 219.8],
+    [1280.0, -3.4, 3.4, 0.5, "Plazas a la derecha", 7, 212457.99, 3173149.77, 219.8],
+    [1302.0, -4.4, 2.4, 0.6, "Marquesina y aparcamiento", 7, 212442.06, 3173134.61, 226.97],
+    [1318.0, -4.6, 2.1, 0.6, "Banda en zigzag", 7, 212430.37, 3173123.7, 226.97],
+    [1350.0, -4.7, 2.1, 0.6, "Antes de paso, línea transversal", 7, 212407.03, 3173101.8, 226.43],
+    [1375.0, -4.3, 2.6, 0.6, "Aparcamiento", 7, 212389.14, 3173084.34, 225.53],
+    [1395.0, -3.9, 3.0, 0.6, "Aparcamiento", 7, 212374.82, 3173070.38, 225.87],
+    [1424.251, -3.4, 3.7, 0.6, "Antes del cruce", 8, 212353.83, 3173050.01, 225.87],
+    [1450.0, -3.4, 3.5, 0.5, "Pista deportiva", 8, 212334.98, 3173032.47, 227.8],
+    [1476.0, -3.8, 3.0, 0.5, "Aparcamiento", 8, 212315.72, 3173015.0, 227.8],
+    [1513.267, -4.5, 2.3, 0.5, "Aparcamiento longitudinal", 8, 212288.11, 3172989.97, 227.8],
+    [1540.0, -4.6, 2.1, 0.6, "Tras acceso al aparcamiento", 8, 212268.43, 3172971.88, 226.69],
+    [1580.0, -4.6, 2.2, 0.6, "Junto a palmeras", 9, 212239.31, 3172944.46, 226.77],
+    [1602.282, -4.7, 2.2, 0.5, "Aparcamiento longitudinal", 9, 212223.08, 3172929.19, 226.77],
+    [1640.0, -4.3, 2.6, 0.6, "Línea de plazas", 9, 212195.71, 3172903.24, 226.38],
+    [1665.0, -3.7, 3.2, 0.6, "Antes de plaza", 9, 212177.61, 3172886.0, 226.38],
+    [1686.0, -3.3, 3.5, 0.6, "Eje continuo", 9, 212162.4, 3172871.51, 226.38],
+    [1691.298, -3.2, 3.4, 0.7, "Junto a rejilla, antes de isleta", 9, 212158.57, 3172867.85, 226.38],
+    [1707.0, -3.0, 1.9, 0.8, "Ramal de salida entre cuña y plazas", 9, 212144.12, 3172861.7, 246.92],
+    [1718.0, -3.4, 2.6, 0.9, "Ensanche, excluidas plazas", 9, 212133.4, 3172859.71, 273.01],
+    [1730.0, -3.3, 3.4, 0.8, "Flecha y plazas", 9, 212121.69, 3172861.85, 290.76],
+    [1764.0, -3.9, 3.9, 0.9, "LP-2 al sur de isleta", 10, 212107.41, 3172848.74, 181.5],
+    [1815.0, -3.7, 3.4, 0.9, "Bordes junto a plazas en batería", 10, 212086.99, 3172802.44, 210.9],
+    [1836.0, -4.0, 3.8, 0.7, "Curva", 10, 212077.91, 3172783.58, 191.35],
+    [1847.0, -3.2, 4.0, 0.6, "Aproximación a puente", 10, 212076.95, 3172772.75, 173.03],
+    [1858.0, -2.4, 3.0, 0.4, "Inicio tablero entre bordillos", 10, 212079.13, 3172762.05, 156.92],
+    [1878.0, -2.5, 3.0, 0.4, "Centro de tablero", 10, 212086.97, 3172743.65, 156.92],
+    [1895.0, -2.4, 3.0, 0.4, "Fin de tablero", 10, 212093.64, 3172728.02, 156.92],
+    [1910.0, -3.7, 2.9, 0.6, "Salida con árbol", 10, 212099.05, 3172714.03, 159.14],
+    [1928.0, -4.2, 1.9, 0.5, "Muro y paseo", 11, 212105.46, 3172697.21, 159.14],
+    [1945.0, -4.1, 2.9, 0.6, "Acera frente al mar", 11, 212111.51, 3172681.32, 159.14],
+    [1972.0, -4.3, 3.1, 0.5, "Entre marca y bordillo", 11, 212121.12, 3172656.09, 159.14],
+    [1985.0, -3.9, 3.2, 0.6, "Antes de curva", 11, 212127.02, 3172644.57, 147.88],
+    [2016.0, -2.9, 4.1, 0.7, "Frente a edificio, batería excluida", 11, 212143.51, 3172618.32, 147.86],
+    [2040.0, -3.2, 3.8, 0.6, "Aparcamiento en diagonal", 11, 212158.67, 3172599.73, 140.28],
+    [2070.0, -3.8, 3.2, 0.6, "Aparcamiento en diagonal", 11, 212177.84, 3172576.65, 140.3],
+    [2094.0, -3.5, 3.6, 0.5, "Antes de paso de peatones", 11, 212193.85, 3172558.79, 135.4],
+    [2108.0, -3.1, 3.9, 0.6, "Tras paso", 12, 212203.38, 3172548.55, 140.44],
+    [2126.0, -3.5, 3.5, 0.5, "Segundo tablero", 12, 212214.82, 3172534.66, 142.07],
+    [2135.0, -3.8, 3.4, 0.5, "Final de segundo tablero", 12, 212220.36, 3172527.56, 142.07],
+    [2155.0, -2.3, 2.1, 0.7, "Carril junto a isleta de salida", 12, 212226.03, 3172509.1, 174.08],
+    [2178.0, -1.9, 2.6, 0.5, "Carril entre discontinuas y borde", 12, 212224.62, 3172487.0, 195.68],
+    [2192.0, -1.2, 2.4, 0.5, "Entrada de puerto, excluido cebreado", 12, 212220.84, 3172473.52, 195.68],
+    [2206.0, -1.7, 2.0, 0.5, "Aproximación al ceda", 12, 212216.52, 3172460.21, 198.58],
+    [2216.0, -1.9, 2.2, 0.6, "Flecha de glorieta", 12, 212213.34, 3172450.73, 198.58]
+  ],
+  "QuayAccess": [
+    [29.0, -3.8, 3.5, 0.7, "Junto a estacionamiento", 13, 212200.0, 3172407.53, 200.64],
+    [39.0, -3.7, 3.4, 0.6, "Aproximación a paso oblicuo", 13, 212196.47, 3172398.17, 200.64],
+    [60.0, -4.0, 3.4, 0.6, "Junto a bifurcación", 13, 212189.47, 3172378.38, 198.04],
+    [83.0, -4.0, 3.7, 0.6, "Cubierta y acera", 13, 212182.16, 3172356.58, 198.95],
+    [105.0, -3.7, 3.7, 0.6, "Cubierta y acera", 13, 212175.02, 3172335.77, 198.95],
+    [130.0, -3.3, 3.1, 0.6, "Estrechamiento", 13, 212166.99, 3172312.09, 198.73],
+    [150.0, -3.2, 3.3, 0.5, "Recta de muelle", 13, 212160.56, 3172293.15, 198.73],
+    [165.0, -3.1, 3.3, 0.5, "Final del eje", 13, 212155.75, 3172278.95, 198.73]
+  ],
+  "apron_fields": [
+    "side",
+    "start",
+    "full_start",
+    "full_end",
+    "end",
+    "depth_m",
+    "evidence"
+  ],
+  "aprons": [
+    [-1, 2001, 2015, 2093, 2101, 4.2, "pn11, A425"],
+    [1, 1160, 1166, 1236, 1243, 2.1, "pn06/07, A260"],
+    [1, 1251, 1261, 1308, 1314, 2.0, "pn07, A280"],
+    [1, 1355, 1360, 1412, 1418, 2.1, "pn07/08, A296"],
+    [1, 1439, 1444, 1523, 1528, 2.0, "pn08, A310"],
+    [1, 1534, 1539, 1709, 1715, 2.0, "pn08/09, A335"],
+    [1, 1717, 1721, 1736, 1741, 1.9, "pn09, A360"],
+    [1, 1774, 1784, 1810, 1817, 4.3, "pn10, A385"]
+  ],
+  "palms_fields": [
+    "OBJECTID",
+    "x",
+    "z",
+    "tile",
+    "crown_delta_m"
+  ],
+  "palms": [
+    [13055, -287.547, 632.008, "pn05.jpg", 1.4],
+    [13067, -335.435, 729.965, "pn05.jpg", 0.6],
+    [13081, -407.306, 920.722, "pn07.jpg", 1.1],
+    [13088, -418.631, 935.735, "pn07.jpg", 0.4],
+    [13134, -512.81, 1030.485, "pn07.jpg", 0.8],
+    [13135, -551.271, 1070.778, "pn08.jpg", 1.4],
+    [550, -607.199, 1150.997, "pn08.jpg", 0.4],
+    [551, -639.209, 1156.205, "pn08.jpg", 0.3],
+    [552, -658.026, 1174.189, "pn08.jpg", 1.4]
+  ],
+  "roofs_pn05": [
+    [[-294.995, 634.682], [-286.995, 638.432], [-289.245, 643.932], [-297.37, 640.307]],
+    [[-302.245, 639.307], [-295.62, 643.932], [-290.62, 646.432], [-293.245, 653.807], [-307.495, 645.807]],
+    [[-319.87, 662.932], [-305.245, 667.807], [-306.37, 670.932], [-300.745, 672.807], [-306.62, 692.057], [-327.495, 684.807]],
+    [[-318.495, 688.807], [-307.745, 692.432], [-310.995, 701.807], [-321.62, 698.307]]
+  ],
+  "trees_pn05": [
+    [
+      -245.37,
+      594.557
+    ],
+    [
+      -254.245,
+      622.807
+    ],
+    [
+      -306.12,
+      727.307
+    ],
+    [
+      -308.995,
+      735.432
+    ],
+    [
+      -310.37,
+      742.682
+    ],
+    [
+      -314.62,
+      756.557
+    ],
+    [
+      -317.745,
+      763.807
+    ],
+    [
+      -321.245,
+      770.557
+    ],
+    [
+      -322.62,
+      774.932
+    ]
+  ]
+}

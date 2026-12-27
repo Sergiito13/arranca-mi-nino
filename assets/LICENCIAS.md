@@ -216,3 +216,12 @@ rejillas y difusor originales, y contraste de la rotulacion de puerta existente.
 No se añaden modelos, fotografias ni marcas nuevas. Dos texturas incrustadas.
 La licencia de redistribucion de Thrixel y las marcas comerciales no estan
 verificadas: revisar antes de cualquier distribucion externa o release.
+
+## Puerto de Tazacorte — actualización 27/12/2026
+
+- OpenStreetMap contributors, ODbL 1.0, [atribución](https://www.openstreetmap.org/copyright). Nueva consulta Overpass, 843 elementos, 27/12/2026. Geometría vectorial derivada; conservar la atribución y las obligaciones ODbL.
+- IGN/CNIG/SCNE, PNOA-LiDAR MDT05 y OrtoPNOA (mosaico 2024-05), CC BY 4.0. [MDT](https://servicios.idee.es/wcs-inspire/mdt), [ortofoto](https://www.ign.es/wms-inspire/pnoa-ma). Transformación: recorte, interpolación y secciones aproximadas de la carretera. No se incluyen ortofotos como texturas.
+- Cabildo Insular de La Palma, inventario de palmeras (Gobierno de Canarias, Bejeque Medio Ambiente y Diseño SLL, FEDER de la Unión Europea), CC BY 4.0; fuente y términos detallados en `port/survey_20261227.json`.
+- GRAFCAN/IDECanarias: solo consultas visuales; no se reutilizan imágenes, cartografía o geometría de su servicio de uso restringido.
+- Panoramax / OpenStreetMap France: fotos de mcliquid (autor EXIF), publicadas por motocultrice y mcliquid (proveedores), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 20 y 24/12/2025, consultadas el 27/12/2026. Enlaces, autoría, fechas y coordenadas de las diez fotos utilizadas en `game/world/subida_al_time/port/reference_points.json`. Solo observación de características visibles, no texturas ni archivos fotográficos en el repo. Las láminas de comparación externas conservan esta licencia/atribución para la parte fotográfica y se entregan sin recortar las fotos, solo redimensionadas.
+- Metadatos de adquisición, huellas SHA-256, mediciones y limitaciones en `game/world/subida_al_time/port/survey_20261227.json` y `sources.json`.

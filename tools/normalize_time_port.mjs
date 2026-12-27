@@ -7,13 +7,14 @@ import assert from 'node:assert/strict'
 const input = '.time-review/port-geodata/'
 const base = 'game/world/subida_al_time/'
 const out = base + 'port/'
+const survey = JSON.parse(readFileSync(out+'survey_20261227.json','utf8'))
 const read = (name, dir = input) => JSON.parse(readFileSync(dir + name + '.json','utf8').replace(/^\uFEFF/,''))
 const sha = name => createHash('sha256').update(readFileSync(input+name)).digest('hex')
 const round = x => Number(x.toFixed(3))
 const osm = read('osm_raw'), manifest = read('manifiesto-mapa',base)
 const {utm_east_m:E,utm_north_m:N} = manifest.origin
 const routes = read('route')
-const widths = read('port_width_observations')
+
 const rows = readFileSync(input+'mdt5.asc','latin1').split(/\r?\n/)
 const i0 = rows.findIndex(s=>s.startsWith('ncols'))
 const [cols,nrows,x0,y0,step] = rows.slice(i0,i0+5).map(line=>Number(line.trim().split(/\s+/)[1]))
@@ -114,12 +115,59 @@ const sources={
     ({file,source,date,license,license_url,author:artist.replace(/<[^>]+>/g,''),sha256}))
 }
 assert.equal(sources.crops.sha256,manifest.sources.files['cultivos_lp.zip'].sha256)
-assert.equal(widths.records.length,20)
 assert.equal(route.length,53)
 const atlas={origin:manifest.origin,order:'local east, local -north, absolute MDT05 elevation (metres); LP-120 adds chainage, OSM node and incoming way',
-  route,profile,channel,roads,widths:widths.records.map(({chainage_m,left_edge_m,right_edge_m,uncertainty_m,notes,index})=>
-    [round(chainage_m),left_edge_m,right_edge_m,uncertainty_m,notes,index]),buildings,lines,signs}
+  route,profile,channel,roads,buildings,lines,signs}
+// Replay the verified corridor revision after the initial normalizer. Preserve
+// the station datum, untouched side streets and features outside the polygon.
+function applyPortOsm(atlas, delta) {
+  const {routeNode, profileTail} = delta
+  const original = atlas.route.filter(row => row[4] !== routeNode[4])
+  assert.equal(original.length, 53)
+  assert.deepEqual(original.slice(-2).map(row => row[4]), [2557603737, 1935581168])
+  assert.deepEqual(original.at(-2).slice(0, 4), profileTail[0])
+  assert.deepEqual(original.at(-1).slice(0, 4), profileTail.at(-1))
+  atlas.route = [...original.slice(0, -1), routeNode, original.at(-1)]
+  atlas.profile = [...atlas.profile.filter(row => row[3] < profileTail[0][3]), ...profileTail]
+  for (const id of delta.removeRoads) delete atlas.roads[id]
+  Object.assign(atlas.roads, delta.roads)
+  for (const key of ['buildings', 'lines', 'signs']) {
+    for (const feature of delta[key]) {
+      const i = atlas[key].findIndex(row => row.id === feature.id)
+      if (i < 0) atlas[key].push(feature)
+      else atlas[key][i] = feature
+    }
+  }
+  atlas.crossings = delta.crossings
+  return atlas
+}
+
+// The second acquisition is a clipped update. It cannot replace distant
+// context in the original atlas. Elevations and stations retain the same datum.
+applyPortOsm(atlas,survey.osm)
+function measured(rows) {
+  let prev=-1
+  return rows.map(([s,l,r,uncertainty,note,tile,east,north,bearing])=>{
+    assert(s>prev && l<0 && r>0 && uncertainty>0 && [east,north,bearing].every(Number.isFinite))
+    assert(survey.sources.pnoa.tiles[tile].name==='pn'+String(tile).padStart(2,'0')+'.jpg')
+    prev=s
+    return [s,l,r,uncertainty,note,tile]
+  })
+}
+atlas.widths=measured(survey.LP120)
+atlas.quay_widths=measured(survey.QuayAccess)
+atlas.aprons=survey.aprons.map(([side,a,b,c,d,depth])=>{
+  assert(Math.abs(side)===1 && a<b && b<c && c<d && depth>0)
+  return [side,a,b,c,d,depth]
+})
+atlas.palms=survey.palms.map(([,x,z])=>[x,z])
+atlas.trees=survey.trees_pn05
+atlas.industrial_roofs=survey.roofs_pn05
+sources.revision={retrieved:survey.sources.retrieved, details:'survey_20261227.json',
+  osm_timestamp:survey.sources.osm.osm_timestamp, section_count:atlas.widths.length,
+  quay_section_count:atlas.quay_widths.length, imagery:survey.sources.pnoa.mosaic,
+  sha256:createHash('sha256').update(readFileSync(out+'survey_20261227.json','utf8').replace(/\r\n/g,'\n')).digest('hex')}
 mkdirSync(out,{recursive:true})
 writeFileSync(out+'atlas.json',JSON.stringify(atlas)+'\n')
 writeFileSync(out+'sources.json',JSON.stringify(sources,null,2)+'\n')
-console.log('LP-120:',route.length,'nodes,',route.at(-1)[3],'m;',roadIds.length,'ways,',buildings.length,'new footprints,',lines.length,'lines')
+console.log('LP-120:',atlas.route.length,'nodes,',atlas.route.at(-1)[3],'m;',Object.keys(roads).length,'ways,',buildings.length,'new footprints,',lines.length,'lines')

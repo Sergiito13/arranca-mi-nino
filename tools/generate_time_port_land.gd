@@ -13,7 +13,7 @@ const EAVES:=Color("f5ebd6")
 const BASALT:=Color("60564e")
 const TINTS:=["f3ecd7","efcc86","eceddf","c0dac9","e7b395","e1eff2","f5f2e7"]
 const TOWER_ID:=183191626
-const RANGES:={"Palms":680.0,"Orchards":330.0,"Bananas":285.0,"Shrubs":175.0}
+const RANGES:={"Palms":680.0,"Orchards":330.0,"Bananas":285.0,"Shrubs":175.0,"Trees":420.0,"DryGrass":125.0}
 var net:Network
 var soil:Grading
 var emit:Callable
@@ -58,14 +58,38 @@ func bake(network:Network,grade:Grading,crops:Array,houses:Array,features:Array,
 		var p:=Builder.polygon(h.footprint_m)
 		if p.size()>=3 and bounds.has_point(p[0]):
 			index_shape(p)
+	# Keep the existing greenhouse shells. Also protect official enclosures
+	# not represented in OSM when adding ground cover to the port.
+	for item:Dictionary in crops:
+		if item.attributes.TECNICA_NA=="Invernadero":
+			for ring:Array in item.rings_m:
+				var poly:=Builder.polygon(ring)
+				if poly.size()>2 and bounds.intersects(box_of(poly)):
+					index_shape(poly)
 	for h:Dictionary in net.data.buildings:
 		house(h)
+	for footprint:Array in net.data.industrial_roofs:
+		utility_building(polyline(footprint))
 	plaza()
 	entrance()
+	# Crown checks in pn05-08. Avoid duplicate plants and put mandatory
+	# exclusions in place before the random scatter.
+	for row:Array in net.data.palms:
+		place("Palms",Network.row_plan(row),1.0)
+	for row:Array in net.data.trees:
+		place("Trees",Network.row_plan(row),1.0)
 	ravine()
 	harbour()
 	for item:Dictionary in crops:
 		field(item)
+	# A170, A220 and pn05: straw-coloured tufts on the agricultural margin
+	# and the open slope. Existing cell and pavement exclusions still apply.
+	for i:int in range(0,net.main.points.size(),2):
+		var s:=net.main.station[i]
+		if s<430 or s>902 or net.main.is_access(i,1):
+			continue
+		var point:=Network.plan(net.main.edge(i,1,rng.randf_range(3.0,7.0) if s<843 else rng.randf_range(4.0,18.0)))
+		place("DryGrass",point,rng.randf_range(0.7,1.08))
 	for kind:String in patches:
 		plant.call(kind,patches[kind],RANGES[kind])
 	for key:Vector2i in blocks:
@@ -100,12 +124,73 @@ func index_shape(poly:PackedVector2Array)->void:
 				shapes[key]=[]
 			shapes[key].append(poly)
 
+# Four separate light-coloured roof outlines, pn05 / A225–236. No
+# residential window pattern, imaginary company name or invented OSM IDs.
+func utility_building(poly:PackedVector2Array)->void:
+	index_shape(poly)
+	var q:=box_of(poly).get_center()
+	var b:=cell(q)
+	var base:=soil.surface(q)
+	for p:Vector2 in poly:
+		base=maxf(base,soil.surface(p))
+	var roof:=base+4.1
+	if not b.buildings.cap(poly,roof,Color("d4e0df")):
+		return
+	for i:int in range(poly.size()):
+		var p:=poly[i]
+		var r:=poly[(i+1)%poly.size()]
+		var low:=minf(soil.surface(p),soil.surface(r))-0.46
+		var a:=Network.xyz(p,low)
+		var c:=Network.xyz(r,low)
+		b.buildings.fence(a,c,roof-low,CHALK)
+		b.buildings.beam(Network.xyz(p,roof),Network.xyz(r,roof),0.17,0.2,Color("92a6ac"))
+		if net.margin(net.nearest((p+r)*0.5))>1.0:
+			b.walls.fence(a,c,roof-low,CHALK)
+		if net.main_s(net.nearest(p))>0 and net.nearest(p).x<9.0:
+			b.detail.beam(a,Network.xyz(p,roof),0.22,0.28,Color("c49b86"))
+
+func canopy(poly:PackedVector2Array)->void:
+	# OSM 249818174 is a long open parking canopy along QuayAccess.
+	var q:=box_of(poly).get_center()
+	var b:=cell(q)
+	var h:=soil.surface(q)+3.65
+	if not b.buildings.cap(poly,h,EAVES):
+		return
+	for j:int in range(poly.size()):
+		var a:=poly[j]
+		var c:=poly[(j+1)%poly.size()]
+		b.buildings.beam(Network.xyz(a,h),Network.xyz(c,h),0.18,0.26,CHALK)
+		var n:=ceili(a.distance_to(c)/6.0)
+		for k:int in range(n):
+			var p:=a.lerp(c,float(k)/n)
+			if net.margin(net.nearest(p))<0.7:
+				continue
+			var foot:=Network.xyz(p,soil.surface(p)-0.25)
+			b.buildings.beam(foot,Network.xyz(p,h),0.16,0.16,INK)
+			b.walls.beam(foot,Network.xyz(p,h),0.16,0.16,INK)
+	count+=1
+
 func house(row:Dictionary)->void:
 	var poly:=polyline(row.points)
 	if poly.size()<3:
 		return
 	index_shape(poly)
 	var id:=int(row.id)
+	if id==249818174:
+		canopy(poly)
+		return
+	if id==894865470:
+		# The shed corner intersects the measured strip under the tree in
+		# pn10. Clip only its render/collision footprint, never the atlas.
+		var mask:=PackedVector2Array()
+		for i:int in range(net.main.index(1897),net.main.index(1925)+1):
+			mask.append(Network.plan(net.main.edge(i,-1,1.55)))
+		for i:int in range(net.main.index(1925),net.main.index(1897)-1,-1):
+			mask.append(Network.plan(net.main.points[i]))
+		var parts:=Geometry2D.clip_polygons(poly,mask)
+		if parts.is_empty():
+			return
+		poly=parts[0]
 	var church:=id==TOWER_ID
 	var bb:=box_of(poly)
 	var q:=bb.get_center()
@@ -124,10 +209,13 @@ func house(row:Dictionary)->void:
 	if church:
 		base=13.44-Network.DATUM
 		tall=5.15
-	elif id==131387417:
-		levels=3
-		tall=9.7
-	var tint:=CHALK if church else Color(TINTS[id%TINTS.size()])
+	elif id==245089453:
+		# A425: commercial ground floor plus three recessed balconies.
+		levels=4
+		tall=3.1*levels+0.55
+	# Respect mapped levels on 131387417, including the 2026 revision.
+	var tint:=CHALK if church or id in [245089453,894865470] else Color(TINTS[id%TINTS.size()])
+	var frontage:=id==245089453
 	var roof:=base+tall
 	var ground:=low-1.1
 	if not b.buildings.cap(poly,roof,CHALK if church else EAVES):
@@ -166,7 +254,17 @@ func house(row:Dictionary)->void:
 				b.detail.quad(p-x*0.64-y,p+x*0.64-y,p+x*0.64+y,p-x*0.64+y,INK,outward)
 				b.detail.beam(p-y,p+y,0.075,0.07,CHALK)
 				b.detail.beam(p-y-x*0.77,p-y+x*0.77,0.26,0.13,CHALK)
-				if floor_id>0 and id%3!=0 and distance>5.2:
+				if frontage and floor_id>0 and distance>5.2:
+					var sill:=p-U*1.21+outward*0.52
+					b.detail.box(sill,x*(distance/windows*0.5),U*0.09,outward*0.59,CHALK)
+					b.detail.box(p+outward*0.08,x*1.28,U*1.12,outward*0.06,Color("634642"))
+					b.detail.box(p+outward*0.16,x*0.84,U*1.04,outward*0.045,INK)
+					var rail:=sill+outward*0.55
+					b.detail.beam(rail-x*1.52+U*0.94,rail+x*1.52+U*0.94,0.065,0.065,CHALK)
+					for k:int in range(-3,4):
+						var post:=rail+x*0.48*k
+						b.detail.beam(post,post+U*0.94,0.042,0.042,CHALK)
+				elif floor_id>0 and id%3!=0 and distance>5.2:
 					var ledge:=p+outward*0.6-U*1.22
 					b.detail.box(ledge,x*1.19,U*0.085,outward*0.64,EAVES)
 					ledge+=outward*0.62
@@ -325,6 +423,10 @@ func ravine()->void:
 			var q:=Network.plan(road.edge(i,-1,gap)+U.cross(road.right[i])*rng.randf_range(-1.45,1.45))
 			if net.margin(net.nearest(q))<4.0 or inside_shape(q):
 				continue
+			# Early farm rows and the urban paved fringe sit beside the
+			# intermittent polygon, not in it. Keep boulders inside its banks.
+			if not Geometry2D.is_point_in_polygon(q,soil.channel):
+				continue
 			var y:=soil.surface(q)
 			if y>road.points[i].y+0.45:
 				continue
@@ -373,6 +475,10 @@ func ravine()->void:
 				var v:=Network.xyz(p,soil.surface(p))
 				var w:=Network.xyz(r,soil.surface(r))
 				var b:=cell(mid)
+				if int(row.id) in [249078168,249078170,249078172,249078174,249078175,1009329825]:
+					# Anchor the seaward wall to the walk rather than the beach below.
+					seawall(p,r,b)
+					continue
 				if kind=="guard_rail":
 					b.detail.beam(v+U*0.69,w+U*0.69,0.11,0.26,Color("95aaae"))
 					b.detail.beam(v-U*0.2,v+U*0.81,0.12,0.1,Color("789395"))
@@ -381,6 +487,13 @@ func ravine()->void:
 					b.detail.fence(v-U*1.3,w-U*1.3,h+1.3,BASALT)
 					b.detail.beam(v+U*h,w+U*h,0.34,0.14,STONE)
 				b.solid.fence(v-U*0.4,w-U*0.4,1.22,BASALT)
+
+func seawall(p:Vector2,q:Vector2,b:Cell)->void:
+	var v:=Network.xyz(p,net.deck(net.nearest(p))+0.13)
+	var w:=Network.xyz(q,net.deck(net.nearest(q))+0.13)
+	b.detail.beam(v+U*0.26,w+U*0.26,0.34,0.96,Color("655954"))
+	b.detail.beam(v+U*0.76,w+U*0.76,0.42,0.11,STONE)
+	b.solid.fence(v-U*0.26,w-U*0.26,1.07,BASALT)
 
 func harbour()->void:
 	for row:Dictionary in net.data.lines:
@@ -441,6 +554,8 @@ func crop_edge(poly:PackedVector2Array)->void:
 			var mid:=(p+r)*0.5
 			var hit:=net.nearest(mid)
 			if net.main_s(hit)<235.0 or hit.w<0 or hit.x>9.3 or net.margin(hit)<0.72:
+				continue
+			if net.main_s(hit)<844 and net.margin(hit)<2.65:
 				continue
 			if net.margin(net.nearest(p))<0.46 or net.margin(net.nearest(r))<0.46:
 				continue
@@ -504,7 +619,7 @@ func place(kind:String,q:Vector2,scale:float,up:=0.0)->void:
 	patches[kind][key].append(Transform3D(basis,pos))
 	soil.reserve(q)
 	plant_count+=1
-	if kind in ["Palms","Orchards"] and net.nearest(q).x<23.0:
+	if kind in ["Palms","Orchards","Trees"] and net.nearest(q).x<23.0:
 		var b:=cell(q)
 		b.solid.frustum(pos-U*0.34,0.25*scale,0.18*scale,3.5*scale,6,WOOD)
 		if kind=="Palms":
