@@ -68,4 +68,5 @@ jobs:
             checked_godot --headless --path . --fixed-fps "$fps" --script res://tests/handling_smoke.gd
           done
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/driving_route_smoke.gd -- --all
+          checked_godot --headless --path . --fixed-fps 60 --script res://tools/validate_driving_comparison.gd -- --quick
           checked_godot --headless --path . --quit-after 4
