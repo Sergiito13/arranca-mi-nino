@@ -90,17 +90,38 @@ func _geometry(drive:VehicleDrive)->void:
 		var sprung:Node3D=visual.get_node("Suspension")
 		var count:int=0
 		var triangles:int=0
+		var lod_surfaces:int=0
 		for candidate:Node in sprung.find_children("*","MeshInstance3D",true,false):
 			var mesh:MeshInstance3D=candidate
 			if mesh.mesh!=null:
 				count+=1
 				for s:int in range(mesh.mesh.get_surface_count()):
 					var arrays:Array=mesh.mesh.surface_get_arrays(s)
+					if mesh.mesh is ArrayMesh and not mesh.mesh.get("_surfaces")[s].get("lods", []).is_empty():
+						lod_surfaces+=1
 					if arrays[Mesh.ARRAY_INDEX]!=null:
 						triangles+=arrays[Mesh.ARRAY_INDEX].size()/3
 					elif arrays[Mesh.ARRAY_VERTEX]!=null:
 						triangles+=arrays[Mesh.ARRAY_VERTEX].size()/3
-		_check(count>=2 and triangles>100 and triangles<=25000,"procedural body meshes are detailed and bounded")
+		if drive.config.vehicle_id==&"corsa_cicar":
+			_check(count==36 and triangles>100 and triangles<=42000,"imported Thrixel art retains 36 body pieces within its source budget")
+			_check(lod_surfaces>0,"Thrixel imported LOD surfaces")
+			for part:String in ["plate_front", "plate_rear", "door_FL", "door_FR"]:
+				var textured:MeshInstance3D=sprung.find_child(part,true,false)
+				var found:bool=false
+				for surface:int in range(textured.mesh.get_surface_count()):
+					var material:=textured.mesh.surface_get_material(surface) as StandardMaterial3D
+					if material!=null and material.albedo_texture!=null:
+						var expected:=Vector2(1024,288) if part.begins_with("plate") else Vector2(1536,1280)
+						found=material.albedo_texture.get_size()==expected
+				_check(found,"original embedded texture "+part)
+			var names:Array[String]=["wheel_FL","wheel_FR","wheel_RL","wheel_RR"]
+			for index:int in range(4):
+				var imported:Node3D=hubs[index].get_node("Wheel").find_child(names[index],true,false)
+				_check(imported!=null and imported.position.length()<0.001,"Thrixel original named wheel centered on its hub")
+			_check(is_equal_approx(drive.config.physical.wheelbase_m, float(visual.get("rear_z"))-float(visual.get("front_z"))),"physical wheelbase matches imported art")
+		else:
+			_check(count>=2 and triangles>100 and triangles<=25000,"procedural body meshes are detailed and bounded")
 		print("FLEET ART ",drive.config.vehicle_id," ",count," meshes, ",triangles," body triangles")
 
 func _individual(id:StringName)->void:
@@ -144,6 +165,10 @@ func _individual(id:StringName)->void:
 	await _reach(40)
 	await _ticks(24,40.0/cfg.max_forward_kmh,0,.25)
 	_check(absf(body.rotation.y)>0.015 and body.is_on_floor() and truck.cargo.count()==cfg.load_capacity_units,"real moderate curve loaded")
+	if id==&"corsa_cicar":
+		var hubs:Array=body.get_node("Visual").get("_hubs")
+		_check(absf(hubs[0].rotation.y)>0.01 and is_zero_approx(hubs[2].rotation.y),"front steering and independent rear wheel")
+		_check(absf(hubs[0].get_node("Wheel").rotation.x)>0.01,"actual wheel roll during driving")
 	print("FLEET ",id," empty and loaded at 2s km/h ",empty.x,"/",loaded.x," brake from 40 km/h m ",empty.y,"/",loaded.y," yaw ",body.rotation.y)
 	truck.queue_free()
 	await process_frame
