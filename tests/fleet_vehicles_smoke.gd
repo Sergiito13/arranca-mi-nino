@@ -110,10 +110,10 @@ func _geometry(drive:VehicleDrive)->void:
 				var textured:MeshInstance3D=sprung.find_child(part,true,false)
 				var found:bool=false
 				for surface:int in range(textured.mesh.get_surface_count()):
-					var material:=textured.mesh.surface_get_material(surface) as StandardMaterial3D
+					var material:=textured.get_active_material(surface) as StandardMaterial3D
 					if material!=null and material.albedo_texture!=null:
 						var expected:=Vector2(1024,288) if part.begins_with("plate") else Vector2(1536,1280)
-						found=material.albedo_texture.get_size()==expected
+						found=material.albedo_texture.get_size()==expected and material.albedo_texture.get_image().has_mipmaps() and material.texture_filter==BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 				_check(found,"original embedded texture "+part)
 			var names:Array[String]=["wheel_FL","wheel_FR","wheel_RL","wheel_RR"]
 			for index:int in range(4):

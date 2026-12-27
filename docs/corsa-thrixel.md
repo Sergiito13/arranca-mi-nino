@@ -18,3 +18,28 @@
   `godot --path . --script res://tools/capture_corsa_thrixel.gd -- --output=<carpeta>`.
   El script utiliza la misma sesión, cámara y HUD; no cambia el arranque.
 - La Dyna continúa como vehículo por defecto. Sin misiones ni cambios de mapa.
+## Pulido de acabados (26/12/2026)
+
+- Acabado amarillo cálido #E4B333, pintura con rugosidad 0,45,
+  cristal ahumado con reflejo más difuso y techo negro menos especular;
+  metal separado para llantas, insignias y letras CORSA. Goma y canales
+  con rugosidad 0,94/0,90. Luz diurna con emisión moderada, acabados
+  separados para proyectores, zonas oscuras, lente roja y guía trasera.
+- Se acentúa el pliegue de ambos parachoques dentro de sus mallas originales.
+  Los retrovisores conservan carcasa, brazo e inserto; se reducen las
+  dimensiones de la envolvente alrededor del anclaje existente, sin crear
+  ninguna pieza. No se toca la suspensión, carrocería, ruedas ni pivotes.
+- Se conserva la tipografía, ubicación y motivo de ambos lados; el azul
+  se refuerza tres píxeles de la textura original. Las matrículas son
+  byte a byte las mismas. Se generan dos texturas con mipmaps compartidos
+  por instancia para mejorar el filtrado desde la cámara real.
+- `node tools/verify_corsa_thrixel.mjs`: 40 mallas originales, 412
+  accessors ajenos al esculpido idénticos y 43 de posición/normal permitidos
+  modificados. Los índices, ruedas, jerarquía, UV y pivotes permanecen.
+- 139/139 pruebas de flota y recorrido de 10,15 m en mapa real a 35,9 km/h
+  con 100 % de condición; frenada a 40 km/h: 6,77 m vacío, 9,11 m cargado.
+- Límites de la fuente: ópticas existentes sin cristal exterior
+  independiente ni interior visible de habitáculo, y ondulaciones en
+  paneles que se notan en luz rasante. No se inventan más geometrías para
+  corregirlos. Las dimensiones de la matrícula y las letras limitan su
+  lectura a gran distancia sin modificar la cámara.
