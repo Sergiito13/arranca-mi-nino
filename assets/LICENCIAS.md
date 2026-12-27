@@ -225,3 +225,8 @@ verificadas: revisar antes de cualquier distribucion externa o release.
 - GRAFCAN/IDECanarias: solo consultas visuales; no se reutilizan imágenes, cartografía o geometría de su servicio de uso restringido.
 - Panoramax / OpenStreetMap France: fotos de mcliquid (autor EXIF), publicadas por motocultrice y mcliquid (proveedores), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 20 y 24/12/2025, consultadas el 27/12/2026. Enlaces, autoría, fechas y coordenadas de las diez fotos utilizadas en `game/world/subida_al_time/port/reference_points.json`. Solo observación de características visibles, no texturas ni archivos fotográficos en el repo. Las láminas de comparación externas conservan esta licencia/atribución para la parte fotográfica y se entregan sin recortar las fotos, solo redimensionadas.
 - Metadatos de adquisición, huellas SHA-256, mediciones y limitaciones en `game/world/subida_al_time/port/survey_20261227.json` y `sources.json`.
+
+## Aparcamiento, puente y cruce de Las Angustias – 27/12/2026
+
+- IGN/CNIG/SCNE, OrtoPNOA 2024-05, 0,20 m, CC BY 4.0: recortes WMS de referencia consultados el 27/12/2026; no se incrustan fotografías ni ortofotos. GRAFCAN/IDECanarias solo referencia visual, sin reutilización ni licencia libre atribuida. Consultas y hashes en `game/world/subida_al_time/start_survey_20261227.json`.
+- Panoramax/OpenStreetMap France, imágenes de mcliquid y publicadas por motocultrice y mcliquid, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), 20/12/2025, consultadas el 27/12/2026. Fotos solamente de referencia, no activos. Enlaces, autoría, GPS y azimut detallados en `docs/revision-inicio-las-angustias.md`. Las comparativas externas llevan atribución y conservan la licencia de las fotografías.

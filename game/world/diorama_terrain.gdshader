@@ -54,6 +54,11 @@ void fragment() {
 	vec3 basalt = mix(vec3(0.125, 0.118, 0.17), vec3(0.54, 0.365, 0.258), 0.56 * ore + 0.44 * ledge);
 	basalt *= (0.48 + 0.86 * facets + 0.33 * ledge);
 	vec3 land = COLOR.rgb * (0.75 + 0.29 * mass + 0.19 * strata + 0.065 * facets);
+	// The rock cutting beside the starting lay-by is dark basalt in A282-A290.
+	// Fade within the measured local strip; all terrain outside stays unchanged.
+	float start_cut=smoothstep(355.0,375.0,p.x)*(1.0-smoothstep(454.0,470.0,p.x))*smoothstep(86.0,100.0,p.z)*(1.0-smoothstep(177.0,195.0,p.z))*smoothstep(545.0,552.0,p.x+p.z);
+	vec3 dark_basalt=mix(vec3(0.065,0.070,0.078),vec3(0.17,0.16,0.14),0.60*ore+0.40*facets);
+	basalt=mix(basalt,dark_basalt,start_cut);
 	ALBEDO = mix(land, basalt, rock * 0.87);
 	if (hatch_count >= 3) {
 		bool inside = false;

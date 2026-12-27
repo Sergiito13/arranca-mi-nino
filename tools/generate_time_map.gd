@@ -98,6 +98,13 @@ func generate() -> void:
 	terrain.configure_local_surface(Mirador.REGION,height_at,access_at)
 	terrain.configure_local_surface(BridgeParking.REGION,height_at,access_at)
 	terrain.configure_local_surface(Angustias.REGION,height_at,access_at)
+	if "--start-refinement-only" in OS.get_cmdline_user_args():
+		refresh_start(bridge_parking,angustias,terrain)
+		terrain.local_surface=Callable()
+		terrain.local_access=Callable()
+		map.free()
+		quit(1 if failed else 0)
+		return
 	map.player_start().transform=bridge_parking.player_pose()
 	attach(map.get_node("TrafficRoutes"),bridge_parking.route_path(),"lp1_approach")
 	attach(map.get_node("TrafficRoutes"),angustias.path(),"lp120_angustias")
@@ -156,7 +163,7 @@ func prepare_materials() -> void:
 	base.cull_mode = BaseMaterial3D.CULL_DISABLED
 	materials.flat = base
 	var paths := {"asphalt":DIR+"lp1.gdshader","masonry":DIR+"masonry.gdshader",
-		"terrain":"res://game/world/diorama_terrain.gdshader","ocean":"res://game/world/diorama_ocean.gdshader"}
+		"start_parking":DIR+"start_parking_surface.gdshader","terrain":"res://game/world/diorama_terrain.gdshader","ocean":"res://game/world/diorama_ocean.gdshader"}
 	for key: String in paths:
 		var material := ShaderMaterial.new()
 		material.shader = load(paths[key])
@@ -278,3 +285,46 @@ func markers() -> void:
 	path.set_meta("source_length_m",route.stations[-1])
 	attach(folder(map,"TrafficRoutes"),path,"lp1_principal")
 	print("PlayerStart s=",route.stations[i]," position=",p," right lane width=",route.widths[i]/2.0)
+
+# Refresh only local visual resources; none of the scene, collision, terrain or route
+# resources are saved. Generators stay canonical for later full rebuilds.
+func refresh_start(parking:BridgeParking,angustias:Angustias,terrain:Ground)->void:
+	var replace:=func(label:String,mesh:ArrayMesh,_faces:PackedVector3Array,_category:String,material:String,_far:float)->void:
+		var path:=OUT+label.to_snake_case()+".res"
+		var old:=load(path) as ArrayMesh
+		if old==null or mesh==null:failed=true;return
+		mesh.surface_set_material(0,materials[material])
+		var error:=ResourceSaver.save(mesh,path,ResourceSaver.FLAG_COMPRESS)
+		if error!=OK:failed=true
+		print("Start visual: ",label," ",error_string(error))
+	parking.bake(replace)
+	var pave:=load(OUT+"angustias_pavement.res") as ArrayMesh
+	pave.surface_set_material(0,materials.angustias)
+	if ResourceSaver.save(pave,OUT+"angustias_pavement.res",ResourceSaver.FLAG_COMPRESS)!=OK:failed=true
+	angustias._walls_and_fence()
+	replace.call("AngustiasSigns",angustias.sign_mesh.mesh(),PackedVector3Array(),"Props","angustias_sign",0.0)
+	var road:=Road.new()
+	road.route=route;road.dem=terrain
+	for i:int in range(route.centres.size()-1):
+		var span:=route.bridge_at((route.stations[i]+route.stations[i+1])*0.5)
+		if span>=0:road.deck(i,span)
+	for span:Dictionary in route.spans:road.supports(span)
+	var old_decks:=load(OUT+"decks.res") as ArrayMesh
+	var fresh:=road.bridges.mesh()
+	# Retain original positions, normals and colours outside the first span.
+	var old:=old_decks.surface_get_arrays(0)
+	var new:=fresh.surface_get_arrays(0)
+	var merged:=Meshes.new()
+	var region:=Rect2(375,35,90,75)
+	for pair:Array in [[old,false],[new,true]]:
+		var arrays:Array=pair[0]
+		var local:bool=pair[1]
+		var v:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+		var n:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
+		var c:PackedColorArray=arrays[Mesh.ARRAY_COLOR]
+		for i:int in range(0,v.size(),3):
+			var center:Vector3=(v[i]+v[i+1]+v[i+2])/3.0
+			if region.has_point(Vector2(center.x,center.z))!=local:continue
+			for j:int in range(3):
+				merged.vertices.append(v[i+j]);merged.normals.append(n[i+j]);merged.colors.append(c[i+j])
+	replace.call("Decks",merged.mesh(),PackedVector3Array(),"Props","flat",0.0)

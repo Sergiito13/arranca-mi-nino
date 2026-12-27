@@ -187,20 +187,41 @@ func deck(i: int, span: int) -> void:
 		var p := route.edge(i,side,0.30)
 		var q := route.edge(i+1,side,0.30)
 		var dist: float = route.stations[i]-route.spans[span].start_m
-		var border := WHITE if span == 0 or int(dist/3.3)%2 == 0 else BLUE
-		bridges.beam(p+U*0.17,q+U*0.17,0.38,0.34,border)
-		bridges.beam(p+U*0.68,q+U*0.68,0.10,0.075,border)
-		bridges.beam(p+U*1.03,q+U*1.03,0.105,0.095,border)
-		bridges.beam(p+U*0.33,p+U*1.05,0.10,0.10,border)
+		var border := WHITE if int(dist/3.3)%2 == 0 else BLUE
+		if span==0:
+			_start_bridge_rail(i,side,p,q,border)
+		else:
+			bridges.beam(p+U*0.17,q+U*0.17,0.38,0.34,border)
+			bridges.beam(p+U*0.68,q+U*0.68,0.10,0.075,border)
+			bridges.beam(p+U*1.03,q+U*1.03,0.105,0.095,border)
+			bridges.beam(p+U*0.33,p+U*1.05,0.10,0.10,border)
 		bridge_hits.beam(p+U*0.53,q+U*0.53,0.34,1.08,WHITE)
 		var remain: float = route.spans[span].end_m-route.stations[i+1]
 		if dist < 0.1 or remain < 0.1:
 			var base := p if dist < 0.1 else q
-			bridges.beam(base,base+U*1.11,0.35,0.35,WHITE)
+			if span==0:
+				bridges.beam(base,base+U*0.72,0.31,0.31,Color("8b8b85"))
+				bridges.frustum(base+U*0.72,0.22,0.03,0.18,4,Color("a4a39c"),PI/4)
+			else:
+				bridges.beam(base,base+U*1.11,0.35,0.35,WHITE)
 			if span != 0:
 				for n: int in range(4):
 					bridges.beam(base+U*(0.12+0.26*n),base+U*(0.23+0.26*n),0.36,0.36,BLUE)
 
+# Panoramax A302-A308: double tube, corrugated blue/white rail, angled posts.
+func _start_bridge_rail(i:int,side:int,p:Vector3,q:Vector3,border:Color)->void:
+	var out:=route.rights[i]*side
+	var out_q:=route.rights[i+1]*side
+	var shape:=[Vector2(0,0.11),Vector2(-0.08,0.20),Vector2(0,0.28),Vector2(-0.08,0.36),Vector2(0,0.43)]
+	for k:int in range(shape.size()-1):
+		var a:Vector2=shape[k];var b:Vector2=shape[k+1]
+		bridges.quad(p+out*a.x+U*a.y,q+out_q*a.x+U*a.y,q+out_q*b.x+U*b.y,p+out*b.x+U*b.y,border,-out)
+	for y:float in [0.68,1.03]:
+		bridges.beam(p+out*0.04+U*y,q+out_q*0.04+U*y,0.075,0.075,border)
+	# Blue knee posts, amber road-facing reflector; positions approximate.
+	bridges.beam(p+U*0.10,p+out*0.09+U*0.75,0.075,0.075,BLUE)
+	bridges.beam(p+out*0.09+U*0.75,p+out*0.04+U*1.03,0.075,0.075,BLUE)
+	bridges.box(p-out*0.09+U*0.28,route.rights[i]*0.021,U*0.035,U.cross(route.rights[i])*0.095,Color("e1a739"))
 func supports(br: Dictionary) -> void:
 	# Structural dimensions and pier placement are estimates, unlike the spans.
 	for f: float in [0.0,0.50,1.0]:

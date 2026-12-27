@@ -242,6 +242,9 @@ func _walls_and_fence()->void:
 	_stop_sign(Vector2(float(data.lot_stop[0])+2.2,float(data.lot_stop[1])+0.5),Vector2(-0.6,-0.8),"LotStop")
 	# Mapped STOP location: post shifted out of the running lane to the island edge.
 	_stop_sign(Vector2(float(data.osm_stop[0])+2.1,float(data.osm_stop[1])+3.4),Vector2(-0.72,0.69),"JunctionStop")
+	# A319 and B91 show two white route boards at the initial junction.
+	_direction_sign(Vector2(398.4,19.5),Vector2(0.52,0.85),"SANTA CRUZ\nDE LA PALMA",false)
+	_direction_sign(Vector2(398.8,24.0),Vector2(-0.56,-0.83),"LP-120\nLAS ANGUSTIAS\nPTO. TAZACORTE",true)
 
 func _stop_sign(p:Vector2,face2:Vector2,name:String)->void:
 	var base:=at(p)
@@ -324,3 +327,35 @@ func _plants()->void:
 			var color:=Color("3c6b41").lightened(float(j%3)*0.07)
 			furniture.frustum(c,1.35,2.1,0.8,8,color)
 			furniture.frustum(c+U*0.8,2.1,0.25,1.9,8,color.lightened(0.08))
+
+func _direction_sign(p:Vector2,face2:Vector2,caption:String,left:bool)->void:
+	# Approximate post position from photo/orthophoto, outside running asphalt.
+	if Geometry2D.is_point_in_polygon(p,road):return
+	var f:=Vector3(face2.x,0,face2.y).normalized()
+	var r:=U.cross(f)
+	var base:=at(p)
+	var c:=base+U*1.72
+	for dx:float in [-0.62,0.62]:
+		sign_mesh.beam(base+r*dx,base+r*dx+U*1.80,0.065,0.065,Color("858b8e"))
+	var direction:float=-1.0 if left else 1.0
+	var shape:=[Vector2(-0.91,-0.34),Vector2(0.64,-0.34),Vector2(0.98,0.0),Vector2(0.64,0.34),Vector2(-0.91,0.34)]
+	for scale_factor:float in [1.0,0.92]:
+		var points:=PackedVector3Array()
+		for v:Vector2 in shape:points.append(c+r*v.x*direction*scale_factor+U*v.y*scale_factor+f*(0.012 if scale_factor<1.0 else 0.0))
+		for i:int in range(1,points.size()-1):sign_mesh.triangle(points[0],points[i],points[i+1],Color("f1f0e9") if scale_factor<1.0 else Color("262a2c"),f)
+	var letters:=TextMesh.new()
+	letters.font=ThemeDB.fallback_font
+	letters.text=caption
+	letters.font_size=42
+	letters.pixel_size=0.0030
+	letters.depth=0.005
+	var arrays:=letters.get_mesh_arrays()
+	var positions:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+	var ids:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+	var text_center:=c+f*0.025-r*direction*0.095
+	for i:int in range(0,ids.size(),3):
+		var tri:=PackedVector3Array()
+		for j:int in range(3):
+			var v:=positions[ids[i+j]]
+			tri.append(text_center+r*v.x+U*v.y+f*v.z)
+		sign_mesh.triangle(tri[0],tri[1],tri[2],Color("292c2d"),f)

@@ -5,10 +5,11 @@ const Route = preload("res://tools/generate_time_map_route.gd")
 const Meshes = preload("res://tools/generate_time_map_mesh.gd")
 const U := Vector3.UP
 const REGION := Rect2(350,65,112,135)
-const ASPHALT := Color("555961")
-const WHITE := Color("f6f1dc")
+const ASPHALT := Color("3b4146")
+const WHITE := Color("dcd9cf")
 const STONE := Color("63594f")
-const PAVERS := Color("bfb4a3")
+const PAVERS := Color("838989")
+const YELLOW := Color("b8963d")
 var route: Route
 var data: Dictionary
 var axis := PackedVector3Array()
@@ -103,7 +104,8 @@ func bake(output:Callable)->void:
 	_tessellate(walk,PAVERS,0.09)
 	_markings()
 	_furniture()
-	output.call("BridgeParkingSurface",surface.mesh(),surface.vertices,"Roads","flat",0.0)
+	_priority_warning()
+	output.call("BridgeParkingSurface",surface.mesh(),surface.vertices,"Roads","start_parking",0.0)
 	output.call("BridgeParkingPaint",paint.mesh(),PackedVector3Array(),"Roads","flat",0.0)
 	output.call("BridgeParkingFurniture",furniture.mesh(),solid.vertices,"Props","flat",0.0)
 
@@ -117,17 +119,17 @@ func _tessellate(poly:PackedVector2Array,tint:Color,up:=0.0)->void:
 				var ids:=Geometry2D.triangulate_polygon(part)
 				for k:int in range(0,ids.size(),3):
 					var a:=at(part[ids[k]],up);var b:=at(part[ids[k+1]],up);var c:=at(part[ids[k+2]],up)
-					surface.triangle(a,b,c,tint.lightened(0.009*sin(x*3.1+z*2.7)),U)
+					surface.triangle(a,b,c,tint,U)
 
-func _stripe(a:Vector2,b:Vector2,width:=0.12)->void:
+func _stripe(a:Vector2,b:Vector2,width:=0.12,tint:=WHITE)->void:
 	var side:=(b-a).normalized().orthogonal()*width*0.5
 	if a.distance_squared_to(b)<0.0001:return
 	var n:=maxi(1,ceili(a.distance_to(b)))
 	for j:int in range(n):
 		var p:=a.lerp(b,float(j)/n);var q:=a.lerp(b,float(j+1)/n)
-		paint.quad(at(p-side,0.024),at(q-side,0.024),at(q+side,0.024),at(p+side,0.024),WHITE,U)
+		paint.quad(at(p-side,0.024),at(q-side,0.024),at(q+side,0.024),at(p+side,0.024),tint,U)
 
-func _line(points:PackedVector2Array,dashed:=false,offset:=0.0)->void:
+func _line(points:PackedVector2Array,dashed:=false,offset:=0.0,tint:=WHITE)->void:
 	var distance:=0.0
 	for i:int in range(points.size()-1):
 		var side:=(points[i+1]-points[i]).normalized().orthogonal()*offset
@@ -135,20 +137,21 @@ func _line(points:PackedVector2Array,dashed:=false,offset:=0.0)->void:
 		var count:=maxi(1,ceili(a.distance_to(b)/0.5))
 		for j:int in range(count):
 			var p:=a.lerp(b,float(j)/count);var q:=a.lerp(b,float(j+1)/count)
-			if not dashed or fmod(distance,5.0)<2.1:_stripe(p,q)
+			if not dashed or fmod(distance,5.0)<2.1:_stripe(p,q,0.12,tint)
 			distance+=p.distance_to(q)
 
 func _markings()->void:
 	var centre:=plan_points(data.center_double)
-	_line(centre,false,-0.16);_line(centre,false,0.16)
+	_line(centre,false,-0.16,WHITE);_line(centre,false,0.16,YELLOW)
 	var single:=plan_points(data.center_single)
 	single[-1]=Route.plan(route.centres[0])
 	_line(single)
-	_line(plan_points(data.right_dashes),true)
+	_line(plan_points(data.right_dashes),false,0.0,YELLOW)
 	_line(plan_points(data.aisle_dashes),true)
 	var edge:=plan_points(data.right_edge)
-	edge.append(Route.plan(route.edge(0,1)))
-	_line(edge,false,0.14)
+	var transition:=edge[-2]
+	_line(edge.slice(0,edge.size()-1),false,0.14,YELLOW)
+	_line(PackedVector2Array([transition,edge[-1],Route.plan(route.edge(0,1))]),false,0.14,WHITE)
 	for stall:Array in data.parking_stalls:
 		var ends:=plan_points(stall)
 		_stripe(ends[0],ends[1],0.13)
@@ -224,3 +227,21 @@ func route_path()->Path3D:
 	for point:Vector3 in axis:curve.add_point(point)
 	path.curve=curve
 	return path
+
+# A301/302: priority over a perpendicular minor road entering from the left.
+func _priority_warning()->void:
+	var p:=Vector2(440.9,79.8)
+	var base:=at(p)
+	var face:=Vector3(0.52,0,0.85).normalized()
+	var right:=face.cross(U)
+	furniture.beam(base,base+U*2.0,0.065,0.065,Color("858b8e"))
+	var c:=base+U*2.02+face*0.04
+	for radius:float in [0.48,0.382]:
+		var z:=face*(0.012 if radius<0.4 else 0.0)
+		var col:=WHITE if radius<0.4 else Color("b72325")
+		furniture.triangle(c+U*radius+z,c-right*radius*0.93-U*radius*0.60+z,c+right*radius*0.93-U*radius*0.60+z,col,face)
+	var front:=c+face*0.025
+	var ink:=Color("232728")
+	furniture.quad(front-right*0.046-U*0.20,front+right*0.046-U*0.20,front+right*0.046+U*0.16,front-right*0.046+U*0.16,ink,face)
+	furniture.triangle(front+U*0.23,front-right*0.105+U*0.09,front+right*0.105+U*0.09,ink,face)
+	furniture.quad(front-right*0.17-U*0.025,front-U*0.025,front+U*0.045,front-right*0.17+U*0.045,ink,face)

@@ -135,8 +135,12 @@ func orient(shape:PackedVector2Array,center:Vector2,forward:Vector2)->PackedVect
 	for p:Vector2 in shape:out.append(center+r*p.x+f*p.y)
 	return out
 
-func arrow(center:Vector2,forward:Vector2)->void:
+func arrow(center:Vector2,forward:Vector2,turn:=0)->void:
 	fill(orient(straight_arrow(),center,forward))
+	if turn == -1:
+		# Combined straight/left marking visible in A315. Original metric geometry.
+		var lateral:=PackedVector2Array([Vector2(0,-0.40),Vector2(-0.88,0.65),Vector2(-1.25,0.65),Vector2(-1.25,0.23),Vector2(-2.2,0.80),Vector2(-1.25,1.37),Vector2(-1.25,0.95),Vector2(-0.73,0.95),Vector2(0.08,-0.15)])
+		fill(orient(lateral,center,forward))
 
 func yield_mark(center:Vector2,forward:Vector2)->void:
 	for part:PackedVector2Array in yield_shape():fill(orient(part,center,forward))
@@ -208,14 +212,20 @@ func generate(main_start:Vector2,main_end:Vector2)->ImageTexture:
 	polyline(rounded_path(main),CENTRE_WIDTH)
 	polyline(rounded_path(points(data.main_merge)),CENTRE_WIDTH,GUIDE_DASH,GUIDE_GAP)
 
-	hatch_island(points(data.island),Vector2(0.12,-1.0))
+	if data.has("hatch_traces"):
+		var island:=points(data.island)
+		for trace:Array in data.hatch_traces:
+			var line:=points(trace)
+			for i:int in range(line.size()-1):stroke(line[i],line[i+1],0.30,1.0,island)
+		outline(island,0.10)
+	else:hatch_island(points(data.island),Vector2(0.12,-1.0))
 	for approach:Dictionary in data.priority_markings:priority_mark(approach)
 	# Positions traced in the junction's channelisation. Directional lane
 	# guidance points along the actual road arms.
 	for item:Dictionary in data.arrows:
 		var p:=points([item.centre])[0]
 		var d:=points([item.aim])[0]-p
-		arrow(p,d)
+		arrow(p,d,int(item.get("turn",0)))
 	# Existing paved plaza joints stay part of the same surface mask;
 	# unlike paint ribbons they cannot flicker or cast shadows.
 	var box:=Rect2(plaza[0],Vector2.ZERO)
