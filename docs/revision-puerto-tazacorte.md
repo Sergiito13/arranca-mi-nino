@@ -16,6 +16,7 @@ Desde el repo, con Godot 4.7.2 y los archivos normalizados versionados:
 
 ```powershell
 & $godot --headless --path . --script res://tools/generate_time_port.gd
+& $godot --headless --path . --script res://tools/bake_terrain_lods.gd -- --apply --port-only
 & $godot --headless --editor --import --path .
 & $godot --headless --path . --fixed-fps 60 --script res://tests/time_tazacorte_port.gd -- --drive
 & $godot --path . --script res://tools/capture_port_reference.gd -- --input=game/world/subida_al_time/port/reference_points.json --output=build/port-reference-block3
@@ -56,3 +57,5 @@ La primera prueba detectó 35 coincidencias con `PortSidewalks_1391` entre aprox
 | P10 / B130 | 2200,0 m | Flechas, cebreado, ceda y entrada al puerto | Muro y elementos portuarios simplificados, encuadre con desplazamiento GPS mayor que 4 m |
 
 Las diez comparativas reproducibles se entregan en `build/port-reference-block3/P01-comparison.png` a `P10-comparison.png`, no se versionan por tamaño/licencia. Se debe decidir visualmente si el nivel low-poly logrado es aceptable. Las fachadas, contornos del barranco, texturas, vegetación y señales aún pueden diferir en detalle y posición; los anchos y alturas no se verifican con estación total. No se inicia ninguna misión hasta aprobación de Sergio.
+
+Corrección CI posterior: el horneado incremental elimina LOD de los recursos visuales regenerados; el paso `bake_terrain_lods.gd --apply --port-only` restaura únicamente los LOD ausentes del Puerto y conserva sus vértices/índices base y fronteras exactos. 10 recursos, 184266 a 69570 triángulos en el nivel mínimo; no se modifican colisiones ni el Time.

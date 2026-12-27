@@ -2,12 +2,14 @@ extends SceneTree
 ## Add conservative index-only LODs to the heaviest terrain visual resources.
 ## Does not rebake the road, alter any original vertex, or touch collisions.
 ## Usage: godot --headless --path . --script res://tools/bake_terrain_lods.gd -- --apply
+## Optional --port-only after the incremental Puerto map generator.
 const MAP: String = "res://game/world/subida_al_time/subida_al_time.tscn"
 const MIN_TRIANGLES: int = 8000
 const MAX_ERROR: float = 2.0
 
 func _initialize() -> void:
 	var apply: bool = "--apply" in OS.get_cmdline_user_args()
+	var port_only: bool = "--port-only" in OS.get_cmdline_user_args()
 	var map: Node = load(MAP).instantiate()
 	var visited: Dictionary = {}
 	var changed: int = 0
@@ -21,7 +23,12 @@ func _initialize() -> void:
 		var path: String = source.resource_path
 		if not path.begins_with("res://game/world/subida_al_time/") or not path.ends_with(".res"):
 			continue
+		if port_only and not path.begins_with("res://game/world/subida_al_time/port/generated/"):
+			continue
 		visited[path] = true
+		var old_surfaces: Array = source.get("_surfaces")
+		if port_only and not old_surfaces.is_empty() and old_surfaces[0].has("lods"):
+			continue
 		var arrays: Array = source.surface_get_arrays(0)
 		if arrays.size() != Mesh.ARRAY_MAX or arrays[Mesh.ARRAY_INDEX] == null:
 			continue
