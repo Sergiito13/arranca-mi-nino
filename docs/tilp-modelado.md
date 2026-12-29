@@ -25,3 +25,7 @@ Seis gomas de 1,0435 × 0,295 m. Los centros delanteros están en (±1,04, 6,08,
 ## F5 · Puesto de conducción
 
 De 34.103 a 41.135 triángulos. Volante en (−0,68, 8,272, 2,018), instrumentos de geometría fija, pedales, asiento, selector, interruptores, mampara, martillo, caja de billetes y pantalla izquierda. Los glifos de ALMEX son ilustrativos, sin cobro. Se verificaron 1.014 objetos de geometría en Blender, sin errores de topología o pivotes. Las dos esferas quedaban ocultas en la primera comparación con 09. Se adelantaron hacia el conductor y se reajustó el monitor. La cámara de revisión se sitúa a 2,50 m, 20 cm más atrás que en la caja de pruebas para abarcar la instrumentación. La pantalla izquierda espera la señal en Godot. Los espejos son superficies de material reflectante, sin vídeo en la escena de Blender.
+
+## F6 · Salón y accesos
+
+De 41.135 a 65.271 triángulos visibles, 52.671 de geometría única. 51 plazas con una sola malla enlazada, además de la del conductor. Se reparten 28 a la izquierda, 22 a la derecha y una central al fondo. Es una interpretación de la capacidad, no un plano real de asientos. Los puntos de masa de F1 se conservan. Se comprobaron los huecos sin asientos y los dos juegos de peldaños, los pasamanos, luminarias, salidas de aire y acceso central contra 10. Cero incidencias en geometría, caras coincidentes y pivotes. El conjunto PMR está representado plegado, con dos posiciones de asiento previstas como abatibles. No se animan elevador ni asientos. La luz del estudio deja oscuras las filas centrales. Se ajustará en F7.

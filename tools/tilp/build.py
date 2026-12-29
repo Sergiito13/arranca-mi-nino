@@ -62,6 +62,16 @@ if opt.phase>=4:
                 tyre_to_arch_m=.609-reach, outer_edge_m=x+max(offsets)+.1475)
             if reach>=.609:
                 report['ok'] = False
+if opt.phase>=6:
+    seats = [v for v in root.children_recursive if v.name.startswith('Seat_')]
+    assert len(seats)==51 and len({o.data.as_pointer() for o in seats})==1
+    for seat in seats:
+        # Keep the door stepwells clear of any seat and its handle.
+        x,y,z = seat.location
+        if x>0:
+            assert not (1.38-.24 < y < 2.67+.31 or y>7.48-.24)
+    report['seating'] = dict(count=len(seats),unique_meshes=1,driver_separate=True,
+        accessible_pair=[o.name for o in seats if o['tip_up_position']])
 require_close('length_height',report['bounds']['max'][1:],(8.84,3.37))
 require_close('tail',report['bounds']['min'][1:2],(-3.34,))
 report['prior'] = f'F{opt.phase-1}' if opt.phase>2 else '9a7b48f'
@@ -119,7 +129,8 @@ views = {
     'tail':((-10.5,-11.6,4.0),(0,1.8,1.60),-43,1.77),
     'driver':((-.68,7.84,2.5),(-.50,9.10,2.09),-15,1.5),
     'console':((.52,7.50,2.45),(-.48,8.36,1.97),-21,1.47),
-    'aisle':((0,7.31,2.58),(0,1.2,2.04),-18,1.55),
+    'steps':((-.19,2.36,2.45),(.905,1.98,.96),-16,1.5),
+    'aisle':((0,7.09,2.58),(0,1.2,2.04),-18,1.55),
     'saloon':((0,-2.58,2.66),(0,4.3,2.03),-18,1.55),
     'open':((7,11,5.25),(0,6,1.64),-38,1.6)}
 for view in opt.views.split(','):
