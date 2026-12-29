@@ -1,5 +1,6 @@
 name: Godot validation
 on:
+  workflow_dispatch:
   pull_request:
     branches: [develop, main]
   push:
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   headless:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 45 || 10 }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Verify Thrixel source preservation
@@ -50,6 +51,7 @@ jobs:
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/vehicle_road_endurance_smoke.gd
           checked_godot --headless --path . --script res://tests/truck_dimensions_smoke.gd
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/fleet_vehicles_smoke.gd
+          checked_godot --headless --path . --fixed-fps 60 --script res://tests/tilp_model.gd
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/tilp_dynamics.gd
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/tilp_limits.gd
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/tilp_puerto.gd
@@ -73,3 +75,8 @@ jobs:
           checked_godot --headless --path . --fixed-fps 60 --script res://tests/driving_route_smoke.gd -- --all
           checked_godot --headless --path . --fixed-fps 60 --script res://tools/validate_driving_comparison.gd -- --quick
           checked_godot --headless --path . --quit-after 4
+          # The full 6.11 km drive is opt-in. Preserve every strict failure,
+          # including a single tick without the engine's floor flag.
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            checked_godot --headless --path . --fixed-fps 60 --script res://tests/tilp_lp1.gd -- --report="$RUNNER_TEMP/tilp_lp1.json"
+          fi
