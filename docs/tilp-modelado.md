@@ -1,0 +1,13 @@
+# TILP a escala real
+
+Se reconstruye con Blender 5.2 en modo de fondo. Ejecutar desde el repositorio y elegir la fase N.
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' -b -t 5 --factory-startup --python-exit-code 1 --python tools/tilp/build.py -- --out "$HOME\Downloads\TILP-Realista-1a1" --phase 2 --views hero,right,left,front,rear,top --width 800 --samples 3
+```
+
+Cada ejecución deposita F<N>.json en checks con dimensiones, pivotes en metros, normales, degeneración y duplicación por malla. Los originales editables están en art y las vistas en renders. El eje +Y de Blender se convierte en −Z de Godot. Las referencias externas permanecen intactas.
+
+## F2 · Estructura
+
+Del bloque de 9a7b48f a 95 piezas de chapa, arcos, pasos de rueda, jambas, techo, climatizador y piso recortado, con 2.876 triángulos y auditoría de mallas sin incidencias. X ±1,275, Y −3,34…8,84, Z 0,28…3,37 m. Ejes Y 0 y 6,08. Huecos de 1,29 y 0,94 m únicamente a estribor. Las vistas 04 y 06 difieren entre sí en los cortes de ventanas. Prevalecen las puertas derechas de 06 y la silueta de 01, con la ventanilla baja del conductor en el lado opuesto. La posición del AC sigue 07. Los espesores y el reparto de montantes son estimaciones visuales. Se revisaron las dos vistas laterales, frontal, cenital y tres cuartos. Los paños quedan separados para edición. No hay un sólido interior que tape las ventanas.
