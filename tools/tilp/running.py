@@ -3,7 +3,7 @@ from geo import *
 from chassis import build as underframe
 
 def rubber(g,s,dx):
-    # 295/80 R22.5, 28 facets. Full width .295 m including the sidewalls.
+    # 295/80 R22.5, 24 facets. Full width .295 m including the sidewalls.
     section = [(-.115,.282),(-.143,.317),(-.1475,.422),(-.139,.475),
                (-.112,.513),(-.090,.52175),(-.052,.52175),(-.048,.512),
                (-.044,.52175),(.044,.52175),(.048,.512),(.052,.52175),
