@@ -26,12 +26,24 @@ bpy.context.preferences.filepaths.save_version = 0
 base_materials()
 root = group('TILP')
 root['datum'] = 'Rear axle, ground. +Y forward, Z up. Metres.'
+if opt.phase >= 3:
+    import shell
+    shell.FASCIA_SETBACK = .034
 for i,stage in enumerate(['shell','exterior','running','cab','saloon','finish'],start=2):
     if i <= opt.phase:
         importlib.import_module(stage).build(root)
 bpy.context.view_layer.update()
 report = audit(root)
 report['phase'] = opt.phase
+def require_close(name,measured,expected,epsilon=.0001):
+    if any(abs(a-b)>epsilon for a,b in zip(measured,expected)):
+        report['ok'] = False
+        report['details'][name] = {'observed':measured,'required':expected}
+if opt.phase>=3:
+    for name,y in [('Door_F',7.534),('Door_M1',1.435),('Door_M2',2.615)]:
+        require_close(name,report['pivots'][name],(1.242,y,.304))
+require_close('length_height',report['bounds']['max'][1:],(8.84,3.37))
+require_close('tail',report['bounds']['min'][1:2],(-3.34,))
 report['prior'] = f'F{opt.phase-1}' if opt.phase>2 else '9a7b48f'
 report['shell'] = audit(bpy.data.objects['Structure'])['bounds']
 report['views'] = opt.views.split(',')

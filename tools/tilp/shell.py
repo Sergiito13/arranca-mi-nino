@@ -6,11 +6,13 @@ DOORS = ((1.38,2.67),(7.48,8.42))
 SILL, EAVE = 1.68, 2.982
 POSTS = [-3.045,-1.89,-.53,.61,1.34,2.71,4.14,5.63,7.44,8.46]
 
+FASCIA_SETBACK = 0.0
+
 def front(x,z):
-    return 8.84 - .09*abs(x)**2 - max(0,z-1.22)*.092
+    return 8.84 - FASCIA_SETBACK - .09*abs(x)**2 - max(0,z-1.22)*.092
 
 def back(x,z):
-    return -3.34 + .043*abs(x)**2 + max(0,z-1.65)*.049
+    return -3.34 + (.0055 if FASCIA_SETBACK else 0) + .043*abs(x)**2 + max(0,z-1.65)*.049
 
 def side(g,s):
     # Recessed load bay doors, with folded lower edge. Each aperture spans

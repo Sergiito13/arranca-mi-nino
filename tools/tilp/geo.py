@@ -125,3 +125,30 @@ def lathe(g,n,m,center,axis,profile,k=24):
 
 def pane(g,n,m,verts):
     return mesh(g,'Glass_'+n,m,verts,[tuple(range(len(verts)))],closed=False)
+
+def label(g,n,m,text,pos,width,height,normal,up=(0,0,1)):
+    """Editable planar lettering. Bake the evaluated glyphs only at export."""
+    font = bpy.data.curves.new(n,'FONT')
+    font.body = text
+    font.align_x = 'CENTER'
+    font.align_y = 'CENTER'
+    font.resolution_u = 3
+    font.materials.append(materials[m])
+    o = obj('Label_'+n,font,g,pos)
+    x = V(up).cross(normal).normalized()
+    z = V(normal).normalized()
+    o.rotation_euler = Matrix([x,z.cross(x),z]).transposed().to_euler()
+    bpy.context.view_layer.update()
+    bound = [V(v) for v in o.bound_box]
+    measures = [max(p[i] for p in bound) - min(p[i] for p in bound) for i in range(2)]
+    o.scale = (width/max(.00001,measures[0]),height/max(.00001,measures[1]),1)
+    return o
+
+def badge(g,x,y,z,r):
+    # Three swept spokes, no roundel. A separate raised foot bar.
+    for i in range(3):
+        a = i*tau/3
+        poly = [(x+r*(u*cos(a)-v*sin(a)),z+r*(u*sin(a)+v*cos(a)))
+                for u,v in [(-.126,.04),(0,1),(.126,.04),(0,-.045)]]
+        slab(g,'StarSpoke','Chrome',poly,y,y+.009,1)
+    box(g,'StarFoot','Chrome',(x,y+.004,z-.746*r),(1.54*r,.013,.124*r),.002)

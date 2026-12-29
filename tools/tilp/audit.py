@@ -72,7 +72,7 @@ def _topology(mesh):
         volumes.append(volume)
     counts.update(degenerate_faces=len(degenerate), duplicate_faces=len(duplicates),
                   empty_geometry=int(not mesh.polygons))
-    return xyz, len(mesh.polygons), len(mesh.loop_triangles), counts, volumes
+    return xyz, len(mesh.polygons), len(mesh.loop_triangles), counts, volumes, [tuple(p.vertices) for p in mesh.polygons]
 
 
 def audit(root):
@@ -98,6 +98,8 @@ def audit(root):
                   unique_meshes=0, faces=0, triangles=0, unique_triangles=0,
                   bounds=None, pivots={}, issues=issues, details={})
     cache = {}
+    faces_world = {}
+    result["coincident_faces"] = []
     low, high = [float("inf")] * 3, [-float("inf")] * 3
 
     def visit(obj, world, name):
@@ -125,7 +127,7 @@ def audit(root):
             result["unique_triangles"] += cache[key][2]
         else:
             result["instances"] += 1
-        xyz, faces, triangles, counts, volumes = cache[key]
+        xyz, faces, triangles, counts, volumes, polygons = cache[key]
         result["faces"] += faces
         result["triangles"] += triangles
         if valid:
@@ -133,6 +135,13 @@ def audit(root):
                 for i, x in enumerate(transform @ point):
                     low[i] = min(low[i], x)
                     high[i] = max(high[i], x)
+        if valid:
+            points = [tuple(round(c,5) for c in transform @ point) for point in xyz]
+            for polygon in polygons:
+                k = tuple(sorted(points[i] for i in polygon))
+                if k in faces_world and faces_world[k] != name:
+                    result["coincident_faces"].append([name,faces_world[k]])
+                faces_world[k] = name
         counts = counts.copy()
         counts["inverted_volume"] = sum(v * det < -1e-12 for v in volumes)
         if source.name.startswith(("Glass_", "Label_")) or obj.type == "FONT":
@@ -152,11 +161,14 @@ def audit(root):
     for item in graph.object_instances:
         if not item.is_instance or not item.parent or item.parent.original.as_pointer() not in owners:
             continue
+        # A text object also lists itself as an evaluated glyph generator.
+        if item.object.original == item.parent.original:
+            continue
         suffix = ".".join(str(i) for i in item.persistent_id if i != 2147483647)
         name = f"{item.parent.original.name}/{item.object.original.name}#{suffix}"
         visit(item.object, item.matrix_world, name)
     result["unique_meshes"] = len(cache)
     if all(isfinite(v) for v in low + high):
         result["bounds"] = dict(min=low, max=high, size=[b - a for a, b in zip(low, high)])
-    result["ok"] = result["bounds"] is not None and not any(issues.values())
+    result["ok"] = result["bounds"] is not None and not any(issues.values()) and not result['coincident_faces']
     return result
