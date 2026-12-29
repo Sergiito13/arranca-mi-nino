@@ -77,9 +77,14 @@ def rails(g):
         ys = [-2.27,-.157,1.262,3.187,4.553,6.716] if s<0 else [-2.27,-.157,1.178,3.996,5.403,6.716]
         rod(g,'OverheadRail','Laurel',(rail,-2.908,2.673),(rail,7.127,2.673),.018)
         for y in ys:
-            rod(g,'Upright','Laurel',(x,y,1.219),(x,y,2.494),.019)
-            bars(g,'RailCrank','Laurel',[(x,y,2.494),(x+s*.021,y,2.553),(rail,y,2.661),
-                (rail,y,2.875)],.019)
+            rod(g,'Upright','Laurel',(x,y,1.219),(x,y,2.502),.019)
+            bend = [(x,y,2.49),(x+s*.021,y,2.553),(rail,y,2.661),(rail,y,2.875)]
+            rings = []
+            for i,point in enumerate(bend):
+                tangent = (V(bend[min(3,i+1)]) - V(bend[max(0,i-1)])).normalized()
+                u = tangent.cross(V((0,1,0)))
+                rings.append([V(point)+.019*(u*cos(tau*j/8)+V((0,1,0))*sin(tau*j/8)) for j in range(8)])
+            loft(g,'RailCrank','Laurel',rings)
             for z in [1.223,2.667]:
                 xx = x if z<2 else rail
                 rod(g,'PoleFerrule','Steel',(xx,y,z-.01),(xx,y,z+.031),.026)

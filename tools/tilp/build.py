@@ -84,13 +84,16 @@ report['views'] = opt.views.split(',')
 report['blender'] = bpy.app.version_string
 (out/'checks'/(tag+'.json')).write_text(json.dumps(report,indent=2),encoding='utf-8')
 print('AUDIT',tag,report['mesh_objects'],report['triangles'],report['shell'],str(report['details'])[:480])
+if opt.phase >= 7:
+    assert all(materials[n].diffuse_color[3] < .5 for n in ('DarkTint','Smoke','Clear'))
+    assert all(not f.use_smooth for o in root.children_recursive if o.type=='MESH' for f in o.data.polygons)
 if opt.export:
     import package
     package.export(root,opt.export)
 # Rendering aids are outside the vehicle, never part of the GLB.
 stage = group('Studio')
 mat('Backdrop','CCBDAE',.89)
-box(stage,'Floor','Backdrop',(0,0,-.045),(160,160,.088))
+box(stage,'Floor','Backdrop',(0,0,-.045),(490,490,.088))
 world = bpy.data.worlds.new('Studio fill')
 sc.world = world
 world.use_nodes = True
@@ -110,6 +113,11 @@ light('Broad key',(4,8,10),1400,7,(1,.91,.77))
 light('Rim',(-4,-2,7),1250,6,(1,.92,.80))
 light('Nose',(1,12,4),380,5,(1,.98,.90))
 light('Tail',(4,-4,4),410,5,(.95,.96,1))
+if opt.phase>=7:
+    import finish
+    finish.studio(stage)
+    bg.inputs[1].default_value = .51
+    sc.cycles.use_adaptive_sampling = True
 sc.render.engine = 'CYCLES'
 sc.cycles.samples = opt.samples
 sc.cycles.max_bounces = 5
@@ -120,10 +128,13 @@ sc.render.image_settings.file_format = 'PNG'
 sc.render.image_settings.color_mode = 'RGB'
 sc.view_settings.view_transform = 'AgX'
 sc.view_settings.look = 'AgX - Medium High Contrast'
+if opt.phase>=7:
+    sc.view_settings.look = 'AgX - Medium High Contrast'
+    sc.view_settings.exposure = -.28
 sc.render.film_transparent = False
 # Position, target, horizontal ortho span or negative lens, aspect.
 views = {
-    'hero':((12.3,15.4,2.9),(0,3.8,1.57),-48,1.76),
+    'hero':((11.48,15.05,2.04),(0,3.89,1.57),-46,1.82),
     'right':((18,2.75,1.69),(0,2.75,1.69),13.1,3.1),
     'left':((-18,2.75,1.69),(0,2.75,1.69),13.1,3.1),
     'top':((0,2.75,20),(0,2.75,0),13.1,3.1),
@@ -159,6 +170,8 @@ for view in opt.views.split(','):
     sc.render.resolution_x = opt.width
     sc.render.resolution_y = round(opt.width/aspect)
     bpy.data.objects['Floor'].hide_render = view == 'under'
+    if opt.phase>=7:
+        bpy.data.objects['Cyclorama'].hide_render = view in ('under','top')
     sc.render.filepath = str(out/'renders'/(tag+'_'+view+'.png'))
     bpy.ops.render.render(write_still=True)
 bpy.data.objects['Floor'].hide_render = False

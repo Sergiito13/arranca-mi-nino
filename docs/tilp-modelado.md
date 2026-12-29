@@ -33,3 +33,7 @@ De 41.135 a 65.271 triángulos visibles, 52.671 de geometría única. 51 plazas 
 ### Ajuste de acceso de F6
 
 Se desplazó el costado de la mampara y se acortó el montante frontal para despejar la pantalla. La distancia al borde superior de la escalera pasa de 0,115 a 0,545 m entre planos, sin descontar el espesor de las barras. Se añadió medición y vista cenital del rellano. Se repitió la comparativa desde el puesto, sin cambios de topología o escala. La cifra no certifica el cumplimiento de una norma de accesibilidad.
+
+## F7 · Color, vidrio y luz
+
+De 65.271 a 64.983 triángulos, 52.383 únicos, tras sustituir uniones abiertas visualmente en los codos del pasamanos por tubo continuo. 1.432 objetos evaluados. Las normales son planas y se conservaron los pivotes. Ninguna incidencia geométrica detectada. Se compararon tres cuartos, pasillo, puesto y consola con 01, 09 y 10. Verde de carrocería y rótulo de mayor contraste, blanco satinado, metal y goma separados. Alfa 0,068 en parabrisas y mampara, 0,26 en puertas y 0,41 en lunas laterales de pasaje. El interior se ve más que en la ilustración 01 para permitir la visión en ambas direcciones. En Blender se emplean luces de estudio fuera del vehículo. Se exportan los materiales emisivos y se ajusta la iluminación en el motor.
