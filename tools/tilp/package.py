@@ -33,6 +33,8 @@ def inspect(path):
                               pivot=n.get('translation',[0,0,0])) for n in nodes if not n['name'].startswith('BusSeat_')})
 
 def batch(o):
+    if o.name.startswith('Needle') and o.parent.name=='ClusterFaces':
+        return 'RevCounter' if o.matrix_world.translation.x < -.68 else 'Speedometer'
     if o.name.startswith('Seat_') or o.name=='CameraFeed':
         return o.name
     p = o.parent
@@ -67,6 +69,13 @@ def export(root,path):
     for name,objects in sorted(groups.items()):
         moving = name.startswith(('Door_', 'Axle_', 'Seat_')) or name in ('CameraFeed','Steering')
         at = bpy.data.objects[name].matrix_world.copy() if moving else Matrix.Identity(4)
+        if name in ('RevCounter','Speedometer'):
+            # Both gauge rods are centred on their midpoints. Export about
+            # their actual pins instead, retaining the approved mesh.
+            pivot = objects[0].matrix_world.translation.copy()
+            pivot.x += .024
+            pivot.z += .0085
+            at = Matrix.Translation(pivot)
         inv = at.inverted()
         if name.startswith('Seat_') and seat is not None:
             data = seat
