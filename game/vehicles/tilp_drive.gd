@@ -2,6 +2,7 @@ extends "res://game/vehicles/arcade_drive.gd"
 ## Rear axle at ground level. Controls and telemetry use VehicleDrive in SI.
 ## Only this scene owns this solver. No map, route or autopilot dependencies.
 const BusConfig = preload("res://game/vehicles/tilp_config.gd")
+const CoachRig = preload("res://game/vehicles/tilp_visual.gd")
 const Gearbox = preload("res://game/vehicles/tilp_powertrain.gd")
 const WHEELS := ["FL", "FR", "RL", "RR"]
 const DOWN := Vector3.DOWN
@@ -11,6 +12,7 @@ const CORNER_STEP_M := 0.035
 @onready var _spec: BusConfig = config as BusConfig
 @onready var _hull: CollisionShape3D = $Chassis/Collision
 @onready var _box: MeshInstance3D = $Chassis/Visual/BodyVolume
+@onready var _coach: CoachRig = $Chassis/Visual/Coach
 @onready var _eyes: Camera3D = $Chassis/DriverCamera
 var _outside: Camera3D
 var _tyres: Array[CollisionShape3D] = []
@@ -34,6 +36,8 @@ var _last_ground := false
 var _free_motion := Vector3.ZERO
 var _sweep_tick := -1
 var pavement_backfaces := 0
+var snap_retries := 0
+var snap_recovered := 0
 var wheel_contacts: int = 0
 var sweep_blocked: bool = false
 var yaw_inertia_kg_m2: float = 0.0
@@ -43,6 +47,7 @@ func _ready() -> void:
 	super._ready()
 	_rest_box = _hull.transform
 	_rest_eyes = _eyes.transform
+	_coach.bind(_chassis, _eyes)
 	_hull_query.shape = _hull.shape
 	_hull_query.exclude = [_chassis.get_rid()]
 	_hull_query.collision_mask = WorldLayers.VEHICLE_MASK
@@ -68,16 +73,37 @@ func _ready() -> void:
 		_outside = $Chassis/ExteriorCamera
 		_outside.make_current()
 
+func set_doors(open: bool) -> bool:
+	if open:
+		if not super.set_doors(true):
+			return false
+		_coach.requested_open = true
+		return true
+	_coach.requested_open = false
+	# Keep VehicleDrive locked until every panel has actually closed.
+	return true
+
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	# Traffic instances can share the viewport. Only the player's session
+	# (or the standalone coach's own camera) should receive keyboard commands.
+	if _outside != $Chassis/ExteriorCamera and get_parent().get("vehicle") != self:
+		return
+	if event.keycode == KEY_B:
+		set_doors(not _coach.requested_open)
+	elif event.keycode == KEY_V:
 		if _eyes.current:
 			_outside.make_current()
 		elif _outside.current:
 			_eyes.make_current()
-		get_viewport().set_input_as_handled()
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 func reset_to(spawn: Transform3D) -> void:
 	super.reset_to(spawn)
+	_coach.reset()
 	_last_ground = false
 	_slope_reset()
 	_roll = 0.0
@@ -90,6 +116,8 @@ func reset_to(spawn: Transform3D) -> void:
 	sweep_blocked = false
 	_sweep_tick = -1
 	pavement_backfaces = 0
+	snap_retries = 0
+	snap_recovered = 0
 	_hull.transform = _rest_box
 	_box.transform = _rest_box
 	_eyes.transform = _rest_eyes
@@ -249,6 +277,7 @@ func _pose(yaw: float, dt: float) -> bool:
 	_chassis.global_basis = next
 	_hull.transform = target
 	_box.transform = target
+	_coach.transform = sprung
 	_eyes.transform = sprung * _rest_eyes
 	return true
 
@@ -381,6 +410,13 @@ func _physics_process(delta: float) -> void:
 	if _crest_blocked:
 		_speed = move_toward(_speed, clampf(_speed, -p.road.curb_safe_kmh / 3.6, p.road.curb_safe_kmh / 3.6), config.braking_mps2 * delta)
 	sweep_blocked = not _pose(rate * delta, delta)
+	if _coach.advance(delta, _wheel) and doors_open:
+		# Discard the interlock's synthetic full-brake input. Otherwise a
+		# caller that stops polling could select reverse after the dwell.
+		_throttle = 0.0
+		_brake = 0.0
+		_steering = 0.0
+		super.set_doors(false)
 	var impact := 0.0
 	if sweep_blocked:
 		impact = absf(_speed)
@@ -407,6 +443,28 @@ func _physics_process(delta: float) -> void:
 	_chassis.move_and_slide()
 	if grounded and not _chassis.is_on_floor():
 		_chassis.apply_floor_snap()
+		# Across pitched triangle seams a world-vertical cast can miss the
+		# tyre contact. Retry along the measured road normal for at most
+		# 2.5 cm, only after full support, never at a wall or in free fall.
+		if not _chassis.is_on_floor() and wheel_contacts == 15 and not _chassis.is_on_wall():
+			snap_retries += 1
+			var up := _chassis.up_direction
+			var reach := _chassis.floor_snap_length
+			_chassis.up_direction = _ground_basis.y.normalized()
+			_chassis.floor_snap_length = minf(reach, 0.025)
+			_chassis.apply_floor_snap()
+			if not _chassis.is_on_floor():
+				# At the edge of the 1 mm recovery margin a tyre on a
+				# pitched face may be neither separated nor penetrating
+				# within solver precision. Query again with 2 mm more
+				# recovery clearance, never changing the moving hull.
+				var margin := _chassis.safe_margin
+				_chassis.safe_margin = margin + 0.002
+				_chassis.apply_floor_snap()
+				_chassis.safe_margin = margin
+			_chassis.up_direction = up
+			_chassis.floor_snap_length = reach
+			snap_recovered += int(_chassis.is_on_floor())
 	_last_ground = _chassis.is_on_floor()
 	if not sweep_blocked and impact == 0.0:
 		impact = _blocking_speed(intended)
@@ -436,3 +494,4 @@ func _physics_process(delta: float) -> void:
 			_apply_damage(25.0)
 		tyre_wear = minf(1.0, tyre_wear + actual.length() * delta / 1000.0 * p.wear_per_km * maxf(1.0, tyre_demand_ratio))
 	_publish_speed(absf(actual.dot(forward)))
+	_coach.instruments(speed_kmh(), powertrain.rpm)

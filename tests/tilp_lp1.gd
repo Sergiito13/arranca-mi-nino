@@ -478,6 +478,7 @@ func _run() -> void:
 		"mass_kg": bus.mass_kg(), "condition_pct": bus.condition_percent(), "brake_c": bus.road_state.brake_c,
 		"engine_c": bus.road_state.engine_c, "impact_events": impact_count, "peak_impact_mps": peak_impact,
 		"pavement_backfaces": int(bus.get("pavement_backfaces")),
+		"snap_retries": bus.get("snap_retries"), "snap_recovered": bus.get("snap_recovered"),
 		"level_peak_m": level_peak_m, "level_peak_at": level_peak_at, "level_above_mm_ticks": level_ticks,
 		"no_floor_samples": no_floor_samples,
 		"contacts": events, "support_masks": support_histogram, "worst_gap_at": worst_gap_at,
