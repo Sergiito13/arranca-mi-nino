@@ -42,6 +42,26 @@ def require_close(name,measured,expected,epsilon=.0001):
 if opt.phase>=3:
     for name,y in [('Door_F',7.534),('Door_M1',1.435),('Door_M2',2.615)]:
         require_close(name,report['pivots'][name],(1.242,y,.304))
+if opt.phase>=4:
+    report['wheel_clearance'] = {}
+    require_close('tyre_contact',report['bounds']['min'][2:],(0,))
+    for side,s in [('L',-1),('R',1)]:
+        for axle,x,y in [('F',1.04,6.08),('R',.93,0)]:
+            name = 'Axle_'+axle+side
+            require_close(name,report['pivots'][name],(s*x,y,.52175))
+            tyres = [v for v in bpy.data.objects[name].children if v.name.startswith('Tyre')]
+            assert len(tyres) == (1 if axle=='F' else 2)
+            for tyre in tyres:
+                require_close(tyre.name,list(tyre.dimensions),(.295,1.0435,1.0435))
+            offsets = [round(s*v.location.x,5) for v in tyres]
+            points = [v.co+part.location for part in tyres for v in part.data.vertices]
+            span = max(v.x for v in points)-min(v.x for v in points)
+            reach = max(math.hypot((Matrix.Rotation(radians(a),3,'Z') @ v).y,v.z)
+                        for v in points for a in (range(44) if axle=='F' else [0]))
+            report['wheel_clearance'][name] = dict(offsets=offsets, width=span,
+                tyre_to_arch_m=.609-reach, outer_edge_m=x+max(offsets)+.1475)
+            if reach>=.609:
+                report['ok'] = False
 require_close('length_height',report['bounds']['max'][1:],(8.84,3.37))
 require_close('tail',report['bounds']['min'][1:2],(-3.34,))
 report['prior'] = f'F{opt.phase-1}' if opt.phase>2 else '9a7b48f'

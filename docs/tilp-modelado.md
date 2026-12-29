@@ -15,3 +15,9 @@ Del bloque de 9a7b48f a 95 piezas de chapa, arcos, pasos de rueda, jambas, techo
 ## F3 · Exterior
 
 De 2.876 a 12.807 triángulos. La chapa deja espacio para las piezas terminales. De matrícula trasera a labio delantero son 12,180 m, tras corregir una primera medida de 12,198 m. La envolvente nominal transversal sigue siendo 2,55 m, con unos milímetros de relieve en rotulación y herrajes y 3,132 m entre espejos. Los tres pivotes de las dos puertas están en X 1,242, Z 0,304, Y 7,534 / 1,435 / 2,615. Pasan la auditoría individual y la de polígonos coincidentes entre objetos a 0,01 mm. Se revisaron frente, lado derecho, trasera y dos perspectivas contra 01, 03, 05 y 06. Se conserva la placa blanca, sin inventar una matrícula. Solo figura TILP como destino. La estrella sin círculo y con barra inferior sustituye a la del concepto. El esquema del escudo lateral es una simplificación. Cristales provisionales transparentes y luces de geometría fija. En esta fase las puertas están cerradas.
+
+## F4 · Rodadura y bajos
+
+De 12.807 a 34.103 triángulos. La vista inferior sigue la disposición de 08 con dos largueros, transmisión, tirantes, ejes, cajas, depósito nominal de 340 litros y huecos despejados para los peldaños. La posición mecánica se interpreta de la lámina. No representa una instalación de fábrica homologada. Se compararon el lateral y los tres cuartos con 01 y 06 y se verificó la cara inferior.
+
+Seis gomas de 1,0435 × 0,295 m. Los centros delanteros están en (±1,04, 6,08, 0,52175), los conjuntos traseros en (±0,93, 0, 0,52175). Cada gemela se desplaza ±0,159 m respecto a su pivote común. Holgura radial calculada en reposo de 87,25 mm detrás y al menos 79,54 mm delante en el barrido 0–43° a pasos de 1°. No incluye movimiento de muelle. Cero mallas con normales incoherentes, áreas degeneradas o caras repetidas. La física sigue en su versión aprobada.
