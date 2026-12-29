@@ -29,3 +29,7 @@ De 34.103 a 41.135 triángulos. Volante en (−0,68, 8,272, 2,018), instrumentos
 ## F6 · Salón y accesos
 
 De 41.135 a 65.271 triángulos visibles, 52.671 de geometría única. 51 plazas con una sola malla enlazada, además de la del conductor. Se reparten 28 a la izquierda, 22 a la derecha y una central al fondo. Es una interpretación de la capacidad, no un plano real de asientos. Los puntos de masa de F1 se conservan. Se comprobaron los huecos sin asientos y los dos juegos de peldaños, los pasamanos, luminarias, salidas de aire y acceso central contra 10. Cero incidencias en geometría, caras coincidentes y pivotes. El conjunto PMR está representado plegado, con dos posiciones de asiento previstas como abatibles. No se animan elevador ni asientos. La luz del estudio deja oscuras las filas centrales. Se ajustará en F7.
+
+### Ajuste de acceso de F6
+
+Se desplazó el costado de la mampara y se acortó el montante frontal para despejar la pantalla. La distancia al borde superior de la escalera pasa de 0,115 a 0,545 m entre planos, sin descontar el espesor de las barras. Se añadió medición y vista cenital del rellano. Se repitió la comparativa desde el puesto, sin cambios de topología o escala. La cifra no certifica el cumplimiento de una norma de accesibilidad.

@@ -70,6 +70,10 @@ if opt.phase>=6:
         x,y,z = seat.location
         if x>0:
             assert not (1.38-.24 < y < 2.67+.31 or y>7.48-.24)
+    gate = bpy.data.objects['Glass_CabGate']
+    gate_x = max((gate.matrix_world @ v.co).x for v in gate.data.vertices)
+    report['front_landing_m'] = .27 - gate_x
+    assert report['front_landing_m'] > .52
     report['seating'] = dict(count=len(seats),unique_meshes=1,driver_separate=True,
         accessible_pair=[o.name for o in seats if o['tip_up_position']])
 require_close('length_height',report['bounds']['max'][1:],(8.84,3.37))
@@ -129,6 +133,7 @@ views = {
     'tail':((-10.5,-11.6,4.0),(0,1.8,1.60),-43,1.77),
     'driver':((-.68,7.84,2.5),(-.50,9.10,2.09),-15,1.5),
     'console':((.52,7.50,2.45),(-.48,8.36,1.97),-21,1.47),
+    'landing':((.02,7.58,2.85),(.035,7.66,1.19),-15,1.54),
     'steps':((-.19,2.36,2.45),(.905,1.98,.96),-16,1.5),
     'aisle':((0,7.09,2.58),(0,1.2,2.04),-18,1.55),
     'saloon':((0,-2.58,2.66),(0,4.3,2.03),-18,1.55),
